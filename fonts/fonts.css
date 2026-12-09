@@ -1,0 +1,168 @@
+/* russo-one-cyrillic-400-normal */
+@font-face {
+  font-family: 'Russo One';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(russo-one-cyrillic-400-normal.woff2) format('woff2');
+}
+/* russo-one-latin-ext-400-normal */
+@font-face {
+  font-family: 'Russo One';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(russo-one-latin-ext-400-normal.woff2) format('woff2');
+}
+/* russo-one-latin-400-normal */
+@font-face {
+  font-family: 'Russo One';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(russo-one-latin-400-normal.woff2) format('woff2');
+}
+/* nunito-cyrillic-500-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(nunito-cyrillic-500-normal.woff2) format('woff2');
+}
+/* nunito-latin-ext-500-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(nunito-latin-ext-500-normal.woff2) format('woff2');
+}
+/* nunito-latin-500-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(nunito-latin-500-normal.woff2) format('woff2');
+}
+/* nunito-cyrillic-700-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(nunito-cyrillic-700-normal.woff2) format('woff2');
+}
+/* nunito-latin-ext-700-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(nunito-latin-ext-700-normal.woff2) format('woff2');
+}
+/* nunito-latin-700-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(nunito-latin-700-normal.woff2) format('woff2');
+}
+/* nunito-cyrillic-900-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url(nunito-cyrillic-900-normal.woff2) format('woff2');
+}
+/* nunito-latin-ext-900-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url(nunito-latin-ext-900-normal.woff2) format('woff2');
+}
+/* nunito-latin-900-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url(nunito-latin-900-normal.woff2) format('woff2');
+}
+/* oswald-cyrillic-500-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(oswald-cyrillic-500-normal.woff2) format('woff2');
+}
+/* oswald-latin-ext-500-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(oswald-latin-ext-500-normal.woff2) format('woff2');
+}
+/* oswald-latin-500-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(oswald-latin-500-normal.woff2) format('woff2');
+}
+/* oswald-cyrillic-600-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(oswald-cyrillic-600-normal.woff2) format('woff2');
+}
+/* oswald-latin-ext-600-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(oswald-latin-ext-600-normal.woff2) format('woff2');
+}
+/* oswald-latin-600-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(oswald-latin-600-normal.woff2) format('woff2');
+}
+/* oswald-cyrillic-700-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(oswald-cyrillic-700-normal.woff2) format('woff2');
+}
+/* oswald-latin-ext-700-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(oswald-latin-ext-700-normal.woff2) format('woff2');
+}
+/* oswald-latin-700-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(oswald-latin-700-normal.woff2) format('woff2');
+}
