@@ -631,6 +631,63 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sblog{white-space:pre-wrap;font:12px/1.35 ui-monospace,monospace;color:#9fb6c6;text-align:left;margin:4px 0 10px;max-height:110px;overflow:auto;opacity:.85}
+
+/* ===== Özel silahlar, radar, mesaj balonları, başarımlar, zorluk, tur ===== */
+.cell.wprev{background:rgba(255,196,64,.32)!important;box-shadow:inset 0 0 0 2px rgba(255,210,90,.95)!important}
+.cell.rdy{background:rgba(255,170,40,.2);box-shadow:inset 0 0 0 1px rgba(255,190,80,.7)}
+.cell.rdn{background:rgba(120,200,230,.08);box-shadow:inset 0 0 0 1px rgba(150,210,235,.25)}
+.cell.rdn::after{content:'';position:absolute;inset:42%;border-radius:50%;background:rgba(170,220,240,.35)}
+.fxrad{position:absolute;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:30;
+ background:conic-gradient(from 0deg,rgba(90,255,170,.55),rgba(90,255,170,0) 30%,rgba(90,255,170,0));border:2px solid rgba(90,255,170,.8);animation:radsw 1.4s linear forwards}
+@keyframes radsw{from{rotate:0deg;opacity:1}80%{opacity:1}to{rotate:720deg;opacity:0}}
+.wbar{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:12px;z-index:6;display:flex;gap:8px;align-items:stretch}
+.wbar.hidden{display:none}
+.wb{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:6px;align-items:center;padding:6px 10px 6px 8px;min-width:74px;
+ font:600 14px/1.1 Oswald,system-ui,sans-serif;letter-spacing:.5px;color:#DCE8EF;text-transform:uppercase;cursor:pointer;
+ background:linear-gradient(180deg,#1b4a6b,#103B59);border:1px solid rgba(160,210,235,.45);border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15)}
+.wb .wi{grid-row:1/3;font-size:22px}.wb em{font-style:normal;font-size:12px;color:#7fe0f5}
+.wb.on{background:linear-gradient(180deg,#e0a23a,#a86a12);border-color:#ffd27a;color:#fff;box-shadow:0 0 16px rgba(255,190,80,.7)}
+.wb:disabled{opacity:.45;cursor:default}.wb.used{filter:grayscale(1)}
+.wb.ad{background:linear-gradient(180deg,#2f7a3a,#1d5527);border-color:#8fe39a}.wb.ad.hidden{display:none}
+.chatb{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:12px;z-index:6;width:50px;height:50px;border-radius:50%;font-size:24px;cursor:pointer;
+ background:linear-gradient(180deg,#1b4a6b,#103B59);border:1px solid rgba(160,210,235,.5);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.chatb.hidden,.chatpop.hidden,.bub.hidden{display:none}
+.chatpop{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:70px;z-index:9;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;width:min(330px,70vw);
+ background:rgba(8,30,48,.96);border:1px solid rgba(160,210,235,.45);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.chatpop button{font:600 14px/1.2 Nunito,system-ui,sans-serif;color:#DCE8EF;background:#103B59;border:1px solid rgba(160,210,235,.3);border-radius:8px;padding:8px 6px;cursor:pointer}
+.chatpop button:active{background:#087E9C}
+.bub{position:fixed;z-index:9;max-width:60vw;padding:8px 14px;border-radius:14px;font:700 15px/1.25 Nunito,system-ui,sans-serif;color:#071B2C;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.bub.opp{left:50%;top:132px;transform:translateX(-50%);background:#ffe9a8}
+.bub.me{right:max(70px,calc(env(safe-area-inset-right) + 70px));bottom:18px;background:#bfefff}
+.bub.pop{animation:bubIn .35s cubic-bezier(.2,1.6,.5,1)}
+@keyframes bubIn{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.ach{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:7px 8px;border-radius:8px;background:rgba(16,59,89,.6);border:1px solid rgba(160,210,235,.2);opacity:.5;filter:grayscale(1)}
+.ach i{grid-row:1/3;font-style:normal;font-size:24px}.ach b{font:600 14px/1.1 Oswald,system-ui,sans-serif}.ach small{font-size:11px;line-height:1.2;opacity:.8}
+.ach.got{opacity:1;filter:none;border-color:rgba(255,210,90,.7);box-shadow:0 0 10px rgba(255,200,80,.25)}
+.dchoice{display:grid;gap:2px;text-align:left;padding:12px 16px;border-radius:10px;cursor:pointer;color:#DCE8EF;background:linear-gradient(180deg,#1b4a6b,#103B59);border:1px solid rgba(160,210,235,.4)}
+.dchoice b{font:600 20px/1.1 Oswald,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase}.dchoice small{font-size:14px;opacity:.85}
+.dchoice.sel{border-color:#7fe0f5;box-shadow:0 0 0 2px rgba(127,224,245,.45)}
+.tutbox{max-width:min(460px,92vw);text-align:center}.tutI{font-size:52px;line-height:1}
+.tutDots{display:flex;gap:6px;justify-content:center;margin:4px 0 10px}.tutDots i{width:8px;height:8px;border-radius:50%;background:rgba(220,232,239,.3)}.tutDots i.on{background:#7fe0f5}
+#tut{z-index:40}#tut .row{display:flex;gap:10px;justify-content:center}
+@media (max-height:520px){.wbar{flex-direction:column;left:max(6px,env(safe-area-inset-left));top:50%;bottom:auto;transform:translateY(-58%);gap:6px}.wb{min-width:0;width:74px;grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;padding:4px 4px;font-size:11px}.wb .wi{grid-row:auto;font-size:20px}
+ .chatb{width:44px;height:44px;font-size:20px;bottom:8px;right:auto;left:max(20px,calc(env(safe-area-inset-left) + 20px))}.chatpop{bottom:58px;right:auto;left:max(6px,env(safe-area-inset-left))}.bub.me{right:auto;left:max(74px,calc(env(safe-area-inset-left) + 74px));bottom:12px}.bub.opp{top:96px}}
+
+.dchoice.car{background:linear-gradient(180deg,#5a4313,#3b2c0c);border-color:#d9b25a}
+.carl{padding-right:6px;display:grid;gap:6px;grid-auto-rows:minmax(42px,auto);max-height:52vh;overflow:auto;min-height:120px}
+.carr{min-height:42px;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;text-align:left;padding:8px 12px;border-radius:8px;color:#DCE8EF;cursor:pointer;background:rgba(16,59,89,.75);border:1px solid rgba(160,210,235,.3)}
+.carr i{font-style:normal;font-size:18px;text-align:center}.carr b{font:600 17px/1.1 Oswald,system-ui,sans-serif;letter-spacing:.5px}.carr small{opacity:.75;font-size:13px}
+.carr.won{border-color:rgba(120,220,140,.6)}.carr.next{border-color:#ffd27a;box-shadow:0 0 12px rgba(255,200,80,.35)}.carr.lock{opacity:.45;cursor:default}
+.tourbox{display:grid;gap:8px;border-top:1px solid rgba(160,210,235,.25);padding-top:8px}.tourbox.hidden{display:none}.tourbox p{margin:0;font-size:14px;opacity:.85}
+.tcode{display:flex;align-items:center;gap:10px;justify-content:center}.tcode b{font:700 30px/1 Oswald,monospace;letter-spacing:6px;color:#7fe0f5}
+.tpl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.tpl span{padding:3px 10px;border-radius:12px;background:#103B59;font-size:14px}.tpl span.me{background:#087E9C}
+.tbr{display:flex;gap:10px;overflow:auto;justify-content:center}.tcol{display:grid;gap:8px;align-content:center;min-width:120px}.tcol h4{margin:0;font:600 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;opacity:.75;text-align:center}
+.tg{border:1px solid rgba(160,210,235,.35);border-radius:6px;overflow:hidden;font-size:14px}.tg div{padding:4px 8px;background:rgba(16,59,89,.7)}.tg div+div{border-top:1px solid rgba(160,210,235,.2)}
+.tg div.w{background:rgba(40,130,70,.75);font-weight:700}.tg div.l{opacity:.5;text-decoration:line-through}.tg.mine{border-color:#ffd27a}
+
+body.yt :is(#bBot,#bFriend,#bLB,#snd,#iSnd,#wAd,#bChat,#iStats ~ #iSnd){display:none!important}
+body.yt #mSet .srow:has(#sgSnd){display:none}
 </style>
 </head>
 <body>
@@ -674,8 +731,27 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   <div class="mov hidden" id="mFriend"><div class="mbox plate"><h3 data-t="withFriend2"></h3><p data-t="friendP"></p>
    <button class="mb pri2" id="bCreate"><span data-t="create"></span></button><div class="or2" data-t="orCode"></div>
    <div class="row"><input id="cin" maxlength="4" data-tp="codePh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:6px"><button class="mb" id="bJoin"><span data-t="join"></span></button></div>
-   <div class="note hidden" id="lnote"></div><button class="mclose" data-close aria-label="x">✕</button></div></div>
+   <div class="note hidden" id="lnote"></div>
+   <p class="hidden" id="tourSleep" data-t="tourSleep" style="font-size:14px;opacity:.85;margin:0"></p>
+   <div class="tourbox" id="tourBox"><h3 style="font-size:19px;margin:4px 0 0" data-t="tourT"></h3><p data-t="tourP"></p>
+    <div class="row"><button class="mb" id="bT4"><span data-t="tour4"></span></button><button class="mb" id="bT8"><span data-t="tour8"></span></button></div>
+    <div class="row"><input id="tin" maxlength="5" data-tp="tourPh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:5px"><button class="mb" id="bTJ"><span data-t="join"></span></button></div></div>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mDiff"><div class="mbox plate"><h3 data-t="diffT"></h3>
+   <button class="dchoice" data-d="a"><b data-t="dA"></b><small data-t="dAd"></small></button>
+   <button class="dchoice" data-d="s"><b data-t="dS"></b><small data-t="dSd"></small></button>
+   <button class="dchoice" data-d="m"><b data-t="dM"></b><small data-t="dMd"></small></button>
+   <button class="dchoice car" id="bCareer"><b data-t="carT"></b><small data-t="carD"></small></button>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mCareer"><div class="mbox plate"><h3><span data-t="carT"></span> <small id="carN"></small></h3><p data-t="carP"></p><div class="carl" id="carList"></div>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mTour"><div class="mbox plate"><h3 data-t="tourT"></h3>
+   <div class="tcode"><span data-t="tourCode"></span><b id="tCode">-----</b><button class="mb gb sm" id="tCopy"><span data-t="copy"></span></button></div>
+   <p id="tStat"></p><div class="tpl" id="tPl"></div><div class="tbr" id="tBr"></div>
+   <button class="mb pri2 hidden" id="tPlay"><span data-t="tourPlay"></span></button><button class="mb hidden" id="tLeave"><span data-t="tourLeave"></span></button>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mStats"><div class="mbox plate"><h3 data-t="statsT"></h3><div class="sgrid" id="sgrid"></div><p class="stats" id="stats"></p>
+   <h3 style="font-size:19px;margin-top:6px"><span data-t="achT"></span> <small id="achN"></small></h3><div class="achg" id="achg"></div>
    <h3 style="font-size:19px;margin-top:6px" data-t="ranksT"></h3><div class="rkl" id="rkl"></div><p data-t="rules"></p><button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mProf"><div class="mbox plate"><h3 data-t="profT"></h3>
    <label for="nm"><b data-t="nameLbl"></b></label><input id="nm" maxlength="16" data-tp="namePh" placeholder="" autocomplete="off">
@@ -686,6 +762,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
    <div class="srow"><b data-t="sound"></b><div class="seg2" id="sgSnd"><button data-v="1" data-t="on"></button><button data-v="0" data-t="off"></button></div></div>
    <div class="srow"><b data-t="langLbl"></b><div class="seg2" id="sgLang"><button data-v="tr">TR</button><button data-v="en">EN</button><button data-v="ru">RU</button></div></div>
    <div class="srow"><b data-t="shakeLbl"></b><div class="seg2" id="sgShake"><button data-v="1" data-t="on"></button><button data-v="0" data-t="off"></button></div></div>
+   <button class="mb" id="bTut"><span data-t="tutBtn"></span></button>
    <div class="sblog hidden" id="sbLog"></div>
    <button class="mb pri2" data-close><span data-t="close"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
  </section>
@@ -696,6 +773,14 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
    <div class="invite hidden" id="invite"><span data-t="roomCode">Oda kodu</span><span class="code" id="icode">----</span><button class="mb gb sm" id="bCopy" data-t="copy">Kopyala</button></div>
   </div>
   <div id="tabs"><button class="mb gb" id="tEnemy" data-t="enemySea"></button><button class="mb gb" id="tMine" data-t="myFleet"></button></div>
+  <div class="wbar hidden" id="wbar">
+   <button class="wb" id="w_air"><span class="wi">✈️</span><span class="wn" data-t="wAir"></span><em></em></button>
+   <button class="wb" id="w_rad"><span class="wi">📡</span><span class="wn" data-t="wRad"></span><em></em></button>
+   <button class="wb" id="w_tor"><span class="wi">🌊</span><span class="wn" data-t="wTor"></span><em></em></button>
+   <button class="wb ad hidden" id="wAd"><span class="wi">📺</span><span class="wn" data-t="wAd"></span></button>
+  </div>
+  <button class="chatb hidden" id="bChat" aria-label="chat">💬</button><div class="chatpop hidden" id="chatPop"></div>
+  <div class="bub opp hidden" id="bubOpp"></div><div class="bub me hidden" id="bubMe"></div>
   <div class="boards">
    <div class="side" id="sideMine">
     <h3><span data-t="myFleet">Senin filon</span> <small id="myName"></small></h3>
@@ -722,7 +807,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   <p style="margin-top:20px"><button class="sec mb gb hidden" id="bNew" data-t="newOpp"></button> <button class="ghost mb gb" id="bLeave" data-t="leave">Odadan çık</button></p>
  </section>
 </main>
-<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
+<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9aa5"/><stop offset=".45" stop-color="#66767f"/><stop offset="1" stop-color="#46535b"/></linearGradient>
  <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8b1"/><stop offset="1" stop-color="#7c8b95"/></linearGradient>
@@ -731,9 +816,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 <div class="overlay hidden" id="lbov"><div class="ovbox lb">
  <h2 data-t="lbTitle"></h2>
  <div class="seg"><button id="lbW" data-t="weekly"></button><button id="lbM" data-t="monthly"></button></div>
- <p id="lbMine" class="stats"></p><ol id="lbList"></ol><p id="lbNote"></p>
+ <p id="lbMine" class="stats"></p><p id="lbSea" class="hidden" style="margin:-6px 0 0;opacity:.85"></p><ol id="lbList"></ol><p id="lbNote"></p>
  <button class="sec mb gb hidden" id="lbAuth" data-t="signIn"></button><button class="ghost mb gb" id="lbClose" data-t="close"></button>
 </div></div>
+<div class="overlay hidden" id="tut"><div class="ovbox tutbox plate"><div class="tutI" id="tutI"></div><h2 id="tutH"></h2><p id="tutP"></p><div class="tutDots" id="tutDots"></div>
+ <div class="row"><button class="ghost mb gb" id="tutS" data-t="tutSkip"></button><button class="pri mb pri2 gb" id="tutN"></button></div></div></div>
 <canvas id="fx"></canvas><div id="fxl" aria-hidden="true"></div>
 
 <script>
@@ -751,8 +838,10 @@ const COLS='ABCDEFGHIJ';
 const cname=i=>COLS[i%10]+(Math.floor(i/10)+1);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let store={};try{store=window.localStorage||{}}catch(e){}
+const YT=!!(window.YT_BUILD&&window.ytgame);let ytPaused=false;
+if(YT){const M=new Map();store={getItem:k=>M.has(k)?M.get(k):null,setItem:(k,v)=>{M.set(k,String(v))},removeItem:k=>{M.delete(k)}}}
 const lsGet=k=>{try{return JSON.parse(store.getItem(k))}catch(e){return null}};
-const lsSet=(k,v)=>{try{store.setItem(k,JSON.stringify(v))}catch(e){}};
+const lsSet=(k,v)=>{try{store.setItem(k,JSON.stringify(v))}catch(e){}if(window.__cd)window.__cd(k)};
 
 /* ---------- Ses (Web Audio ile üretilir) ---------- */
 const FLEET=FLEET0;
@@ -762,7 +851,7 @@ const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function sndUI(){sndBtn.innerHTML=soundOn?ICON_ON:ICON_OFF;{const a=$('#iSndIc');if(a)a.innerHTML=soundOn?ICON_ON:ICON_OFF;const b=$('#bSnd2');if(b)b.textContent=t('sound')+': '+t(soundOn?'on':'off')}sndBtn.setAttribute('aria-label',t('sound')+': '+t(soundOn?'on':'off'));sndBtn.title=sndBtn.getAttribute('aria-label')}
 
 const I18N={
-tr:{netRetry:'Bağlantı yavaş, atışın tekrar gönderiliyor…',netLog:'Bağlantı kaydı:',fsHint:"Tam ekran için Safari'de <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>'ye bas. Oyunu ana ekrandaki simgeden aç.",autoShot:'Süre doldu, otomatik atış yapıldı! {0} kez daha süre dolarsa hükmen yenilirsin.',afkLose:'Üst üste 3 kez süre doldu, maç hükmen kaybedildi.',tmrMe:'Atış süren',tmrOpp:'Rakibin süresi',profT:'Kaptan profili',langLbl:'Dil',shakeLbl:'Ekran sarsıntısı',gfxLbl:'Grafik',gfxHi:'3B yüksek',gfxLo:'Basit',avaPick:'Profil resmi seç',avaDel:'Resmi kaldır (subay kalsın)',avaErr:'Bu resim açılamadı.',dTasks:'Günlük Görevler',statsT:'İstatistikler',settings:'Ayarlar',vsBot2:'Bilgisayara karşı',withFriend2:'Arkadaşla oyna',rotT:'Telefonu yan çevir',rotP:'Menü yatay ekran için tasarlandı. Telefonunu yatay tut.',friendP:'Oda kur ve kodu arkadaşına gönder ya da arkadaşının kodunu yaz.',saveClose:'Kaydet',ranksT:'Rütbeler',chM:'Subay',chF:'Subay',rpShort:'RP',maxRank:'En yüksek rütbe',taskDone:'Görev tamamlandı: +{0} rütbe puanı',rankUp:'Terfi! Yeni rütben: {0}',st_g:'Maç',st_w:'Zafer',st_r:'Kazanma',st_s:'Atış',st_a:'İsabet oranı',st_k:'Batırılan gemi',st_b:'En hızlı zafer',st_x:'Seri',hm:'{0}sa {1}dk',tE:'kolay',tM:'orta',tH:'zor',lbBtn:'Liderlik tablosu',lbTitle:'Liderlik tablosu',weekly:'Bu hafta',monthly:'Bu ay',lbMine:'Senin zaferlerin: {0}',lbEmpty:'Bu dönemde henüz kimse kazanmadı. İlk sen ol!',lbLoading:'Yükleniyor…',lbNone:'Herkese açık tablo Yandex sürümünde ve Claude linkinde çalışır. Burada sadece kendi zaferlerini görürsün.',lbSignIn:'Zaferlerinin tabloya yazılması için Yandex hesabınla giriş yap.',signIn:'Giriş yap',close:'Kapat',lbErr:'Tablo şu an yüklenemedi.',lbRule:'Sadece internetteki gerçek rakiplere karşı, kalkan kontrolünden temiz geçen zaferler sayılır. Hafta pazartesi, ay ayın 1\'inde sıfırlanır.',cheatT:'Hile yakalandı!',cheatMove:'Rakip kurallara aykırı bir hamle gönderdi (sırası değilken ya da aynı kareye ateş). Kalkan oyunu durdurdu, zafer senin.',cheatAnswer:'Rakip sahte bir isabet/batırma cevabı gönderdi. Kalkan yakaladı, zafer senin.',cheatReveal:'Rakibin maç sonunda gösterdiği filo, mühürüyle ya da verdiği cevaplarla uyuşmuyor. Hile yakalandı, zafer senin.',verifying:'Rakibin filosu kontrol ediliyor…',noResultT:'Sonuç doğrulanamadı',unverified:'Rakip filosunu göstermedi, bu yüzden sonuç kontrol edilemedi. Bu maç sayılmadı.',verifiedNote:'Kalkan rakibin filosunu kontrol etti: hile yok.',leftWin:'Rakip maçı bıraktı ya da bağlantısı koptu. Zafer senin.',srvRule:'Sadece internetteki gerçek rakiplere karşı, sunucunun onayladığı zaferler sayılır. Hafta pazartesi, ay ayın 1\'inde sıfırlanır.',oppGone:'Rakip odadan ayrıldı.',srvErr:'Sunucu bu hamleyi kabul etmedi.',fleetBad:'Sunucu filoyu kabul etmedi, gemileri yeniden diz.',waitAnswer:'Atış gitti, cevap bekleniyor…',title1:'Amiral',title2:'Battı',sound:'Ses',on:'açık',off:'kapalı',offline:'Çevrim dışı',hello:'Denize açıl, kaptan!',
+tr:{"srvSleep":"Online sunucu şu an uykuda. Doğrudan bağlantıyla deneniyor; olmazsa bilgisayara karşı oynayabilirsin.","srvSleepLb":"Online sunucu şu an uykuda, liderlik tablosu açılamıyor. Bilgisayara karşı oynayabilirsin.","tourSleep":"Turnuva için online sunucu gerekli, sunucu şu an uykuda.","admiral":"Amiral","carT":"Kariyer","carD":"10 amirali sırayla yen, her biri daha zor.","carP":"Her zafer yeni bir amirali açar ve rütbe puanı kazandırır.","carWin":"{0} yenildi! Sıradaki amiral açıldı.","carDone":"{0} yenildi! Kariyeri bitirdin, büyük kaptan!","tourT":"Aile turnuvası","tourP":"4 ya da 8 kişi. Kodu paylaş, herkes katılınca eşleşmeler kurulur. Kazanan üst tura çıkar.","tour4":"4 kişilik kur","tour8":"8 kişilik kur","tourPh":"Turnuva kodu","tourCode":"Turnuva kodu","tourWait":"Oyuncular bekleniyor: {0} / {1}","tourRun":"Turnuva sürüyor. Maçın hazırsa \"Maçıma gir\"e bas.","tourDone":"Turnuva bitti. Şampiyon: {0} 🏆","tourPlay":"Maçıma gir","tourLeave":"Turnuvadan çık","tourBack":"Turnuvaya dön","tourNF":"Turnuva bulunamadı.","tourStarted":"Bu turnuva başladı, artık katılınamaz.","tourNeedNet":"Turnuva için internet bağlantısı gerekir.","tourChamp":"Turnuva şampiyonu oldun!","tr_1":"Final","tr_2":"Yarı final","tr_3":"Çeyrek final","copied":"Kopyalandı","seaMine":"Sezon puanın: {0} (sıran: {1})","seaNone":"Bu hafta henüz online maç oynamadın.","seaEnds":"Sezonun bitmesine {0} gün {1} saat","seaRule":"Online zafer 3, yenilgi 1 puan. Sezon pazar gece yarısı biter, ilk 3 madalya rozeti alır.","seaMedal":"Geçen sezon {0}. oldun! Madalya rozetin verildi.","ach_career5":"Kurmay|Kariyerde 5 amirali yen","ach_career10":"Büyük amiral|Kariyerdeki 10 amiralin hepsini yen","ach_champ":"Şampiyon|Bir turnuvayı kazan","ach_season":"Sezon madalyası|Haftalık sezonu ilk 3 içinde bitir","wAir":"Hava","wRad":"Radar","wTor":"Torpido","wAd":"+1 Radar","wHint_air":"Hava saldırısı: yan yana 3 kareyi vurur. Hedefe dokun.","wHint_rad":"Radar: 3x3 alanda gemi var mı gösterir. Ortasına dokun.","wHint_tor":"Torpido: seçtiğin satırda soldan gider, ilk gemiye çarpar. Satıra dokun.","wConfirm":"Ateşlemek için aynı kareye tekrar dokun","radYes":"Radar: bu bölgede gemi var!","radNo":"Radar: bu bölge boş.","radYesL":"Radar {0} çevresinde gemi buldu","radNoL":"Radar {0} çevresinde bir şey bulamadı","theyRadar":"{0} radarla {1} çevresini taradı","adGot":"Ekstra radar kazandın!","adErr":"Reklam şu an açılamadı.","diffT":"Zorluk seç","dA":"Acemi","dAd":"Rastgele atar, kolay rakip.","dS":"Subay","dSd":"İsabetten sonra gemiyi kovalar, silah kullanır.","dM":"Amiral","dMd":"Olasılık hesaplar, üç silahı da akıllıca kullanır.","achT":"Başarımlar","achNew":"Yeni başarım: {0}","ach_first":"İlk zafer|Bir maç kazan","ach_win5":"Usta kaptan|5 maç kazan","ach_win25":"Deniz kurdu|25 maç kazan","ach_online":"Dünya denizleri|İnternette bir maç kazan","ach_admiral":"Amirali yen|Amiral zorluğunda kazan","ach_flawless":"Kusursuz|Hiç isabet almadan kazan","ach_sharp":"Keskin nişancı|%60 isabetle kazan","ach_fast":"Yıldırım|40 hamle ya da daha azında kazan","ach_streak3":"Seri|Üst üste 3 maç kazan","ach_carrier":"Dev avcısı|Uçak gemisini batır","ach_air":"Gökten ölüm|Hava saldırısıyla gemi batır","ach_torp":"Sessiz av|Torpidoyla isabet al","ach_radar":"Gözcü|Radarla gemi bul","ach_arsenal":"Tam cephane|Bir maçta üç silahı da kullan ve kazan","tutBtn":"Nasıl oynanır?","tutNext":"İleri","tutGo":"Başla!","tutSkip":"Geç","tut1":"Gemilerini diz|Gemileri kendi denizine yerleştir ya da \"Rastgele diz\"e bas. Gemiler birbirine değemez. Hazır olunca \"Hazırım\"a bas.","tut2":"Ateş et|Sıra sendeyken düşman denizinde bir kareye dokun. İsabet edersen bir daha atarsın, ıskalarsan sıra rakibe geçer.","tut3":"Özel silahlar|Her maçta birer kez: Hava saldırısı 3 kareyi vurur, Radar 3x3 alanda gemi var mı söyler, Torpido bir satırda ilk gemiye kadar gider. Silahı seç, sonra hedefe dokun.","tut4":"Süre ve zafer|Her atış için 30 saniyen var. Düşmanın bütün gemilerini ilk batıran kazanır. İyi avlar, kaptan!",netRetry:'Bağlantı yavaş, atışın tekrar gönderiliyor…',netLog:'Bağlantı kaydı:',fsHint:"Tam ekran için Safari'de <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>'ye bas. Oyunu ana ekrandaki simgeden aç.",autoShot:'Süre doldu, otomatik atış yapıldı! {0} kez daha süre dolarsa hükmen yenilirsin.',afkLose:'Üst üste 3 kez süre doldu, maç hükmen kaybedildi.',tmrMe:'Atış süren',tmrOpp:'Rakibin süresi',profT:'Kaptan profili',langLbl:'Dil',shakeLbl:'Ekran sarsıntısı',gfxLbl:'Grafik',gfxHi:'3B yüksek',gfxLo:'Basit',avaPick:'Profil resmi seç',avaDel:'Resmi kaldır (subay kalsın)',avaErr:'Bu resim açılamadı.',dTasks:'Günlük Görevler',statsT:'İstatistikler',settings:'Ayarlar',vsBot2:'Bilgisayara karşı',withFriend2:'Arkadaşla oyna',rotT:'Telefonu yan çevir',rotP:'Menü yatay ekran için tasarlandı. Telefonunu yatay tut.',friendP:'Oda kur ve kodu arkadaşına gönder ya da arkadaşının kodunu yaz.',saveClose:'Kaydet',ranksT:'Rütbeler',chM:'Subay',chF:'Subay',rpShort:'RP',maxRank:'En yüksek rütbe',taskDone:'Görev tamamlandı: +{0} rütbe puanı',rankUp:'Terfi! Yeni rütben: {0}',st_g:'Maç',st_w:'Zafer',st_r:'Kazanma',st_s:'Atış',st_a:'İsabet oranı',st_k:'Batırılan gemi',st_b:'En hızlı zafer',st_x:'Seri',hm:'{0}sa {1}dk',tE:'kolay',tM:'orta',tH:'zor',lbBtn:'Liderlik tablosu',lbTitle:'Liderlik tablosu',weekly:'Bu hafta',monthly:'Bu ay',lbMine:'Senin zaferlerin: {0}',lbEmpty:'Bu dönemde henüz kimse kazanmadı. İlk sen ol!',lbLoading:'Yükleniyor…',lbNone:'Herkese açık tablo Yandex sürümünde ve Claude linkinde çalışır. Burada sadece kendi zaferlerini görürsün.',lbSignIn:'Zaferlerinin tabloya yazılması için Yandex hesabınla giriş yap.',signIn:'Giriş yap',close:'Kapat',lbErr:'Tablo şu an yüklenemedi.',lbRule:'Sadece internetteki gerçek rakiplere karşı, kalkan kontrolünden temiz geçen zaferler sayılır. Hafta pazartesi, ay ayın 1\'inde sıfırlanır.',cheatT:'Hile yakalandı!',cheatMove:'Rakip kurallara aykırı bir hamle gönderdi (sırası değilken ya da aynı kareye ateş). Kalkan oyunu durdurdu, zafer senin.',cheatAnswer:'Rakip sahte bir isabet/batırma cevabı gönderdi. Kalkan yakaladı, zafer senin.',cheatReveal:'Rakibin maç sonunda gösterdiği filo, mühürüyle ya da verdiği cevaplarla uyuşmuyor. Hile yakalandı, zafer senin.',verifying:'Rakibin filosu kontrol ediliyor…',noResultT:'Sonuç doğrulanamadı',unverified:'Rakip filosunu göstermedi, bu yüzden sonuç kontrol edilemedi. Bu maç sayılmadı.',verifiedNote:'Kalkan rakibin filosunu kontrol etti: hile yok.',leftWin:'Rakip maçı bıraktı ya da bağlantısı koptu. Zafer senin.',srvRule:'Sadece internetteki gerçek rakiplere karşı, sunucunun onayladığı zaferler sayılır. Hafta pazartesi, ay ayın 1\'inde sıfırlanır.',oppGone:'Rakip odadan ayrıldı.',srvErr:'Sunucu bu hamleyi kabul etmedi.',fleetBad:'Sunucu filoyu kabul etmedi, gemileri yeniden diz.',waitAnswer:'Atış gitti, cevap bekleniyor…',title1:'Amiral',title2:'Battı',sound:'Ses',on:'açık',off:'kapalı',offline:'Çevrim dışı',hello:'Denize açıl, kaptan!',
  intro:'Gemilerini diz, düşman filosunu bul ve batır. "Rakip bul" ile internetteki biriyle eşleş ya da oda kurup kodu arkadaşına gönder.',
  nameLbl:'Kaptan adın',namePh:'ör. Kaptan Deniz',create:'Oda kur',quick:'Rakip bul',withFriend:'Arkadaşınla oynamak için',searching:'Rakip aranıyor…',searchBanner:'Rakip aranıyor… Bu arada gemilerini diz.',nobodyYet:'Şu an bekleyen kimse yok. Biri gelene kadar bekleyebilir ya da bilgisayara karşı oynayabilirsin.',roomFull:'Bu oda dolu, başka bir oyun sürüyor.',tooBusy:'Şu an rakip bulunamadı, birazdan tekrar dene.',newOpp:'Yeni rakip bul',orCode:'ya da arkadaşının kodunu yaz',codePh:'Oda kodu',join:'Katıl',
  vsBot:'Bilgisayara karşı oyna',rules:'Nasıl oynanır: 7 gemini denize diz (dokun ya da tıkla, Döndür ile çevir, R tuşu da çevirir). Gemiler birbirine değemez. Sonra düşman denizinde bir kareye dokunarak ateş et. Vurursan bir daha atarsın, ıskalarsan sıra rakibe geçer. Bütün gemileri ilk batıran kazanır.',
@@ -787,7 +876,7 @@ tr:{netRetry:'Bağlantı yavaş, atışın tekrar gönderiliyor…',netLog:'Bağ
  roomMade:'Oda kuruldu: {0}. Kodu arkadaşına gönder.',joinedRoom:'{0} odasına katıldın.',code4:'Kod 4 karakter olmalı',
  codeCopied:'Kod kopyalandı: {0}',linkCopied:'Davet linki kopyalandı',codeIs:'Kod: {0}',newMatch:'Yeni maç! Gemilerini yeniden diz.',
  directNote:'Arkadaşınla oynamak için oda kur, sonra "Kopyala" ile kodu ona gönder.',friendRoom:'Arkadaşının odası: {0}. Katıl\'a bas.'},
-en:{netRetry:'Slow connection, resending your shot…',netLog:'Connection log:',fsHint:"For full screen, tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>. Open the game from the home screen icon.",autoShot:'Time is up, an automatic shot was fired! {0} more and you lose by forfeit.',afkLose:'Time ran out 3 times in a row, the match is lost by forfeit.',tmrMe:'Your shot timer',tmrOpp:'Opponent timer',profT:'Captain profile',langLbl:'Language',shakeLbl:'Screen shake',gfxLbl:'Graphics',gfxHi:'3D high',gfxLo:'Simple',avaPick:'Choose profile picture',avaDel:'Remove picture (use officer)',avaErr:'This image could not be opened.',dTasks:'Daily Tasks',statsT:'Statistics',settings:'Settings',vsBot2:'Vs computer',withFriend2:'Play a friend',rotT:'Rotate your phone',rotP:'The menu is designed for landscape. Hold your phone sideways.',friendP:'Create a room and send the code to your friend, or type your friend’s code.',saveClose:'Save',ranksT:'Ranks',chM:'Officer',chF:'Officer',rpShort:'RP',maxRank:'Highest rank',taskDone:'Task complete: +{0} rank points',rankUp:'Promoted! New rank: {0}',st_g:'Games',st_w:'Wins',st_r:'Win rate',st_s:'Shots',st_a:'Accuracy',st_k:'Ships sunk',st_b:'Fastest win',st_x:'Streak',hm:'{0}h {1}m',tE:'easy',tM:'medium',tH:'hard',lbBtn:'Leaderboard',lbTitle:'Leaderboard',weekly:'This week',monthly:'This month',lbMine:'Your wins: {0}',lbEmpty:'Nobody has won in this period yet. Be the first!',lbLoading:'Loading…',lbNone:'The public leaderboard works in the Yandex version and the Claude link. Here you only see your own wins.',lbSignIn:'Sign in with Yandex so your wins are written to the leaderboard.',signIn:'Sign in',close:'Close',lbErr:'The leaderboard could not be loaded right now.',lbRule:'Only wins against real online opponents that pass the shield check count. Weeks reset on Monday, months on the 1st.',cheatT:'Cheating caught!',cheatMove:'Your opponent sent an illegal move (out of turn or the same square twice). The shield stopped the game; you win.',cheatAnswer:'Your opponent sent a fake hit/sunk answer. The shield caught it; you win.',cheatReveal:'The fleet your opponent revealed does not match their seal or their answers. Cheating caught; you win.',verifying:'Checking the opponent fleet…',noResultT:'Result not verified',unverified:'Your opponent did not reveal their fleet, so the result could not be checked. This match does not count.',verifiedNote:'The shield checked their fleet: no cheating.',leftWin:'Your opponent left or lost connection. You win.',srvRule:'Only wins against real online opponents confirmed by the server count. Weeks reset on Monday, months on the 1st.',oppGone:'Your opponent left the room.',srvErr:'The server rejected this move.',fleetBad:'The server rejected the fleet, place your ships again.',waitAnswer:'Shot fired, waiting for the answer…',title1:'Sea',title2:'Battle',sound:'Sound',on:'on',off:'off',offline:'Offline',hello:'Set sail, captain!',
+en:{"srvSleep":"The online server is asleep right now. Trying a direct connection; if it fails, you can play against the computer.","srvSleepLb":"The online server is asleep, so the leaderboard cannot open. You can play against the computer.","tourSleep":"Tournaments need the online server, which is asleep right now.","admiral":"Admiral","carT":"Career","carD":"Beat 10 admirals in order, each one harder.","carP":"Every win unlocks the next admiral and earns rank points.","carWin":"{0} defeated! The next admiral is unlocked.","carDone":"{0} defeated! You finished the career, great captain!","tourT":"Family tournament","tourP":"4 or 8 players. Share the code; when everyone joins, matches are set up. Winners advance.","tour4":"Create for 4","tour8":"Create for 8","tourPh":"Tournament code","tourCode":"Tournament code","tourWait":"Waiting for players: {0} / {1}","tourRun":"Tournament in progress. If your match is ready, tap \"Play my match\".","tourDone":"Tournament over. Champion: {0} 🏆","tourPlay":"Play my match","tourLeave":"Leave tournament","tourBack":"Back to tournament","tourNF":"Tournament not found.","tourStarted":"This tournament has started; you can no longer join.","tourNeedNet":"Tournaments need an internet connection.","tourChamp":"You are the tournament champion!","tr_1":"Final","tr_2":"Semi-final","tr_3":"Quarter-final","copied":"Copied","seaMine":"Your season points: {0} (rank {1})","seaNone":"You have not played online this week yet.","seaEnds":"Season ends in {0} d {1} h","seaRule":"Online win 3 points, loss 1 point. The season ends Sunday at midnight; the top 3 get a medal badge.","seaMedal":"You finished #{0} last season! Your medal badge is awarded.","ach_career5":"Staff officer|Beat 5 admirals in career","ach_career10":"Grand admiral|Beat all 10 career admirals","ach_champ":"Champion|Win a tournament","ach_season":"Season medal|Finish a weekly season in the top 3","wAir":"Air","wRad":"Radar","wTor":"Torpedo","wAd":"+1 Radar","wHint_air":"Air strike: hits 3 squares side by side. Tap a target.","wHint_rad":"Radar: shows if a ship is in a 3x3 area. Tap its center.","wHint_tor":"Torpedo: runs from the left along the row and hits the first ship. Tap a row.","wConfirm":"Tap the same square again to fire","radYes":"Radar: a ship is in this area!","radNo":"Radar: this area is empty.","radYesL":"Radar found a ship around {0}","radNoL":"Radar found nothing around {0}","theyRadar":"{0} scanned around {1} with radar","adGot":"You earned an extra radar!","adErr":"The ad could not be shown right now.","diffT":"Choose difficulty","dA":"Cadet","dAd":"Shoots at random. An easy opponent.","dS":"Officer","dSd":"Hunts a ship after a hit and uses weapons.","dM":"Admiral","dMd":"Calculates odds and uses all three weapons wisely.","achT":"Achievements","achNew":"New achievement: {0}","ach_first":"First victory|Win a match","ach_win5":"Seasoned captain|Win 5 matches","ach_win25":"Sea wolf|Win 25 matches","ach_online":"World seas|Win a match online","ach_admiral":"Beat the Admiral|Win on Admiral difficulty","ach_flawless":"Flawless|Win without taking a hit","ach_sharp":"Sharpshooter|Win with 60% accuracy","ach_fast":"Lightning|Win in 40 moves or fewer","ach_streak3":"On a roll|Win 3 matches in a row","ach_carrier":"Giant hunter|Sink the aircraft carrier","ach_air":"Death from above|Sink a ship with an air strike","ach_torp":"Silent hunt|Hit with a torpedo","ach_radar":"Lookout|Find a ship with radar","ach_arsenal":"Full arsenal|Use all three weapons in a match and win","tutBtn":"How to play","tutNext":"Next","tutGo":"Start!","tutSkip":"Skip","tut1":"Place your ships|Put the ships on your sea or tap \"Random\". Ships cannot touch. When you are done, tap \"Ready\".","tut2":"Fire|On your turn, tap a square on the enemy sea. A hit gives you another shot; a miss passes the turn.","tut3":"Special weapons|Once per match each: Air strike hits 3 squares, Radar tells if a ship is in a 3x3 area, Torpedo runs along a row to the first ship. Pick a weapon, then tap the target.","tut4":"Time and victory|You have 30 seconds per shot. Sink the whole enemy fleet first to win. Good hunting, captain!",netRetry:'Slow connection, resending your shot…',netLog:'Connection log:',fsHint:"For full screen, tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>. Open the game from the home screen icon.",autoShot:'Time is up, an automatic shot was fired! {0} more and you lose by forfeit.',afkLose:'Time ran out 3 times in a row, the match is lost by forfeit.',tmrMe:'Your shot timer',tmrOpp:'Opponent timer',profT:'Captain profile',langLbl:'Language',shakeLbl:'Screen shake',gfxLbl:'Graphics',gfxHi:'3D high',gfxLo:'Simple',avaPick:'Choose profile picture',avaDel:'Remove picture (use officer)',avaErr:'This image could not be opened.',dTasks:'Daily Tasks',statsT:'Statistics',settings:'Settings',vsBot2:'Vs computer',withFriend2:'Play a friend',rotT:'Rotate your phone',rotP:'The menu is designed for landscape. Hold your phone sideways.',friendP:'Create a room and send the code to your friend, or type your friend’s code.',saveClose:'Save',ranksT:'Ranks',chM:'Officer',chF:'Officer',rpShort:'RP',maxRank:'Highest rank',taskDone:'Task complete: +{0} rank points',rankUp:'Promoted! New rank: {0}',st_g:'Games',st_w:'Wins',st_r:'Win rate',st_s:'Shots',st_a:'Accuracy',st_k:'Ships sunk',st_b:'Fastest win',st_x:'Streak',hm:'{0}h {1}m',tE:'easy',tM:'medium',tH:'hard',lbBtn:'Leaderboard',lbTitle:'Leaderboard',weekly:'This week',monthly:'This month',lbMine:'Your wins: {0}',lbEmpty:'Nobody has won in this period yet. Be the first!',lbLoading:'Loading…',lbNone:'The public leaderboard works in the Yandex version and the Claude link. Here you only see your own wins.',lbSignIn:'Sign in with Yandex so your wins are written to the leaderboard.',signIn:'Sign in',close:'Close',lbErr:'The leaderboard could not be loaded right now.',lbRule:'Only wins against real online opponents that pass the shield check count. Weeks reset on Monday, months on the 1st.',cheatT:'Cheating caught!',cheatMove:'Your opponent sent an illegal move (out of turn or the same square twice). The shield stopped the game; you win.',cheatAnswer:'Your opponent sent a fake hit/sunk answer. The shield caught it; you win.',cheatReveal:'The fleet your opponent revealed does not match their seal or their answers. Cheating caught; you win.',verifying:'Checking the opponent fleet…',noResultT:'Result not verified',unverified:'Your opponent did not reveal their fleet, so the result could not be checked. This match does not count.',verifiedNote:'The shield checked their fleet: no cheating.',leftWin:'Your opponent left or lost connection. You win.',srvRule:'Only wins against real online opponents confirmed by the server count. Weeks reset on Monday, months on the 1st.',oppGone:'Your opponent left the room.',srvErr:'The server rejected this move.',fleetBad:'The server rejected the fleet, place your ships again.',waitAnswer:'Shot fired, waiting for the answer…',title1:'Sea',title2:'Battle',sound:'Sound',on:'on',off:'off',offline:'Offline',hello:'Set sail, captain!',
  intro:'Place your ships, find the enemy fleet and sink it. Press "Find an opponent" to play someone online, or create a room and send the code to a friend.',
  nameLbl:'Your captain name',namePh:'e.g. Captain Blue',create:'Create room',quick:'Find an opponent',withFriend:'To play with a friend',searching:'Looking for an opponent…',searchBanner:'Looking for an opponent… Place your ships meanwhile.',nobodyYet:'Nobody is waiting right now. You can wait for someone or play against the computer.',roomFull:'This room is full, another game is running.',tooBusy:'No opponent found right now, try again in a moment.',newOpp:'Find a new opponent',orCode:"or enter your friend's code",codePh:'Room code',join:'Join',
  vsBot:'Play against the computer',rules:'How to play: place your 7 ships on the sea (tap or click, use Rotate or the R key to turn them). Ships may not touch. Then tap a square on the enemy sea to fire. A hit gives you another shot; a miss passes the turn. Whoever sinks the whole fleet first wins.',
@@ -812,7 +901,7 @@ en:{netRetry:'Slow connection, resending your shot…',netLog:'Connection log:',
  roomMade:'Room created: {0}. Send the code to your friend.',joinedRoom:'You joined room {0}.',code4:'The code must be 4 characters',
  codeCopied:'Code copied: {0}',linkCopied:'Invite link copied',codeIs:'Code: {0}',newMatch:'New match! Place your ships again.',
  directNote:'Create a room, then press "Copy" and send the code to your friend.',friendRoom:"Your friend's room: {0}. Press Join."},
-ru:{netRetry:'Медленное соединение, выстрел отправляется снова…',netLog:'Журнал соединения:',fsHint:"Для полного экрана нажми <b>Поделиться</b> в Safari, затем <b>На экран «Домой»</b>. Открывай игру со значка на главном экране.",autoShot:'Время вышло, сделан автоматический выстрел! Ещё {0} раз(а) — и техническое поражение.',afkLose:'Время вышло 3 раза подряд, засчитано техническое поражение.',tmrMe:'Время на выстрел',tmrOpp:'Время соперника',profT:'Профиль капитана',langLbl:'Язык',shakeLbl:'Тряска экрана',gfxLbl:'Графика',gfxHi:'3D высокая',gfxLo:'Простая',avaPick:'Выбрать фото профиля',avaDel:'Убрать фото (оставить офицера)',avaErr:'Не удалось открыть изображение.',dTasks:'Задания дня',statsT:'Статистика',settings:'Настройки',vsBot2:'Против компьютера',withFriend2:'Играть с другом',rotT:'Поверни телефон',rotP:'Меню рассчитано на горизонтальный экран. Держи телефон боком.',friendP:'Создай комнату и отправь код другу или введи код друга.',saveClose:'Сохранить',ranksT:'Звания',chM:'Офицер',chF:'Офицер',rpShort:'ОЗ',maxRank:'Высшее звание',taskDone:'Задание выполнено: +{0} очков звания',rankUp:'Повышение! Новое звание: {0}',st_g:'Игры',st_w:'Победы',st_r:'Процент побед',st_s:'Выстрелы',st_a:'Точность',st_k:'Потоплено',st_b:'Быстрейшая победа',st_x:'Серия',hm:'{0}ч {1}м',tE:'лёгкое',tM:'среднее',tH:'сложное',lbBtn:'Таблица лидеров',lbTitle:'Таблица лидеров',weekly:'Эта неделя',monthly:'Этот месяц',lbMine:'Твои победы: {0}',lbEmpty:'В этом периоде ещё никто не победил. Будь первым!',lbLoading:'Загрузка…',lbNone:'Общая таблица работает в версии для Яндекс Игр и по ссылке Claude. Здесь видны только твои победы.',lbSignIn:'Войди в аккаунт Яндекса, чтобы твои победы попали в таблицу.',signIn:'Войти',close:'Закрыть',lbErr:'Не удалось загрузить таблицу.',lbRule:'Считаются только победы над живыми соперниками онлайн, прошедшие проверку щитом. Неделя обнуляется в понедельник, месяц — 1-го числа.',cheatT:'Обман пойман!',cheatMove:'Соперник прислал недопустимый ход (не в свою очередь или в ту же клетку). Щит остановил игру, победа за тобой.',cheatAnswer:'Соперник прислал ложный ответ о попадании. Щит это заметил, победа за тобой.',cheatReveal:'Флот, который соперник показал в конце, не совпадает с его печатью или ответами. Обман пойман, победа за тобой.',verifying:'Проверяем флот соперника…',noResultT:'Результат не подтверждён',unverified:'Соперник не показал свой флот, поэтому результат не проверен. Матч не засчитан.',verifiedNote:'Щит проверил флот соперника: обмана нет.',leftWin:'Соперник вышел или потерял связь. Победа за тобой.',srvRule:'Считаются только победы над живыми соперниками онлайн, подтверждённые сервером. Неделя обнуляется в понедельник, месяц — 1-го числа.',oppGone:'Соперник покинул комнату.',srvErr:'Сервер не принял этот ход.',fleetBad:'Сервер не принял флот, расставь корабли заново.',waitAnswer:'Выстрел сделан, ждём ответ…',title1:'Морской',title2:'бой',sound:'Звук',on:'вкл',off:'выкл',offline:'Не в сети',hello:'Полный вперёд, капитан!',
+ru:{"srvSleep":"Онлайн-сервер сейчас спит. Пробуем прямое соединение; если не выйдет, сыграй с компьютером.","srvSleepLb":"Онлайн-сервер спит, таблица лидеров недоступна. Можно сыграть с компьютером.","tourSleep":"Для турнира нужен онлайн-сервер, сейчас он спит.","admiral":"Адмирал","carT":"Карьера","carD":"Победи 10 адмиралов по очереди, каждый сильнее.","carP":"Каждая победа открывает следующего адмирала и даёт очки звания.","carWin":"{0} побеждён! Открыт следующий адмирал.","carDone":"{0} побеждён! Карьера пройдена, великий капитан!","tourT":"Семейный турнир","tourP":"4 или 8 игроков. Поделись кодом: когда все войдут, будут созданы пары. Победитель проходит дальше.","tour4":"Создать на 4","tour8":"Создать на 8","tourPh":"Код турнира","tourCode":"Код турнира","tourWait":"Ждём игроков: {0} / {1}","tourRun":"Турнир идёт. Если твой бой готов, нажми «Мой бой».","tourDone":"Турнир окончен. Чемпион: {0} 🏆","tourPlay":"Мой бой","tourLeave":"Выйти из турнира","tourBack":"К турниру","tourNF":"Турнир не найден.","tourStarted":"Турнир уже начался, войти нельзя.","tourNeedNet":"Для турнира нужен интернет.","tourChamp":"Ты чемпион турнира!","tr_1":"Финал","tr_2":"Полуфинал","tr_3":"Четвертьфинал","copied":"Скопировано","seaMine":"Твои очки сезона: {0} (место {1})","seaNone":"На этой неделе ты ещё не играл онлайн.","seaEnds":"До конца сезона {0} д {1} ч","seaRule":"Онлайн-победа 3 очка, поражение 1. Сезон заканчивается в полночь воскресенья, первая тройка получает медаль.","seaMedal":"В прошлом сезоне ты занял {0}-е место! Медаль вручена.","ach_career5":"Штабист|Победи 5 адмиралов в карьере","ach_career10":"Великий адмирал|Победи всех 10 адмиралов карьеры","ach_champ":"Чемпион|Выиграй турнир","ach_season":"Медаль сезона|Займи место в тройке недельного сезона","wAir":"Авиаудар","wRad":"Радар","wTor":"Торпеда","wAd":"+1 радар","wHint_air":"Авиаудар: бьёт по 3 клеткам в ряд. Нажми на цель.","wHint_rad":"Радар: показывает, есть ли корабль в области 3x3. Нажми на центр.","wHint_tor":"Торпеда: идёт слева по строке до первого корабля. Нажми на строку.","wConfirm":"Нажми на ту же клетку ещё раз, чтобы выстрелить","radYes":"Радар: в этой области есть корабль!","radNo":"Радар: область пуста.","radYesL":"Радар нашёл корабль около {0}","radNoL":"Радар ничего не нашёл около {0}","theyRadar":"{0} просканировал радаром область около {1}","adGot":"Ты получил дополнительный радар!","adErr":"Сейчас не удалось показать рекламу.","diffT":"Выбери сложность","dA":"Курсант","dAd":"Стреляет наугад. Лёгкий соперник.","dS":"Офицер","dSd":"Добивает корабль после попадания и использует оружие.","dM":"Адмирал","dMd":"Считает вероятности и с умом использует всё оружие.","achT":"Достижения","achNew":"Новое достижение: {0}","ach_first":"Первая победа|Выиграй матч","ach_win5":"Опытный капитан|Выиграй 5 матчей","ach_win25":"Морской волк|Выиграй 25 матчей","ach_online":"Моря мира|Выиграй матч онлайн","ach_admiral":"Победи адмирала|Выиграй на сложности «Адмирал»","ach_flawless":"Без единой царапины|Выиграй, не получив ни одного попадания","ach_sharp":"Снайпер|Выиграй с точностью 60%","ach_fast":"Молния|Выиграй за 40 ходов или меньше","ach_streak3":"Серия|Выиграй 3 матча подряд","ach_carrier":"Охотник на гигантов|Потопи авианосец","ach_air":"Смерть с неба|Потопи корабль авиаударом","ach_torp":"Тихая охота|Попади торпедой","ach_radar":"Наблюдатель|Найди корабль радаром","ach_arsenal":"Весь арсенал|Используй все три оружия в матче и победи","tutBtn":"Как играть","tutNext":"Далее","tutGo":"Начать!","tutSkip":"Пропустить","tut1":"Расставь корабли|Поставь корабли на своё море или нажми «Случайно». Корабли не могут касаться друг друга. Когда готов, нажми «Готов».","tut2":"Огонь|В свой ход нажми на клетку вражеского моря. Попал — стреляешь ещё раз, промахнулся — ход переходит к сопернику.","tut3":"Особое оружие|По одному разу за матч: авиаудар бьёт по 3 клеткам, радар показывает, есть ли корабль в области 3x3, торпеда идёт по строке до первого корабля. Выбери оружие и нажми на цель.","tut4":"Время и победа|На каждый выстрел 30 секунд. Побеждает тот, кто первым потопит весь вражеский флот. Удачной охоты, капитан!",netRetry:'Медленное соединение, выстрел отправляется снова…',netLog:'Журнал соединения:',fsHint:"Для полного экрана нажми <b>Поделиться</b> в Safari, затем <b>На экран «Домой»</b>. Открывай игру со значка на главном экране.",autoShot:'Время вышло, сделан автоматический выстрел! Ещё {0} раз(а) — и техническое поражение.',afkLose:'Время вышло 3 раза подряд, засчитано техническое поражение.',tmrMe:'Время на выстрел',tmrOpp:'Время соперника',profT:'Профиль капитана',langLbl:'Язык',shakeLbl:'Тряска экрана',gfxLbl:'Графика',gfxHi:'3D высокая',gfxLo:'Простая',avaPick:'Выбрать фото профиля',avaDel:'Убрать фото (оставить офицера)',avaErr:'Не удалось открыть изображение.',dTasks:'Задания дня',statsT:'Статистика',settings:'Настройки',vsBot2:'Против компьютера',withFriend2:'Играть с другом',rotT:'Поверни телефон',rotP:'Меню рассчитано на горизонтальный экран. Держи телефон боком.',friendP:'Создай комнату и отправь код другу или введи код друга.',saveClose:'Сохранить',ranksT:'Звания',chM:'Офицер',chF:'Офицер',rpShort:'ОЗ',maxRank:'Высшее звание',taskDone:'Задание выполнено: +{0} очков звания',rankUp:'Повышение! Новое звание: {0}',st_g:'Игры',st_w:'Победы',st_r:'Процент побед',st_s:'Выстрелы',st_a:'Точность',st_k:'Потоплено',st_b:'Быстрейшая победа',st_x:'Серия',hm:'{0}ч {1}м',tE:'лёгкое',tM:'среднее',tH:'сложное',lbBtn:'Таблица лидеров',lbTitle:'Таблица лидеров',weekly:'Эта неделя',monthly:'Этот месяц',lbMine:'Твои победы: {0}',lbEmpty:'В этом периоде ещё никто не победил. Будь первым!',lbLoading:'Загрузка…',lbNone:'Общая таблица работает в версии для Яндекс Игр и по ссылке Claude. Здесь видны только твои победы.',lbSignIn:'Войди в аккаунт Яндекса, чтобы твои победы попали в таблицу.',signIn:'Войти',close:'Закрыть',lbErr:'Не удалось загрузить таблицу.',lbRule:'Считаются только победы над живыми соперниками онлайн, прошедшие проверку щитом. Неделя обнуляется в понедельник, месяц — 1-го числа.',cheatT:'Обман пойман!',cheatMove:'Соперник прислал недопустимый ход (не в свою очередь или в ту же клетку). Щит остановил игру, победа за тобой.',cheatAnswer:'Соперник прислал ложный ответ о попадании. Щит это заметил, победа за тобой.',cheatReveal:'Флот, который соперник показал в конце, не совпадает с его печатью или ответами. Обман пойман, победа за тобой.',verifying:'Проверяем флот соперника…',noResultT:'Результат не подтверждён',unverified:'Соперник не показал свой флот, поэтому результат не проверен. Матч не засчитан.',verifiedNote:'Щит проверил флот соперника: обмана нет.',leftWin:'Соперник вышел или потерял связь. Победа за тобой.',srvRule:'Считаются только победы над живыми соперниками онлайн, подтверждённые сервером. Неделя обнуляется в понедельник, месяц — 1-го числа.',oppGone:'Соперник покинул комнату.',srvErr:'Сервер не принял этот ход.',fleetBad:'Сервер не принял флот, расставь корабли заново.',waitAnswer:'Выстрел сделан, ждём ответ…',title1:'Морской',title2:'бой',sound:'Звук',on:'вкл',off:'выкл',offline:'Не в сети',hello:'Полный вперёд, капитан!',
  intro:'Расставь корабли, найди вражеский флот и потопи его. Нажми «Найти соперника», чтобы сыграть с кем-то онлайн, или создай комнату и отправь код другу.',
  nameLbl:'Имя капитана',namePh:'например, Капитан Волна',create:'Создать комнату',quick:'Найти соперника',withFriend:'Чтобы сыграть с другом',searching:'Ищем соперника…',searchBanner:'Ищем соперника… А пока расставь корабли.',nobodyYet:'Сейчас никто не ждёт. Можно подождать или сыграть с компьютером.',roomFull:'Эта комната занята, там идёт игра.',tooBusy:'Соперник не найден, попробуй чуть позже.',newOpp:'Найти нового соперника',orCode:'или введи код друга',codePh:'Код комнаты',join:'Войти',
  vsBot:'Играть с компьютером',rules:'Как играть: расставь 7 кораблей (нажми на клетку, кнопка «Повернуть» или клавиша R меняет направление). Корабли не должны касаться друг друга. Затем нажимай на клетки вражеского моря, чтобы стрелять. Попал — стреляешь ещё раз, промахнулся — ход переходит сопернику. Побеждает тот, кто первым потопит весь флот.',
@@ -850,7 +939,7 @@ const shipName=id=>t('s_'+id);
 let ysdk=null,gpOn=false,hiddenNow=false;
 function gpSet(v){v=v&&!hiddenNow;if(v===gpOn)return;gpOn=v;try{const g=ysdk&&ysdk.features&&ysdk.features.GameplayAPI;if(g)v?g.start():g.stop()}catch(e){}}
 function muteAll(m){try{if(!ac)return;m?ac.suspend():(soundOn&&ac.resume())}catch(e){}}
-document.addEventListener('visibilitychange',()=>{hiddenNow=document.hidden;muteAll(document.hidden);if(document.hidden)gpSet(false);else if(me)render()});
+if(!YT)document.addEventListener('visibilitychange',()=>{hiddenNow=document.hidden;muteAll(document.hidden);if(document.hidden)gpSet(false);else if(me)render()});
 addEventListener('blur',()=>muteAll(true));addEventListener('focus',()=>muteAll(false));
 document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
 
@@ -904,12 +993,15 @@ function cleanShips(s){if(!Array.isArray(s))return null;const out=[];for(const s
 const LENS=Object.fromEntries(FLEET0.map(f=>[f.id,f.len]));
 function cleanDoc(d){if(!d||typeof d!=='object')return null;
  const nm=String(d.name||'').replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁦-⁩]/g,'').trim().slice(0,16)||t('captain');
- const shots=Array.isArray(d.shots)?d.shots.slice(0,100).filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<100&&Number.isInteger(x.n)&&x.n>=0&&x.n<250).map(x=>({i:x.i,n:x.n})):[];
- const res=Array.isArray(d.res)?d.res.slice(0,100).filter(x=>x&&Number.isInteger(x.n)&&x.n>=0&&x.n<250).map(x=>({n:x.n,h:x.h?1:0,s:typeof x.s==='string'&&LENS[x.s]?x.s:null,c:Array.isArray(x.c)?x.c.slice(0,5).filter(v=>Number.isInteger(v)&&v>=0&&v<100):null})):[];
+ const shots=Array.isArray(d.shots)?d.shots.slice(0,100).filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<100&&Number.isInteger(x.n)&&x.n>=0&&x.n<250).map(x=>WPN.includes(x.w)?{i:x.i,n:x.n,w:x.w}:{i:x.i,n:x.n}):[];
+ const c5=a=>Array.isArray(a)?a.slice(0,5).filter(v=>Number.isInteger(v)&&v>=0&&v<100):null;
+ const cr=a=>Array.isArray(a)?a.slice(0,10).filter(e=>e&&Number.isInteger(e.i)&&e.i>=0&&e.i<100).map(e=>({i:e.i,h:e.h?1:0,s:typeof e.s==='string'&&LENS[e.s]?e.s:null,c:c5(e.c)})):null;
+ const res=Array.isArray(d.res)?d.res.slice(0,100).filter(x=>x&&Number.isInteger(x.n)&&x.n>=0&&x.n<250).map(x=>{const o={n:x.n,h:x.h?1:0,s:typeof x.s==='string'&&LENS[x.s]?x.s:null,c:c5(x.c)};if(WPN.includes(x.w)){o.w=x.w;o.k=x.k?1:0;o.r=cr(x.r)}return o}):[];
+ const chat=d.chat&&Number.isInteger(d.chat.k)&&d.chat.k>=0&&d.chat.k<8&&Number.isFinite(+d.chat.t)?{k:d.chat.k,t:+d.chat.t}:null;
  const commit=typeof d.commit==='string'&&/^[0-9a-f]{64}$/.test(d.commit)?d.commit:null;
  let reveal=null;if(d.reveal&&typeof d.reveal==='object'&&typeof d.reveal.salt==='string'&&d.reveal.salt.length<=64){const sh=cleanShips(d.reveal.ships);if(sh)reveal={ships:sh,salt:d.reveal.salt}}
  return{name:nm,role:d.role==='host'?'host':'guest',round:Number.isInteger(d.round)&&d.round>=0&&d.round<1e4?d.round:0,
-  ready:!!d.ready,commit,joined:+d.joined||0,shots,res,reveal,ships:null,salt:null}}
+  ready:!!d.ready,commit,joined:+d.joined||0,shots,res,reveal,chat,brad:d.brad?1:0,ships:null,salt:null}}
 const pub=d=>{const {ships,salt,...p}=d;return p};
 
 let viewPick=null,viewKey='',holdMine=0,holdEnemy=0,oppFxUntil=0;const hideMine=new Set();
@@ -947,6 +1039,17 @@ function lineOk(c){const s=[...c].sort((a,b)=>a-b);const v=s.length>1&&s[1]-s[0]
 function validFleet(ships){if(!Array.isArray(ships)||ships.length!==FLEET0.length)return false;const placed=[];
  for(const f of FLEET0){const x=ships.find(y=>y&&y.id===f.id);if(!x||!Array.isArray(x.c)||x.c.length!==f.len||!lineOk(x.c))return false;if(!canPlace(placed,x.c))return false;placed.push({id:f.id,c:x.c})}return true}
 function answerFor(ships,hitSet,i){const x=ships.find(y=>y.c.includes(i));if(!x)return{h:0,s:null,c:null};const all=x.c.every(c=>c===i||hitSet.has(c));return all?{h:1,s:x.id,c:[...x.c]}:{h:1,s:null,c:null}}
+/* Özel silahlar (maç başına birer kez): air = 3 kare yatay, rad = 3x3 alanda gemi var mı, tor = satırda soldan ilk gemiye kadar */
+const WPN=['air','rad','tor'];
+function wCells(w,i,shot){if(w==='air'){const x=i%10,b=i-x+Math.min(Math.max(x-1,0),7);return[b,b+1,b+2].filter(c=>!shot.has(c))}
+ if(w==='rad')return neigh(i);if(w==='tor'){const r=i-i%10,a=[];for(let k=0;k<10;k++)if(!shot.has(r+k))a.push(r+k);return a}return[]}
+function answerMove(ships,hitSet,shot,x){if(!x.w)return answerFor(ships,hitSet,x.i);
+ if(x.w==='rad')return{h:0,s:null,c:null,w:'rad',k:neigh(x.i).some(c=>!hitSet.has(c)&&ships.some(s=>s.c.includes(c)))?1:0};
+ const hs=new Set(hitSet),r=[];for(const c of wCells(x.w,x.i,shot)){const a=answerFor(ships,hs,c);r.push({i:c,h:a.h,s:a.s,c:a.c});if(a.h)hs.add(c);if(x.w==='tor'&&a.h)break}
+ return{h:r.some(e=>e.h)?1:0,s:null,c:null,w:x.w,r}}
+function sameAns(e,g){if(!e.w)return!!e.h===!!g.h&&(e.s||null)===(g.s||null);if(g.w!==e.w)return false;if(e.w==='rad')return(e.k?1:0)===(g.k?1:0);
+ const a=e.r||[],b=g.r||[];return a.length===b.length&&a.every((x,j)=>x.i===b[j].i&&!!x.h===!!b[j].h&&(x.s||null)===(b[j].s||null))}
+function wLimit(by,w){return w==='rad'&&by==='me'&&mode==='bot'&&me&&me.brad?2:1}
 function sim(){
  if(!me||!opp||opp.round!==me.round||!me.ready||!opp.ready||!me.ships||me.ships.length!==FLEET.length)return null;
  if(mode!=='bot'&&!opp.commit)return null;
@@ -955,33 +1058,52 @@ function sim(){
  const ansOpp=new Map(opp.res.map(x=>[x.n,x])),ansMe=new Map(me.res.map(x=>[x.n,x]));
  const hits={me:new Set(),opp:new Set()},miss={me:new Set(),opp:new Set()};
  const sunkOpp=new Map(),sunkMe=new Set();
- const valid=[];let winner=null,pending=null,cheat=null;
+ const valid=[],used={me:{},opp:{}},radar={me:[],opp:[]};let winner=null,pending=null,cheat=null,next=0;
  for(let k=0;k<all.length;k++){const x=all[k];
-  const tgt=x.by==='me'?'opp':'me';
-  if(x.n!==k||x.by!==turn||hits[tgt].has(x.i)||miss[tgt].has(x.i)){if(x.by==='opp')cheat='move';break}
+  const tgt=x.by==='me'?'opp':'me';const shot=new Set([...hits[tgt],...miss[tgt]]);
+  let bad=x.n!==k||x.by!==turn;
+  if(!bad)bad=x.w?(!WPN.includes(x.w)||(used[x.by][x.w]||0)>=wLimit(x.by,x.w)||(x.w!=='rad'&&!wCells(x.w,x.i,shot).length)):shot.has(x.i);
+  if(bad){if(x.by==='opp')cheat='move';break}
   const a=(x.by==='me'?ansOpp:ansMe).get(k);
-  if(!a){pending={n:k,by:x.by,i:x.i};break}
-  if(x.by==='me'){
-   if(a.s){const c=a.c||[];if(!a.h||LENS[a.s]!==c.length||sunkOpp.has(a.s)||!c.includes(x.i)||!c.every(v=>v===x.i||hits.opp.has(v))||!lineOk(c)){cheat='answer';break}}
-   if(a.h){hits.opp.add(x.i);if(a.s)sunkOpp.set(a.s,a.c)}else miss.opp.add(x.i);
-   if(hits.opp.size>20){cheat='answer';break}}
-  else{if(a.h){hits.me.add(x.i);if(a.s)sunkMe.add(a.s)}else miss.me.add(x.i)}
-  valid.push({i:x.i,n:k,by:x.by,hit:!!a.h,sunk:a.s||null});
-  if(!a.h)turn=turn==='me'?'opp':'me';
+  if(!a){pending={n:k,by:x.by,i:x.i,w:x.w||null};break}
+  let cells;
+  if(x.w==='rad'){cells=[];if(x.by==='me'&&a.w!=='rad'){cheat='answer';break}}
+  else if(x.w){cells=Array.isArray(a.r)?a.r:null;
+   if(x.by==='me'){const exp=wCells(x.w,x.i,shot);let ok=!!cells&&a.w===x.w&&cells.length>=1&&cells.length<=exp.length&&cells.every((e,j)=>e.i===exp[j]);
+    if(ok&&x.w==='air')ok=cells.length===exp.length;
+    if(ok&&x.w==='tor')ok=cells.slice(0,-1).every(e=>!e.h)&&(!!cells[cells.length-1].h||cells.length===exp.length);
+    if(!ok){cheat='answer';break}}
+   if(!cells)cells=[]}
+  else cells=[{i:x.i,h:a.h,s:a.s,c:a.c}];
+  let anyHit=false,j=0,stop=false;
+  if(x.w==='rad'){const kk=a.k?1:0;radar[tgt].push({i:x.i,k:kk,n:k});valid.push({i:x.i,n:k,j:0,by:x.by,w:'rad',k:kk,hit:false,sunk:null})}
+  for(const e of cells){
+   if(x.by==='me'){
+    if(e.s){const c=e.c||[];if(!e.h||LENS[e.s]!==c.length||sunkOpp.has(e.s)||!c.includes(e.i)||!c.every(v=>v===e.i||hits.opp.has(v))||!lineOk(c)){cheat='answer';stop=true;break}}
+    if(e.h){hits.opp.add(e.i);if(e.s)sunkOpp.set(e.s,e.c)}else miss.opp.add(e.i);
+    if(hits.opp.size>20){cheat='answer';stop=true;break}}
+   else{if(e.h){hits.me.add(e.i);if(e.s)sunkMe.add(e.s)}else miss.me.add(e.i)}
+   if(e.h)anyHit=true;
+   valid.push({i:e.i,n:k,j:j++,by:x.by,w:x.w||null,hit:!!e.h,sunk:e.s||null})}
+  if(stop)break;
+  if(x.w)used[x.by][x.w]=(used[x.by][x.w]||0)+1;
+  next=k+1;
+  if(!anyHit)turn=turn==='me'?'opp':'me';
   if(sunkOpp.size===FLEET.length){winner='me';break}
   if(sunkMe.size===FLEET.length){winner='opp';break}}
- return{turn,valid,winner,pending,cheat,hits,miss,sunkMe,sunkOpp,next:valid.length}}
+ return{turn,valid,winner,pending,cheat,hits,miss,sunkMe,sunkOpp,next,used,radar}}
 const verdict={};
 
 function outcome(st){if(!st)return null;{const ff=ffd[me.round]||(opp&&opp.ff===me.round&&mode!=='sb'?'opp':null);if(ff==='me')return{res:'lose',why:'afk'};if(ff==='opp'&&mode!=='sb')return{res:'win',why:'left'}}if(mode==='sb'){const r=sbRes[me.round];if(r&&r.reason!=='sink')return r.winner==='me'?{res:'win',why:'left'}:{res:'lose'}}if(st.cheat)return{res:'win',why:st.cheat};if(!st.winner)return null;
- if(mode==='bot'||st.winner==='me')return{res:st.winner==='me'?'win':'lose'};
+ if(mode==='bot'||mode==='sb'||st.winner==='me')return{res:st.winner==='me'?'win':'lose'};
  const v=verdict[me.round];if(v==='ok')return{res:'lose'};if(v==='cheat')return{res:'win',why:'reveal'};if(v==='none')return{res:'none'};return{res:'checking'}}
 async function checkReveal(st){const k=me.round;if(verdict[k]&&verdict[k]!=='wait')return;
  if(!opp.reveal){if(!verdict[k]){verdict[k]='wait';setTimeout(()=>{if(me&&me.round===k&&verdict[k]==='wait'){verdict[k]='none';render()}},25000)}return}
  verdict[k]='checking';let ok=false;
  try{const {ships,salt}=opp.reveal;
   if(validFleet(ships)&&await sealOf(ships,salt)===opp.commit){ok=true;const hs=new Set();
-   for(const v of st.valid.filter(v=>v.by==='me')){const e=answerFor(ships,hs,v.i);const g=opp.res.find(x=>x.n===v.n);if(!g||!!e.h!==!!g.h||(e.s||null)!==(g.s||null)){ok=false;break}if(e.h)hs.add(v.i)}}}catch(e){ok=false}
+   const sh=new Set();for(const x of me.shots.filter(x=>x.n<st.next).sort((a,b)=>a.n-b.n)){const e=answerMove(ships,hs,sh,x);const g=opp.res.find(y=>y.n===x.n);if(!g||!sameAns(e,g)){ok=false;break}
+    if(x.w==='rad')continue;for(const q of(x.w?e.r:[{i:x.i,h:e.h}])){sh.add(q.i);if(q.h)hs.add(q.i)}}}}catch(e){ok=false}
  verdict[k]=ok?'ok':'cheat';render()}
 
 /* ---------- Tahtalar ---------- */
@@ -1046,7 +1168,7 @@ function render(){
  if(!me){show('lobby');return}show('game');
  $('#myName').textContent=me.name;$('#oppName').textContent=opp?opp.name:'';
  const st=sim();const setup=!st;const ban=$('#banner'),bt=$('#btxt');
- $('#dock').classList.toggle('hidden',!setup);$('#fMine').classList.toggle('hidden',setup);$('#sideEnemy').classList.toggle('hidden',setup);
+ $('#dock').classList.toggle('hidden',!setup);if(setup){$('#wbar').classList.add('hidden');$('#bChat').classList.toggle('hidden',mode==='bot'||!opp)}$('#fMine').classList.toggle('hidden',setup);$('#sideEnemy').classList.toggle('hidden',setup);
  $('#invite').classList.toggle('hidden',!(mode!=='bot'&&!opp&&!quick));$('#bNew').classList.toggle('hidden',!quick);$('#bNewOv').classList.toggle('hidden',!quick);$('#icode').textContent=code||'';
  ban.classList.remove('my');
  gpSet(false);
@@ -1075,6 +1197,9 @@ function render(){
  const sunkOppCells=new Set([...st.sunkOpp.values()].flat());
  const sunkMeCells=new Set(me.ships.filter(x=>st.sunkMe.has(x.id)).flatMap(x=>x.c));
  paintCells(enemyB,st.hits.opp,st.miss.opp,sunkOppCells,myTurn&&!busy&&Date.now()>=holdMine);
+ {const cs=enemyB.querySelector('.cells').children,yes=new Set(),no=new Set();for(const r of st.radar.opp)for(const c of neigh(r.i))(r.k?yes:no).add(c);
+  for(let i=0;i<100;i++){const sh=st.hits.opp.has(i)||st.miss.opp.has(i);cs[i].classList.toggle('rdy',!sh&&yes.has(i)&&!no.has(i));cs[i].classList.toggle('rdn',!sh&&no.has(i))}}
+ if(!myTurn)arm=null;renderWbar(st,myTurn,over);$('#bChat').classList.toggle('hidden',mode==='bot'||!opp);
  {const hid=c=>!hideMine.has(c),f=S=>new Set([...S].filter(hid));paintCells(mineB,f(st.hits.me),f(st.miss.me),f(sunkMeCells),false);
  drawShips(mineB,me.ships,x=>st.sunkMe.has(x.id)&&x.c.every(hid)?'wreck':'')}
  {const wrecks=[...st.sunkOpp].map(([id,c])=>({id,c}));const rev=mode==='bot'?opp.ships:(opp.reveal&&verdict[me.round]==='ok'?opp.reveal.ships:[]);
@@ -1088,19 +1213,19 @@ function render(){
  $('#fEnemy').replaceChildren(...FLEET.map(f=>{const d=document.createElement('span');const dead=st.sunkOpp.has(f.id);d.className='fs'+(dead?' dead':'');d.textContent=shipName(f.id)+' ';for(let k=0;k<f.len;k++){const i=document.createElement('i');if(dead)i.className='x';d.append(i)}return d}));
  gpSet(!over);
  if(oc&&oc.res!=='checking'&&lastWinner!==me.round+':'+oc.res){lastWinner=me.round+':'+oc.res;
-  const k='ab:res:'+mode+':'+code+':'+me.round;if(!lsGet(k)&&(oc.res==='win'||oc.res==='lose')){lsSet(k,1);const sv=lsGet('ab:stats')||{w:0,l:0};oc.res==='win'?sv.w++:sv.l++;lsSet('ab:stats',sv);try{taskEv('end',{won:oc.res==='win',mode,online:mode!=='bot',shots:st.valid.filter(v=>v.by==='me').length,lost:st.sunkMe.size})}catch(e){}
+  const k='ab:res:'+mode+':'+code+':'+me.round;if(!lsGet(k)&&(oc.res==='win'||oc.res==='lose')){lsSet(k,1);const sv=lsGet('ab:stats')||{w:0,l:0};oc.res==='win'?sv.w++:sv.l++;lsSet('ab:stats',sv);try{taskEv('end',{won:oc.res==='win',mode,online:mode!=='bot',shots:me.shots.filter(x=>x.n<st.next).length,lost:st.sunkMe.size})}catch(e){}try{careerEnd(oc)}catch(e){}try{achEnd(oc,st)}catch(e){}
 }
   setTimeout(()=>endScreen(oc),900)}
  if(oc&&oc.res==='win'&&!oc.why&&mode!=='bot'&&verdict[me.round]==='ok'){const k='ab:lb:'+code+':'+me.round+':'+me.joined;if(!lsGet(k)){lsSet(k,1);onlineWin()}}
  if(!over)$('#ov').classList.add('hidden');
  if(mode==='bot'&&st.turn==='opp'&&!over&&!st.pending)botMove()}
 
-function endScreen(oc){if(!me||!opp)return;const won=oc.res==='win';$('#ov').classList.remove('hidden');$('#ovbox').className='ovbox'+(won?' win':'');
+function endScreen(oc){if(!me||!opp)return;const won=oc.res==='win';$('#ov').classList.remove('hidden');$('#bAgain').classList.toggle('hidden',!!tourCtx);$('#bTourBack').classList.toggle('hidden',!tourCtx);$('#ovbox').className='ovbox'+(won?' win':'');
  $('#ovT').textContent=won?(oc.why&&oc.why!=='left'?t('cheatT'):t('won')):oc.res==='lose'?t('lost'):t('noResultT');
  $('#ovP').textContent=won?(oc.why==='move'?t('cheatMove'):oc.why==='answer'?t('cheatAnswer'):oc.why==='reveal'?t('cheatReveal'):oc.why==='left'?t('leftWin'):t('winMsg')):oc.res==='lose'?(oc.why==='afk'?t('afkLose'):t('loseMsg',opp.name)+(mode==='peer'||mode==='db'?' '+t('verifiedNote'):'')):t('unverified');
  $('#bAgain').textContent=t('rematch');(won?SFX.win:SFX.lose)();
  if(won&&!reduce){for(let k=0;k<6;k++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,'boom',false),k*250)}}
-function askRematch(){$('#ov').classList.remove('hidden');$('#ovbox').className='ovbox';$('#ovT').textContent=t('rematchQ');$('#ovP').textContent=t('wantsRematch',opp.name);$('#bAgain').textContent=t('accept')}
+function askRematch(){if(tourCtx)return;$('#ov').classList.remove('hidden');$('#ovbox').className='ovbox';$('#ovT').textContent=t('rematchQ');$('#ovP').textContent=t('wantsRematch',opp.name);$('#bAgain').textContent=t('accept')}
 
 function renderDock(){const placed=new Set(me.ships.map(s=>s.id));
  if(placed.has(selShip)){const n=FLEET.find(f=>!placed.has(f.id));selShip=n?n.id:null}
@@ -1128,10 +1253,24 @@ $('#bRand').onclick=()=>{me.ships=randomFleet();SFX.splash();save();render()};
 $('#bReady').onclick=async()=>{if(me.ready||!validFleet(me.ships))return;me.salt=rndHex(16);me.commit=await sealOf(me.ships,me.salt);me.reveal=null;me.res=me.res||[];me.ready=true;SFX.ping();log(t('fleetReady'));publish();render()};
 
 /* ---------- Ateş ---------- */
-enemyB.addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;fire(+c.dataset.i)});
-function fire(i,auto){if(Date.now()<holdMine)return;const st=sim();if(!st||outcome(st)||st.turn!=='me'||st.pending||busy)return;
- if(st.hits.opp.has(i)||st.miss.opp.has(i)){toast(t('already'));return}
- busy=true;if(!auto)tmr.afk=0;me.shots.push({i,n:st.next});SFX.fire();render();publish();
+let arm=null,wTouch=false,wPrevI=-1;
+enemyB.addEventListener('pointerdown',e=>{wTouch=e.pointerType!=='mouse'},true);
+enemyB.addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;const i=+c.dataset.i;
+ if(arm&&wTouch&&wPrevI!==i){wPrev(i);wPrevI=i;toast(t('wConfirm'),1600);return}fire(i)});
+function wPrev(i){const cs=enemyB.querySelector('.cells').children;for(const x of cs)x.classList.remove('wprev');if(!arm||i<0)return;
+ const L=arm==='air'?wCells('air',i,new Set()):arm==='rad'?neigh(i):wCells('tor',i,new Set());L.forEach(c=>cs[c].classList.add('wprev'))}
+enemyB.addEventListener('pointermove',e=>{if(!arm||e.pointerType!=='mouse')return;const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest('#enemy .cell');wPrev(c?+c.dataset.i:-1)});
+enemyB.addEventListener('pointerleave',()=>{if(!wTouch)wPrev(-1)});
+function setArm(w){arm=arm===w?null:w;wPrevI=-1;wPrev(-1);SFX.click();if(arm)toast(t('wHint_'+arm),2600);render()}
+function renderWbar(st,myTurn,over){const bar=$('#wbar');if(!bar)return;const show=!!st&&!over;bar.classList.toggle('hidden',!show);if(!show)return;
+ for(const w of WPN){const b=$('#w_'+w);const left=wLimit('me',w)-(st.used.me[w]||0);b.disabled=!myTurn||left<=0;b.classList.toggle('on',arm===w);b.classList.toggle('used',left<=0);b.querySelector('em').textContent=left>0?'×'+left:'✓'}
+ const ad=$('#wAd');ad.classList.toggle('hidden',!(ysdk&&mode==='bot'&&(st.used.me.rad||0)>=1&&!me.brad&&!over))}
+function fire(i,auto){if(Date.now()<holdMine||adOn)return;const st=sim();if(!st||outcome(st)||st.turn!=='me'||st.pending||busy)return;
+ const w=auto?null:arm;
+ if(w){if((st.used.me[w]||0)>=wLimit('me',w)){arm=null;render();return}if(w!=='rad'&&!wCells(w,i,new Set([...st.hits.opp,...st.miss.opp])).length){toast(t('already'));return}}
+ else if(st.hits.opp.has(i)||st.miss.opp.has(i)){toast(t('already'));return}
+ arm=null;wPrevI=-1;wPrev(-1);
+ busy=true;if(!auto)tmr.afk=0;if(w)try{taskEv('weapon',{w})}catch(e){}me.shots.push(w?{i,n:st.next,w}:{i,n:st.next});w==='rad'?SFX.ping():SFX.fire();render();publish();
  setTimeout(()=>{busy=false;onSync()},reduce?50:420)}
 
 // ===== Hamle süresi: 30 sn, süre bitince otomatik atış, üst üste 3 süre aşımında hükmen yenilgi =====
@@ -1140,8 +1279,8 @@ function tmrUpdate(st,over,myTurn){if(!me)return;if(me.round!==tmr.round){tmr.ro
  const oppTurn=st.turn==='opp'&&!st.pending&&!over;const key=me.round+':'+st.turn+':'+st.next+':'+(st.pending?1:0);
  if(key!==tmr.key){tmr.key=key;tmr.at=Math.max(Date.now(),holdMine);tmr.fired=false;tmr.claimAt=0}
  tmr.mine=myTurn;tmr.active=!over&&(myTurn||oppTurn);if(!tmrInt)tmrInt=setInterval(tmrTick,250);tmrTick()}
-function tmrTick(){const el=$('#tmr');if(!el)return;if(!me||!tmr.active||!document.body.classList.contains('battle')||!document.body.classList.contains('ingame')){el.classList.add('hidden');return}
- const gone=Math.max(0,(Date.now()-tmr.at)/1000),left=Math.max(0,TURN_S-gone);el.classList.remove('hidden');$('#tmrN').textContent=Math.ceil(left);
+function tmrTick(){const el=$('#tmr');if(!el)return;if(adOn||ytPaused){tmr.at=Date.now()-(tmr.pz||0);return}if(!me||!tmr.active||!document.body.classList.contains('battle')||!document.body.classList.contains('ingame')){el.classList.add('hidden');return}
+ const gone=Math.max(0,(Date.now()-tmr.at)/1000),left=Math.max(0,TURN_S-gone);tmr.pz=Date.now()-tmr.at;el.classList.remove('hidden');$('#tmrN').textContent=Math.ceil(left);
  el.style.setProperty('--p',left/TURN_S);el.classList.toggle('low',left<=10&&tmr.mine);el.classList.toggle('opp',!tmr.mine);
  el.title=tmr.mine?t('tmrMe'):t('tmrOpp');
  if(tmr.mine&&left<=10&&left>0&&Math.ceil(left)!==tmr.tk){tmr.tk=Math.ceil(left);try{SFX.tick&&SFX.tick()}catch(e){}}
@@ -1191,7 +1330,10 @@ function sinkFx(board,r){const st=sim();let cells=null;
  if(board===enemyB){const c=st&&st.sunkOpp.get(r.sunk);cells=c||null}else{const s=me.ships.find(x=>x.id===r.sunk);cells=s?s.c:null}
  sinkAt[board.id+':'+r.sunk]=Date.now();render();
  if(cells&&!reduce)cells.forEach((c,k)=>setTimeout(()=>{const [x,y,w]=cellCenter(board,c);fxEl('fxm',x,y,{width:w*2+'px',height:w*2+'px'});if(k%2===0)burst(x,y,'splash')},300+k*260))}
-function effect(board,r,mine){if(!me||!opp)return;if(mine)try{taskEv('shot',{hit:!!r.hit,sunk:r.sunk||null})}catch(e){}const [x,y,w]=cellCenter(board,r.i);
+function radarFx(board,v,mine){if(!me||!opp)return;const [x,y,w]=cellCenter(board,v.i);SFX.ping();
+ if(!reduce){fxEl('fxrad',x,y,{width:w*3.3+'px',height:w*3.3+'px'});rings(x,y,w*1.3,2)}
+ if(mine){log(t(v.k?'radYesL':'radNoL',cname(v.i)));toast(t(v.k?'radYes':'radNo'),3000);try{taskEv('radar',{k:v.k})}catch(e){}if(v.k)achGet('radar')}else{log(t('theyRadar',opp.name,cname(v.i)));toast(t('theyRadar',opp.name,cname(v.i)),2600)}}
+function effect(board,r,mine){if(!me||!opp)return;if(mine)try{taskEv('shot',{hit:!!r.hit,sunk:r.sunk||null});if(r.sunk==='u')achGet('carrier');if(r.w==='air'&&r.sunk)achGet('air');if(r.w&&r.sunk)taskEv('wsink',{});if(r.w==='tor'&&r.hit)achGet('torp')}catch(e){}const [x,y,w]=cellCenter(board,r.i);
  if(r.hit){const big=!!r.sunk;shellFx(board,r,mine,(x,y,w)=>{big?SFX.sunk():SFX.boom();hitFx(board,x,y,w,big);if(big)setTimeout(()=>sinkFx(board,r),350)});
   const nm=r.sunk?shipName(r.sunk):'';
   log(mine?(r.sunk?t('youSunk',cname(r.i),nm):t('youHit',cname(r.i))):(r.sunk?t('theySunk',opp.name,nm):t('theyHit',opp.name,cname(r.i))));
@@ -1200,28 +1342,90 @@ function effect(board,r,mine){if(!me||!opp)return;if(mine)try{taskEv('shot',{hit
 
 /* Cevapları hesapla, yeni atışları canlandır */
 function onSync(){if(!me)return;let changed=false;
- for(let g=0;g<120;g++){const st=sim();if(st&&!st.cheat&&st.pending&&st.pending.by==='opp'){me.res.push({n:st.pending.n,...answerFor(me.ships,st.hits.me,st.pending.i)});changed=true}else break}
- if(mode==='bot'&&!busy){for(let g=0;g<5;g++){const st=sim();if(st&&st.pending&&st.pending.by==='me'){opp.res.push({n:st.pending.n,...answerFor(opp.ships,st.hits.opp,st.pending.i)});changed=true}else break}}
+ checkChat();
+ for(let g=0;g<120;g++){const st=sim();if(st&&!st.cheat&&st.pending&&st.pending.by==='opp'){me.res.push({n:st.pending.n,...answerMove(me.ships,st.hits.me,new Set([...st.hits.me,...st.miss.me]),st.pending)});changed=true}else break}
+ if(mode==='bot'&&!busy){for(let g=0;g<5;g++){const st=sim();if(st&&st.pending&&st.pending.by==='me'){opp.res.push({n:st.pending.n,...answerMove(opp.ships,st.hits.opp,new Set([...st.hits.opp,...st.miss.opp]),st.pending)});changed=true}else break}}
  const st=sim();
  if(st&&st.winner&&!st.cheat&&mode!=='bot'&&mode!=='sb'&&!me.reveal&&me.salt){me.reveal={ships:me.ships,salt:me.salt};changed=true}
  if(changed)publish();
- if(st){const fresh=st.valid.filter(v=>!seen.has(me.round+':'+v.n));
-  fresh.forEach(v=>seen.add(me.round+':'+v.n));
-  if(!firstSync){const mine_=fresh.filter(v=>v.by==='me');mine_.forEach(v=>effect(enemyB,v,true));
+ if(st){const sk=v=>me.round+':'+v.n+':'+(v.j||0);const fresh=st.valid.filter(v=>!seen.has(sk(v)));
+  fresh.forEach(v=>seen.add(sk(v)));
+  if(!firstSync){const mine_=fresh.filter(v=>v.by==='me');let lag=0;
+   mine_.forEach(v=>{if(v.w==='rad'){radarFx(enemyB,v,true);lag=Math.max(lag,600);return}const d=reduce?0:(v.j||0)*(v.w==='tor'?160:240);lag=Math.max(lag,d);d?setTimeout(()=>effect(enemyB,v,true),d):effect(enemyB,v,true)});
    // sahne değişimi efektleri kesmesin: önce kendi atışının efekti biter, sonra tahta değişir, sonra rakibin atışları oynar
-   if(mine_.length&&!reduce){holdEnemy=Math.max(holdEnemy,Date.now()+1700);setTimeout(render,1750)}
+   if(mine_.length&&!reduce){holdEnemy=Math.max(holdEnemy,Date.now()+1700+lag);setTimeout(render,1750+lag)}
    // rakibin atışları sıraya girer: her biri büyük tahtada efekti bitince bir sonraki başlar; oynanana kadar karede görünmez
    const theirs=fresh.filter(v=>v.by==='opp');
-   theirs.forEach(v=>{const now=Date.now();const at=Math.max(now+(holdEnemy>now?holdEnemy-now+(reduce?0:450):0),oppFxUntil,now);
-    oppFxUntil=at+(reduce?0:(v.sunk?1900:v.hit?1300:1050));hideMine.add(v.i);
-    setTimeout(()=>{SFX.fire();setTimeout(()=>{hideMine.delete(v.i);render();effect(mineB,v,false)},reduce?0:380)},at-now)});
+   theirs.forEach((v,ix)=>{const now=Date.now();const at=Math.max(now+(holdEnemy>now?holdEnemy-now+(reduce?0:450):0),oppFxUntil,now);
+    const nx=theirs[ix+1],same=nx&&nx.n===v.n;
+    oppFxUntil=at+(reduce?0:(v.w==='rad'?1600:same?(v.w==='tor'?170:260):(v.sunk?1900:v.hit?1300:1050)));if(v.w!=='rad')hideMine.add(v.i);
+    if(v.w==='rad'){setTimeout(()=>radarFx(mineB,v,false),at-now);return}
+    setTimeout(()=>{if(!v.j)SFX.fire();setTimeout(()=>{hideMine.delete(v.i);render();effect(mineB,v,false)},reduce?0:380)},at-now)});
    if(theirs.length){const d=oppFxUntil-Date.now()+(reduce?0:700);holdMine=Date.now()+d;setTimeout(render,d+50);
     if(st.turn==='me'&&!st.winner)setTimeout(()=>SFX.ping(),Math.max(0,d-300))}}
   if(st.winner&&!st.cheat&&mode!=='bot'&&mode!=='sb')checkReveal(st)}
  firstSync=false;render()}
 
+/* ---------- Hazır mesaj balonları (serbest yazı yok) ---------- */
+const CHATS={tr:['Merhaba! 👋','İyi şanslar!','Güzel atış! 🎯','Eyvah! 😱','Az kaldı!','Hadi, sıra sende ⏱️','İyi oyundu 🤝','Rövanş? 🔁'],
+ en:['Hello! 👋','Good luck!','Nice shot! 🎯','Oh no! 😱','So close!','Your turn, hurry ⏱️','Good game 🤝','Rematch? 🔁'],
+ ru:['Привет! 👋','Удачи!','Отличный выстрел! 🎯','Ой! 😱','Почти!','Твой ход, быстрее ⏱️','Хорошая игра 🤝','Реванш? 🔁']};
+let chatSeen,chatLast=0;
+function bubble(who,k){const b=$(who==='me'?'#bubMe':'#bubOpp');if(!b)return;b.textContent=(who==='me'?'':(opp?opp.name+': ':''))+(CHATS[lang]||CHATS.tr)[k];b.classList.remove('hidden','pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.add('hidden'),3800)}
+function checkChat(){if(!opp){return}const tt=opp.chat?opp.chat.t:0;if(chatSeen===undefined){chatSeen=tt;return}if(tt!==chatSeen){chatSeen=tt;if(opp.chat){bubble('opp',opp.chat.k);SFX.click()}}}
+function sendChat(k){if(!me||mode==='bot'||Date.now()-chatLast<2500)return;chatLast=Date.now();$('#chatPop').classList.add('hidden');bubble('me',k);
+ if(mode==='sb'){net&&net.say&&net.say(k)}else{me.chat={k,t:Date.now()};publish()}}
+function renderChat(){const P=$('#chatPop');P.replaceChildren(...(CHATS[lang]||CHATS.tr).map((m,k)=>{const b=document.createElement('button');b.textContent=m;b.onclick=e=>{e.stopPropagation();sendChat(k)};return b}))}
+$('#bChat').onclick=e=>{e.stopPropagation();renderChat();$('#chatPop').classList.toggle('hidden')};
+document.addEventListener('click',e=>{const P=$('#chatPop');if(P&&!P.classList.contains('hidden')&&!e.target.closest('#chatPop'))P.classList.add('hidden')});
+
+/* ---------- Turnuva (sunucu gerekir) ---------- */
+let tourCode=lsGet('ab:tour')||null,tourPoll=0,tourCtx=null,tourLast=null;
+const tourStage=(st,r)=>{const R=Math.log2(st.size);return r>=R?3:r===R-1?2:r===R-2?1:0}; // 1 yarı final, 2 final, 3 şampiyon
+function tourOpen(code){if(code){tourCode=code;lsSet('ab:tour',code)}$('#mFriend').classList.add('hidden');openM('mTour');tourPull();clearInterval(tourPoll);tourPoll=setInterval(()=>{if($('#mTour').classList.contains('hidden')){clearInterval(tourPoll);return}tourPull()},4000)}
+async function tourPull(){if(!tourCode)return;try{tourShow(await rpc('tour_state',{p_code:tourCode}))}catch(e){if(e.message==='notfound'){toast(t('tourNF'));lsSet('ab:tour',null);tourCode=null;$('#mTour').classList.add('hidden')}}}
+function tourShow(st){if(!st)return;tourLast=st;if(st.status==='done'&&tourCode===st.code){lsSet('ab:tour',null);tourCode=null}$('#tCode').textContent=st.code;
+ const nP=st.players.length;$('#tStat').textContent=st.status==='open'?t('tourWait',nP,st.size):st.status==='run'?t('tourRun'):t('tourDone',st.champion||'?');
+ $('#tPl').replaceChildren(...st.players.map(x=>{const d=document.createElement('span');d.textContent=x.n;if(x.me)d.className='me';return d}));
+ const R=Math.log2(st.size),cols=[];for(let r=0;r<R;r++){const c=document.createElement('div');c.className='tcol';const h=document.createElement('h4');h.textContent=t('tr_'+(R-r));c.append(h);
+  for(const g of st.games.filter(g=>g.r===r)){const d=document.createElement('div');d.className='tg'+(g.mine?' mine':'');
+   for(const side of ['a','b']){const e=document.createElement('div');e.textContent=g[side];if(g.w===side)e.className='w';else if(g.w)e.className='l';d.append(e)}c.append(d)}
+  cols.push(c)}
+ $('#tBr').replaceChildren(...cols);
+ $('#tPlay').classList.toggle('hidden',!st.my);$('#tLeave').classList.toggle('hidden',!(st.status==='open'&&st.in));
+ // görev ve başarım: ulaşılan aşama
+ if(st.in){const mine=st.games.filter(g=>g.mine);let stg=st.status!=='open'?tourStage(st,0):-1;for(const g of mine){stg=Math.max(stg,tourStage(st,g.r));if(g.w&&g.r===R-1&&st.champ_me)stg=3}
+  if(st.champ_me)stg=3;const key='ab:tourst:'+st.code;const was=lsGet(key);if(stg>=0&&(was===null||stg>was)){lsSet(key,stg);try{taskEv('tour',{stage:stg})}catch(e){}if(stg===3){achGet('champ');toast('🏆 '+t('tourChamp'),5000)}}}}
+async function tourCreate(n){au();if(!sbOn()){toast(t('tourNeedNet'));return}try{const st=await rpc('tour_create',{p_size:n,p_name:myName()});tourOpen(st.code);tourShow(st)}catch(e){toast(t('noConn'))}}
+$('#bT4').onclick=()=>tourCreate(4);$('#bT8').onclick=()=>tourCreate(8);
+$('#bTJ').onclick=async()=>{au();const c=$('#tin').value.trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(c)){toast(t('tourPh'));return}
+ try{const st=await rpc('tour_join',{p_code:c,p_name:myName()});tourOpen(st.code);tourShow(st)}catch(e){toast(t(e.message==='started'?'tourStarted':e.message==='notfound'?'tourNF':'noConn'))}};
+$('#tCopy').onclick=()=>{try{navigator.clipboard.writeText(tourLast?tourLast.code:'')}catch(e){}toast(t('copied'))};
+$('#tLeave').onclick=async()=>{try{await rpc('tour_leave',{p_code:tourCode})}catch(e){}lsSet('ab:tour',null);tourCode=null;$('#mTour').classList.add('hidden')};
+$('#tPlay').onclick=()=>{const st=tourLast;if(!st||!st.my)return;au();$('#mTour').classList.add('hidden');tourCtx=st.code;enter(st.my.code,st.my.role,'sb')};
+$('#bTourBack').onclick=()=>{const c=tourCtx;leave();tourOpen(c)};
+
+/* ---------- Başarımlar ---------- */
+const ACH=[['first','🏆'],['win5','🎖️'],['win25','👑'],['online','🌐'],['admiral','⭐'],['flawless','🛡️'],['sharp','🎯'],['fast','⚡'],['streak3','🔥'],['carrier','🚢'],['air','✈️'],['torp','🌊'],['radar','📡'],['arsenal','💥'],['career5','🎓'],['career10','⚓'],['champ','🏅'],['season','🥇']];
+function achGet(id){const a=lsGet('ab:ach')||{};if(a[id])return;a[id]=Date.now();lsSet('ab:ach',a);const nm=t('ach_'+id).split('|')[0];setTimeout(()=>{toast('🏅 '+t('achNew',nm),4000);try{SFX.ping()}catch(e){}},600)}
+function achEnd(oc,st){const won=oc.res==='win';const s2=lsGet('ab:st2')||{};if(!won)return;
+ achGet('first');if((s2.w||0)>=5)achGet('win5');if((s2.w||0)>=25)achGet('win25');if(mode!=='bot')achGet('online');
+ if(mode==='bot'&&botDiff()==='m')achGet('admiral');if(st.sunkMe.size===0&&st.hits.me.size===0)achGet('flawless');
+ const mv=me.shots.filter(x=>x.n<st.next).length,cells=st.hits.opp.size+st.miss.opp.size;if(cells&&st.hits.opp.size/cells>=.6)achGet('sharp');if(mv<=40)achGet('fast');
+ if((s2.cx||0)>=3)achGet('streak3');if(WPN.every(w=>st.used.me[w]))achGet('arsenal')}
+function renderAch(){const a=lsGet('ab:ach')||{};const G=$('#achg');if(!G)return;$('#achN').textContent=Object.keys(a).filter(k=>ACH.some(x=>x[0]===k)).length+' / '+ACH.length;
+ G.replaceChildren(...ACH.map(([id,ic])=>{const [n,d]=t('ach_'+id).split('|');const e=document.createElement('div');e.className='ach'+(a[id]?' got':'');e.title=d;
+  const i=document.createElement('i');i.textContent=ic;const b=document.createElement('b');b.textContent=n;const sm=document.createElement('small');sm.textContent=d;e.append(i,b,sm);return e}))}
+
+/* ---------- Ödüllü reklam: Yandex'te ekstra radar (sadece bilgisayara karşı) ---------- */
+let adOn=false;
+$('#wAd').onclick=()=>{if(!ysdk||adOn||!me||mode!=='bot'||me.brad)return;adOn=true;gpSet(false);muteAll(true);
+ const done=()=>{adOn=false;muteAll(hiddenNow);tmr.at=Date.now();tmr.fired=false;render()};
+ try{ysdk.adv.showRewardedVideo({callbacks:{onRewarded:()=>{if(me){me.brad=1;publish();toast(t('adGot'),3000)}},onClose:done,onError:()=>{done();toast(t('adErr'),3000)}}})}catch(e){done();toast(t('adErr'),3000)}};
+for(const w of WPN)$('#w_'+w).onclick=()=>setArm(w);
+
 /* ---------- Bilgisayar rakip ---------- */
-function botMove(){if(botTimer)return;botTimer=setTimeout(()=>{botTimer=0;const st=sim();if(!st||st.turn!=='opp'||st.winner||st.pending)return;
+function botMove(){if(botTimer)return;botTimer=setTimeout(()=>{botTimer=0;if(ytPaused){setTimeout(()=>{if(me&&mode==='bot')botMove()},600);return}const st=sim();if(!st||st.turn!=='opp'||st.winner||st.pending)return;
  const shot=new Set([...st.hits.me,...st.miss.me]);const sunkC=new Set(me.ships.filter(s=>st.sunkMe.has(s.id)).flatMap(s=>s.c));
  const open=[...st.hits.me].filter(c=>!sunkC.has(c));let cand=[];
  const blocked=new Set([...sunkC].flatMap(neigh));
@@ -1229,7 +1433,24 @@ function botMove(){if(botTimer)return;botTimer=setTimeout(()=>{botTimer=0;const 
   for(const c of open){const x=c%10;const opts=[];if(line!=='v'){if(x>0)opts.push(c-1);if(x<9)opts.push(c+1)}if(line!=='h'){if(c>=10)opts.push(c-10);if(c<90)opts.push(c+10)}cand.push(...opts.filter(o=>!shot.has(o)))}}
  if(!cand.length){for(let i=0;i<100;i++)if(!shot.has(i)&&!blocked.has(i)&&((i%10+Math.floor(i/10))%2===0))cand.push(i)}
  if(!cand.length){for(let i=0;i<100;i++)if(!shot.has(i))cand.push(i)}
- const i=cand[Math.floor(Math.random()*cand.length)];opp.shots.push({i,n:st.next});publish();onSync()},900+Math.random()*700)}
+ let i=cand[Math.floor(Math.random()*cand.length)],mv=null;const diff=botDiff(),cc=botCar();
+ if(diff==='a'){// Acemi: çoğunlukla rastgele, isabetten sonra bazen komşuya
+  const near=open.length&&Math.random()<.45?cand:[];const pool=near.length?near:[...Array(100).keys()].filter(c=>!shot.has(c));i=pool[Math.floor(Math.random()*pool.length)]}
+ else{const U=st.used.opp,free=c=>!shot.has(c)&&!blocked.has(c);
+  if(!open.length){const p=cc!==null?CAREER[cc][2]:diff==='m'?.4:.22;
+   if(!U.tor&&Math.random()<p){let best=-1;for(let r=0;r<10;r++){const n=[...Array(10).keys()].filter(k=>free(r*10+k)).length+Math.random();if(n>best){best=n;mv={i:r*10,w:'tor'}}}}
+   else if(!U.air&&Math.random()<p){let best=-1;for(let c=0;c<100;c++){const n=wCells('air',c,shot).filter(free).length+Math.random();if(n>best){best=n;mv={i:c,w:'air'}}}}
+   else if(diff==='m'&&!U.rad&&Math.random()<p){let best=-1;for(let c=0;c<100;c++){const n=neigh(c).filter(free).length+Math.random();if(n>best){best=n;mv={i:c,w:'rad'}}}}}
+  if(!mv&&diff==='m')i=densePick(st,shot,blocked,sunkC,open)}
+ opp.shots.push(mv?{...mv,n:st.next}:{i,n:st.next});publish();onSync()},900+Math.random()*700)}
+// Amiral: kalan gemilerin sığabileceği her yeri sayar, en olası kareye atar (radar bilgisi dahil)
+function densePick(st,shot,blocked,sunkC,open){const left=FLEET.filter(f=>!st.sunkMe.has(f.id)).map(f=>f.len);const W=new Array(100).fill(0);
+ const empty=new Set(),hot=new Set();for(const r of st.radar.me)for(const c of neigh(r.i))(r.k?hot:empty).add(c);
+ const ok=c=>!st.miss.me.has(c)&&!blocked.has(c)&&!sunkC.has(c)&&!(empty.has(c)&&!st.hits.me.has(c));const openS=new Set(open);
+ for(const L of left)for(let s0=0;s0<100;s0++)for(const v of[false,true]){const cs=shipCells(s0,L,v);if(!cs||!cs.every(ok))continue;
+  const oh=cs.filter(c=>openS.has(c)).length;if(open.length&&!oh)continue;const wt=open.length?oh*oh:1;for(const c of cs)if(!shot.has(c))W[c]+=wt*(hot.has(c)?2:1)}
+ let best=-1,pick=-1;for(let c=0;c<100;c++){if(shot.has(c))continue;const v=W[c]+Math.random()*.5+((c%10+((c/10)|0))%2===0?.3:0);if(v>best){best=v;pick=c}}
+ if(pick<0){for(let c=0;c<100;c++)if(!shot.has(c)){pick=c;break}}return pick}
 
 /* ---------- Bağlantı ---------- */
 const isArtifact=()=>!!(window.claude&&typeof window.claude.use==='function');
@@ -1260,7 +1481,15 @@ async function dbNet(room,role){const db=await claude.use('db');if(!db)throw new
 function showDenied(){toast(t('denied'),7000);setConn(t('viewOnly'))}
 
 // Supabase: sunucu doğrulamalı çevrimiçi oyun (gemiler sunucuda gizli, her atışı sunucu karara bağlar)
-const sbOn=()=>!!(window.SB_URL&&window.SB_KEY)&&!isArtifact();
+let sbDown=false,sbWarned=false;
+const sbOn=()=>!!(window.SB_URL&&window.SB_KEY)&&!isArtifact()&&!sbDown;
+// Sunucu uykuda mı (ücretsiz Supabase projesi bir hafta kullanılmayınca duraklatılır)? Ulaşılamazsa doğrudan bağlantıya (PeerJS) geçilir.
+async function sbProbe(){if(!window.SB_URL||!window.SB_KEY||isArtifact()||YT)return;
+ try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),6000);const r=await fetch(String(window.SB_URL).replace(/\/+$/,'')+'/auth/v1/health',{headers:{apikey:window.SB_KEY},signal:c.signal});clearTimeout(tm);sbDown=r.status>=500}
+ catch(e){sbDown=true}
+ if(sbDown){const b=$('#tourBox');if(b)b.classList.add('hidden')}}
+let sbReady=null;const sbWait=()=>{if(!sbReady)sbReady=sbProbe();return Promise.race([sbReady,new Promise(ok=>setTimeout(ok,6500))])};
+function sbSleepNote(){if(sbDown&&!sbWarned&&window.SB_URL&&!isArtifact()){sbWarned=true;toast(t('srvSleep'),6000)}}
 let sbc=null;
 function loadSB(){return new Promise((ok,no)=>{if(window.supabase&&window.supabase.createClient)return ok();const s=document.createElement('script');s.src=window.SB_SRC||'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';s.onload=()=>ok();s.onerror=()=>no(new Error('net'));document.head.append(s)})}
 async function sbClient(){if(sbc)return sbc;await loadSB();
@@ -1268,13 +1497,13 @@ async function sbClient(){if(sbc)return sbc;await loadSB();
  const {data}=await c.auth.getSession();if(!data||!data.session){const r=await c.auth.signInAnonymously();if(r.error)throw new Error('net')}
  sbc=c;return c}
 const sbLog=[];function sbNote(fn,m){sbLog.push(new Date().toTimeString().slice(0,8)+' '+fn+': '+m);if(sbLog.length>12)sbLog.shift();try{lsSet('ab:sblog',sbLog)}catch(e){}}
-const SB_FATAL=new Set(['n','dup','turn','over','round','notready','noopp','nomatch','cell','fleet','touch','taken','notfound','full','code']);
+const SB_FATAL=new Set(['nofn','used','w','n','dup','turn','over','round','notready','noopp','nomatch','cell','fleet','touch','taken','notfound','full','code']);
 async function rpc(fn,args,tries){const c=await sbClient();let last='err';
  for(let k=0;k<(tries||1);k++){let ctl=null;try{ctl=new AbortController()}catch(e){}const tm=setTimeout(()=>{try{ctl&&ctl.abort()}catch(e){}},10000);
   let r;try{let q=c.rpc(fn,args);if(ctl&&q.abortSignal)q=q.abortSignal(ctl.signal);r=await Promise.race([q,new Promise(ok=>setTimeout(()=>ok({error:{message:'timeout'}}),11000))])}
   catch(e){r={error:{message:String(e&&e.message||'net')}}}finally{clearTimeout(tm)}
   if(!r.error)return r.data;
-  last=String(r.error.message||'err').slice(0,40);
+  last=String(r.error.message||'err').slice(0,40);if(/could not find the function|PGRST202/i.test(String(r.error.message)+(r.error.code||'')))last='nofn';
   if(SB_FATAL.has(last))break;
   if(fn!=='heartbeat'&&fn!=='get_state')sbNote(fn,last);
   if(/jwt|auth|token|401|expired/i.test(last)){try{const x=await c.auth.refreshSession();if(x.error)await c.auth.signInAnonymously()}catch(e){}}
@@ -1291,16 +1520,17 @@ async function sbNet(room,role,pre){
  let pseq=0,pdone=0;
  async function pull(){if(closed)return;const my=++pseq;let s;try{s=await rpc('get_state',{p_match:id})}catch(e){setConn(t('netIssue'));return}
   if(closed||!me||my<pdone)return;pdone=my;setConn(t('connected'),true);apply(s)}
- const ans=x=>({n:x.n,h:x.h?1:0,s:x.s||null,c:Array.isArray(x.c)?x.c:null});
+ const ans=x=>x.w?{n:x.n,h:x.h?1:0,s:null,c:null,w:x.w,k:x.k?1:0,r:Array.isArray(x.r)?x.r.map(e=>({i:e.i,h:e.h?1:0,s:e.s||null,c:Array.isArray(e.c)?e.c:null})):[]}:{n:x.n,h:x.h?1:0,s:x.s||null,c:Array.isArray(x.c)?x.c:null};
+ const mv=x=>x.w?{i:x.i,n:x.n,w:x.w}:{i:x.i,n:x.n};
  function apply(s){srvRound=s.round;
   const prev=opp,same=s.round===me.round,list=same&&Array.isArray(s.shots)?s.shots:[];
   if(same&&s.result){sbRes[me.round]=s.result;verdict[me.round]='ok'}
   if(!s.opp)opp=null;
   else{opp={name:String(s.opp.name||'').slice(0,16)||t('captain'),role:me.role==='host'?'guest':'host',round:+s.opp.round||0,ready:!!s.opp.ready,commit:'srv',joined:0,ships:[],
-    shots:list.filter(x=>x.by==='opp').map(x=>({i:x.i,n:x.n})),res:list.filter(x=>x.by==='me').map(ans),
+    shots:list.filter(x=>x.by==='opp').map(mv),res:list.filter(x=>x.by==='me').map(ans),chat:s.opp.say&&Number.isInteger(s.opp.say.k)?{k:s.opp.say.k,t:+s.opp.say.t||0}:null,
     reveal:same&&s.result&&Array.isArray(s.reveal)?{ships:cleanShips(s.reveal)||[]}:null};
    if(same){me.res=list.filter(x=>x.by==='opp').map(ans);
-    const mine=list.filter(x=>x.by==='me').map(x=>({i:x.i,n:x.n}));
+    const mine=list.filter(x=>x.by==='me').map(mv);
     if(inflight&&!mine.some(x=>x.n===inflight.n))mine.push(inflight);
     const taken=new Set(list.map(x=>x.n));for(const x of me.shots)if(!taken.has(x.n)&&!mine.some(y=>y.n===x.n))mine.push(x);
     mine.sort((a,b)=>a.n-b.n);me.shots=mine}}
@@ -1318,7 +1548,7 @@ async function sbNet(room,role,pre){
    catch(e){if(e.message==='fleet'||e.message==='touch'){me.ready=false;me.commit=null;toast(t('fleetBad'),5000);render()}else{clearTimeout(retryT);retryT=setTimeout(()=>q(push),2500)}}}
   const known=new Set(me.res.map(x=>x.n)),srvMine=new Set((opp&&opp.res||[]).map(x=>x.n));
   for(const x of me.shots){if(srvMine.has(x.n))continue;inflight=x;
-   try{await rpc('fire',{p_match:id,p_round:me.round,p_n:x.n,p_cell:x.i},4)}
+   try{try{await rpc('fire',{p_match:id,p_round:me.round,p_n:x.n,p_cell:x.i,p_w:x.w||null},4)}catch(e){if(e.message==='nofn'&&!x.w)await rpc('fire',{p_match:id,p_round:me.round,p_n:x.n,p_cell:x.i},4);else throw e}}
    catch(e){if(SB_FATAL.has(e.message)){me.shots=me.shots.filter(y=>y!==x);sbNote('fire',e.message);toast(t('srvErr')+' ('+e.message+')',4000)}
     else{toast(t('netRetry'),3000);setConn(t('netIssue'));inflight=null;clearTimeout(retryT);retryT=setTimeout(()=>q(push),2500);break}}
    inflight=null}
@@ -1330,7 +1560,7 @@ async function sbNet(room,role,pre){
  pollT=setInterval(pull,4000);beatT=setInterval(()=>rpc('heartbeat',{p_match:id}).catch(()=>{}),10000);
  const wake=()=>{if(document.hidden||closed)return;rpc('heartbeat',{p_match:id}).catch(()=>{});q(push)};document.addEventListener('visibilitychange',wake);
  setTimeout(pull,0);
- return{send(){q(push)},ff(){rpc('leave_room',{p_match:id}).then(refresh).catch(()=>{})},claim(){rpc('claim_timeout',{p_match:id}).then(r=>{if(r)refresh()}).catch(()=>{})},
+ return{send(){q(push)},say(k){rpc('say',{p_match:id,p_k:k}).catch(()=>{})},ff(){rpc('leave_room',{p_match:id}).then(refresh).catch(()=>{})},claim(){rpc('claim_timeout',{p_match:id}).then(r=>{if(r)refresh()}).catch(()=>{})},
   close(){if(closed)return;closed=true;clearInterval(pollT);clearInterval(beatT);clearTimeout(refT);clearTimeout(retryT);document.removeEventListener('visibilitychange',wake);try{sbc&&ch&&sbc.removeChannel(ch)}catch(e){}rpc('leave_room',{p_match:id}).catch(()=>{})}}}
 async function quickSb(){const x=await rpc('quick_match',{p_name:myName()});return{room:x.code,role:x.role,pre:{id:x.id}}}
 
@@ -1385,22 +1615,22 @@ async function quickDb(){const db=await claude.use('db');const user=await claude
  throw new Error('busy')}
 function qStop(){if(qTimer){clearInterval(qTimer);qTimer=0}
  if(dbq&&mode==='db'&&me&&me.role==='host'){const {ref,uid}=dbq;ref.get().then(sn=>{const d=sn.exists?sn.data():null;if(d&&d.uid===uid)return ref.set({code:'',uid:'',t:0})}).catch(()=>{})}}
-async function findOpponent(){au();if(net)leave();$('#bQuick').disabled=true;setConn(t('searching'));toast(t('searching'),2500);
+async function findOpponent(retry){au();if(net)leave();$('#bQuick').disabled=true;setConn(t('searching'));await sbWait();sbSleepNote();toast(t('searching'),2500);
  try{const art=isArtifact();const sb=!art&&sbOn();const r=art?await quickDb():sb?await quickSb():await quickPeer();
   await enter(r.room,r.role,art?'db':sb?'sb':'peer',{quick:true,pre:r.pre});
   if(r.role==='host'){const t0=Date.now();qWarn=0;qTimer=setInterval(()=>{if(!quick||opp){qStop();return}
    if(!qWarn&&Date.now()-t0>40000){qWarn=1;toast(t('nobodyYet'),6000)}
    if(r.beat&&dbq){const {ref,uid}=dbq;ref.get().then(sn=>{const d=sn.exists?sn.data():null;if(!d||!d.code||d.uid===uid)return ref.set({code:r.room,uid,t:Date.now()})}).catch(()=>{})}},15000)}}
- catch(e){toast(t(e&&e.message==='net'?'noConn':'tooBusy'),5000);setConn(t('offline'))}
+ catch(e){if(!retry&&sbOn()&&!isArtifact()&&e&&e.message!=='busy'){sbDown=true;$('#bQuick').disabled=false;return findOpponent(true)}toast(t(e&&e.message==='net'?'noConn':'tooBusy'),5000);setConn(t('offline'))}
  $('#bQuick').disabled=false}
 
 /* ---------- Oda kurma / katılma ---------- */
 async function enter(room,role,m,opts={}){quick=!!opts.quick;
  lsSet('ab:name',myName());
- mode=m;code=room;sbRes={};streakN=0;firstSync=true;seen=new Set();opp=null;lastWinner=null;busy=false;
+ mode=m;code=room;sbRes={};chatSeen=undefined;arm=null;streakN=0;firstSync=true;seen=new Set();opp=null;lastWinner=null;busy=false;
  const saved=lsGet('ab:doc:'+m+':'+room);me=saved&&saved.role===role&&(!saved.ready||saved.commit||m==='bot')&&(saved.ships||[]).every(x=>FLEET0.some(f=>f.id===x.id))?{...cleanDoc(saved),ships:cleanShips(saved.ships)||[],salt:typeof saved.salt==='string'?saved.salt:null,name:myName()}:newDoc(role);
  const bs=m==='bot'?lsGet('ab:bot'):null;
- if(m==='bot'){if(bs&&bs.v===3&&bs.code===room&&bs.me&&bs.opp){me={...cleanDoc(bs.me),ships:cleanShips(bs.me.ships)||[]};opp={...cleanDoc(bs.opp),ships:cleanShips(bs.opp.ships)||randomFleet(),name:t('botName')}}else{opp={name:t('botName'),role:'guest',round:me.round,ships:randomFleet(),ready:true,shots:[],res:[],commit:null,reveal:null,joined:0};log(t('botReady',opp.name))}
+ if(m==='bot'){if(bs&&bs.v===3&&bs.code===room&&bs.me&&bs.opp){me={...cleanDoc(bs.me),ships:cleanShips(bs.me.ships)||[]};opp={...cleanDoc(bs.opp),ships:cleanShips(bs.opp.ships)||randomFleet(),name:botName()}}else{opp={name:botName(),role:'guest',round:me.round,ships:randomFleet(),ready:true,shots:[],res:[],commit:null,reveal:null,joined:0};log(t('botReady',opp.name))}
   net=null;firstSync=false;setConn(t('practice'),true);lsSet('ab:last',{room,role,m});publish()}
  else{lsSet('ab:last',quick?null:{room,role,m});setConn(t('connecting'));
   try{net=m==='db'?await dbNet(room,role):m==='sb'?await sbNet(room,role,opts.pre):await peerNet(room,role,opts.pre)}catch(e){toast(t('noConn'));setConn(t('offline'));}
@@ -1408,20 +1638,36 @@ async function enter(room,role,m,opts={}){quick=!!opts.quick;
   if(!quick&&code)log(role==='host'?t('roomMade',code):t('joinedRoom',code));
   if(net&&net.canWrite){const w=await net.canWrite();if(w===false)showDenied()}
   publish()}
- {const st0=sim();if(st0)st0.valid.forEach(v=>seen.add(me.round+':'+v.n))}
+ {const st0=sim();if(st0)st0.valid.forEach(v=>seen.add(me.round+':'+v.n+':'+(v.j||0)))}
  render()}
 $('#bQuick').onclick=()=>findOpponent();
 $('#tEnemy').onclick=()=>{viewPick='enemy';render()};$('#tMine').onclick=()=>{viewPick='mine';render()};
 $('#sideMine').addEventListener('click',e=>{if(document.body.classList.contains('battle')&&!$('#sideMine').classList.contains('show')){e.stopPropagation();viewPick='mine';render()}},true);
 $('#sideEnemy').addEventListener('click',e=>{if(document.body.classList.contains('battle')&&!$('#sideEnemy').classList.contains('show')){e.stopPropagation();e.preventDefault();viewPick='enemy';render()}},true);
 $('#bNew').onclick=$('#bNewOv').onclick=()=>{leave();findOpponent()};
-$('#bCreate').onclick=()=>{au();$('#mFriend').classList.add('hidden');enter(newCode(),'host',isArtifact()?'db':sbOn()?'sb':'peer')};
-$('#bJoin').onclick=()=>{au();const c=$('#cin').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(c)){toast(t('code4'));$('#cin').focus();return}$('#mFriend').classList.add('hidden');enter(c,'guest',isArtifact()?'db':sbOn()?'sb':'peer')};
+$('#bCreate').onclick=async()=>{au();$('#mFriend').classList.add('hidden');await sbWait();sbSleepNote();enter(newCode(),'host',isArtifact()?'db':sbOn()?'sb':'peer')};
+$('#bJoin').onclick=async()=>{au();const c=$('#cin').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(c)){toast(t('code4'));$('#cin').focus();return}$('#mFriend').classList.add('hidden');await sbWait();sbSleepNote();enter(c,'guest',isArtifact()?'db':sbOn()?'sb':'peer')};
 $('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bJoin').click()});
-$('#bBot').onclick=()=>{au();lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};
+$('#bBot').onclick=()=>{au();renderDiff();openM('mDiff')};
+const CAREER=[['Martı','a',0],['Poyraz','a',.15],['Yıldız','s',.15],['Mercan','s',.25],['Kasırga','s',.35],['Kartal','m',.25],['Tayfun','m',.35],['Volkan','m',.45],['Lodos','m',.6],['Kraken','m',.8]];
+const carLvl=()=>Math.min(CAREER.length,Math.max(0,+(lsGet('ab:career')||{}).lvl||0));
+const botCar=()=>{const c=lsGet('ab:botcar');return Number.isInteger(c)&&CAREER[c]?c:null};
+function botDiff(){const c=botCar();return c!==null?CAREER[c][1]:(lsGet('ab:diff')||'s')}
+function botName(){const c=botCar();return c!==null?t('admiral')+' '+CAREER[c][0]:t('botName')}
+function renderCareer(){const L=$('#carList'),lv=carLvl();$('#carN').textContent=lv+' / '+CAREER.length;
+ L.replaceChildren(...CAREER.map(([n,d],k)=>{const b=document.createElement('button');b.className='carr'+(k<lv?' won':k===lv?' next':' lock');b.disabled=k>lv;
+  b.innerHTML=`<i>${k<lv?'✓':k===lv?'⚓':'🔒'}</i><b></b><small></small>`;b.querySelector('b').textContent=(k+1)+'. '+t('admiral')+' '+n;b.querySelector('small').textContent=t(d==='a'?'dA':d==='s'?'dS':'dM')+(k>=8?' +':'');
+  b.onclick=()=>{au();lsSet('ab:botcar',k);$('#mCareer').classList.add('hidden');lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};return b}))}
+$('#bCareer').onclick=()=>{au();$('#mDiff').classList.add('hidden');renderCareer();openM('mCareer')};
+function careerEnd(oc){const c=botCar();if(mode!=='bot'||c===null||oc.res!=='win')return;const lv=carLvl();
+ try{taskEv('career',{win:1,k:c})}catch(e){}
+ if(c===lv){lsSet('ab:career',{lvl:lv+1});addRP(20+c*10);setTimeout(()=>toast(t(lv+1>=CAREER.length?'carDone':'carWin',t('admiral')+' '+CAREER[c][0]),4500),1200)}
+ if(lv+1>=5)achGet('career5');if(lv+1>=CAREER.length)achGet('career10')}
+function renderDiff(){const d=lsGet('ab:diff')||'s';for(const b of document.querySelectorAll('#mDiff [data-d]'))b.classList.toggle('sel',b.dataset.d===d)}
+for(const b of document.querySelectorAll('#mDiff [data-d]'))b.onclick=()=>{au();lsSet('ab:diff',b.dataset.d);lsSet('ab:botcar',null);$('#mDiff').classList.add('hidden');lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};
 $('#bCopy').onclick=async()=>{const codeOnly=isArtifact()||!!ysdk;const txt=codeOnly?code:location.href.split('#')[0]+'#'+code;
  try{await navigator.clipboard.writeText(txt);toast(codeOnly?t('codeCopied',code):t('linkCopied'))}catch(e){toast(t('codeIs',code))}};
-function leave(){qStop();document.body.dataset.m='';document.body.classList.remove('battle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');setConn(t('offline'));gpSet(false);showStats();render()}
+function leave(){qStop();tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');setConn(t('offline'));gpSet(false);showStats();render()}
 $('#bLeave').onclick=leave;$('#bHome').onclick=leave;
 $('#bAgain').onclick=()=>{const r=Math.max(me.round,opp?opp.round:0)+(opp&&opp.round>me.round?0:1);
  me={...me,round:r,ships:[],ready:false,shots:[],res:[],commit:null,reveal:null,salt:null};lastWinner=null;$('#ov').classList.add('hidden');
@@ -1437,17 +1683,25 @@ const periodOf=k=>{const d=new Date();return k==='week'?Math.floor((Date.now()/8
 function myWins(k){const l=lsGet('ab:lbw')||{};return l[k]&&l[k].p===periodOf(k)?l[k].n:0}
 let yPlayer=null,lbTab='week';
 const yAuthed=()=>{try{return!!yPlayer&&(typeof yPlayer.isAuthorized==='function'?yPlayer.isAuthorized():yPlayer.getMode()!=='lite')}catch(e){return false}};
-const lbKind=()=>sbOn()?'sb':ysdk&&ysdk.leaderboards?'yandex':isArtifact()?'db':null;
+const lbKind=()=>sbOn()?'sb':sbDown?'sleep':ysdk&&ysdk.leaderboards?'yandex':isArtifact()?'db':null;
 async function pushWins(){const kind=sbOn()&&ysdk&&ysdk.leaderboards?'yandex':lbKind();
  if(kind==='yandex'&&yAuthed()){for(const k of ['week','month']){const p=periodOf(k);let n=myWins(k);
    try{const e=await ysdk.leaderboards.getPlayerEntry(LBN[k]);const sc=e&&+e.score||0;if(Math.floor(sc/1e4)===p)n=Math.max(n,sc%1e4)}catch(e){}
    if(n>0)try{await ysdk.leaderboards.setScore(LBN[k],p*1e4+n)}catch(e){}await sleep(1200)}}
  else if(kind==='db'){try{const db=await claude.use('db'),u=await claude.use('user'),id=u&&await u.id();if(db&&id)await db.doc('lb/'+id).set({name:myName(),w:{p:periodOf('week'),n:myWins('week')},m:{p:periodOf('month'),n:myWins('month')}})}catch(e){}}}
 async function onlineWin(){const l=lsGet('ab:lbw')||{};for(const k of ['week','month']){const p=periodOf(k);l[k]={p,n:(l[k]&&l[k].p===p?l[k].n:0)+1}}lsSet('ab:lbw',l);pushWins()}
+// Geçen haftanın ilk 3'üne madalya rozeti (bir kez)
+async function seasonCheck(){if(!sbOn())return;try{const r=await rpc('season',{p_week:1});const m=r&&r.mine;const wk=+r.ends||0;if(!m||m.r>3||!wk)return;
+ const s=lsGet('ab:season')||{};if(s.wk===wk)return;lsSet('ab:season',{wk,r:m.r,best:Math.min(s.best||9,m.r)});achGet('season');toast(['🥇','🥈','🥉'][m.r-1]+' '+t('seaMedal',m.r),6000)}catch(e){}}
 async function showLB(k){lbTab=k||lbTab;$('#lbov').classList.remove('hidden');$('#lbW').classList.toggle('on',lbTab==='week');$('#lbM').classList.toggle('on',lbTab==='month');
  $('#lbMine').textContent=t('lbMine',myWins(lbTab));const L=$('#lbList'),N=$('#lbNote');L.replaceChildren();N.textContent=t('lbLoading');$('#lbAuth').classList.add('hidden');
  const kind=lbKind(),p=periodOf(lbTab);let rows=[];
- try{if(kind==='sb'){const r=await rpc('leaderboard',{p_period:lbTab==='month'?'month':'week'});
+ $('#lbSea').classList.add('hidden');
+ try{if(kind==='sb'&&lbTab==='week'){const r=await rpc('season',{p_week:0});const ms=Math.max(0,(+r.ends||0)-Date.now());
+   rows=(r.top||[]).map(x=>({name:String(x.n||'').slice(0,16)||t('captain'),n:+x.p||0,me:!!x.me,medal:x.r<=3?['🥇','🥈','🥉'][x.r-1]:''}));
+   $('#lbMine').textContent=r.mine?t('seaMine',r.mine.p,r.mine.r):t('seaNone');$('#lbSea').textContent=t('seaEnds',Math.floor(ms/864e5),Math.floor(ms/36e5)%24);$('#lbSea').classList.remove('hidden');
+   seasonCheck()}
+  else if(kind==='sb'){const r=await rpc('leaderboard',{p_period:lbTab==='month'?'month':'week'});
    rows=(Array.isArray(r)?r:[]).map(x=>({name:String(x.name||'').slice(0,16)||t('captain'),n:+x.wins||0,me:!!x.me})).filter(x=>x.n>0)}
   else if(kind==='yandex'){const res=await ysdk.leaderboards.getEntries(LBN[lbTab],{quantityTop:50,includeUser:yAuthed(),quantityAround:2});
    let myId=null;try{myId=yPlayer&&yPlayer.getUniqueID()}catch(e){}
@@ -1455,14 +1709,15 @@ async function showLB(k){lbTab=k||lbTab;$('#lbov').classList.remove('hidden');$(
    if(!yAuthed())$('#lbAuth').classList.remove('hidden')}
   else if(kind==='db'){const db=await claude.use('db'),u=await claude.use('user'),id=u&&await u.id();const snap=await db.collection('lb').get();const f=lbTab==='week'?'w':'m';
    rows=snap.docs.map(d=>{const x=d.data()||{},v=x[f]||{};return{name:String(x.name||'').replace(/[\u0000-\u001f]/g,'').slice(0,16)||t('captain'),n:v.p===p&&Number.isInteger(v.n)&&v.n>0&&v.n<1e4?v.n:0,me:d.id===id}}).filter(x=>x.n>0)}
+  else if(kind==='sleep'){N.textContent=t('srvSleepLb');return}
   else{N.textContent=t('lbNone');return}}
  catch(e){N.textContent=t('lbErr');return}
- rows.sort((a,b)=>b.n-a.n);rows=rows.slice(0,30);{const mine=rows.find(x=>x.me);if(mine)$('#lbMine').textContent=t('lbMine',Math.max(mine.n,myWins(lbTab)))}
- L.replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');if(x.me)li.className='me';const b=document.createElement('b');b.textContent=i+1;const sp=document.createElement('span');sp.textContent=x.name;const w=document.createElement('em');w.textContent=x.n;li.append(b,sp,w);return li}));
- {const rule=kind==='sb'?t('srvRule'):t('lbRule');N.textContent=rows.length?rule:t('lbEmpty')+' '+rule}}
+ rows.sort((a,b)=>b.n-a.n);rows=rows.slice(0,30);{const mine=rows.find(x=>x.me);if(mine&&!(kind==='sb'&&lbTab==='week'))$('#lbMine').textContent=t('lbMine',Math.max(mine.n,myWins(lbTab)))}
+ L.replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');if(x.me)li.className='me';const b=document.createElement('b');b.textContent=i+1;const sp=document.createElement('span');sp.textContent=(x.medal?x.medal+' ':'')+x.name;const w=document.createElement('em');w.textContent=x.n;li.append(b,sp,w);return li}));
+ {const rule=kind==='sb'?t(lbTab==='week'?'seaRule':'srvRule'):t('lbRule');N.textContent=rows.length?rule:t('lbEmpty')+' '+rule}}
 $('#bLB').onclick=()=>showLB('week');$('#lbW').onclick=()=>showLB('week');$('#lbM').onclick=()=>showLB('month');
 $('#lbClose').onclick=()=>$('#lbov').classList.add('hidden');
-$('#lbAuth').onclick=async()=>{try{await ysdk.auth.openAuthDialog();yPlayer=await ysdk.getPlayer({scopes:false});await pushWins()}catch(e){}showLB()};
+$('#lbAuth').onclick=async()=>{try{await ysdk.auth.openAuthDialog();yPlayer=await ysdk.getPlayer({scopes:false});await yCloud();$('#nm').value=lsGet('ab:name')||'';renderProfile();await pushWins()}catch(e){}showLB()};
 
 
 /* ---------- Hareketli okyanus (WebGL). Yoksa düz renk; telefonda düşük çözünürlük ---------- */
@@ -1529,6 +1784,13 @@ const prog0=()=>({rp:0,...(lsGet('ab:rank')||{})});
 function addRP(n){const p=prog0();const k0=rankOf(p.rp);p.rp+=n;lsSet('ab:rank',p);const k1=rankOf(p.rp);if(k1>k0){setTimeout(()=>{toast(t('rankUp',rankName(k1)),4000);SFX.win&&SFX.win()},1200)}renderProfile()}
 // Görev havuzu: kolay / orta / zor (her gün 00.00'da her gruptan bir tane)
 const TASKS=[
+ ['x1','E',2,'weapon',e=>1,{tr:'2 özel silah kullan',en:'Use 2 special weapons',ru:'Используй 2 особых оружия'}],
+ ['x2','M',1,'radar',e=>e.k?1:0,{tr:'Radarla bir gemi bul',en:'Find a ship with radar',ru:'Найди корабль радаром'}],
+ ['x3','M',1,'wsink',e=>1,{tr:'Özel silahla bir gemi batır',en:'Sink a ship with a special weapon',ru:'Потопи корабль особым оружием'}],
+ ['x4','M',1,'career',e=>e.win?1:0,{tr:'Kariyerde 1 amirali yen',en:'Beat 1 admiral in career',ru:'Победи 1 адмирала в карьере'}],
+ ['x5','H',2,'career',e=>e.win?1:0,{tr:'Kariyerde 2 amirali yen',en:'Beat 2 admirals in career',ru:'Победи 2 адмиралов в карьере'}],
+ ['x6','H',1,'tour',e=>e.stage>=1?1:0,{tr:'Bir turnuvada yarı finale çık',en:'Reach a tournament semi-final',ru:'Выйди в полуфинал турнира'}],
+ ['x7','M',2,'end',e=>e.online&&e.won?1:0,{tr:'Sezonda 2 online zafer kazan',en:'Win 2 online games this season',ru:'Выиграй 2 онлайн-боя в сезоне'}],
  ['e1','E',1,'end',e=>1,{tr:'1 maç tamamla',en:'Finish 1 game',ru:'Сыграй 1 бой'}],
  ['e2','E',20,'shot',e=>1,{tr:'20 atış yap',en:'Fire 20 shots',ru:'Сделай 20 выстрелов'}],
  ['e3','E',5,'shot',e=>e.hit?1:0,{tr:'5 isabet yap',en:'Land 5 hits',ru:'Попади 5 раз'}],
@@ -1572,7 +1834,8 @@ function taskEv(kind,e){const d=today();let changed=false;
  if(kind!=='streak')lsSet('ab:st2',s);
  if(kind==='shot'&&streakN)taskEv('streak',{n:streakN});
  if(!me)renderTasks()}
-const ICO={end:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>',
+const ICO={weapon:'<path d="M3 12h13l5-4v8l-5-4"/><path d="M7 8l2 4-2 4"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/>',
+ wsink:'<path d="M2 16c3 2 6 2 10 0s7-2 10 0"/><path d="M6 13l3-7h6l3 7"/>',career:'<path d="M12 2l3 6 6 1-4.5 4 1 6.5L12 16l-5.5 3.5 1-6.5L3 9l6-1z"/>',tour:'<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v5M8 21h8M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',end:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>',
  shot:'<circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M7.5 10.5h9M4 14c.5 4 4 7 8 7s7.5-3 8-7"/>',
  streak:'<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/>'};
 function renderTasks(){const d=today();const L=$('#tList');if(!L)return;
@@ -1593,8 +1856,8 @@ function renderStats(){const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0,k:0,b:0,x:0};co
  const cur=rankOf(prog0().rp);$('#rkl').replaceChildren(...RANK_AT.flatMap((v,k)=>{const i=document.createElement('span');i.className='ins';i.innerHTML=insignia(k);const n=document.createElement('span');n.textContent=rankName(k);if(k===cur)n.className='cur';const e=document.createElement('em');e.textContent=v+' '+t('rpShort');return[i,n,e]}))}
 function openM(id){$('#'+id).classList.remove('hidden')}
 for(const m of document.querySelectorAll('.mov'))m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]')){m.classList.add('hidden');lsSet('ab:name',myName());renderProfile()}});
-$('#bFriend').onclick=()=>{au();openM('mFriend');setTimeout(()=>$('#cin').focus(),50)};
-$('#iStats').onclick=()=>{renderStats();showStats();openM('mStats')};
+$('#bFriend').onclick=()=>{au();$('#tourBox').classList.toggle('hidden',!sbOn());$('#tourSleep').classList.toggle('hidden',!sbDown);if(tourCode&&sbOn()){tourOpen();return}openM('mFriend');setTimeout(()=>$('#cin').focus(),50)};
+$('#iStats').onclick=()=>{renderStats();renderAch();showStats();openM('mStats')};
 $('#pName').onclick=()=>{renderProf();openM('mProf')};
 $('#iSet').onclick=()=>{renderSet();openM('mSet')};
 function renderProf(){const p=prog0(),k=rankOf(p.rp),lo=RANK_AT[k],hi=RANK_AT[k+1];$('#pfIns').innerHTML=insignia(k);$('#pfRank').textContent=rankName(k);
@@ -1614,7 +1877,13 @@ $('#tClose').onclick=()=>{lsSet('ab:tclosed',1);$('#tasks').classList.add('hidde
 $('#tOpen').onclick=()=>{lsSet('ab:tclosed',0);$('#tasks').classList.remove('hidden');$('#tOpen').classList.add('hidden')};
 if(lsGet('ab:tclosed')){$('#tasks').classList.add('hidden');$('#tOpen').classList.remove('hidden')}
 setInterval(()=>{if(!me)renderTasks()},30000);
-function renderMenu(){renderProfile();renderTasks();setChar(false)}
+function renderMenu(){renderProfile();renderTasks();setChar(false);if(!window.__sc){window.__sc=1;setTimeout(seasonCheck,3000)}if(!lsGet('ab:tut'))setTimeout(()=>{if(!me&&!lsGet('ab:tut'))tutOpen()},700)}
+const TUT=[['🚢','tut1'],['🎯','tut2'],['✈️','tut3'],['⏱️','tut4']];let tutK=0;
+function tutOpen(){tutK=0;$('#mSet').classList.add('hidden');$('#tut').classList.remove('hidden');tutShow()}
+function tutShow(){const [ic,k]=TUT[tutK];const [h,p]=t(k).split('|');$('#tutI').textContent=ic;$('#tutH').textContent=h;$('#tutP').textContent=p;
+ $('#tutDots').innerHTML=TUT.map((_,j)=>`<i class="${j===tutK?'on':''}"></i>`).join('');$('#tutN').textContent=tutK<TUT.length-1?t('tutNext'):t('tutGo');$('#tutS').classList.toggle('hidden',tutK===TUT.length-1)}
+function tutClose(){lsSet('ab:tut',1);$('#tut').classList.add('hidden')}
+$('#tutN').onclick=()=>{au();SFX.click();if(tutK<TUT.length-1){tutK++;tutShow()}else tutClose()};$('#tutS').onclick=tutClose;$('#bTut').onclick=tutOpen;
 
 /* ---------- Başlangıç ---------- */
 $('#nm').value=lsGet('ab:name')||'';
@@ -1624,15 +1893,41 @@ function boot(){const h=(location.hash||'').slice(1).toUpperCase();const last=ls
   if(last&&last.room===h&&$('#nm').value)enter(h,last.role,last.m);else if(!last||last.room!==h){toast(t('friendRoom',h),5000)}}
  else if(last&&last.room&&(last.m==='bot'||$('#nm').value)){enter(last.room,last.role,last.m)}
  render()}
+/* ---------- Bulut kaydı: platform hesabı varsa ilerleme hesaba yazılır (Yandex oyuncu verisi; ileride YouTube) ---------- */
+const SYNC_K=['ab:name','ab:rank','ab:st2','ab:stats','ab:tasks','ab:ach','ab:char','ab:diff','ab:career','ab:season','ab:tut','ab:lang','ab:snd','ab:shake','ab:nsuf'];
+let cloud=null,cloudT=0;
+window.__cd=k=>{if(!SYNC_K.includes(k))return;try{store.setItem('ab:locT',JSON.stringify(Date.now()))}catch(e){}if(!cloud)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,1500)};
+function cloudPack(){const o={v:1,t:Date.now()};for(const k of SYNC_K){const v=lsGet(k);if(v!==null&&v!==undefined)o[k]=v}return o}
+async function cloudPush(){if(!cloud||!cloud.ready)return;try{const o=cloudPack();o.t=Math.max(o.t,lsGet('ab:locT')||0);await cloud.save(o)}catch(e){}}
+async function cloudPull(){if(!cloud)return;try{const o=await cloud.load();
+ const lt=lsGet('ab:locT')||0,remote=o&&o.v===1;
+ if(remote&&(+o.t||0)>=lt){for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(+o.t||0));
+  try{$('#nm').value=lsGet('ab:name')||'';NSUF=lsGet('ab:nsuf')||NSUF}catch(e){}}
+ cloud.ready=true;if(!remote||(+o.t||0)<lt)cloudPush()}catch(e){if(cloud)cloud.ready=true}}
+async function yCloud(){if(!ysdk||!yAuthed())return;cloud={load:async()=>{const d=await yPlayer.getData(['save']);return d&&d.save||null},save:o=>yPlayer.setData({save:o},true)};await cloudPull()}
+async function ytSetup(){try{ytgame.game.firstFrameReady()}catch(e){}
+ document.body.classList.add('yt');
+ // Sadece bilgisayara karşı: ortadaki büyük düğme bota karşı oyunu açar
+ {const q=$('#bQuick');q.querySelector('span').dataset.t='vsBot2';q.onclick=()=>$('#bBot').click()}
+ for(let k=TASKS.length-1;k>=0;k--){const T=TASKS[k];if(T[3]==='tour'||String(T[4]).includes('online'))TASKS.splice(k,1)}
+ for(let k=ACH.length-1;k>=0;k--)if(['online','champ','season'].includes(ACH[k][0]))ACH.splice(k,1);
+ cloud={load:async()=>{const d=await ytgame.game.loadData();return d?JSON.parse(d):null},save:o=>ytgame.game.saveData(JSON.stringify(o))};
+ try{await Promise.race([cloudPull(),new Promise(ok=>setTimeout(ok,4000))])}catch(e){}
+ try{soundOn=ytgame.system.isAudioEnabled();ytgame.system.onAudioEnabledChange(v=>{soundOn=!!v;muteAll(!v);sndUI()})}catch(e){}
+ try{ytgame.system.onPause(()=>{ytPaused=true;hiddenNow=true;muteAll(true);try{OCEAN.stop()}catch(e){}cloudPush()});
+  ytgame.system.onResume(()=>{ytPaused=false;hiddenNow=false;if(soundOn)muteAll(false);try{if(document.body.classList.contains('ingame'))OCEAN.start()}catch(e){}tmr.at=Date.now()-(tmr.pz||0);render()})}catch(e){}}
 async function start(){
+ if(YT){await ytSetup();let l=null;try{l=await ytgame.system.getLanguage()}catch(e){}lang=lsGet('ab:lang')||pickLang(l||'tr');applyLang();sndUI();boot();try{ytgame.game.gameReady()}catch(e){}return}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+ sbWait();
  if(window.YaGames){try{ysdk=await Promise.race([YaGames.init(),new Promise((_,no)=>setTimeout(()=>no(new Error('t')),6000))])}catch(e){ysdk=null}}
  let l=null;try{l=ysdk&&ysdk.environment&&ysdk.environment.i18n&&ysdk.environment.i18n.lang}catch(e){}
  lang=lsGet('ab:lang')||pickLang(l||navigator.language||'tr');applyLang();
  if(ysdk){try{ysdk.on('game_api_pause',()=>{hiddenNow=true;muteAll(true);gpSet(false)});ysdk.on('game_api_resume',()=>{hiddenNow=false;muteAll(false);if(me)render()})}catch(e){}}
- if(ysdk){try{yPlayer=await ysdk.getPlayer({scopes:false})}catch(e){}}
+ if(ysdk){try{yPlayer=await ysdk.getPlayer({scopes:false})}catch(e){}try{await Promise.race([yCloud(),new Promise(ok=>setTimeout(ok,4000))])}catch(e){}}
  boot();
  try{ysdk&&ysdk.features&&ysdk.features.LoadingAPI&&ysdk.features.LoadingAPI.ready()}catch(e){}}
-let tries=0;(function wait(){if(isArtifact()||window.YaGames||tries++>12)start();else setTimeout(wait,120)})();
+let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
 </script>
 </body>
