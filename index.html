@@ -688,6 +688,20 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 
 body.yt :is(#bBot,#bFriend,#bLB,#snd,#iSnd,#wAd,#bChat,#iStats ~ #iSnd){display:none!important}
 body.yt #mSet .srow:has(#sgSnd){display:none}
+
+/* Pencereler ekrana sığsın, içerik kaydırılsın (yatay/dikey telefon) */
+.overlay{padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom))}
+.overlay .ovbox{max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain}
+.overlay .ovbox.lb{padding-top:22px}.overlay .ovbox.lb h2{padding:0 40px}
+.mbox{max-height:calc(100dvh - 24px)}
+@media (max-height:520px){#lbList{max-height:none;overflow:visible}.overlay .ovbox.lb{gap:8px;padding:14px 18px}.overlay .ovbox.lb h2{font-size:26px}}
+.overlay .ovbox.lb>.mclose{position:sticky;top:0;justify-self:end;margin:-8px -8px -46px 0;z-index:3}
+.mbox>.mclose{position:sticky;top:0;justify-self:end;order:-1;margin:-8px -10px -46px 0;z-index:3}
+#lbov .seg button{background:#0a2235;color:#DCE8EF}#lbov .seg button.on{background:#0f6a86;color:#fff}#lbList li{background:#0a2235;color:#DCE8EF}#lbList li b{color:#7fe0f5}#lbList li:nth-child(1) b{color:#e0b040}#lbov #lbMine{color:#DCE8EF}
+/* Tek yazı sistemi: ana menüdeki gibi her yerde Oswald */
+body,body :is(div,p,span,b,strong,em,small,i,h1,h2,h3,h4,li,ol,label,button,input,a,section,td,th){font-family:Oswald,system-ui,sans-serif!important}
+body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing:.3px}
+.sblog{font-family:ui-monospace,monospace!important}
 </style>
 </head>
 <body>
@@ -813,7 +827,7 @@ body.yt #mSet .srow:has(#sgSnd){display:none}
  <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8b1"/><stop offset="1" stop-color="#7c8b95"/></linearGradient>
  <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5c66"/><stop offset=".5" stop-color="#2f3b43"/><stop offset="1" stop-color="#1c252b"/></linearGradient>
 </defs></svg>
-<div class="overlay hidden" id="lbov"><div class="ovbox lb">
+<div class="overlay hidden" id="lbov"><div class="ovbox lb"><button class="mclose" id="lbX" aria-label="x">✕</button>
  <h2 data-t="lbTitle"></h2>
  <div class="seg"><button id="lbW" data-t="weekly"></button><button id="lbM" data-t="monthly"></button></div>
  <p id="lbMine" class="stats"></p><p id="lbSea" class="hidden" style="margin:-6px 0 0;opacity:.85"></p><ol id="lbList"></ol><p id="lbNote"></p>
@@ -1716,7 +1730,7 @@ async function showLB(k){lbTab=k||lbTab;$('#lbov').classList.remove('hidden');$(
  L.replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');if(x.me)li.className='me';const b=document.createElement('b');b.textContent=x.r||i+1;const sp=document.createElement('span');sp.textContent=(x.medal?x.medal+' ':'')+x.name;const w=document.createElement('em');w.textContent=x.n;li.append(b,sp,w);return li}));L.scrollTop=0;requestAnimationFrame(()=>{L.scrollTop=0});
  {const rule=kind==='sb'?t(lbTab==='week'?'seaRule':'srvRule'):t('lbRule');N.textContent=rows.length?rule:t('lbEmpty')+' '+rule}}
 $('#bLB').onclick=()=>showLB('week');$('#lbW').onclick=()=>showLB('week');$('#lbM').onclick=()=>showLB('month');
-$('#lbClose').onclick=()=>$('#lbov').classList.add('hidden');
+$('#lbClose').onclick=$('#lbX').onclick=()=>$('#lbov').classList.add('hidden');$('#lbov').addEventListener('click',e=>{if(e.target===$('#lbov'))$('#lbov').classList.add('hidden')});
 $('#lbAuth').onclick=async()=>{try{await ysdk.auth.openAuthDialog();yPlayer=await ysdk.getPlayer({scopes:false});await yCloud();$('#nm').value=lsGet('ab:name')||'';renderProfile();await pushWins()}catch(e){}showLB()};
 
 
