@@ -1698,7 +1698,7 @@ async function showLB(k){lbTab=k||lbTab;$('#lbov').classList.remove('hidden');$(
  const kind=lbKind(),p=periodOf(lbTab);let rows=[];
  $('#lbSea').classList.add('hidden');
  try{if(kind==='sb'&&lbTab==='week'){const r=await rpc('season',{p_week:0});const ms=Math.max(0,(+r.ends||0)-Date.now());
-   rows=(r.top||[]).map(x=>({name:String(x.n||'').slice(0,16)||t('captain'),n:+x.p||0,me:!!x.me,medal:x.r<=3?['🥇','🥈','🥉'][x.r-1]:''}));
+   rows=(r.top||[]).map(x=>({name:String(x.n||'').slice(0,16)||t('captain'),n:+x.p||0,me:!!x.me,r:+x.r||0,medal:x.r<=3?['🥇','🥈','🥉'][x.r-1]:''}));
    $('#lbMine').textContent=r.mine?t('seaMine',r.mine.p,r.mine.r):t('seaNone');$('#lbSea').textContent=t('seaEnds',Math.floor(ms/864e5),Math.floor(ms/36e5)%24);$('#lbSea').classList.remove('hidden');
    seasonCheck()}
   else if(kind==='sb'){const r=await rpc('leaderboard',{p_period:lbTab==='month'?'month':'week'});
@@ -1713,7 +1713,7 @@ async function showLB(k){lbTab=k||lbTab;$('#lbov').classList.remove('hidden');$(
   else{N.textContent=t('lbNone');return}}
  catch(e){N.textContent=t('lbErr');return}
  rows.sort((a,b)=>b.n-a.n);rows=rows.slice(0,30);{const mine=rows.find(x=>x.me);if(mine&&!(kind==='sb'&&lbTab==='week'))$('#lbMine').textContent=t('lbMine',Math.max(mine.n,myWins(lbTab)))}
- L.replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');if(x.me)li.className='me';const b=document.createElement('b');b.textContent=i+1;const sp=document.createElement('span');sp.textContent=(x.medal?x.medal+' ':'')+x.name;const w=document.createElement('em');w.textContent=x.n;li.append(b,sp,w);return li}));
+ L.replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');if(x.me)li.className='me';const b=document.createElement('b');b.textContent=x.r||i+1;const sp=document.createElement('span');sp.textContent=(x.medal?x.medal+' ':'')+x.name;const w=document.createElement('em');w.textContent=x.n;li.append(b,sp,w);return li}));L.scrollTop=0;requestAnimationFrame(()=>{L.scrollTop=0});
  {const rule=kind==='sb'?t(lbTab==='week'?'seaRule':'srvRule'):t('lbRule');N.textContent=rows.length?rule:t('lbEmpty')+' '+rule}}
 $('#bLB').onclick=()=>showLB('week');$('#lbW').onclick=()=>showLB('week');$('#lbM').onclick=()=>showLB('month');
 $('#lbClose').onclick=()=>$('#lbov').classList.add('hidden');
