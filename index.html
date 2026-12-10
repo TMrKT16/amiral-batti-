@@ -370,6 +370,14 @@ body.ingame .ovbox.win h2{color:#4FC3DB;text-shadow:0 0 18px rgba(79,195,219,.5)
 body.ingame .ovbox p{color:#b9c9d4}
 body.ingame .toast{bottom:auto;top:max(4px,env(safe-area-inset-top));font-size:14px;padding:6px 14px;max-width:min(60vw,520px)}
 .toast,#note{pointer-events:none}
+.gl{position:absolute;inset:0;pointer-events:none;z-index:3}
+.ship.ghost{opacity:.62;outline:2px dashed #7fe0f5;outline-offset:-2px;background:rgba(79,195,219,.22);animation:ghp 1.2s ease-in-out infinite}
+.ship.ghost.bad{outline-color:#ff6a5e;background:rgba(217,74,67,.3)}
+@keyframes ghp{50%{opacity:.85}}
+.gbar{position:fixed;z-index:45;display:flex;gap:8px;padding:5px;background:rgba(7,27,44,.94);border:1px solid #4FC3DB;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.gbar.hidden,body:not(.ingame) .gbar,body.battle .gbar{display:none}
+.gbar button{width:44px;height:40px;border:1px solid #4d6a80;background:#103B59;color:#DCE8EF;font:700 22px/1 system-ui,sans-serif;cursor:pointer;padding:0;border-radius:0}
+.gbar #gNo{color:#ff8a80}.gbar #gOk{background:linear-gradient(#14a0c0,#0b6f8a);color:#fff}.gbar #gOk:disabled{opacity:.35;cursor:default}
 #bReady.go{animation:rdyp 1.2s ease-in-out infinite}@keyframes rdyp{50%{filter:brightness(1.35);box-shadow:0 0 18px rgba(79,195,219,.8)}}
 #fbTx{width:100%;box-sizing:border-box;background:#0a2235;color:#DCE8EF;border:1px solid #4d6a80;padding:10px;font:500 16px Oswald,sans-serif;resize:vertical;min-height:90px}#mFb small{color:#9fb3c2;text-align:right}
 
@@ -903,7 +911,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 </div></div>
 <div class="overlay hidden" id="tut"><div class="ovbox tutbox plate"><div class="tutI" id="tutI"></div><h2 id="tutH"></h2><p id="tutP"></p><div class="tutDots" id="tutDots"></div>
  <div class="row"><button class="ghost mb gb" id="tutS" data-t="tutSkip"></button><button class="pri mb pri2 gb" id="tutN"></button></div></div></div>
-<div id="atmo" aria-hidden="true"></div><div id="wx" aria-hidden="true"><i class="r"></i><i class="f"></i></div><div id="vict" aria-hidden="true"><img alt=""><div class="medal"></div></div><canvas id="fx"></canvas><div id="fxl" aria-hidden="true"></div>
+<div id="atmo" aria-hidden="true"></div><div id="wx" aria-hidden="true"><i class="r"></i><i class="f"></i></div><div id="vict" aria-hidden="true"><img alt=""><div class="medal"></div></div><div id="gbar" class="gbar hidden"><button id="gRot" aria-label="rotate">↻</button><button id="gNo" aria-label="cancel">✕</button><button id="gOk" aria-label="ok">✓</button></div><canvas id="fx"></canvas><div id="fxl" aria-hidden="true"></div>
 
 <script>
 /* ===== SUPABASE AYARLARI =====
@@ -1333,29 +1341,57 @@ function endScreen(oc){if(!me||!opp)return;fxClear();const won=oc.res==='win';vi
 function askRematch(){if(tourCtx)return;$('#ov').classList.remove('hidden');$('#ovbox').className='ovbox';$('#ovT').textContent=t('rematchQ');$('#ovP').textContent=t('wantsRematch',opp.name);$('#bAgain').textContent=t('accept')}
 
 function renderDock(){const placed=new Set(me.ships.map(s=>s.id));
- if(placed.has(selShip)){const n=FLEET.find(f=>!placed.has(f.id));selShip=n?n.id:null}
+ if(ghost)selShip=ghost.id;else if(placed.has(selShip)){const n=FLEET.find(f=>!placed.has(f.id));selShip=n?n.id:null}
  $('#dlist').replaceChildren(...FLEET.map(f=>{const b=document.createElement('button');b.className='dship'+(selShip===f.id?' sel':'')+(placed.has(f.id)?' done':'');
   const n=document.createElement('span');n.textContent=shipName(f.id)+(placed.has(f.id)?t('placed'):'');const p=document.createElement('span');p.className='pips';p.innerHTML='<i></i>'.repeat(f.len);b.append(n,p);
-  b.disabled=me.ready;b.onclick=()=>{SFX.click();if(placed.has(f.id)){me.ships=me.ships.filter(s=>s.id!==f.id)}selShip=f.id;render()};return b}));
+  b.disabled=me.ready;b.onclick=()=>{SFX.click();if(ghost){const o=ghost.orig;ghost=null;if(o&&canPlace(me.ships,o.c))me.ships.push(o)}const ex=me.ships.find(s=>s.id===f.id);if(ex){me.ships=me.ships.filter(s=>s!==ex);gAt(f.id,Math.min(...ex.c),ex.c.length>1&&ex.c[1]-ex.c[0]===10,ex)}else selShip=f.id;render()};return b}));
  $('#bRot').textContent=t('rotate',t(vert?'vertical':'horizontal'));
  $('#bReady').disabled=me.ready||me.ships.length!==FLEET.length;$('#bReady').classList.toggle('go',!me.ready&&me.ships.length===FLEET.length);$('#bReady').textContent=me.ready?t('waitingReady'):t('ready');
- $('#bRot').disabled=$('#bRand').disabled=me.ready}
+ $('#bRot').disabled=$('#bRand').disabled=me.ready;drawGhost()}
 
 /* ---------- Yerleştirme ---------- */
-function preview(i){if(!me||sim()||me.ready||!selShip)return;const f=FLEET.find(f=>f.id===selShip);const c=shipCells(i,f.len,vert);const ok=canPlace(me.ships,c);
+function preview(i){if(!me||sim()||me.ready||!selShip||ghost)return;const f=FLEET.find(f=>f.id===selShip);const c=shipCells(i,f.len,vert);const ok=canPlace(me.ships,c);
  const cs=mineB.querySelector('.cells').children;for(const x of cs)x.classList.remove('prev','bad');
  (c||shipCells(i-(vert?0:0),1,false)||[]).forEach(k=>cs[k]&&cs[k].classList.add(ok?'prev':'bad'))}
 mineB.addEventListener('pointerover',e=>{const c=e.target.closest('.cell');if(c)preview(+c.dataset.i)});
 mineB.addEventListener('pointerleave',()=>{for(const x of mineB.querySelectorAll('.cell'))x.classList.remove('prev','bad')});
-mineB.addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c||!me||sim()||me.ready)return;const i=+c.dataset.i;
- const own=me.ships.find(s=>s.c.includes(i));if(own){me.ships=me.ships.filter(s=>s!==own);selShip=own.id;vert=own.c.length>1&&own.c[1]-own.c[0]===10;SFX.click();save();render();preview(i);return}
- if(!selShip)return;const f=FLEET.find(f=>f.id===selShip);const cells=shipCells(i,f.len,vert);
- if(!canPlace(me.ships,cells)){shake(mineB);toast(t('noFit'));return}
- me.ships.push({id:f.id,c:cells});SFX.splash();const [x,y]=cellCenter(mineB,i);burst(x,y,'splash');save();render()});
-$('#bRot').onclick=()=>{vert=!vert;SFX.click();renderDock()};
-addEventListener('keydown',e=>{if((e.key==='r'||e.key==='R')&&document.activeElement.tagName!=='INPUT'&&me&&!sim()&&!me.ready){vert=!vert;renderDock()}});
-$('#bRand').onclick=()=>{me.ships=randomFleet();SFX.splash();save();render()};
-$('#bReady').onclick=async()=>{if(me.ready||!validFleet(me.ships))return;me.salt=rndHex(16);me.commit=await sealOf(me.ships,me.salt);me.reveal=null;me.res=me.res||[];me.ready=true;SFX.ping();log(t('fleetReady'));publish();render()};
+/* Hayalet gemi: dokun → hayalet çıkar, sürükle/çevir, ✅ ile koy, ❌ ile vazgeç */
+let ghost=null,gDrag=null,gMoved=false;
+const gLen=id=>FLEET.find(f=>f.id===id).len;
+function gFit(g){const L=gLen(g.id);let x=g.i%10,y=(g.i-x)/10;if(g.v)y=Math.min(y,10-L);else x=Math.min(x,10-L);g.i=y*10+x;return g}
+function gCells(g){return shipCells(g.i,gLen(g.id),g.v)}
+function gAt(id,i,v,orig){ghost=gFit({id,i,v,orig:orig||null});selShip=id;vert=v;SFX.click();drawGhost()}
+function drawGhost(){let L=mineB.querySelector('.gl');if(!L){L=document.createElement('div');L.className='gl';mineB.append(L)}
+ const bar=$('#gbar');if(!ghost||!me||me.ready||sim()){L.innerHTML='';bar.classList.add('hidden');return}
+ const c=gCells(ghost),ok=canPlace(me.ships,c),x=ghost.i%10,y=(ghost.i-x)/10,len=gLen(ghost.id),v=ghost.v;
+ L.innerHTML=`<div class="ship ghost${ok?'':' bad'}${v?' vert':' horz'}" style="left:${x*10}%;top:${y*10}%;width:${(v?1:len)*10}%;height:${(v?len:1)*10}%">${shipSVG(ghost.id,len,v)}</div>`;
+ $('#gOk').disabled=!ok;bar.classList.remove('hidden');
+ const r=L.firstChild.getBoundingClientRect(),bw=bar.offsetWidth||130,bh=bar.offsetHeight||44;
+ let top=r.top-bh-8;if(top<4)top=r.bottom+8;if(top+bh>innerHeight-4)top=Math.max(4,r.top+r.height/2-bh/2);
+ bar.style.top=top+'px';bar.style.left=Math.max(4,Math.min(innerWidth-bw-4,r.left+r.width/2-bw/2))+'px'}
+function gCommit(){if(!ghost)return;const c=gCells(ghost);if(!canPlace(me.ships,c)){shake(mineB);toast(t('noFit'));return}
+ me.ships.push({id:ghost.id,c});ghost=null;SFX.splash();const [x,y]=cellCenter(mineB,c[0]);burst(x,y,'splash');save();render()}
+function gCancel(){if(!ghost)return;const o=ghost.orig;ghost=null;if(o&&canPlace(me.ships,o.c))me.ships.push(o);SFX.click();save();render()}
+function gRot(){if(!ghost)return;ghost.v=!ghost.v;vert=ghost.v;gFit(ghost);SFX.click();drawGhost();renderDock()}
+const cellAtPt=(x,y)=>{const el=document.elementFromPoint(x,y),c=el&&el.closest&&el.closest('.cell');return c&&mineB.contains(c)?+c.dataset.i:-1};
+mineB.addEventListener('pointerdown',e=>{if(!ghost||!me||me.ready||sim())return;const i=cellAtPt(e.clientX,e.clientY);if(i<0)return;const c=gCells(ghost);const k=c.indexOf(i);
+ if(k>=0){gDrag={k,id:e.pointerId};gMoved=false;try{mineB.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
+mineB.addEventListener('pointermove',e=>{if(!gDrag||!ghost)return;const i=cellAtPt(e.clientX,e.clientY);if(i<0)return;
+ const ni=ghost.v?i-gDrag.k*10:i-gDrag.k;if(ni<0||ni>99)return;const g=gFit({...ghost,i:ni});if(g.i!==ghost.i){ghost=g;gMoved=true;drawGhost()}});
+const gUp=()=>{if(gDrag){gDrag=null;setTimeout(()=>{gMoved=false},0)}};mineB.addEventListener('pointerup',gUp);mineB.addEventListener('pointercancel',gUp);
+mineB.addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c||!me||sim()||me.ready||gMoved)return;const i=+c.dataset.i;
+ if(ghost&&gCells(ghost).includes(i))return;
+ const own=me.ships.find(s=>s.c.includes(i));
+ if(own){if(ghost&&ghost.orig){const o=ghost.orig;ghost=null;if(canPlace(me.ships,o.c))me.ships.push(o)}me.ships=me.ships.filter(s=>s!==own);gAt(own.id,Math.min(...own.c),own.c.length>1&&own.c[1]-own.c[0]===10,own);save();render();return}
+ if(ghost){ghost.i=i;gFit(ghost);SFX.click();drawGhost();return}
+ if(!selShip)return;gAt(selShip,i,vert);render()});
+$('#gRot').onclick=e=>{e.stopPropagation();gRot()};$('#gNo').onclick=e=>{e.stopPropagation();gCancel()};$('#gOk').onclick=e=>{e.stopPropagation();gCommit()};
+$('#bRot').onclick=()=>{if(ghost){gRot();return}vert=!vert;SFX.click();renderDock()};
+addEventListener('keydown',e=>{if(document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='TEXTAREA'||!me||sim()||me.ready)return;
+ if(e.key==='r'||e.key==='R'){if(ghost)gRot();else{vert=!vert;renderDock()}}else if(e.key==='Enter'&&ghost)gCommit();else if(e.key==='Escape'&&ghost)gCancel()});
+addEventListener('resize',()=>{if(ghost)drawGhost()});
+$('#bRand').onclick=()=>{ghost=null;me.ships=randomFleet();SFX.splash();save();render()};
+$('#bReady').onclick=async()=>{if(me.ready||!validFleet(me.ships))return;ghost=null;me.salt=rndHex(16);me.commit=await sealOf(me.ships,me.salt);me.reveal=null;me.res=me.res||[];me.ready=true;SFX.ping();log(t('fleetReady'));publish();render();drawGhost()};
 
 /* ---------- Ateş ---------- */
 let arm=null,wTouch=false,wPrevI=-1;
@@ -1808,7 +1844,7 @@ function renderDiff(){const d=lsGet('ab:diff')||'s';for(const b of document.quer
 for(const b of document.querySelectorAll('#mDiff [data-d]'))b.onclick=()=>{au();lsSet('ab:diff',b.dataset.d);lsSet('ab:botcar',null);$('#mDiff').classList.add('hidden');lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};
 $('#bCopy').onclick=async()=>{const codeOnly=isArtifact()||!!ysdk;const txt=codeOnly?code:location.href.split('#')[0]+'#'+code;
  try{await navigator.clipboard.writeText(txt);toast(codeOnly?t('codeCopied',code):t('linkCopied'))}catch(e){toast(t('codeIs',code))}};
-function leave(){qStop();tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');victShow(false);setConn(t('offline'));gpSet(false);showStats();render()}
+function leave(){qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');victShow(false);setConn(t('offline'));gpSet(false);showStats();render()}
 $('#bLeave').onclick=leave;$('#bHome').onclick=leave;
 $('#bAgain').onclick=()=>{const r=Math.max(me.round,opp?opp.round:0)+(opp&&opp.round>me.round?0:1);
  me={...me,round:r,ships:[],ready:false,shots:[],res:[],commit:null,reveal:null,salt:null};lastWinner=null;$('#ov').classList.add('hidden');victShow(false);
