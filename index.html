@@ -370,6 +370,7 @@ body.ingame .ovbox.win h2{color:#4FC3DB;text-shadow:0 0 18px rgba(79,195,219,.5)
 body.ingame .ovbox p{color:#b9c9d4}
 body.ingame .toast{bottom:auto;top:max(4px,env(safe-area-inset-top));font-size:14px;padding:6px 14px;max-width:min(60vw,520px)}
 .toast,#note{pointer-events:none}
+#bReady.go{animation:rdyp 1.2s ease-in-out infinite}@keyframes rdyp{50%{filter:brightness(1.35);box-shadow:0 0 18px rgba(79,195,219,.8)}}
 #fbTx{width:100%;box-sizing:border-box;background:#0a2235;color:#DCE8EF;border:1px solid #4d6a80;padding:10px;font:500 16px Oswald,sans-serif;resize:vertical;min-height:90px}#mFb small{color:#9fb3c2;text-align:right}
 
 body.gfxlo #wx,body.gfxlo .radar{display:none!important}body.gfxlo .mbg img,body.gfxlo .fog,body.gfxlo .swell{animation:none!important}
@@ -1090,7 +1091,7 @@ function cleanDoc(d){if(!d||typeof d!=='object')return null;
   ready:!!d.ready,commit,joined:+d.joined||0,shots,res,reveal,chat,brad:d.brad?1:0,ships:null,salt:null}}
 const pub=d=>{const {ships,salt,...p}=d;return p};
 
-let lastView='',swapT=0,swapTo='';let viewPick=null,viewKey='',holdMine=0,holdEnemy=0,oppFxUntil=0;const hideMine=new Set();
+let botFix=0;let lastView='',swapT=0,swapTo='';let viewPick=null,viewKey='',holdMine=0,holdEnemy=0,oppFxUntil=0;const hideMine=new Set();
 let quick=false,qTimer=0,qWarn=0,dbq=null;
 let mode=null;     // 'db' | 'peer' | 'sb' | 'bot'
 let sbRes={};
@@ -1268,6 +1269,7 @@ function render(){
  document.body.classList.toggle('battle',!setup);
  if(setup){
   const oppSame=opp&&opp.round===me.round;
+  if(mode==='bot'&&me.ready&&opp&&!botFix){botFix=setTimeout(()=>{botFix=0;if(mode==='bot'&&me&&me.ready&&opp&&!sim()){opp={...opp,round:me.round,ready:true,ships:(opp.ships&&opp.ships.length===FLEET.length)?opp.ships:randomFleet(),shots:opp.round===me.round?opp.shots:[],res:opp.round===me.round?opp.res:[]};try{sbNote('bot','fix')}catch(e){}publish();render()}},1500)}
   if(!opp)bt.textContent=quick?t('searchBanner'):t('waitFriend');
   else if(!oppSame&&opp.round<me.round)bt.textContent=t('notAccepted',opp.name);
   else if(me.ready)bt.textContent=t('oppPlacing',opp.name);
@@ -1336,7 +1338,7 @@ function renderDock(){const placed=new Set(me.ships.map(s=>s.id));
   const n=document.createElement('span');n.textContent=shipName(f.id)+(placed.has(f.id)?t('placed'):'');const p=document.createElement('span');p.className='pips';p.innerHTML='<i></i>'.repeat(f.len);b.append(n,p);
   b.disabled=me.ready;b.onclick=()=>{SFX.click();if(placed.has(f.id)){me.ships=me.ships.filter(s=>s.id!==f.id)}selShip=f.id;render()};return b}));
  $('#bRot').textContent=t('rotate',t(vert?'vertical':'horizontal'));
- $('#bReady').disabled=me.ready||me.ships.length!==FLEET.length;$('#bReady').textContent=me.ready?t('waitingReady'):t('ready');
+ $('#bReady').disabled=me.ready||me.ships.length!==FLEET.length;$('#bReady').classList.toggle('go',!me.ready&&me.ships.length===FLEET.length);$('#bReady').textContent=me.ready?t('waitingReady'):t('ready');
  $('#bRot').disabled=$('#bRand').disabled=me.ready}
 
 /* ---------- Yerleştirme ---------- */
