@@ -643,6 +643,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 @keyframes radsw{from{rotate:0deg;opacity:1}80%{opacity:1}to{rotate:720deg;opacity:0}}
 .wbar{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:12px;z-index:6;display:flex;gap:8px;align-items:stretch}
 .wbar.hidden{display:none}
+@media (max-height:520px){body.ingame .endrow{padding-left:max(84px,calc(env(safe-area-inset-left) + 74px))}}
 #note{position:fixed;left:50%;transform:translate(-50%,-8px);z-index:41;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;background:rgba(7,27,44,.92);color:#DCE8EF;border:1px solid #4FC3DB;padding:7px 16px;font:500 16px Oswald,sans-serif;letter-spacing:.04em;max-width:80vw;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #note.on{opacity:1;transform:translate(-50%,0)}
 .wb.dir{border-color:#7fe0f5}.wb.dir .wi{font-size:24px;color:#7fe0f5;font-weight:700}.wb.dir.hidden{display:none}
@@ -826,7 +827,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    </div>
   </div>
   <div class="log" id="log"></div>
-  <p style="margin-top:20px"><button class="sec mb gb hidden" id="bNew" data-t="newOpp"></button> <button class="ghost mb gb" id="bLeave" data-t="leave">Odadan çık</button></p>
+  <p class="endrow" style="margin-top:20px"><button class="sec mb gb hidden" id="bNew" data-t="newOpp"></button> <button class="ghost mb gb" id="bLeave" data-t="leave">Odadan çık</button></p>
  </section>
 </main>
 <div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
@@ -1351,7 +1352,8 @@ function autoFire(){const st=sim();if(!st||st.turn!=='me'||st.pending||busy||out
 
 // Atış efektleri: düşen mermi, halka dalga, sıçrama, patlama, duman, batma
 function fxEl(cls,x,y,st){const e=document.createElement('div');e.className=cls;e.style.left=x+'px';e.style.top=y+'px';if(st)Object.assign(e.style,st);$('#fxl').append(e);setTimeout(()=>e.remove(),2200);return e}
-function shellFx(board,r,mine,done){const [x,y,w]=cellCenter(board,r.i);const cell=board.querySelector('.cells').children[r.i];
+function fxOk(b){const r=b.getBoundingClientRect();return r.width>=Math.min(220,innerWidth*.4)&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight}
+function shellFx(board,r,mine,done){if(!fxOk(board))return;const [x,y,w]=cellCenter(board,r.i);const cell=board.querySelector('.cells').children[r.i];
  if(reduce){done(x,y,w);return}
  cell.classList.add('land');const s=fxEl('fxs',x,y,{'--dx':(mine?-1:1)*w*1.2+'px','--dy':-w*3.2+'px'});
  setTimeout(()=>{s.remove();cell.classList.remove('land');done(x,y,w)},420)}
@@ -1372,7 +1374,7 @@ function sinkFx(board,r){const st=sim();let cells=null;
  sinkAt[board.id+':'+r.sunk]=Date.now();render();
  if(cells&&!reduce)cells.forEach((c,k)=>setTimeout(()=>{const [x,y,w]=cellCenter(board,c);fxEl('fxm',x,y,{width:w*2+'px',height:w*2+'px'});if(k%2===0)burst(x,y,'splash')},300+k*260))}
 function radarFx(board,v,mine){if(!me||!opp)return;const [x,y,w]=cellCenter(board,v.i);SFX.ping();
- if(!reduce){fxEl('fxrad',x,y,{width:w*3.3+'px',height:w*3.3+'px'});rings(x,y,w*1.3,2)}
+ if(!reduce&&fxOk(board)){fxEl('fxrad',x,y,{width:w*3.3+'px',height:w*3.3+'px'});rings(x,y,w*1.3,2)}
  if(mine){log(t(v.k?'radYesL':'radNoL',cname(v.i)));note(t(v.k?'radYes':'radNo'));try{taskEv('radar',{k:v.k})}catch(e){}if(v.k)achGet('radar')}else{log(t('theyRadar',opp.name,cname(v.i)));note(t('theyRadar',opp.name,cname(v.i)))}}
 function effect(board,r,mine){if(!me||!opp)return;if(mine)try{taskEv('shot',{hit:!!r.hit,sunk:r.sunk||null});if(r.sunk==='u')achGet('carrier');if(WB(r.w)==='air'&&r.sunk)achGet('air');if(r.w&&r.sunk)taskEv('wsink',{});if(r.w==='tor'&&r.hit)achGet('torp')}catch(e){}const [x,y,w]=cellCenter(board,r.i);
  if(r.hit){const big=!!r.sunk;shellFx(board,r,mine,(x,y,w)=>{big?SFX.sunk():SFX.boom();hitFx(board,x,y,w,big);if(big)setTimeout(()=>sinkFx(board,r),350)});
