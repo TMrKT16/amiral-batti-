@@ -1232,7 +1232,7 @@ function fleetPills(el,ships,hitSet,known){el.replaceChildren(...FLEET.map(f=>{c
   for(let k=0;k<f.len;k++){const i=document.createElement('i');if(known?k<hitN:dead)i.className='x';d.append(i)}return d}))}
 
 /* ---------- Ekran ---------- */
-function show(id){try{victShow(false)}catch(e){}document.body.classList.toggle('inmenu',id==='lobby');document.body.classList.toggle('ingame',id==='game');try{id==='lobby'?MSEA.start():MSEA.stop()}catch(e){}try{id==='game'&&!document.body.classList.contains('sea3d')?OCEAN.start():OCEAN.stop()}catch(e){}if(id==='game'&&!window.__fxp){window.__fxp=['patlama','sicrama','ates'].map(n=>{const i=new Image();i.src='img/fx-'+n+'.webp';return i})}if(id==='lobby'&&!document.body.dataset.m){document.body.dataset.m=1;renderMenu()}$('#lobby').classList.toggle('hidden',id!=='lobby');$('#game').classList.toggle('hidden',id!=='game')}
+function show(id){if(id!=='game')try{victShow(false)}catch(e){}document.body.classList.toggle('inmenu',id==='lobby');document.body.classList.toggle('ingame',id==='game');try{id==='lobby'?MSEA.start():MSEA.stop()}catch(e){}try{id==='game'&&!document.body.classList.contains('sea3d')?OCEAN.start():OCEAN.stop()}catch(e){}if(id==='game'&&!window.__fxp){window.__fxp=['patlama','sicrama','ates'].map(n=>{const i=new Image();i.src='img/fx-'+n+'.webp';return i})}if(id==='lobby'&&!document.body.dataset.m){document.body.dataset.m=1;renderMenu()}$('#lobby').classList.toggle('hidden',id!=='lobby');$('#game').classList.toggle('hidden',id!=='game')}
 function render(){
  if(!me){show('lobby');return}show('game');
  $('#myName').textContent=me.name;$('#oppName').textContent=opp?opp.name:'';
@@ -1288,7 +1288,7 @@ function render(){
 }
   setTimeout(()=>endScreen(oc),900)}
  if(oc&&oc.res==='win'&&!oc.why&&mode!=='bot'&&verdict[me.round]==='ok'){const k='ab:lb:'+code+':'+me.round+':'+me.joined;if(!lsGet(k)){lsSet(k,1);onlineWin()}}
- if(!over)$('#ov').classList.add('hidden');victShow(false);
+ if(!over){$('#ov').classList.add('hidden');victShow(false)}
  if(mode==='bot'&&st.turn==='opp'&&!over&&!st.pending)botMove()}
 
 let atmoK='';
@@ -1299,7 +1299,7 @@ const MEDAL='<svg viewBox="0 0 60 100"><path d="M14 0h14l8 40H22z" fill="#b3262e
 function victShow(on){const v=$('#vict');if(!v)return;if(!on){v.classList.remove('on');return}if(v.classList.contains('on'))return;
  const f=lsGet('ab:char')==='f'?'kadin':'erkek',im=v.querySelector('img');im.onerror=()=>{im.onerror=null;im.src='img/subay-'+f+'.webp'};im.src='img/subay-'+f+'-selam.webp';
  v.querySelector('.medal').innerHTML=MEDAL;v.classList.remove('on');void v.offsetWidth;v.classList.add('on')}
-function endScreen(oc){if(!me||!opp)return;fxClear();const won=oc.res==='win';victShow(won&&!(oc.why&&oc.why!=='left'));$('#ov').classList.remove('hidden');$('#bAgain').classList.toggle('hidden',!!tourCtx);$('#bTourBack').classList.toggle('hidden',!tourCtx);$('#ovbox').className='ovbox'+(won?' win':'');
+function endScreen(oc){if(!me||!opp)return;fxClear();const won=oc.res==='win';victShow(won&&!['move','answer','reveal'].includes(oc.why));$('#ov').classList.remove('hidden');$('#bAgain').classList.toggle('hidden',!!tourCtx);$('#bTourBack').classList.toggle('hidden',!tourCtx);$('#ovbox').className='ovbox'+(won?' win':'');
  $('#ovT').textContent=won?(oc.why&&oc.why!=='left'?t('cheatT'):t('won')):oc.res==='lose'?t('lost'):t('noResultT');
  $('#ovP').textContent=won?(oc.why==='move'?t('cheatMove'):oc.why==='answer'?t('cheatAnswer'):oc.why==='reveal'?t('cheatReveal'):oc.why==='left'?t('leftWin'):t('winMsg')):oc.res==='lose'?(oc.why==='afk'?t('afkLose'):t('loseMsg',opp.name)+(mode==='peer'||mode==='db'?' '+t('verifiedNote'):'')):t('unverified');
  $('#bAgain').textContent=t('rematch');(won?SFX.win:SFX.lose)();adRPShow(oc);
