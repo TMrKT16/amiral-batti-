@@ -129,7 +129,7 @@ window.KS=KS;window.kMute=m=>KS.mute(m);
 let voT=0;
 function voice(k,d,force){const now=performance.now();if(KS.voiceBusy()&&k!=='zafer'&&k!=='yenilgi')return;if(!force&&now<voT)return;voT=now+(force?0:7000);setTimeout(()=>KS.play(`kaptan-${capName()}-${k}`,'vo'),d*1000)}
 // isabet = sevinç (ben vurunca / batırınca), battı = kızgın (benim gemim batınca)
-let oppShotT=0;window.kShot=(r,mine)=>{if(!mine&&performance.now()-oppShotT>600){oppShotT=performance.now();try{A().SFX.fire(r.w)}catch(e){}}if(!r.hit)return;if(mine){if(r.sunk)voice('isabet',2.1,true);else if(Math.random()<.4)voice('isabet',1.3,false)}else if(r.sunk)voice('batti',2.1,true)};
+let oppShotT=0;window.kShot=(r,mine)=>{if(!mine&&performance.now()-oppShotT>600){oppShotT=performance.now();try{A().SFX.fire(r.w)}catch(e){}}if(!r.hit)return;if(mine){if(r.sunk)voice('isabet',2.1,true)}else if(r.sunk)voice('batti',2.1,true)};
 // menüde hayvana dokun → ses + zıplama
 {const pi=$('#petImg');if(pi){pi.style.pointerEvents='auto';pi.style.cursor='pointer';pi.addEventListener('click',()=>{if(pi.classList.contains('lock'))return;KS.play('hayvan-'+petName(),'vo');pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump')})}}
 // pencere aç/kapa sesleri
