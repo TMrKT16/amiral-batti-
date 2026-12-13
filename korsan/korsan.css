@@ -373,3 +373,6 @@ html[lang=ru] .mb.kb span{font-size:.78em;letter-spacing:0}
 @media (max-height:520px){.kflh{font-size:11px;margin:0}}
 /* küçük telefonda görev penceresi */
 html body .tasks.pop{position:fixed!important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(440px,86vw)!important;max-height:92dvh;overflow:auto;display:block!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+/* yerleştirmede mesaj düğmesi sol altta (sağ alt düğmelerin arkasında kalmasın) */
+html body.ingame:not(.battle) .chatb{right:auto!important;left:max(12px,env(safe-area-inset-left))!important}
+html body.ingame:not(.battle) .chatpop{right:auto!important;left:max(12px,env(safe-area-inset-left))!important}
