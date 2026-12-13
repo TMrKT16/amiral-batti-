@@ -1,8 +1,7 @@
-<!doctype html><html><head>
-<script>window.PEER_SRC="../peerjs.min.js";window.SB_SRC="../supabase.js"</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>window.PEER_SRC="../peerjs.min.js";window.SB_SRC="../supabase.js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cannon Clash: Pirates</title>
@@ -1173,7 +1172,7 @@ if(!YT)document.addEventListener('visibilitychange',()=>{hiddenNow=document.hidd
 addEventListener('blur',()=>muteAll(true));addEventListener('focus',()=>muteAll(false));
 document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
 
-sndBtn.onclick=()=>{soundOn=!soundOn;lsSet('ab:snd',soundOn);sndUI();au();if(!soundOn)muteAll(true);};
+sndBtn.onclick=()=>{soundOn=!soundOn;lsSet('ab:snd',soundOn);sndUI();au();muteAll(!soundOn);};
 function au(){if(!soundOn&&ac)return ac;try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}return ac}
 document.addEventListener('pointerdown',au,{once:true});
 function noise(dur){const a=ac,b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s}
@@ -1414,7 +1413,7 @@ function render(){
  $('#invite').classList.toggle('hidden',!(mode!=='bot'&&!opp&&!quick));$('#bNew').classList.toggle('hidden',!quick);$('#bNewOv').classList.toggle('hidden',!quick);$('#icode').textContent=code||'';
  ban.classList.remove('my');
  gpSet(false);
- document.body.classList.toggle('battle',!setup);
+ document.body.classList.toggle('battle',!setup);document.body.classList.toggle('kbattle',!setup);
  if(setup){
   const oppSame=opp&&opp.round===me.round;
   if(mode==='bot'&&me.ready&&opp&&!botFix){botFix=setTimeout(()=>{botFix=0;if(mode==='bot'&&me&&me.ready&&opp&&!sim()){opp={...opp,round:me.round,ready:true,ships:(opp.ships&&opp.ships.length===FLEET.length)?opp.ships:randomFleet(),shots:opp.round===me.round?opp.shots:[],res:opp.round===me.round?opp.res:[]};try{sbNote('bot','fix')}catch(e){}publish();render()}},1500)}
@@ -1991,7 +1990,7 @@ function renderDiff(){const d=lsGet('ab:diff')||'s';for(const b of document.quer
 for(const b of document.querySelectorAll('#mDiff [data-d]'))b.onclick=()=>{au();lsSet('ab:diff',b.dataset.d);lsSet('ab:botcar',null);$('#mDiff').classList.add('hidden');lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};
 $('#bCopy').onclick=async()=>{const codeOnly=isArtifact()||!!ysdk;const txt=codeOnly?code:location.href.split('#')[0]+'#'+code;
  try{await navigator.clipboard.writeText(txt);toast(codeOnly?t('codeCopied',code):t('linkCopied'))}catch(e){toast(t('codeIs',code))}};
-function leave(){qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');victShow(false);setConn(t('offline'));gpSet(false);showStats();render()}
+function leave(){qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle','kbattle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');victShow(false);setConn(t('offline'));gpSet(false);showStats();render()}
 $('#bLeave').onclick=leave;$('#bHome').onclick=leave;
 $('#bAgain').onclick=()=>{const r=Math.max(me.round,opp?opp.round:0)+(opp&&opp.round>me.round?0:1);
  me={...me,round:r,ships:[],ready:false,shots:[],res:[],commit:null,reveal:null,salt:null};lastWinner=null;$('#ov').classList.add('hidden');victShow(false);
@@ -2313,5 +2312,3 @@ let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)sta
 <script src="korsan.js"></script>
 </body>
 </html>
-
-</body></html>

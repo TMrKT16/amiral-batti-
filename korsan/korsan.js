@@ -155,7 +155,7 @@ document.querySelectorAll('.mlogo span,.glogo span').forEach(b=>arc(b,.2,7));
 window.kAfter=after;
 function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim();const over=st&&st.winner;
  const m=mapFor();if(m!==curMap){curMap=m;mapbg.style.backgroundImage=`url(img/harita-${m}.webp)`}
- document.body.classList.toggle('kbattle',!!st);
+ document.body.classList.toggle('kbattle',!!st&&document.body.classList.contains('battle'));
  fleet(st);
  if(st){const s={h:st.hits.opp.size,m:st.miss.opp.size,so:st.sunkOpp.size,hm:st.hits.me.size,sm:st.sunkMe.size};
   if(last&&last.round===me.round){
