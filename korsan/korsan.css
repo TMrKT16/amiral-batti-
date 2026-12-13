@@ -376,3 +376,5 @@ html body .tasks.pop{position:fixed!important;left:50%;top:50%;transform:transla
 /* yerleştirmede mesaj düğmesi sol altta (sağ alt düğmelerin arkasında kalmasın) */
 html body.ingame:not(.battle) .chatb{right:auto!important;left:max(12px,env(safe-area-inset-left))!important}
 html body.ingame:not(.battle) .chatpop{right:auto!important;left:max(12px,env(safe-area-inset-left))!important}
+/* savaş sırasında "Yeni rakip bul" yok (Melih); diziliş ve maç sonunda var */
+html body.ingame.battle #bNew{display:none!important}
