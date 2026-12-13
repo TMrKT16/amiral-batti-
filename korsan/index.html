@@ -1433,8 +1433,9 @@ function render(){
  const myTurn=st.turn==='me'&&!st.pending&&!over;
  tmrUpdate(st,over,myTurn);
  if(oc){bt.textContent=oc.res==='win'?(oc.why&&oc.why!=='left'?t('cheatT'):t('bWin')):oc.res==='lose'?t('bLose'):oc.res==='none'?t('noResultT'):t('verifying')}
- else if(myTurn&&Date.now()<holdMine)bt.textContent=t('aiming',opp.name);
-  else if(myTurn){bt.textContent=t('yourTurn');ban.classList.add('my')}
+ else if(myTurn&&Date.now()>=holdMine){bt.textContent=t('yourTurn');ban.classList.add('my')}
+ else if(Date.now()<holdEnemy&&!(st.pending&&st.pending.by==='me'))bt.textContent='';
+ else if(myTurn)bt.textContent=t('aiming',opp.name);
  else if(st.pending&&st.pending.by==='me')bt.textContent=t('waitAnswer');
  else bt.textContent=t('aiming',opp.name);
  const sunkOppCells=new Set([...st.sunkOpp.values()].flat());
@@ -2305,10 +2306,10 @@ async function start(){
  if(ysdk){try{yPlayer=await ysdk.getPlayer({scopes:false})}catch(e){}try{await Promise.race([yCloud(),new Promise(ok=>setTimeout(ok,4000))])}catch(e){}}
  boot();
  try{ysdk&&ysdk.features&&ysdk.features.LoadingAPI&&ysdk.features.LoadingAPI.ready()}catch(e){}}
-window.KAPI={get me(){return me},sim:()=>sim(),get code(){return code},FLEET,shipName:x=>shipName(x),get lang(){return lang},curPet:()=>curPet(),curCap:()=>curCap(),CAPN,CAPS,t:(...a)=>t(...a),get ysdk(){return ysdk},SFX,get soundOn(){return soundOn},get opp(){return opp},get mode(){return mode}};
+window.KAPI={get me(){return me},sim:()=>sim(),get code(){return code},FLEET,shipName:x=>shipName(x),get lang(){return lang},curPet:()=>curPet(),curCap:()=>curCap(),CAPN,CAPS,t:(...a)=>t(...a),get ysdk(){return ysdk},SFX,get soundOn(){return soundOn},get opp(){return opp},get mode(){return mode},hold:()=>({e:holdEnemy,m:holdMine}),hideMine};
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
 </script>
-<script src="korsan.js?v=09190717"></script>
+<script src="korsan.js?v=8c8bc34f"></script>
 </body>
 </html>

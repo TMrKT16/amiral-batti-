@@ -30,9 +30,10 @@ function mapFor(){const a=A();let h=0;const k=(a.code||'')+':'+(a.me?a.me.round:
 window.kMapName=()=>{const m=curMap||mapFor();return (MAPN[A().lang]||MAPN.tr)[MAPS.indexOf(m)]};
 window.kMapKey=()=>curMap||mapFor();
 const FLT={tr:['Düşman filosu','Senin filon','gemi'],en:['Enemy fleet','Your fleet','ships'],ru:['Флот врага','Твой флот','кор.']};
+function vis(){const a=A();let h={e:0,m:0};try{h=a.hold()}catch(e){}const hid=a.hideMine||new Set();return {e:h.e,m:h.m,hid,hits:st=>new Set([...st.hits.me].filter(c=>!hid.has(c)))}}
 function fleet(st){const a=A(),me=a.me,FLEET=a.FLEET,shipName=a.shipName;const el=$('#kFleet');if(!el||!me||!me.ships)return;
  const L=FLT[a.lang]||FLT.tr,enemy=!!(st&&st.turn==='me'&&!st.winner)||!!(st&&st.winner&&st.winner!=='opp'&&false);
- const showE=!!(st&&(st.turn==='me'));const hit=st?st.hits.me:new Set();
+ const hd=vis();const showE=!!(st&&((st.turn==='me'&&Date.now()>=hd.m)||Date.now()<hd.e));const hit=st?hd.hits(st):new Set();
  const rows=FLEET.map(f=>{let n,dead;if(showE){dead=st.sunkOpp.has(f.id);n=dead?f.len:0}else{const s=me.ships.find(x=>x.id===f.id);n=s?s.c.filter(c=>hit.has(c)).length:0;dead=n===f.len}
   const d=document.createElement('div');d.className='kfs'+(dead?' dead':'');
   d.innerHTML=`<img src="img/simge-${SIMGE[f.id]||'h'}.webp" alt="">`+Array.from({length:f.len},(_,k)=>`<i class="${k<n?'x':''}"></i>`).join('');d.title=shipName(f.id);return d});
@@ -157,7 +158,7 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
  const m=mapFor();if(m!==curMap){curMap=m;mapbg.style.backgroundImage=`url(img/harita-${m}.webp)`}
  document.body.classList.toggle('kbattle',!!st&&document.body.classList.contains('battle'));
  fleet(st);
- if(st){const s={h:st.hits.opp.size,m:st.miss.opp.size,so:st.sunkOpp.size,hm:st.hits.me.size,sm:st.sunkMe.size};
+ if(st){const V=vis(),vh=V.hits(st),smv=[...st.sunkMe].filter(id=>{const sh=(me.ships||[]).find(x=>x.id===id);return !(sh&&sh.c.some(x=>V.hid.has(x)))}).length;const s={h:st.hits.opp.size,m:st.miss.opp.size,so:st.sunkOpp.size,hm:vh.size,sm:smv};
   if(last&&last.round===me.round){
    if(s.sm>last.sm)setPose('sad',2600);else if(s.hm>last.hm)setPose('fear',2000);
    else if(s.so>last.so||s.h>last.h)setPose('hit',2000);else if(s.m>last.m)setPose('miss',1800)}
