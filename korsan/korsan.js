@@ -147,6 +147,11 @@ function arc(el,A,deg){if(!el||el.dataset.arc)return;const tx=el.textContent;el.
  [...tx].forEach((ch,i)=>{const t=h?(i-h)/h:0,sp=document.createElement('i');sp.textContent=ch===' '?' ':ch;sp.style.transform=`translateY(${(A*t*t).toFixed(3)}em) rotate(${(deg*t).toFixed(2)}deg)`;el.append(sp)})}
 document.querySelectorAll('.mlogo b,.glogo b').forEach(b=>arc(b,.22,5));
 document.querySelectorAll('.mlogo span,.glogo span').forEach(b=>arc(b,.2,7));
+// küçük telefonda görevler: mini düğmeye basınca ortada açılır pencere
+{const T=$('#tasks'),O=$('#tOpen'),X=$('#tClose'),small=()=>matchMedia('(max-height:420px) and (orientation:landscape)').matches;
+ if(T&&O){O.addEventListener('click',e=>{if(small()){T.classList.add('pop');T.classList.remove('hidden');O.classList.remove('hidden')}},true);
+  X&&X.addEventListener('click',()=>{if(T.classList.contains('pop')){T.classList.remove('pop');setTimeout(()=>{T.classList.add('hidden');O.classList.remove('hidden')},0)}},true);
+  document.addEventListener('pointerdown',e=>{if(T.classList.contains('pop')&&!T.contains(e.target)&&!O.contains(e.target))T.classList.remove('pop')})}}
 window.kAfter=after;
 function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim();const over=st&&st.winner;
  const m=mapFor();if(m!==curMap){curMap=m;mapbg.style.backgroundImage=`url(img/harita-${m}.webp)`}
@@ -157,7 +162,7 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
    if(s.sm>last.sm)setPose('sad',2600);else if(s.hm>last.hm)setPose('fear',2000);
    else if(s.so>last.so||s.h>last.h)setPose('hit',2000);else if(s.m>last.m)setPose('miss',1800)}
   last={...s,round:me.round};
-  const myTurn=st.turn==='me'&&!over;
+  const ban=$('#banner'),myTurn=st.turn==='me'&&!over&&(!ban||ban.classList.contains('my'));
   if(over)setPose(st.winner==='me'?'win':'sad',0);else if(!poseT||pose===null){pose=myTurn?'aim':null}
   const f=$('#kFire');f.classList.toggle('on',myTurn);f.querySelector('span').textContent=myTurn?(lang==='ru'?'ОГОНЬ!':lang==='en'?'FIRE!':'ATEŞ!'):(lang==='ru'?'Ждём…':lang==='en'?'Wait…':'Bekle…');
  }else{last=null;pose=null}

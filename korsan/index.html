@@ -11,8 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Amiral Battı">
-<link rel="apple-touch-icon" href="img/ikon-180.png">
+<meta name="apple-mobile-web-app-title" content="Cannon Clash">
+<link rel="apple-touch-icon" sizes="180x180" href="img/ikon-180.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="img/ikon-192.png?v=2">
 <meta name="claude:search" content="İki kişilik çevrim içi amiral battı oyunu. Oyuncular 10x10 denize gemilerini dizer, oda koduyla eşleşir ve sırayla düşman denizine ateş eder. Patlama, su sıçraması efektleri ve seslerle canlı bir deniz savaşı; bilgisayara karşı da oynanabilir.">
 <link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -303,7 +303,7 @@ body.inmenu .ovbox p,body.inmenu .ovbox li{color:#DCE8EF}
  .ricon{width:52px;font-size:10px!important}.rc{width:36px}
  .tasks .trow{padding:3px 0}
 }
-@media (max-height:420px) and (orientation:landscape){.tasks{display:none}.tmini{display:flex!important}}
+@media (max-height:420px) and (orientation:landscape){.tasks:not(.pop){display:none}.tmini{display:flex!important}}
 
 /* ===== OYUN EKRANI: okyanus + parlayan ızgara ===== */
 #ocean{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none}
@@ -1434,7 +1434,8 @@ function render(){
  const myTurn=st.turn==='me'&&!st.pending&&!over;
  tmrUpdate(st,over,myTurn);
  if(oc){bt.textContent=oc.res==='win'?(oc.why&&oc.why!=='left'?t('cheatT'):t('bWin')):oc.res==='lose'?t('bLose'):oc.res==='none'?t('noResultT'):t('verifying')}
- else if(myTurn){bt.textContent=t('yourTurn');ban.classList.add('my')}
+ else if(myTurn&&Date.now()<holdMine)bt.textContent=t('aiming',opp.name);
+  else if(myTurn){bt.textContent=t('yourTurn');ban.classList.add('my')}
  else if(st.pending&&st.pending.by==='me')bt.textContent=t('waitAnswer');
  else bt.textContent=t('aiming',opp.name);
  const sunkOppCells=new Set([...st.sunkOpp.values()].flat());
