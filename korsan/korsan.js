@@ -172,14 +172,14 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
 })();
 // ana menü: ufuktaki gemiye dokununca batar, sonra yenisi gelir (Melih 2026-12-14)
 (()=>{const sc=document.getElementById('scene');if(!sc)return;
- const w=document.createElement('div');w.id='kship';w.innerHTML='<i></i><b></b>';sc.appendChild(w);
+ const w=document.createElement('div');w.id='kship';w.innerHTML='<i><b></b></i>';sc.appendChild(w);
  let busy=false;
  function sink(){if(busy)return;busy=true;const A_=window.KAPI;
   try{const KS=window.KS;KS.init();KS.play('savas-top','fx',{v:.6})}catch(e){}
   setTimeout(()=>{try{const KS=window.KS;KS.play('savas-isabet','fx',{v:.7});KS.play('savas-batis','fx',{d:.5,v:.8})}catch(e){}w.classList.add('hit')},450);
   setTimeout(()=>w.classList.add('down'),900);
-  setTimeout(()=>{w.classList.remove('hit','down');w.classList.add('gone')},5200);
-  setTimeout(()=>{w.classList.remove('gone');w.classList.add('come');setTimeout(()=>{w.classList.remove('come');busy=false},4100)},9000)}
+  setTimeout(()=>{w.classList.remove('hit','down');w.classList.add('gone')},10300);
+  setTimeout(()=>{w.classList.remove('gone');w.classList.add('come');setTimeout(()=>{w.classList.remove('come');busy=false},4100)},13500)}
  document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('ingame'))return;
   const lob=document.getElementById('lobby');if(lob&&(lob.classList.contains('hidden')||getComputedStyle(lob).display==='none'))return;
   if(e.target.closest('button,a,input,select,textarea,label,.overlay:not(.hidden),.mov,[role=dialog],#tasks,.ricon,.card,.tasks'))return;

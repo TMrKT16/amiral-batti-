@@ -380,11 +380,14 @@ html body.ingame:not(.battle) .chatpop{right:auto!important;left:max(12px,env(sa
 html body.ingame.battle #bNew{display:none!important}
 /* ana menü ufuk gemisi */
 #kship{position:absolute;left:75.476%;top:26.48%;width:10.952%;height:16.1%;clip-path:inset(-30% -30% 6% -30%);pointer-events:none;z-index:1}
-#kship i{position:absolute;inset:0;background:url(img/menu-gemi.webp) center/100% 100% no-repeat;transform-origin:50% 92%;animation:kbob 4.5s ease-in-out infinite;transition:transform 4s cubic-bezier(.5,0,.9,.6),filter 1s}
-#kship b{position:absolute;left:30%;top:35%;width:40%;aspect-ratio:1;background:url(img/fx-patlama.webp) 0 0/400% 100% no-repeat;opacity:0}
+#kship i{position:absolute;inset:0;background:url(img/menu-gemi.webp) center/100% 100% no-repeat;transform-origin:50% 92%;animation:kbob 4.5s ease-in-out infinite;transition:transform 9s cubic-bezier(.35,0,.75,1),filter 1.5s}
+#kship b{position:absolute;left:38%;top:62%;width:28%;z-index:1;aspect-ratio:1;background:url(img/fx-patlama.webp) 0 0/400% 100% no-repeat;opacity:0}
 #kship.hit b{animation:kboom .9s steps(1) forwards}
 #kship.hit i{filter:brightness(.75) sepia(.3)}
-#kship.down i{transform:translateY(95%) rotate(-14deg);animation:none}
+#kship.down i{animation:ksink 9s cubic-bezier(.35,0,.75,1) forwards}
+@keyframes ksink{0%{transform:none}15%{transform:translateY(4%) rotate(-3deg)}100%{transform:translateY(106%) rotate(-10deg)}}
+#kship.down b{opacity:.9;animation:kburn .5s steps(1) infinite}
+@keyframes kburn{0%{background-position:33.33% 0}50%{background-position:66.67% 0}}
 #kship.gone i{opacity:0;transform:none;transition:none;animation:none}
 #kship.come i{animation:kcome 4s ease-out forwards}
 @keyframes kbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(1.5%) rotate(.6deg)}}
