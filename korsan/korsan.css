@@ -452,3 +452,16 @@ html body.ingame .board.shake{animation:kshk .4s!important}
 #kgull path{fill:none;stroke:#2f3740;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 @keyframes kgflap{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
 @keyframes kgdrift{0%{transform:translate(0,0)}25%{transform:translate(-120%,-60%)}50%{transform:translate(-260%,20%)}75%{transform:translate(-140%,90%)}100%{transform:translate(60%,-30%)}}
+/* düzeltmeler 2026-12-14 akşam: sıra rakipteyken de efektler aynı kalsın */
+html body.ingame.battle .side:not(.show) .cell.hit{background:radial-gradient(circle,rgba(255,120,40,.35),transparent 70%)!important;box-shadow:none!important}
+html body.ingame.battle .side:not(.show) .cell.sunkc{background:rgba(40,20,10,.25)!important;box-shadow:none!important}
+html body.ingame.battle .side:not(.show) .cell.hit::after{display:block!important}
+html body.ingame.battle .side:not(.show) .cell.miss{background:radial-gradient(circle,rgba(150,235,255,.35) 0 35%,rgba(60,190,240,.18) 60%,transparent 72%)!important}
+html body.ingame.battle .side:not(.show) .cell.miss::after{display:block!important}
+html body.ingame.battle .side:not(.show) .ship img{filter:drop-shadow(0 3px 3px rgba(0,40,60,.5))!important}
+html body.ingame.battle .side:not(.show) .ship.wreck img{filter:grayscale(.85) brightness(.5) drop-shadow(0 2px 2px rgba(0,0,0,.5))!important}
+/* ateş dokunmayı engellemesin, karede kalsın */
+html body.ingame .cell::after,html body.ingame .cell::before{pointer-events:none!important}
+html body.ingame .cell.hit::after{inset:-20% 10% 2% 10%!important;z-index:1!important}
+/* bildirimler üst üste binmesin */
+html body.ingame .toast{transition:transform .2s}

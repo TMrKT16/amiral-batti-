@@ -203,3 +203,6 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
  const B=[[64,29,1.0,26,0],[71,33,.8,31,-6],[87,27,.9,23,-12],[79,35,.65,35,-3],[92,31,.7,28,-18]];
  g.innerHTML=B.map(([x,y,s,d,dl])=>`<i style="left:${x}%;top:${y}%;--s:${s};animation-duration:${d}s;animation-delay:${dl}s"><svg viewBox="0 0 40 16" style="animation-duration:${(.5+s*.25).toFixed(2)}s"><path d="M2 9 Q10 1 20 9 Q30 1 38 9" /></svg></i>`).join('');
  sc.appendChild(g)})();
+
+/* bildirimler: yalnızca en yenisi görünsün (üst üste binmesin) */
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains('toast'))document.querySelectorAll('body>.toast').forEach(t=>{if(t!==n)t.remove()})}).observe(document.body,{childList:true});
