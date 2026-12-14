@@ -605,3 +605,16 @@ html body.ingame:not(.battle) .endrow{right:var(--SR)!important}
 html body.ingame:not(.battle) .dock .row .mb{height:34px!important;border-width:9px 14px!important;border-image-width:9px 14px!important;padding:0 .4em!important}
 html body.ingame:not(.battle) .dock #bReady{height:42px!important;border-width:11px 18px!important;border-image-width:11px 18px!important;padding:0!important}
 html body.ingame:not(.battle) .dock .row{margin:8px 0!important}
+/* canlı deniz v2: kayan dalga köpükleri + daha belirgin parıltı */
+#ksea .d{position:absolute;top:0;bottom:0;left:0;width:200%;background-size:50% 100%;background-repeat:repeat-x;will-change:transform,opacity}
+#ksea .d1{background-image:url(img/deniz-dalga-1.png);animation:kdl 38s linear infinite,kdo 3.4s ease-in-out infinite alternate}
+#ksea .d2{background-image:url(img/deniz-dalga-2.png);animation:kdr 52s linear infinite,kdo 4.1s ease-in-out -2s infinite alternate}
+@keyframes kdl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes kdr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes kdo{from{opacity:.25}to{opacity:.85}}
+#ksea .w1{animation-duration:4.5s}
+@keyframes kseaA{from{transform:translate(-.6%,-.2%)}to{transform:translate(.6%,.2%)}}
+@keyframes kglA{from{opacity:0}to{opacity:.95}}
+@keyframes kglB{from{opacity:.9}to{opacity:0}}
+#ksea .g1{animation-duration:1.6s,30s}
+#ksea .g2{animation-duration:2.1s,40s}
