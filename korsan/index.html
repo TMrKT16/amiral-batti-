@@ -773,7 +773,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
  body.ingame.battle,body.ingame.battle:not(.x){--S:min(calc(100dvh - var(--topH,52px)),calc(100vw - 400px))}
 }
 </style>
-<link rel="stylesheet" href="korsan.css?v=53def067">
+<link rel="stylesheet" href="korsan.css?v=64bbddd6">
 </head>
 <body>
 <header>
@@ -800,6 +800,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
   </div>
   <nav class="mright">
    <button class="ricon" id="iSet" aria-label="settings"><img src="img/ikon-ayarlar.webp" alt=""><span data-t="settings"></span></button>
+   <button class="ricon hidden" id="iFr" aria-label="friends"><img src="img/ikon-arkadas.webp" alt=""><em class="frbadge hidden" id="frBadge"></em><span data-t="frT"></span></button>
    <button class="ricon" id="bLB" aria-label="leaderboard"><img src="img/ikon-kupa.webp" alt=""><span data-t="lbBtn"></span></button>
    <button class="ricon" id="iStats" aria-label="stats"><img src="img/ikon-istatistik.webp" alt=""><span data-t="statsT"></span></button>
    <button class="ricon" id="iHelp" aria-label="help"><img src="img/ikon-yardim.webp" alt=""><span data-t="tutBtn"></span></button>
@@ -816,7 +817,8 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <button class="mb kb blue" id="bFriend"><img src="img/dugme-ikon-arkadas.webp" alt=""><span data-t="withFriend2"></span></button>
   </div>
   <div class="rot" id="rot"><img src="img/telefon-cevir.webp" alt=""><b data-t="rotT"></b><span data-t="rotP"></span></div>
-  <div class="mov hidden" id="mFriend"><div class="mbox plate"><h3 data-t="withFriend2"></h3><p data-t="friendP"></p>
+  <div class="mov hidden" id="mFriend"><div class="mbox plate"><h3 data-t="withFriend2"></h3>
+   <div class="fronl hidden" id="frOnl"><b data-t="frOnT"></b><div class="frlist" id="frOnList"></div></div><p data-t="friendP"></p>
    <button class="mb pri2" id="bCreate"><span data-t="create"></span></button><div class="or2" data-t="orCode"></div>
    <div class="row"><input id="cin" maxlength="4" data-tp="codePh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:6px"><button class="mb" id="bJoin"><span data-t="join"></span></button></div>
    <div class="note hidden" id="lnote"></div>
@@ -824,6 +826,12 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <div class="tourbox" id="tourBox"><h3 style="font-size:19px;margin:4px 0 0" data-t="tourT"></h3><p data-t="tourP"></p>
     <div class="row"><button class="mb" id="bT4"><span data-t="tour4"></span></button><button class="mb" id="bT8"><span data-t="tour8"></span></button></div>
     <div class="row"><input id="tin" maxlength="5" data-tp="tourPh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:5px"><button class="mb" id="bTJ"><span data-t="join"></span></button></div></div>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mFr"><div class="mbox plate frbox"><h3 data-t="frT"></h3>
+   <div class="frtop"><div class="frmy"><span data-t="frMy"></span><b id="frCode">------</b><button class="mb gb sm" id="frCopy"><span data-t="copy"></span></button></div>
+   <div class="row"><input id="frIn" maxlength="6" data-tp="frPh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:5px"><button class="mb" id="frAddB"><span data-t="frAdd"></span></button></div></div>
+   <div class="frlist" id="frList"></div>
+   <p class="frnote" data-t="frNote"></p>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mDiff"><div class="mbox plate"><h3 data-t="diffT"></h3>
    <button class="dchoice" data-d="a"><img class="dimg" src="img/zorluk-1.webp" alt=""><b data-t="dA"></b><small data-t="dAd"></small></button>
@@ -905,12 +913,13 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
   <p class="endrow" style="margin-top:20px"><button class="sec mb gb hidden" id="bNew" data-t="newOpp"></button> <button class="ghost mb gb" id="bLeave" data-t="leave">Odadan çık</button></p>
  </section>
 </main>
-<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
+<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9aa5"/><stop offset=".45" stop-color="#66767f"/><stop offset="1" stop-color="#46535b"/></linearGradient>
  <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8b1"/><stop offset="1" stop-color="#7c8b95"/></linearGradient>
  <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5c66"/><stop offset=".5" stop-color="#2f3b43"/><stop offset="1" stop-color="#1c252b"/></linearGradient>
 </defs></svg>
+<div class="frinv hidden" id="frInv" role="alertdialog"><b id="frInvT"></b><div><button class="mb gb sm pri2" id="frInvY"><span data-t="frYes"></span></button><button class="mb gb sm" id="frInvN"><span data-t="frNo"></span></button></div></div>
 <div class="overlay hidden" id="lbov"><div class="ovbox lb"><button class="mclose" id="lbX" aria-label="x">✕</button>
  <h2 data-t="lbTitle"></h2>
  <div class="seg"><button id="lbW" data-t="weekly"></button><button id="lbM" data-t="monthly"></button></div>
@@ -1153,6 +1162,30 @@ ach_champ:'Чемпион|Выиграй турнир',ach_season:'Медаль 
 st_g:'Бои',st_w:'Победы',st_s:'Выстрелы',st_k:'Потоплено',
 volMus:'Музыка',volAmb:'Окружение',volFx:'Эффекты',volVo:'Голоса персонажей',botName:'Капитан Волна',practice:'Против компьютера'}};
 for(const l in K)Object.assign(I18N[l],K[l]);
+// Arkadaşlar
+const F={
+tr:{frOnT:'Çevrim içi arkadaşların',frT:'Arkadaşlar',frMy:'Senin arkadaş kodun',frPh:'Arkadaş kodu',frAdd:'Ekle',frEmpty:'Henüz arkadaşın yok. Kodunu arkadaşına gönder ya da onun kodunu yaz.',
+frOn:'Çevrim içi',frBusy:'Maçta',frOff:'Çevrim dışı · {0} önce',frLong:'Çevrim dışı',frM:'{0} dk',frH:'{0} sa',frD:'{0} gün',frNow:'az',
+frPlay:'Oyna',frAcc:'Kabul et',frSent:'İstek gönderildi',frReq:'Arkadaş olmak istiyor',frDel:'Sil?',frSentT:'Arkadaş isteği gönderildi.',frNowFr:'Artık arkadaşsınız!',
+frNF:'Bu kodla oyuncu bulunamadı.',frSelf:'Bu senin kendi kodun.',frLimit:'Çok fazla istek gönderdin, biraz sonra tekrar dene.',frCode6:'Arkadaş kodu 6 harf.',
+frInv:'{0} seni maça çağırıyor!',frYes:'Kabul',frNo:'Şimdi değil',frInvSent:'{0} davet edildi, cevabı bekleniyor…',frDec:'{0} şu an gelemiyor.',frInvErr:'Davet gönderilemedi.',
+frAddOpp:'Rakibi arkadaş ekle',frNeedNet:'Arkadaşlar için internet bağlantısı gerekir.',frShare:'Cannon Clash: Pirates arkadaş kodum: {0}',
+frNote:'Arkadaş listen bu cihaza kayıtlı. Telefon ya da tarayıcı değişirse yeni kod alırsın.'},
+en:{frOnT:'Friends online',frT:'Friends',frMy:'Your friend code',frPh:'Friend code',frAdd:'Add',frEmpty:'No friends yet. Send your code to a friend or type theirs.',
+frOn:'Online',frBusy:'In a battle',frOff:'Offline · {0} ago',frLong:'Offline',frM:'{0} min',frH:'{0} h',frD:'{0} d',frNow:'moments',
+frPlay:'Play',frAcc:'Accept',frSent:'Request sent',frReq:'Wants to be friends',frDel:'Remove?',frSentT:'Friend request sent.',frNowFr:'You are now friends!',
+frNF:'No player with this code.',frSelf:'That is your own code.',frLimit:'Too many requests, try again later.',frCode6:'Friend codes have 6 characters.',
+frInv:'{0} invites you to a battle!',frYes:'Accept',frNo:'Not now',frInvSent:'{0} invited, waiting for an answer…',frDec:'{0} can\'t come right now.',frInvErr:'The invite could not be sent.',
+frAddOpp:'Add opponent as friend',frNeedNet:'Friends need an internet connection.',frShare:'My Cannon Clash: Pirates friend code: {0}',
+frNote:'Your friend list is saved on this device. On a new phone or browser you get a new code.'},
+ru:{frOnT:'Друзья в сети',frT:'Друзья',frMy:'Твой код друга',frPh:'Код друга',frAdd:'Добавить',frEmpty:'Друзей пока нет. Отправь свой код другу или введи его код.',
+frOn:'В сети',frBusy:'В бою',frOff:'Не в сети · {0} назад',frLong:'Не в сети',frM:'{0} мин',frH:'{0} ч',frD:'{0} дн',frNow:'только что',
+frPlay:'Играть',frAcc:'Принять',frSent:'Запрос отправлен',frReq:'Хочет дружить',frDel:'Удалить?',frSentT:'Запрос в друзья отправлен.',frNowFr:'Теперь вы друзья!',
+frNF:'Игрок с таким кодом не найден.',frSelf:'Это твой собственный код.',frLimit:'Слишком много запросов, попробуй позже.',frCode6:'Код друга из 6 символов.',
+frInv:'{0} зовёт тебя в бой!',frYes:'Принять',frNo:'Не сейчас',frInvSent:'{0} приглашён, ждём ответа…',frDec:'{0} сейчас не может.',frInvErr:'Не удалось отправить приглашение.',
+frAddOpp:'Добавить соперника в друзья',frNeedNet:'Для друзей нужен интернет.',frShare:'Мой код друга в Cannon Clash: Pirates: {0}',
+frNote:'Список друзей хранится на этом устройстве. На новом телефоне или в другом браузере будет новый код.'}};
+for(const l in F)Object.assign(I18N[l],F[l]);
 })();
 
 let lang='tr';
@@ -1412,7 +1445,7 @@ function render(){
  $('#dock').classList.toggle('hidden',!setup);if(setup){$('#wbar').classList.add('hidden');$('#bChat').classList.toggle('hidden',mode==='bot'||!opp)}$('#fMine').classList.toggle('hidden',setup);$('#sideEnemy').classList.toggle('hidden',setup);
  $('#invite').classList.toggle('hidden',!(mode!=='bot'&&!opp&&!quick));$('#bNew').classList.toggle('hidden',!quick);$('#bNewOv').classList.toggle('hidden',!quick);$('#icode').textContent=code||'';
  ban.classList.remove('my');
- gpSet(false);
+ if(setup)gpSet(false);
  document.body.classList.toggle('battle',!setup);document.body.classList.toggle('kbattle',!setup);
  if(setup){
   const oppSame=opp&&opp.round===me.round;
@@ -1477,7 +1510,7 @@ function victShow(on){const v=$('#vict');if(!v)return;if(!on){v.classList.remove
 function endScreen(oc){if(!me||!opp)return;fxClear();if(ysdk&&!oc._ad&&!YT){oc._ad=1;let done=false;const go=()=>{if(done)return;done=true;muteAll(false);endScreen(oc)};muteAll(true);try{ysdk.adv.showFullscreenAdv({callbacks:{onClose:go,onError:go,onOffline:go}})}catch(e){go()}setTimeout(go,60000);return}const won=oc.res==='win';victShow(won&&!['move','answer','reveal'].includes(oc.why));$('#ov').classList.remove('hidden');$('#bAgain').classList.toggle('hidden',!!tourCtx);$('#bTourBack').classList.toggle('hidden',!tourCtx);$('#ovbox').className='ovbox'+(won?' win':'');
  $('#ovT').textContent=won?(oc.why&&oc.why!=='left'?t('cheatT'):t('won')):oc.res==='lose'?t('lost'):t('noResultT');
  $('#ovP').textContent=won?(oc.why==='move'?t('cheatMove'):oc.why==='answer'?t('cheatAnswer'):oc.why==='reveal'?t('cheatReveal'):oc.why==='left'?t('leftWin'):t('winMsg')):oc.res==='lose'?(oc.why==='afk'?t('afkLose'):t('loseMsg',opp.name)+(mode==='peer'||mode==='db'?' '+t('verifiedNote'):'')):t('unverified');
- $('#bAgain').textContent=t('rematch');(won?SFX.win:SFX.lose)();adRPShow(oc);
+ $('#bAgain').textContent=t('rematch');(won?SFX.win:SFX.lose)();adRPShow(oc);frEndBtn();
 try{window.kEnd&&kEnd(oc.res,$('#ovT').textContent)}catch(e){console.warn(e)}
  if(false&&won&&!reduce){for(let k=0;k<6;k++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,'boom',false),k*250)}}
 function askRematch(){if(tourCtx)return;try{window.kEnd&&kEnd('ask')}catch(e){}$('#ov').classList.remove('hidden');$('#ovbox').className='ovbox';$('#ovT').textContent=t('rematchQ');$('#ovP').textContent=t('wantsRematch',opp.name);$('#bAgain').textContent=t('accept')}
@@ -1798,8 +1831,10 @@ function showDenied(){toast(t('denied'),7000);setConn(t('viewOnly'))}
 // Supabase: sunucu doğrulamalı çevrimiçi oyun (gemiler sunucuda gizli, her atışı sunucu karara bağlar)
 let sbDown=false,sbWarned=false;
 const sbOn=()=>!!(window.SB_URL&&window.SB_KEY)&&!isArtifact()&&!sbDown;
-let onlT=0;async function onlTick(){clearTimeout(onlT);onlT=setTimeout(onlTick,30000);const el=$('#onl');if(!el)return;
+let onlT=0,noSocial=false;async function onlTick(){clearTimeout(onlT);onlT=setTimeout(onlTick,mode||noSocial?30000:15000);const el=$('#onl');if(!el)return;
  if(!sbOn()||document.hidden||window.YT_BUILD){el.classList.add('hidden');return}
+ if(!noSocial){try{const r=await rpc0('social_ping',{p_name:myName(),p_busy:!!mode},1);frData(r);const n=r&&r.n;if(Number.isInteger(n)&&n>0){$('#onlN').textContent=t('online',n);el.classList.remove('hidden')}else el.classList.add('hidden');return}
+  catch(e){if(String(e&&e.message)==='nofn')noSocial=true;else{el.classList.add('hidden');return}}}
  try{const n=await rpc('ping_online',{},1);if(Number.isInteger(n)&&n>0){$('#onlN').textContent=t('online',n);el.classList.remove('hidden')}else el.classList.add('hidden')}catch(e){el.classList.add('hidden')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)onlTick()});setTimeout(onlTick,2500);
 // Sunucu uykuda mı (ücretsiz Supabase projesi bir hafta kullanılmayınca duraklatılır)? Ulaşılamazsa doğrudan bağlantıya (PeerJS) geçilir.
@@ -1837,7 +1872,7 @@ async function sbNet(room,role,pre){
   catch(e){if(e.message==='taken'&&role==='host'){room=newCode();code=room;if(me)lsSet('ab:last',{room,role,m:'sb'});try{if(!ysdk&&!quick)location.hash=room}catch(x){}continue}
    if(e.message==='notfound'||e.message==='full'){toast(t(e.message==='full'?'roomFull':'notFound'),5000);setTimeout(leave,50);return{send(){},close(){}}}throw e}}
  if(!info)throw new Error('net');
- const id=info.id;let retryT=0,closed=false,chain=Promise.resolve(),sentReady=-1,inflight=null,pollT=0,beatT=0,refT=0,ch=null,gone=false,claimAt=0,srvRound=null;
+ const id=info.id;window.sbMid=id;let retryT=0,closed=false,chain=Promise.resolve(),sentReady=-1,inflight=null,pollT=0,beatT=0,refT=0,ch=null,gone=false,claimAt=0,srvRound=null;
  const refresh=()=>{clearTimeout(refT);refT=setTimeout(pull,60)};
  let pseq=0,pdone=0;
  async function pull(){if(closed)return;const my=++pseq;let s;try{s=await rpc('get_state',{p_match:id})}catch(e){setConn(t('netIssue'));return}
@@ -2228,7 +2263,7 @@ function renderStats(){const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0,k:0,b:0,x:0};co
  const cur=rankOf(prog0().rp);$('#rkl').replaceChildren(...RANK_AT.flatMap((v,k)=>{const i=document.createElement('span');i.className='ins';i.innerHTML=insignia(k);const n=document.createElement('span');n.textContent=rankName(k);if(k===cur)n.className='cur';const e=document.createElement('em');e.textContent=v+' '+t('rpShort');return[i,n,e]}))}
 function openM(id){$('#'+id).classList.remove('hidden')}
 for(const m of document.querySelectorAll('.mov'))m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]')){m.classList.add('hidden');lsSet('ab:name',myName());renderProfile()}});
-$('#bFriend').onclick=()=>{au();$('#tourBox').classList.toggle('hidden',!sbOn());$('#tourSleep').classList.toggle('hidden',!sbDown);if(tourCode&&sbOn()){tourOpen();return}openM('mFriend');setTimeout(()=>$('#cin').focus(),50)};
+$('#bFriend').onclick=()=>{au();$('#tourBox').classList.toggle('hidden',!sbOn());$('#tourSleep').classList.toggle('hidden',!sbDown);if(tourCode&&sbOn()){tourOpen();return}frOnRender();openM('mFriend');setTimeout(()=>{if($('#frOnl').classList.contains('hidden'))$('#cin').focus()},50)};
 $('#iStats').onclick=()=>{renderStats();renderAch();showStats();openM('mStats')};
 $('#pName').onclick=()=>{renderProf();openM('mProf')};
 $('#iSet').onclick=()=>{renderSet();openM('mSet')};
@@ -2315,6 +2350,51 @@ async function start(){
  if(!isArtifact()&&!ysdk){let ok=false;try{const L=window.localStorage;L.setItem('abk:__t','1');ok=L.getItem('abk:__t')==='1';L.removeItem('abk:__t')}catch(e){}
   if(!ok)setTimeout(()=>toast({tr:'Bu tarayıcı kayıt tutmuyor (gizli sekme ya da uygulama içi tarayıcı). Adın ve skorların için oyunu Safari veya Chrome\'da aç.',en:'This browser does not keep saves (private tab or in-app browser). Open the game in Safari or Chrome to keep your name and scores.',ru:'Этот браузер не сохраняет прогресс (приватная вкладка или встроенный браузер). Откройте игру в Safari или Chrome.'}[lang]||'',9000),2500)}
  try{ysdk&&ysdk.features&&ysdk.features.LoadingAPI&&ysdk.features.LoadingAPI.ready()}catch(e){}}
+
+// ===== Arkadaşlar: kod ile ekleme, çevrim içi durumu, maça davet =====
+let frD=null,frShown=new Set(),frCur=null,frInvT=0,frPend=null,frDelArm=null;
+function frAgo(s){if(s<120)return t('frNow');const m=Math.round(s/60);if(m<60)return t('frM',m);const h=Math.round(m/60);if(h<48)return t('frH',h);return t('frD',Math.round(h/24))}
+function frData(r){if(!r||typeof r!=='object')return;frD=r;$('#iFr').classList.remove('hidden');$('#frCode').textContent=r.code||'------';
+ const fr=r.fr||[];const nIn=fr.filter(f=>f.st==='in').length+(r.inv||[]).length;const b=$('#frBadge');b.textContent=nIn>9?'9+':nIn;b.classList.toggle('hidden',!nIn);
+ for(const n of r.dec||[])toast(t('frDec',n),4000);
+ if(!$('#mFr').classList.contains('hidden'))frRender();frOnRender();
+ if(!mode&&!frCur){const iv=(r.inv||[]).find(x=>!frShown.has(x.id));if(iv)frShowInv(iv)}}
+function frOnRender(){const fr=((frD&&frD.fr)||[]).filter(f=>f.st==='ok'&&f.ago<75);$('#frOnl').classList.toggle('hidden',!fr.length);frRender($('#frOnList'),fr,true)}
+function frRender(L,fr,short){L=L||$('#frList');L.innerHTML='';fr=fr||(frD&&frD.fr)||[];
+ if(!fr.length){const p=document.createElement('p');p.className='frempty';p.textContent=t('frEmpty');L.append(p);return}
+ for(const f of fr){const row=document.createElement('div');row.className='frrow';
+  const on=f.st==='ok'&&f.ago<75;const st=f.st!=='ok'?'':on?(f.busy?'busy':'on'):'off';
+  const dot=document.createElement('i');dot.className='frdot '+(st||'req');
+  const tx=document.createElement('div');tx.className='frtx';const nm=document.createElement('b');nm.textContent=f.n;const sm=document.createElement('small');
+  sm.textContent=f.st==='in'?t('frReq'):f.st==='out'?t('frSent'):st==='on'?t('frOn'):st==='busy'?t('frBusy'):f.ago>86400*30?t('frLong'):t('frOff',frAgo(f.ago));tx.append(nm,sm);
+  const bt=document.createElement('div');bt.className='frbt';
+  const mk=(k,cls,fn)=>{const x=document.createElement('button');x.className='mb gb sm '+cls;const sp=document.createElement('span');sp.textContent=k;x.append(sp);x.onclick=fn;bt.append(x);return x};
+  if(f.st==='in')mk(t('frAcc'),'pri2',()=>frAct('friend_add',f.c,'add'));
+  if(st==='on')mk(t('frPlay'),'pri2',()=>frPlay(f));
+  if(!short){const del=mk(frDelArm===f.c?t('frDel'):'✕','frx'+(frDelArm===f.c?' arm':''),()=>{if(frDelArm!==f.c){frDelArm=f.c;frRender();setTimeout(()=>{if(frDelArm===f.c){frDelArm=null;frRender()}},3000);return}frDelArm=null;frAct('friend_remove',f.c,'del')})}
+  row.append(dot,tx,bt);L.append(row)}}
+async function frAct(fn,c,kind){au();try{const r=await rpc0(fn,{p_code:c},1);
+  if(kind!=='del')toast(r==='ok'?t('frNowFr'):t('frSentT'))}
+ catch(e){const m=String(e&&e.message);toast(m==='notfound'?t('frNF'):m==='self'?t('frSelf'):m==='limit'?t('frLimit'):t('frNeedNet'))}
+ onlTick()}
+$('#iFr').onclick=()=>{au();frDelArm=null;$('#mFr').classList.remove('hidden');frRender();onlTick()};
+$('#frAddB').onclick=()=>{const c=$('#frIn').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){toast(t('frCode6'));$('#frIn').focus();return}$('#frIn').value='';frAct('friend_add',c,'add')};
+$('#frIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#frAddB').click()});
+$('#frCopy').onclick=async()=>{const c=frD&&frD.code;if(!c)return;try{await navigator.clipboard.writeText(t('frShare',c));toast(t('copied'))}catch(e){toast(c)}};
+async function frPlay(f){au();$('#mFr').classList.add('hidden');$('#mFriend').classList.add('hidden');await sbWait();if(!sbOn()){toast(t('frNeedNet'));return}
+ await enter(newCode(),'host','sb');let ok=false;
+ for(let k=0;k<6&&!ok&&mode==='sb';k++){try{await rpc0('friend_invite',{p_code:f.c},1);ok=true}catch(e){const m=String(e&&e.message);if(m!=='noroom')break;await new Promise(r=>setTimeout(r,1500))}}
+ toast(ok?t('frInvSent',f.n):t('frInvErr'),ok?5000:3500)}
+function frShowInv(iv){frCur=iv;frShown.add(iv.id);$('#frInvT').textContent=t('frInv',iv.n);$('#frInv').classList.remove('hidden');try{(SFX.ping||SFX.ready)()}catch(e){}
+ clearTimeout(frInvT);frInvT=setTimeout(()=>frHideInv(),60000)}
+function frHideInv(){clearTimeout(frInvT);$('#frInv').classList.add('hidden');frCur=null}
+$('#frInvY').onclick=async()=>{const iv=frCur;frHideInv();if(!iv)return;au();try{await rpc0('invite_reply',{p_id:iv.id,p_ok:true},1)}catch(e){}
+ if(mode)leave();for(const m of document.querySelectorAll('.mov'))m.classList.add('hidden');await sbWait();enter(iv.room,'guest','sb')};
+$('#frInvN').onclick=async()=>{const iv=frCur;frHideInv();if(iv)try{await rpc0('invite_reply',{p_id:iv.id,p_ok:false},1)}catch(e){}};
+function frEndBtn(){const b=$('#bAddFr');b.disabled=false;b.classList.toggle('hidden',!(mode==='sb'&&window.sbMid&&frD&&!tourCtx));const sp=b.querySelector('span');if(sp)sp.textContent=t('frAddOpp')}
+$('#bAddFr').onclick=async()=>{const b=$('#bAddFr');if(b.disabled||!window.sbMid)return;b.disabled=true;au();
+ try{const r=await rpc0('friend_add_opp',{p_match:window.sbMid},1);toast(r==='ok'?t('frNowFr'):t('frSentT'));b.querySelector('span').textContent=r==='ok'?t('frNowFr'):t('frSent');onlTick()}
+ catch(e){b.disabled=false;toast(t('frNeedNet'))}};
 window.KAPI={get me(){return me},sim:()=>sim(),get code(){return code},FLEET,shipName:x=>shipName(x),get lang(){return lang},curPet:()=>curPet(),curCap:()=>curCap(),CAPN,CAPS,t:(...a)=>t(...a),get ysdk(){return ysdk},SFX,get soundOn(){return soundOn},get opp(){return opp},get mode(){return mode},hold:()=>({e:holdEnemy,m:holdMine}),hideMine};
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
