@@ -17,12 +17,16 @@ document.body.append(kp,km);
 const mapbg=document.createElement('div');mapbg.id='kmapbg';document.body.prepend(mapbg);
 // kum saati: #tmr buraya taşınır
 const tm=$('#tmr');if(tm)$('#kHour').append(tm);
-let pose=null,poseT=0,last=null,curMap=null;
+let pose=null,poseT=0,last=null,curMap=null,face=null,faceT=0;const KIZ=true;
+// papağan filo kartının üstüne
+{const fl=$('#kFleet'),pt=$('#kPet'),w=document.createElement('div');w.className='kflw';fl.before(w);w.append(fl,pt)}
+function setFace(f,ms,anim){face=f;clearTimeout(faceT);if(ms)faceT=setTimeout(()=>{face=null;paint()},ms);paint();const fr=$('.kfr');if(anim&&fr){fr.classList.remove('kf-laugh','kf-angry','kf-sad');void fr.offsetWidth;fr.classList.add(anim)}}
+window.kFace=setFace;
 function setPose(k,ms){pose=k;clearTimeout(poseT);if(ms)poseT=setTimeout(()=>{pose=null;paint()},ms);paint()}
 function petName(){try{return A().curPet()}catch(e){return 'papagan'}}
 function capName(){try{return A().curCap()}catch(e){return 'kizilsakal'}}
-function paint(){const p=petName(),c=capName();const por=$('#kPor'),pe=$('#kPet');
- const ps=`img/kaptan-${c}-mini.webp`;if(!por.src.endsWith(ps))por.src=ps;
+function paint(){const p=petName(),c=capName();if(face&&!document.body.classList.contains('ingame'))face=null;const por=$('#kPor'),pe=$('#kPet');
+ const ps=face?`img/kaptan-${c}-${face==='kizgin'&&!KIZ?'uzgun':face}.webp`:`img/kaptan-${c}-mini.webp`;if(!por.src.endsWith(ps))por.src=ps;
  let src;const P=POSE[p];if(pose&&P[pose])src=`img/${P[pose]}.webp`;else src=`img/hayvan-${p}-menu.webp`;
  if(!pe.src.endsWith(src)){pe.classList.remove('pop');void pe.offsetWidth;pe.src=src;pe.classList.add('pop')}
  try{const a=A();$('#kName').textContent=(a.CAPN[a.lang]||a.CAPN.tr)[a.CAPS.indexOf(c)]}catch(e){}}
@@ -128,7 +132,7 @@ window.KS=KS;window.kMute=m=>KS.mute(m);
   win:()=>{KS.jingle('muzik-zafer');voice('zafer',1.4,true)},lose:()=>{KS.jingle('muzik-yenilgi');voice('yenilgi',1.2,true)}})}}
 // kaptan sesi: aynı anda tek ses; sıra isabet → batış → kaptan
 let voT=0;
-function voice(k,d,force){const now=performance.now();if(KS.voiceBusy()&&k!=='zafer'&&k!=='yenilgi')return;if(!force&&now<voT)return;voT=now+(force?0:7000);setTimeout(()=>KS.play(`kaptan-${capName()}-${k}`,'vo'),d*1000)}
+function voice(k,d,force){const now=performance.now();if(KS.voiceBusy()&&k!=='zafer'&&k!=='yenilgi')return;if(!force&&now<voT)return;voT=now+(force?0:7000);setTimeout(()=>{KS.play(`kaptan-${capName()}-${k}`,'vo');const F={isabet:['kahkaha',2600,'kf-laugh'],batti:['kizgin',2600,'kf-angry'],zafer:['kahkaha',0,'kf-laugh'],yenilgi:['uzgun',0,'kf-sad']}[k];if(F)setFace(...F)},d*1000)}
 // isabet = sevinç (ben vurunca / batırınca), battı = kızgın (benim gemim batınca)
 let oppShotT=0;window.kShot=(r,mine)=>{if(!mine&&performance.now()-oppShotT>600){oppShotT=performance.now();try{A().SFX.fire(r.w)}catch(e){}}if(!r.hit)return;if(mine){if(r.sunk)voice('isabet',2.1,true)}else if(r.sunk)voice('batti',2.1,true)};
 // menüde hayvana dokun → ses + zıplama
