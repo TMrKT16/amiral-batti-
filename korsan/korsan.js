@@ -85,7 +85,7 @@ const KS=(()=>{
   return loading[n]=fetch('ses/'+n+'.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a,res,rej))).then(b=>{
    // mp3 baş/son boşluğunu bul (döngü kesintisiz olsun)
    const d=b.getChannelData(0);let s=0,e=d.length-1;while(s<d.length&&Math.abs(d[s])<2e-4)s++;while(e>s&&Math.abs(d[e])<2e-4)e--;b._s=s/b.sampleRate;b._e=(e+1)/b.sampleRate;return buf[n]=b})}
- function resume(){if(ctx&&ctx.state==='suspended'&&!muted&&ok())ctx.resume().catch(()=>{})}
+ function resume(){if(ctx&&ctx.state!=='running'&&ctx.state!=='closed'&&!muted&&ok()&&!document.hidden)ctx.resume().catch(()=>{})}
  function play(n,ch='fx',o={}){if(!ok()||muted||!init())return;resume();
   const now=performance.now();if(ch==='fx'&&last[n]&&last[n].t>now-40)return;
   load(n).then(b=>{if(!ok()||muted)return;
@@ -95,14 +95,14 @@ const KS=(()=>{
    if(ch==='vo'){voiceOn++;duck(true);src.onended=()=>{voiceOn--;if(!voiceOn)duck(false)}}}).catch(()=>{})}
  function duck(on){if(!ctx)return;const t=ctx.currentTime;for(const g of [bus.duck,bus.duckA]){g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(on?.3:1,t,on?.08:.4)}}
  function loopTo(cur,n,ch,fade){// döngü çalar; n boşsa durdurur
-  if(cur&&cur.n===n)return cur;if(cur){const g=cur.g,t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+fade);try{cur.src.stop(t+fade+.05)}catch(e){}}
+  if(cur&&cur.n===n&&!cur.dead)return cur;if(cur){if(!cur.src)cur.dead=1;const g=cur.g,t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+fade);try{cur.src.stop(t+fade+.05)}catch(e){}}
   if(!n)return null;const me={n,g:ctx.createGain(),src:null};me.g.gain.value=0;me.g.connect(ch==='mus'?bus.duck:bus.duckA);
   load(n).then(b=>{if(me.dead)return;const src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.loopStart=b._s;src.loopEnd=b._e;src.connect(me.g);src.start(0,b._s);me.src=src;
    const t=ctx.currentTime;me.g.gain.setValueAtTime(0,t);me.g.gain.linearRampToValueAtTime(1,t+fade)}).catch(()=>{});
   const stop=me.src;return me}
  function kill(o){if(o){o.dead=1;try{o.src&&o.src.stop()}catch(e){}}}
  let mode='';
- function tick(){if(!ctx||muted)return;if(!ok()){if(mus){kill(mus);mus=null}if(amb){kill(amb);amb=null}return}
+ function tick(){if(!ctx||muted)return;resume();if(!ok()){if(mus){kill(mus);mus=null}if(amb){kill(amb);amb=null}return}
   const b=document.body.classList;let m='',a='';
   if(b.contains('kendon')){m='';a=''}
   else if(b.contains('ingame')){let fin=false;try{const o=A().opp;fin=A().mode==='bot'&&o&&/Kraken|Кракен/.test(o.name||'')}catch(e){}m=fin?'muzik-final':'muzik-savas';a=b.contains('wx-rain')?'ortam-firtina':b.contains('tod-night')?'ortam-gece':'ortam-dalga'}
@@ -113,7 +113,7 @@ const KS=(()=>{
   if(a&&!b.contains('wx-rain')&&Math.random()<(b.contains('tod-night')?0:.012))play(Math.random()<.6?'ortam-marti':'ortam-gicirti','amb',{v:.7})}
  setInterval(tick,700);
  const first=()=>{init();resume();tick()};addEventListener('pointerdown',first,{capture:true});addEventListener('keydown',first,{capture:true});
- document.addEventListener('visibilitychange',()=>{if(!ctx)return;document.hidden?ctx.suspend():(!muted&&ok()&&ctx.resume())});
+ document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else{resume();tick()}});addEventListener('pageshow',()=>{resume();tick()});
  return {play,setVol(k,v){localStorage.setItem('abk:v_'+k,Math.round(v*100));if(bus[k])bus[k].gain.setTargetAtTime(v,ctx.currentTime,.05)},vol,
   mute(m){muted=m;if(!ctx)return;m?ctx.suspend():(ok()&&ctx.resume());if(!m)tick()},
   jingle(n){if(!ok()||muted||!init())return;if(mus){loopTo(mus,'','mus',.4);mus=null}play(n,'mus')},voiceBusy:()=>voiceOn>0,init}
@@ -132,7 +132,8 @@ function voice(k,d,force){const now=performance.now();if(KS.voiceBusy()&&k!=='za
 // isabet = sevinç (ben vurunca / batırınca), battı = kızgın (benim gemim batınca)
 let oppShotT=0;window.kShot=(r,mine)=>{if(!mine&&performance.now()-oppShotT>600){oppShotT=performance.now();try{A().SFX.fire(r.w)}catch(e){}}if(!r.hit)return;if(mine){if(r.sunk)voice('isabet',2.1,true)}else if(r.sunk)voice('batti',2.1,true)};
 // menüde hayvana dokun → ses + zıplama
-{const pi=$('#petImg');if(pi){pi.style.pointerEvents='auto';pi.style.cursor='pointer';pi.addEventListener('click',()=>{if(pi.classList.contains('lock'))return;KS.play('hayvan-'+petName(),'vo');pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump')})}}
+{const pi=$('#petImg');if(pi){pi.style.pointerEvents='auto';pi.style.cursor='pointer';pi.addEventListener('click',()=>{if(pi.classList.contains('lock'))return;KS.play('hayvan-'+petName(),'vo');if(petName()==='papagan'&&!pi.dataset.flap){pi.dataset.flap=1;const a=pi.src,b='img/papagan-kanat.webp';let k=0;const t=setInterval(()=>{pi.src=(k%2===0)?b:a;k++;if(k>=9){clearInterval(t);pi.src=a;delete pi.dataset.flap}},110);return}pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump')})}}
+{const pre=new Image();pre.src='img/papagan-kanat.webp'}
 // pencere aç/kapa sesleri
 document.querySelectorAll('.overlay,.mov').forEach(o=>{if(o.id==='ov')return;let was=o.classList.contains('hidden');new MutationObserver(()=>{const h=o.classList.contains('hidden');if(h!==was){was=h;KS.play(h?'menu-pencere-kapa':'menu-pencere-ac','fx',{v:.8})}}).observe(o,{attributes:true,attributeFilter:['class']})});
 // her düğmeye ahşap düğme sesi (aynı anda gelen ikinci ses yutulur)
@@ -174,14 +175,31 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
 (()=>{const sc=document.getElementById('scene');if(!sc)return;
  const w=document.createElement('div');w.id='kship';w.innerHTML='<i><b></b></i>';sc.appendChild(w);
  let busy=false;
- function sink(){if(busy)return;busy=true;const A_=window.KAPI;
+ const cn=document.createElement('div');cn.id='kcan';cn.innerHTML='<i class="mz"></i><i class="ball"></i>';sc.appendChild(cn);
+ function fireCannon(){cn.classList.remove('shoot');void cn.offsetWidth;cn.classList.add('shoot');setTimeout(()=>cn.classList.remove('shoot'),1200)}
+ function sink(){if(busy)return;busy=true;const A_=window.KAPI;fireCannon();
   try{const KS=window.KS;KS.init();KS.play('savas-top','fx',{v:.6})}catch(e){}
   setTimeout(()=>{try{const KS=window.KS;KS.play('savas-isabet','fx',{v:.7});KS.play('savas-batis','fx',{d:.5,v:.8})}catch(e){}w.classList.add('hit')},450);
   setTimeout(()=>w.classList.add('down'),900);
   setTimeout(()=>{w.classList.remove('hit','down');w.classList.add('gone')},10300);
-  setTimeout(()=>{w.classList.remove('gone');w.classList.add('come');setTimeout(()=>{w.classList.remove('come');busy=false},4100)},13500)}
+  setTimeout(()=>{w.classList.remove('gone');w.classList.add('come');setTimeout(()=>{w.classList.remove('come');busy=false},6100)},12500)}
  document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('ingame'))return;
   const lob=document.getElementById('lobby');if(lob&&(lob.classList.contains('hidden')||getComputedStyle(lob).display==='none'))return;
   if(e.target.closest('button,a,input,select,textarea,label,.overlay:not(.hidden),.mov,[role=dialog],#tasks,.ricon,.card,.tasks'))return;
-  const r=w.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)sink()},true);
+  for(const el of [w,cn]){const r=el.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){sink();return}}},true);
 })();
+/* SADE SAVAŞ EKRANI (deneme): koordinatlar + başlıklar */
+(function(){
+ const T={tr:['Filom','Düşman suları'],en:['My fleet','Enemy waters'],ru:['Мой флот','Воды врага']};
+ function add(){const L=T[(window.KAPI&&KAPI.lang)||'tr']||T.tr;
+  [['#sideMine',0],['#sideEnemy',1]].forEach(([s,i])=>{const sd=document.querySelector(s);if(!sd)return;const gw=sd.querySelector('.gw');if(!gw||gw.querySelector('.kco'))return;
+   gw.insertAdjacentHTML('beforeend','<div class="kco kc">'+[...Array(10)].map((_,k)=>'<b>'+(k+1)+'</b>').join('')+'</div><div class="kco kr">'+[...'ABCDEFGHIJ'].map(c=>'<b>'+c+'</b>').join('')+'</div><div class="ktag">'+L[i]+'</div>')})}
+ function turn(){const e=document.querySelector('#sideEnemy .board'),m=document.querySelector('#sideMine');const en=document.querySelector('#sideEnemy');if(!e||!m)return;
+  const my=!e.classList.contains('dim');en.classList.toggle('kturn',my);m.classList.toggle('kturn',!my)}
+ setInterval(()=>{add();turn()},400);
+})();
+/* ana menü: ufukta uçan martılar (deneme) */
+(()=>{const sc=document.getElementById('scene');if(!sc)return;const g=document.createElement('div');g.id='kgull';
+ const B=[[64,29,1.0,26,0],[71,33,.8,31,-6],[87,27,.9,23,-12],[79,35,.65,35,-3],[92,31,.7,28,-18]];
+ g.innerHTML=B.map(([x,y,s,d,dl])=>`<i style="left:${x}%;top:${y}%;--s:${s};animation-duration:${d}s;animation-delay:${dl}s"><svg viewBox="0 0 40 16" style="animation-duration:${(.5+s*.25).toFixed(2)}s"><path d="M2 9 Q10 1 20 9 Q30 1 38 9" /></svg></i>`).join('');
+ sc.appendChild(g)})();

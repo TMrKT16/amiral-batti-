@@ -379,7 +379,7 @@ html body.ingame:not(.battle) .chatpop{right:auto!important;left:max(12px,env(sa
 /* savaş sırasında "Yeni rakip bul" yok (Melih); diziliş ve maç sonunda var */
 html body.ingame.battle #bNew{display:none!important}
 /* ana menü ufuk gemisi */
-#kship{position:absolute;left:75.476%;top:26.48%;width:10.952%;height:16.1%;clip-path:inset(-30% -30% 6% -30%);pointer-events:none;z-index:1}
+#kship{position:absolute;left:76.39%;top:28.12%;width:9.17%;height:15.49%;clip-path:inset(-30% -30% 10% -30%);pointer-events:none;z-index:1}
 #kship i{position:absolute;inset:0;background:url(img/menu-gemi.webp) center/100% 100% no-repeat;transform-origin:50% 92%;animation:kbob 4.5s ease-in-out infinite;transition:transform 9s cubic-bezier(.35,0,.75,1),filter 1.5s}
 #kship b{position:absolute;left:38%;top:62%;width:28%;z-index:1;aspect-ratio:1;background:url(img/fx-patlama.webp) 0 0/400% 100% no-repeat;opacity:0}
 #kship.hit b{animation:kboom .9s steps(1) forwards}
@@ -389,7 +389,66 @@ html body.ingame.battle #bNew{display:none!important}
 #kship.down b{opacity:.9;animation:kburn .5s steps(1) infinite}
 @keyframes kburn{0%{background-position:33.33% 0}50%{background-position:66.67% 0}}
 #kship.gone i{opacity:0;transform:none;transition:none;animation:none}
-#kship.come i{animation:kcome 4s ease-out forwards}
+#kship.come{clip-path:inset(-30% -400% 10% -30%)}#kship.come i{animation:kcome 6s cubic-bezier(.2,.6,.3,1) forwards}
 @keyframes kbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(1.5%) rotate(.6deg)}}
 @keyframes kboom{0%{opacity:1;background-position:0 0}25%{background-position:33.33% 0}50%{background-position:66.67% 0}75%{background-position:100% 0}100%{opacity:0}}
-@keyframes kcome{0%{opacity:0;transform:translateX(60%) scale(.7)}100%{opacity:1;transform:none}}
+@keyframes kcome{0%{opacity:0;transform:translateX(260%)}12%{opacity:1}100%{opacity:1;transform:none}}
+/* deneme: yeni ateş (256x384 kareler, alta hizalı) */
+html body.ingame .cell.hit::after{inset:-66% -8% 2% -8%!important;background-size:400% 100%!important}
+html body.ingame .cell.sunkc::after{inset:4% 20% 8% 20%!important;background-size:400% 100%!important;opacity:.55!important;filter:drop-shadow(0 0 3px rgba(255,90,30,.5))!important}
+html body.ingame.battle .side:not(.show) .board{background:rgba(10,150,190,.12)!important}
+/* ===== SADE SAVAŞ EKRANI (deneme) ===== */
+body.ingame.battle{--B:min(calc((100vw - var(--PW) - 110px)/2),calc(100dvh - 290px))}
+html body.ingame.battle .boards{display:flex!important;gap:calc(var(--B)*.09);justify-content:center;align-items:flex-start;padding:calc(var(--B)*.16 + 70px) calc(var(--PW) + 24px) 0 0!important;width:100vw;box-sizing:border-box}
+html body.ingame.battle .side,html body.ingame.battle .side:not(.show){display:block!important;position:relative!important;left:auto!important;top:auto!important;right:auto!important;width:var(--B)!important;--S:var(--B);--MW:var(--B);cursor:default;opacity:1!important;animation:none!important;filter:none!important;z-index:2}
+html body.ingame.battle .side:not(.show)::after{display:none!important}
+html body.ingame.battle .side .gw,html body.ingame.battle .side:not(.show) .gw{width:var(--B)!important;height:var(--B)!important;border:calc(var(--B)*.06) solid #7a4520!important;border-image:none!important;border-radius:calc(var(--B)*.025);
+ background:none!important;box-shadow:inset 0 0 0 2px #b77a43,0 0 0 3px #4a2810,0 10px 18px rgba(0,30,40,.4);filter:none!important}
+html body.ingame.battle .side .gw::before{content:"";position:absolute;inset:calc(var(--B)*-.06 - 5px);pointer-events:none;z-index:4;--c:calc(var(--B)*.075);
+ background:linear-gradient(135deg,#ffe9a0,#d39b2a 60%,#a8701a) 0 0/var(--c) var(--c) no-repeat,linear-gradient(135deg,#ffe9a0,#d39b2a 60%,#a8701a) 100% 0/var(--c) var(--c) no-repeat,linear-gradient(135deg,#ffe9a0,#d39b2a 60%,#a8701a) 0 100%/var(--c) var(--c) no-repeat,linear-gradient(135deg,#ffe9a0,#d39b2a 60%,#a8701a) 100% 100%/var(--c) var(--c) no-repeat}
+html body.ingame.battle .side:not(.show) .board{background:rgba(10,150,190,.12)!important}
+html body.ingame.battle .side.show .board,html body.ingame.battle .side .board{opacity:1!important}
+.kco{position:absolute;display:grid;pointer-events:none;z-index:3;color:#ffe9bf;font:700 calc(var(--B)*.04) 'Balsamiq Sans',sans-serif;text-shadow:0 1px 1px #3b1d08}
+.kco.kc{left:0;right:0;top:calc(var(--B)*-.058);height:calc(var(--B)*.056);grid-template-columns:repeat(10,1fr);place-items:center}
+.kco.kr{top:0;bottom:0;left:calc(var(--B)*-.058);width:calc(var(--B)*.056);grid-template-rows:repeat(10,1fr);place-items:center}
+body:not(.battle) .kco,body:not(.battle) .ktag{display:none}
+.ktag{position:absolute;left:50%;top:calc(var(--B)*-.2);transform:translateX(-50%);z-index:5;white-space:nowrap;padding:.15em 1.1em;font:700 calc(var(--B)*.06) 'Balsamiq Sans',sans-serif;color:#fff3d6;
+ background:linear-gradient(#8a5528,#6b3d1a);border:2px solid #d9a43a;border-radius:.45em;box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.side.kturn .ktag{color:#ffd34d;border-color:#ffd34d;box-shadow:0 0 10px rgba(255,211,77,.7),0 3px 6px rgba(0,0,0,.45)}
+html body.ingame.battle .side.kturn .gw{box-shadow:inset 0 0 0 2px #b77a43,0 0 0 3px #4a2810,0 0 0 6px rgba(255,211,77,.55),0 10px 18px rgba(0,30,40,.4)!important}
+/* alt sıra: kum saati + yetenekler */
+#kmid{top:auto!important;bottom:6px;left:0!important;right:calc(var(--PW) + 24px)!important;transform:translateX(calc(var(--B)*.3))}
+html body.ingame .wbar{transform:translateX(calc(var(--B)*.12))!important}
+.khour>img{height:clamp(30px,7vh,64px)!important}
+html body.ingame .khour .tmr b{font-size:clamp(22px,4.5vh,44px)!important}
+/* sağ panel küçük */
+body.ingame.battle{--PW:min(20vw,240px)}
+html body.ingame .endrow .mb.gb{height:30px!important;font-size:12px!important;border-width:8px 12px!important;border-image-width:8px 12px!important}
+@media (max-height:520px) and (orientation:landscape){
+ body.ingame.battle{--PW:min(19vw,150px);--B:min(calc((100vw - var(--PW) - 70px)/2),calc(100dvh - 112px))}
+ html body.ingame.battle .boards{padding-top:calc(var(--B)*.17)!important}
+ html body.ingame .banner{left:0!important;right:calc(var(--PW) + 24px);text-align:center}
+ #kmid{bottom:2px}
+}
+/* ıska daha belirgin */
+html body.ingame .cell.miss{background:radial-gradient(circle,rgba(150,235,255,.35) 0 35%,rgba(60,190,240,.18) 60%,transparent 72%)!important}
+html body.ingame .cell.miss::after{inset:4%!important;filter:drop-shadow(0 0 2px #0b7fb8) drop-shadow(0 0 4px rgba(40,200,255,.9))!important}
+/* ana menü: sağ güverte topu ateş eder (deneme) */
+#kcan{position:absolute;left:75.2%;top:51.4%;width:17.2%;height:35.6%;z-index:2;pointer-events:none}
+#kcan .mz{position:absolute;left:24%;top:-15%;width:36%;aspect-ratio:1;background:url(img/fx-top.webp) 0 0/400% 100% no-repeat;opacity:0}
+#kcan.shoot .mz{animation:kmz .7s steps(1) forwards}
+@keyframes kmz{0%{opacity:1;background-position:33.33% 0}18%{background-position:33.33% 0}40%{background-position:66.67% 0}65%{background-position:100% 0;opacity:.9}100%{opacity:0;background-position:100% 0}}
+#kcan .ball{position:absolute;left:38.5%;top:1.5%;width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#888,#111 60%);opacity:0}
+#kcan.shoot .ball{animation:kball .45s cubic-bezier(.3,0,.7,1) forwards}
+@keyframes kball{0%{opacity:1;transform:translate(0,0) scale(1)}50%{transform:translate(-60%,-980%) scale(.6)}100%{opacity:1;transform:translate(-127%,-825%) scale(.3)}}
+/* sarsıntı sadece tahtada: düğmeler/paneller sabit (deneme) */
+html body #game.gshake{animation:none!important}
+html body.ingame .board.shake{animation:kshk .4s!important}
+@keyframes kshk{20%{transform:translate(-4px,2px)}40%{transform:translate(3px,-3px)}60%{transform:translate(-2px,1px)}80%{transform:translate(1px,-1px)}}
+/* martılar */
+#kgull{position:absolute;inset:0;pointer-events:none;z-index:1}
+#kgull i{position:absolute;width:calc(2.6% * var(--s));animation:kgdrift 26s ease-in-out infinite alternate}
+#kgull svg{display:block;width:100%;overflow:visible;transform-origin:50% 56%;animation:kgflap .6s ease-in-out infinite alternate}
+#kgull path{fill:none;stroke:#2f3740;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+@keyframes kgflap{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
+@keyframes kgdrift{0%{transform:translate(0,0)}25%{transform:translate(-120%,-60%)}50%{transform:translate(-260%,20%)}75%{transform:translate(-140%,90%)}100%{transform:translate(60%,-30%)}}
