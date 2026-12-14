@@ -532,3 +532,76 @@ body.ingame.battle .kflw .kfl>*:first-child{text-align:left;padding-right:30%}
 @keyframes kfsad{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(3%) rotate(-3deg)}}
 body.ingame.battle .kfr .kwin{background:#113b5a!important}
 .kfr.kf-angry .kpor{filter:none!important}
+/* === CANLI DENİZ (ana menü) === */
+#ksea{position:absolute;inset:0;pointer-events:none;z-index:0;-webkit-mask:url(img/deniz-maske.png) 0 0/100% 100% no-repeat;mask:url(img/deniz-maske.png) 0 0/100% 100% no-repeat}
+#ksea .w{position:absolute;inset:0;background:url(img/arka.webp) 0 0/100% 100%;will-change:transform}
+#ksea .w1{animation:kseaA 6s ease-in-out infinite alternate}
+#ksea .w2{opacity:.45;animation:kseaB 4.3s ease-in-out infinite alternate}
+@keyframes kseaA{from{transform:translate(-.35%,-.12%)}to{transform:translate(.35%,.12%)}}
+@keyframes kseaB{from{transform:translate(.4%,.18%) scaleY(1.01)}to{transform:translate(-.3%,-.1%)}}
+#ksea .g{position:absolute;inset:0;background-size:16% auto;mix-blend-mode:screen;will-change:opacity,background-position}
+#ksea .g1{background-image:url(img/deniz-parilti-1.png);animation:kglA 2.2s ease-in-out infinite alternate,kgmv 40s linear infinite}
+#ksea .g2{background-image:url(img/deniz-parilti-2.png);background-size:22% auto;animation:kglB 2.9s ease-in-out infinite alternate,kgmv 55s linear infinite reverse}
+@keyframes kglA{from{opacity:0}to{opacity:.55}}
+@keyframes kglB{from{opacity:.5}to{opacity:0}}
+@keyframes kgmv{from{background-position:0 0}to{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){#ksea .w,#ksea .g{animation:none}}
+/* === SADE TERSANE (diziliş ekranı, deneme) === */
+body.ingame:not(.battle){--BB:min(calc(100dvh - 24px),calc(100vw - 360px));--KX:calc(var(--BB) + 30px)}
+html body.ingame:not(.battle) .boards{display:block!important;padding:0!important}
+html body.ingame:not(.battle) #sideMine{position:fixed!important;left:12px!important;top:calc((100dvh - var(--BB))/2)!important;--B:var(--BB);--S:var(--BB);width:var(--BB)!important;margin:0!important;z-index:2}
+html body.ingame:not(.battle) #sideMine .gw{border:calc(var(--B)*.045) solid #8a5228!important;border-radius:calc(var(--B)*.045)!important;box-shadow:inset 0 0 0 2px #c98b52,0 0 0 2px #4a2810,0 8px 16px rgba(0,30,40,.35)!important;background:none!important}
+html body.ingame:not(.battle) #sideMine .gw::before{display:none!important}
+html body.ingame:not(.battle) #sideMine .board{border-radius:calc(var(--B)*.012)!important}
+html body.ingame:not(.battle) #sideMine .kco{display:grid!important;font-size:calc(var(--B)*.033)}
+html body.ingame:not(.battle) #sideMine .kco.kc{top:calc(var(--B)*-.045);height:calc(var(--B)*.045)}
+html body.ingame:not(.battle) #sideMine .kco.kr{left:calc(var(--B)*-.045);width:calc(var(--B)*.045)}
+html body.ingame:not(.battle) .dock{position:fixed!important;left:var(--KX)!important;right:14px!important;top:50%!important;transform:translateY(-50%);width:auto!important;max-width:440px;margin:0 auto!important;
+ border:2px solid #c98b52!important;border-image:none!important;border-radius:14px!important;background:rgba(70,38,16,.9)!important;box-shadow:0 0 0 2px #4a2810,0 8px 18px rgba(0,30,40,.4)!important;padding:12px 14px!important;box-sizing:border-box}
+html body.ingame:not(.battle) .dock h3{font-size:clamp(16px,2.2vw,24px)!important;margin:0 0 6px!important;text-align:center}
+html body.ingame:not(.battle) .dock #dlist{grid-template-columns:1fr 1fr;gap:5px!important}
+html body.ingame:not(.battle) .dock .dship{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;column-gap:6px;padding:4px 8px!important;min-height:0!important;border-radius:9px!important;
+ background:rgba(255,235,190,.08)!important;border:1.5px solid rgba(201,139,82,.55)!important;box-shadow:none!important;text-align:left}
+html body.ingame:not(.battle) .dock .dship::before{content:"";grid-row:1/3;width:clamp(22px,3vw,34px);aspect-ratio:1;background:center/contain no-repeat}
+html body.ingame:not(.battle) .dock .dship:nth-child(1)::before{background-image:url(img/simge-u.webp)}
+html body.ingame:not(.battle) .dock .dship:nth-child(2)::before{background-image:url(img/simge-z.webp)}
+html body.ingame:not(.battle) .dock .dship:nth-child(3)::before{background-image:url(img/simge-k.webp)}
+html body.ingame:not(.battle) .dock .dship:nth-child(4)::before{background-image:url(img/simge-d.webp)}
+html body.ingame:not(.battle) .dock .dship:nth-child(5)::before{background-image:url(img/simge-m.webp)}
+html body.ingame:not(.battle) .dock .dship:nth-child(6)::before{background-image:url(img/simge-c.webp)}
+html body.ingame:not(.battle) .dock .dship:nth-child(7)::before{background-image:url(img/simge-h.webp)}
+html body.ingame:not(.battle) .dock .dship>span:first-of-type{font-size:clamp(11px,1.4vw,16px)!important;line-height:1.1}
+html body.ingame:not(.battle) .dock .dship .pips{justify-content:flex-start!important;gap:3px!important}
+html body.ingame:not(.battle) .dock .dship .pips i{width:clamp(6px,.8vw,10px)!important;height:clamp(6px,.8vw,10px)!important}
+html body.ingame:not(.battle) .dock .dship.sel{border-color:#ffd34d!important;box-shadow:0 0 8px rgba(255,211,77,.6)!important}
+html body.ingame:not(.battle) .dock .row{gap:6px!important;margin:8px 0 6px!important}
+html body.ingame:not(.battle) .dock .row .mb{font-size:clamp(12px,1.5vw,17px)!important;padding:.45em .5em!important;min-height:0!important}
+html body.ingame:not(.battle) .dock #bReady{font-size:clamp(15px,2vw,22px)!important;padding:.4em!important;min-height:0!important;width:100%}
+html body.ingame:not(.battle) .dock p{font-size:clamp(10px,1.2vw,14px)!important;margin:4px 0 0!important}
+/* === GÜVENLİ ALAN (çentikli telefon) + tersane düzeltmeleri === */
+:root{--SL:max(12px,calc(env(safe-area-inset-left) + 6px));--SR:max(12px,calc(env(safe-area-inset-right) + 6px))}
+body.ingame.battle{--BB:min(calc(100dvh - 24px),calc(100vw - var(--PW) - 260px - var(--SL) - var(--SR) + 24px));--KX:calc(var(--BB) + var(--SL) + 14px)}
+html body.ingame.battle .side.show{left:var(--SL)!important}
+html body.ingame.battle .side:not(.show){left:calc(var(--KX) + (100vw - var(--KX) - var(--PW) - var(--SR) - 12px - var(--MM))/2)!important}
+#kpanel{right:var(--SR)!important}
+#kmid,html body.ingame .wbar,html body.ingame .banner{right:calc(var(--PW) + var(--SR) + 12px)!important}
+html body.ingame .endrow{right:calc(var(--PW) + var(--SR) + 12px)}
+@media (max-height:520px) and (orientation:landscape){
+ body.ingame.battle{--BB:min(calc(100dvh - 14px),calc(100vw - var(--PW) - 230px - var(--SL) - var(--SR) + 16px))}
+ html body.ingame.battle .side.show{left:var(--SL)!important}
+ #kpanel{right:var(--SR)!important}
+ html body.ingame .endrow{right:var(--SR)}
+}
+/* tersane */
+body.ingame:not(.battle){--BB:min(calc(100dvh - 24px),calc(100vw - 340px - var(--SL) - var(--SR)));--KX:calc(var(--BB) + var(--SL) + 18px)}
+html body.ingame:not(.battle) #sideMine{left:var(--SL)!important}
+html body.ingame:not(.battle) .dock{right:var(--SR)!important;top:46px!important;bottom:auto!important;transform:none!important;max-height:calc(100dvh - 100px);overflow:auto}
+html body.ingame:not(.battle) .banner{left:calc(var(--KX) + 52px)!important;right:var(--SR)!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(13px,1.8vw,22px)!important}
+html body.ingame:not(.battle) .dock h3{display:none}
+html body.ingame:not(.battle) .dock .dship{grid-template-columns:auto 1fr auto!important;grid-template-rows:auto!important}
+html body.ingame:not(.battle) .dock .dship::before{grid-row:auto!important;width:clamp(20px,2.6vw,30px)!important}
+html body.ingame:not(.battle) .dock .row .mb,html body.ingame:not(.battle) .dock #bReady{height:auto!important}
+html body.ingame:not(.battle) .endrow{right:var(--SR)!important}
+html body.ingame:not(.battle) .dock .row .mb{height:34px!important;border-width:9px 14px!important;border-image-width:9px 14px!important;padding:0 .4em!important}
+html body.ingame:not(.battle) .dock #bReady{height:42px!important;border-width:11px 18px!important;border-image-width:11px 18px!important;padding:0!important}
+html body.ingame:not(.battle) .dock .row{margin:8px 0!important}

@@ -210,3 +210,5 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
 
 /* bildirimler: yalnızca en yenisi görünsün (üst üste binmesin) */
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains('toast'))document.querySelectorAll('body>.toast').forEach(t=>{if(t!==n)t.remove()})}).observe(document.body,{childList:true});
+/* canlı deniz */
+(()=>{const sc=document.getElementById('scene');if(!sc||document.getElementById('ksea'))return;const s=document.createElement('div');s.id='ksea';s.innerHTML='<i class="w w1"></i><i class="w w2"></i><i class="g g1"></i><i class="g g2"></i>';const bg=sc.querySelector('.sbg');bg?bg.after(s):sc.prepend(s)})();
