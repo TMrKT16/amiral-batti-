@@ -78,7 +78,7 @@ if(ov)new MutationObserver(()=>{const vis=!ov.classList.contains('hidden');
 // ===== SESLER (Web Audio): müzik, ortam, efektler, karakter sesleri =====
 const KS=(()=>{
  const DEF={mus:30,amb:25,fx:55,vo:60};
- const vol=k=>{const v=localStorage.getItem('abk:v_'+k);return (v===null?DEF[k]:+v)/100};
+ const vol=k=>{let v=null;try{v=localStorage.getItem('abk:v_'+k)}catch(e){}return (v===null?DEF[k]:+v)/100};
  let ctx=null,bus={},buf={},loading={},mus=null,amb=null,ambK='',musK='',voiceOn=0,last={},muted=false;
  const ok=()=>{try{return A().soundOn!==false}catch(e){return true}};
  function init(){if(ctx)return ctx;try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}
@@ -118,7 +118,7 @@ const KS=(()=>{
  setInterval(tick,700);
  const first=()=>{init();resume();tick()};addEventListener('pointerdown',first,{capture:true});addEventListener('keydown',first,{capture:true});
  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else{resume();tick()}});addEventListener('pageshow',()=>{resume();tick()});
- return {play,setVol(k,v){localStorage.setItem('abk:v_'+k,Math.round(v*100));if(bus[k])bus[k].gain.setTargetAtTime(v,ctx.currentTime,.05)},vol,
+ return {play,setVol(k,v){try{localStorage.setItem('abk:v_'+k,Math.round(v*100))}catch(e){}if(bus[k])bus[k].gain.setTargetAtTime(v,ctx.currentTime,.05)},vol,
   mute(m){muted=m;if(!ctx)return;m?ctx.suspend():(ok()&&ctx.resume());if(!m)tick()},
   jingle(n){if(!ok()||muted||!init())return;if(mus){loopTo(mus,'','mus',.4);mus=null}play(n,'mus')},voiceBusy:()=>voiceOn>0,init}
 })();
