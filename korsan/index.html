@@ -773,7 +773,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
  body.ingame.battle,body.ingame.battle:not(.x){--S:min(calc(100dvh - var(--topH,52px)),calc(100vw - 400px))}
 }
 </style>
-<link rel="stylesheet" href="korsan.css?v=4c7e1853">
+<link rel="stylesheet" href="korsan.css?v=5b1dd293">
 </head>
 <body>
 <header>
@@ -1195,7 +1195,7 @@ const SFX={
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
 function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
 addEventListener('resize',fit);fit();
-function cellCenter(board,i){const r=board.querySelector('.cells').children[i].getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width]}
+function cellCenter(board,i){const r=board.querySelector('.cells').children[i].getBoundingClientRect(),L=$('#fxl'),o=L?L.getBoundingClientRect():{left:0,top:0};return[r.left-o.left+r.width/2,r.top-o.top+r.height/2,r.width]}
 function burst(x,y,kind,big){const n=reduce?4:(kind==='boom'?(big?16:9):5);
  for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,sp=(kind==='boom'?(big?3.2:2.4):1.8)*(.3+Math.random());
   const col=kind==='boom'?['#fff3b0','#ffc23d','#ff8a3c','#ff5540','#555'][k%5]:['#eafcff','#9fe8ff','#5fc9e6'][k%3];
@@ -2310,6 +2310,6 @@ window.KAPI={get me(){return me},sim:()=>sim(),get code(){return code},FLEET,shi
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
 </script>
-<script src="korsan.js?v=245e8749"></script>
+<script src="korsan.js?v=84e86d39"></script>
 </body>
 </html>
