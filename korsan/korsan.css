@@ -651,3 +651,7 @@ html body.ingame:not(.battle) .dock .row{margin:8px 0!important}
 @media (max-height:430px){.frlist{max-height:calc(100dvh - 190px)}.mbox.frbox{gap:8px}.frtx b{font-size:16px}}
 .frinv .mb{text-transform:none!important;letter-spacing:.02em!important}
 .frinv{padding:4px 10px}
+/* Logo yazısı hazır resim (Opera/Chrome harf atlama hatasına karşı) */
+html body :is(.mlogo,.glogo) b{filter:none!important}
+html body :is(.mlogo,.glogo) b i{visibility:hidden!important}
+html body :is(.mlogo,.glogo) b::before{content:'';position:absolute;inset:-.35em;background:url(img/logo-yazi.webp) center/100% 100% no-repeat;pointer-events:none}
