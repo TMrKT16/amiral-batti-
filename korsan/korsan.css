@@ -655,3 +655,5 @@ html body.ingame:not(.battle) .dock .row{margin:8px 0!important}
 html body :is(.mlogo,.glogo) b{filter:none!important}
 html body :is(.mlogo,.glogo) b i{visibility:hidden!important}
 html body :is(.mlogo,.glogo) b::before{content:'';position:absolute;inset:-.35em;background:url(img/logo-yazi.webp) center/100% 100% no-repeat;pointer-events:none}
+html body #ov .ovbox .mb{border-width:16px 12px!important;border-image-width:16px 12px!important;white-space:nowrap}
+html body #ov #bAddFr span{white-space:nowrap;font-size:.88em}
