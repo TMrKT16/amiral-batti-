@@ -1898,6 +1898,8 @@ async function sbClient(){if(sbc)return sbc;await loadSB();
  const c=window.supabase.createClient(window.SB_URL,window.SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ab:sb'}});
  const {data}=await c.auth.getSession();if(!data||!data.session){const r=await c.auth.signInAnonymously();if(r.error)throw new Error('net')}
  sbc=c;return c}
+// Bağlantı kaydı oyunculara görünmez; Ayarlar başlığına 5 kez dokununca açılır (hata ararken)
+let dbgN=0,dbgT=0;document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#mSet h3'))return;if(Date.now()-dbgT>2000)dbgN=0;dbgT=Date.now();if(++dbgN>=5){dbgN=0;window.__dbgLog=!window.__dbgLog;const L=$('#sbLog'),a=lsGet('ab:sblog');if(L){const ok=Array.isArray(a)&&a.length;L.classList.toggle('hidden',!ok||!window.__dbgLog);if(ok)L.textContent=t('netLog')+'\n'+a.slice(-6).join('\n')}}},true);
 const sbLog=[];function sbNote(fn,m){sbLog.push(new Date().toTimeString().slice(0,8)+' '+fn+': '+m);if(sbLog.length>12)sbLog.shift();try{lsSet('ab:sblog',sbLog)}catch(e){}}
 const SB_FATAL=new Set(['nofn','used','w','n','dup','turn','over','round','notready','noopp','nomatch','cell','fleet','touch','taken','notfound','full','code']);
 // korsan: eşleşme/sıralama Amiral Battı'dan ayrı (sunucuda p_game); eski SQL'de parametresiz çağrıya düşer
@@ -2320,7 +2322,7 @@ function renderProf(){const p=prog0(),k=rankOf(p.rp),lo=RANK_AT[k],hi=RANK_AT[k+
  try{renderStats()}catch(e){}const g=$('#sgrid');$('#pfStats').innerHTML=g?[...g.children].slice(0,3).map(x=>x.outerHTML).join(''):''}
 function segSet(id,v){for(const b of $('#'+id).children)b.classList.toggle('on',b.dataset.v===String(v))}
 function renderSet(){try{fbVis()}catch(e){}segSet('sgSnd',soundOn?1:0);segSet('sgLang',lang);segSet('sgShake',lsGet('ab:shake')===0?0:1);segSet('sgGfx',lsGet('ab:gfx')==='lo'?'lo':'hi');
- const L=$('#sbLog');if(L){const a=lsGet('ab:sblog');const ok=Array.isArray(a)&&a.length;L.classList.toggle('hidden',!ok);if(ok)L.textContent=t('netLog')+'\n'+a.slice(-6).join('\n')}}
+ const L=$('#sbLog');if(L){const a=lsGet('ab:sblog');const ok=Array.isArray(a)&&a.length;L.classList.toggle('hidden',!ok||!window.__dbgLog);if(ok)L.textContent=t('netLog')+'\n'+a.slice(-6).join('\n')}}
 $('#sgSnd').onclick=e=>{const b=e.target.closest('button');if(!b)return;if((b.dataset.v==='1')!==soundOn)sndBtn.click();renderSet()};
 $('#sgLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.v;lsSet('ab:lang',lang);applyLang();renderSet()};
 $('#sgGfx').onclick=e=>{const b=e.target.closest('button');if(!b)return;lsSet('ab:gfx',b.dataset.v);document.body.classList.toggle('gfxlo',b.dataset.v==='lo');try{if(document.body.classList.contains('ingame')){OCEAN.stop();OCEAN.start()}if(document.body.classList.contains('inmenu')){MSEA.stop();MSEA.start()}}catch(e){}renderSet()};
