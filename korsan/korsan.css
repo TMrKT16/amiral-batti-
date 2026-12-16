@@ -692,3 +692,7 @@ html body.ingame:not(.battle) .dock{top:calc(54px + clamp(17px,1.9vw,28px)*2.6)!
 html body .cell.rdn{background:rgba(10,40,60,.28)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
 html body .cell.rdn::after{inset:38%!important;background:#fff!important;box-shadow:0 0 0 2px rgba(8,40,60,.7),0 0 6px rgba(255,255,255,.8)!important;opacity:1!important}
 html,body{touch-action:manipulation}html body *{touch-action:manipulation}
+/* Google düğmesinin beyaz kutusu: Google çerçevesi koyu temada beyaz zemin çiziyor → açık şema + yuvarlak kırpma */
+#accGg{color-scheme:light;background:transparent}
+#accGg iframe{color-scheme:light!important;background:transparent!important}
+#accGg>div{border-radius:999px;overflow:hidden;line-height:0}
