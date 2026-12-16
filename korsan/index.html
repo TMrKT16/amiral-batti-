@@ -773,7 +773,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
  body.ingame.battle,body.ingame.battle:not(.x){--S:min(calc(100dvh - var(--topH,52px)),calc(100vw - 400px))}
 }
 </style>
-<link rel="stylesheet" href="korsan.css?v=d22d5204">
+<link rel="stylesheet" href="korsan.css?v=c86a34ad">
 </head>
 <body>
 <header>
@@ -833,6 +833,11 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <div class="frlist" id="frList"></div>
    <p class="frnote" data-t="frNote"></p>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mAcc"><div class="mbox plate"><h3 id="accH"></h3><p id="accP"></p>
+   <label for="accN"><b data-t="accName"></b></label><input id="accN" maxlength="16" autocomplete="username" autocapitalize="off">
+   <label for="accW"><b data-t="accPass"></b></label><input id="accW" type="password" maxlength="64" autocomplete="current-password">
+   <button class="mb pri2" id="accGo"><span id="accGoT"></span></button>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mDiff"><div class="mbox plate"><h3 data-t="diffT"></h3>
    <button class="dchoice" data-d="a"><img class="dimg" src="img/zorluk-1.webp" alt=""><b data-t="dA"></b><small data-t="dAd"></small></button>
    <button class="dchoice" data-d="s"><img class="dimg" src="img/zorluk-2.webp" alt=""><b data-t="dS"></b><small data-t="dSd"></small></button>
@@ -853,6 +858,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <label for="nm"><b data-t="nameLbl"></b></label><input id="nm" maxlength="16" data-tp="namePh" placeholder="" autocomplete="off">
    <div class="pfrank"><span class="ins" id="pfIns"></span><div><b id="pfRank"></b><div class="bar"><i id="pfBar"></i></div><small id="pfTxt"></small></div></div>
    <div class="sgrid" id="pfStats"></div>
+   <div class="accbox hidden" id="accBox"><p id="accTx"></p><div class="row2" id="accBtns"><button class="mb gb sm" id="accReg"><span data-t="accReg"></span></button><button class="mb gb sm" id="accLog"><span data-t="accLog"></span></button><button class="mb gb sm hidden" id="accG"><span data-t="accG"></span></button></div></div>
    <button class="mb pri2" data-close><span data-t="saveClose"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mFb"><div class="mbox plate"><h3 data-t="fbT"></h3><p data-t="fbP"></p>
    <textarea id="fbTx" maxlength="1000" rows="5"></textarea><small id="fbN"></small>
@@ -1186,6 +1192,26 @@ frInv:'{0} зовёт тебя в бой!',frYes:'Принять',frNo:'Не с�
 frAddOpp:'В друзья',frNeedNet:'Для друзей нужен интернет.',frShare:'Мой код друга в Cannon Clash: Pirates: {0}',
 frNote:'Список друзей хранится на этом устройстве. На новом телефоне или в другом браузере будет новый код.'}};
 for(const l in F)Object.assign(I18N[l],F[l]);
+const H={
+tr:{accG:'Google ile giriş',accOnG:'Google hesabınla giriş yaptın ✓ Kaydın sunucuda yedekleniyor.',accGErr:'Google girişi yapılamadı, tekrar dene.',accReg:'Hesap oluştur',accLog:'Giriş yap',accName:'Korsan adı',accPass:'Şifre (en az 4 karakter)',
+accOff:'Kaydın bu telefonda duruyor. iPhone uzun süre girilmeyen oyunların kaydını silebilir. Hesap oluşturursan ad, rütbe, istatistik ve arkadaşların yedeklenir; başka telefonda da giriş yapabilirsin.',
+accOn:'Hesap: {0} ✓ Kaydın sunucuda yedekleniyor.',accRegH:'Hesap oluştur',accRegP:'Bir ad ve şifre seç. Telefon kaydı silerse ya da yeni telefona geçersen bu ikisiyle girersin.',
+accLogH:'Giriş yap',accLogP:'Daha önce oluşturduğun hesabın adını ve şifresini yaz. Bu telefondaki kayıt, hesabındaki kayıtla değişir.',
+accOk:'Hesap oluşturuldu! Kaydın artık yedekleniyor.',accIn:'Hoş geldin, {0}! Kaydın geri geldi.',accTaken:'Bu ad alınmış, başka bir ad dene.',accBadName:'Ad 3-16 karakter olmalı.',accBadPass:'Şifre en az 4 karakter olmalı.',
+accWrong:'Ad ya da şifre yanlış.',accLocked:'Çok fazla yanlış deneme. 15 dakika sonra tekrar dene.',accHas:'Bu telefon zaten bir hesaba bağlı.',accErr:'Şu an yapılamadı, internetini kontrol edip tekrar dene.'},
+en:{accG:'Sign in with Google',accOnG:'Signed in with Google ✓ Your progress is backed up.',accGErr:'Google sign-in failed, try again.',accReg:'Create account',accLog:'Sign in',accName:'Pirate name',accPass:'Password (at least 4 characters)',
+accOff:'Your progress is saved on this phone only. iPhones may delete data of games not opened for a while. With an account your name, rank, stats and friends are backed up, and you can sign in on another phone.',
+accOn:'Account: {0} ✓ Your progress is backed up.',accRegH:'Create account',accRegP:'Pick a name and a password. If your phone loses the data or you switch phones, sign in with these two.',
+accLogH:'Sign in',accLogP:'Type the name and password of your account. The progress on this phone is replaced by your account\'s progress.',
+accOk:'Account created! Your progress is now backed up.',accIn:'Welcome back, {0}! Your progress is restored.',accTaken:'This name is taken, try another.',accBadName:'Names have 3-16 characters.',accBadPass:'Passwords need at least 4 characters.',
+accWrong:'Wrong name or password.',accLocked:'Too many wrong tries. Try again in 15 minutes.',accHas:'This phone is already linked to an account.',accErr:'Could not do that now. Check your internet and try again.'},
+ru:{accG:'Войти через Google',accOnG:'Вход через Google ✓ Прогресс сохраняется на сервере.',accGErr:'Не удалось войти через Google, попробуй снова.',accReg:'Создать аккаунт',accLog:'Войти',accName:'Пиратское имя',accPass:'Пароль (не меньше 4 символов)',
+accOff:'Прогресс хранится только на этом телефоне. iPhone может удалить данные игр, которые долго не открывали. С аккаунтом имя, звание, статистика и друзья сохраняются на сервере, можно войти и с другого телефона.',
+accOn:'Аккаунт: {0} ✓ Прогресс сохраняется на сервере.',accRegH:'Создать аккаунт',accRegP:'Выбери имя и пароль. Если данные на телефоне пропадут или сменишь телефон, войди с ними.',
+accLogH:'Войти',accLogP:'Введи имя и пароль аккаунта. Прогресс на этом телефоне заменится прогрессом аккаунта.',
+accOk:'Аккаунт создан! Прогресс теперь сохраняется.',accIn:'С возвращением, {0}! Прогресс восстановлен.',accTaken:'Это имя занято, попробуй другое.',accBadName:'Имя от 3 до 16 символов.',accBadPass:'Пароль не короче 4 символов.',
+accWrong:'Неверное имя или пароль.',accLocked:'Слишком много ошибок. Попробуй через 15 минут.',accHas:'Этот телефон уже привязан к аккаунту.',accErr:'Сейчас не получилось. Проверь интернет и попробуй снова.'}};
+for(const l in H)Object.assign(I18N[l],H[l]);
 })();
 
 let lang='tr';
@@ -2265,7 +2291,7 @@ function openM(id){$('#'+id).classList.remove('hidden')}
 for(const m of document.querySelectorAll('.mov'))m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]')){m.classList.add('hidden');lsSet('ab:name',myName());renderProfile()}});
 $('#bFriend').onclick=()=>{au();$('#tourBox').classList.toggle('hidden',!sbOn());$('#tourSleep').classList.toggle('hidden',!sbDown);if(tourCode&&sbOn()){tourOpen();return}frOnRender();openM('mFriend');setTimeout(()=>{if($('#frOnl').classList.contains('hidden'))$('#cin').focus()},50)};
 $('#iStats').onclick=()=>{renderStats();renderAch();showStats();openM('mStats')};
-$('#pName').onclick=()=>{renderProf();openM('mProf')};
+$('#pName').onclick=()=>{renderProf();accRender();openM('mProf')};
 $('#iSet').onclick=()=>{renderSet();openM('mSet')};
 function renderProf(){const p=prog0(),k=rankOf(p.rp),lo=RANK_AT[k],hi=RANK_AT[k+1];$('#pfIns').innerHTML=insignia(k);$('#pfRank').textContent=rankName(k);
  $('#pfBar').style.width=(hi?(p.rp-lo)/(hi-lo)*100:100)+'%';$('#pfTxt').textContent=hi?p.rp+' / '+hi+' '+t('rpShort'):t('maxRank');
@@ -2345,6 +2371,7 @@ async function start(){
  if(ysdk){try{ysdk.on('game_api_pause',()=>{hiddenNow=true;muteAll(true);gpSet(false)});ysdk.on('game_api_resume',()=>{hiddenNow=false;muteAll(false);if(me)render()})}catch(e){}}
  if(ysdk){try{yPlayer=await ysdk.getPlayer({scopes:false})}catch(e){}try{await Promise.race([yCloud(),new Promise(ok=>setTimeout(ok,4000))])}catch(e){}}
  if(isArtifact()){try{await Promise.race([aCloud(),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}}
+ if(!ysdk&&!isArtifact()){try{await Promise.race([accInit(),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}}
  boot();
  // kayıt tutulamıyorsa (gizli sekme, uygulama içi tarayıcı, çerez engeli) oyuncuyu uyar
  if(!isArtifact()&&!ysdk){let ok=false;try{const L=window.localStorage;L.setItem('abk:__t','1');ok=L.getItem('abk:__t')==='1';L.removeItem('abk:__t')}catch(e){}
@@ -2395,6 +2422,40 @@ function frEndBtn(){const b=$('#bAddFr');b.disabled=false;b.classList.toggle('hi
 $('#bAddFr').onclick=async()=>{const b=$('#bAddFr');if(b.disabled||!window.sbMid)return;b.disabled=true;au();
  try{const r=await rpc0('friend_add_opp',{p_match:window.sbMid},1);toast(r==='ok'?t('frNowFr'):t('frSentT'));b.querySelector('span').textContent=(r==='ok'?t('frFr'):t('frSentS'))+' ✓';onlTick()}
  catch(e){b.disabled=false;toast(t('frNeedNet'))}};
+
+// ===== Hesap (isteğe bağlı): ad + şifre ile sunucuda yedek, başka cihazda geri yükleme =====
+let accName=null,accMode='reg',accOK=false,accIsG=false,gOK=false;
+const accAvail=()=>sbOn()&&!ysdk&&!isArtifact()&&!YT&&accOK;
+function accCloud(){cloud={load:()=>rpc0('acc_load',{},2),save:o=>rpc0('acc_save',{p_save:o},1)}}
+const SBU=()=>String(window.SB_URL).replace(/\/+$/,'');
+function gRedir(){return location.href.split('#')[0].split('?')[0]}
+async function accInit(){if(ysdk||isArtifact()||YT)return;await sbWait();if(!sbOn())return;
+ try{const r=await fetch(SBU()+'/auth/v1/settings',{headers:{apikey:window.SB_KEY}});const j=await r.json();gOK=!!(j&&j.external&&j.external.google)}catch(e){}
+ // Google dönüşü: bu Google hesabı zaten başka bir kayda bağlıysa o kayda giriş yap
+ const q=new URLSearchParams((location.hash||'').slice(1)+'&'+location.search.slice(1));
+ if(/identity_already_exists|already/i.test(q.get('error_code')||q.get('error_description')||'')){try{history.replaceState(null,'',gRedir())}catch(e){}
+  try{const c=await sbClient();await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:gRedir()}});return}catch(e){}}
+ try{const c=await sbClient();const u=(await c.auth.getUser()).data.user;if(u&&!u.is_anonymous){const r=await rpc0('acc_google',{p_name:myName()},2);if(r&&r.name){accOK=true;accName=r.name;accIsG=true;accCloud();await cloudPull();try{if(/access_token|code=/.test(location.href))history.replaceState(null,'',gRedir())}catch(e){}accRender();return}}}catch(e){}
+ try{const r=await rpc0('acc_status',{},2);accOK=true;if(r&&r.name){accName=r.name;accIsG=!!r.g;accCloud();await cloudPull()}}catch(e){if(String(e&&e.message)!=='nofn')accOK=true}
+ accRender()}
+function accRender(){const b=$('#accBox');if(!b)return;b.classList.toggle('hidden',!accAvail());
+ $('#accTx').textContent=accName?(accIsG?t('accOnG'):t('accOn',accName)):t('accOff');$('#accBtns').classList.toggle('hidden',!!accName);$('#accG').classList.toggle('hidden',!gOK)}
+$('#accG').onclick=async()=>{au();try{lsSet('ab:name',myName());const c=await sbClient();const o={provider:'google',options:{redirectTo:gRedir()}};
+ const u=(await c.auth.getUser()).data.user;const r=u&&u.is_anonymous&&c.auth.linkIdentity?await c.auth.linkIdentity(o):await c.auth.signInWithOAuth(o);
+ if(r&&r.error){const r2=await c.auth.signInWithOAuth(o);if(r2&&r2.error)throw r2.error}}catch(e){toast(t('accGErr'),4000)}};
+function accOpen(m){accMode=m;$('#accH').textContent=t(m==='reg'?'accRegH':'accLogH');$('#accP').textContent=t(m==='reg'?'accRegP':'accLogP');$('#accGoT').textContent=t(m==='reg'?'accReg':'accLog');
+ $('#accN').value=m==='reg'?myName():'';$('#accW').value='';$('#accW').autocomplete=m==='reg'?'new-password':'current-password';$('#mProf').classList.add('hidden');openM('mAcc')}
+$('#accReg').onclick=()=>{au();accOpen('reg')};$('#accLog').onclick=()=>{au();accOpen('log')};
+$('#accGo').onclick=async()=>{const b=$('#accGo');if(b.disabled)return;const n=$('#accN').value.trim().replace(/\s+/g,' '),w=$('#accW').value;
+ if(n.length<3||n.length>16){toast(t('accBadName'));return}if(w.length<4){toast(t('accBadPass'));return}
+ b.disabled=true;au();const E={taken:'accTaken',name:'accBadName',pass:'accBadPass',has:'accHas',locked:'accLocked',wrong:'accWrong'};
+ try{if(accMode==='reg'){await rpc0('acc_register',{p_name:n,p_pass:w,p_save:cloudPack()},1);accName=n;accCloud();cloud.ready=true;
+   if(!lsGet('ab:name')){$('#nm').value=n;lsSet('ab:name',n)}toast(t('accOk'),4000);$('#mAcc').classList.add('hidden');accRender();cloudPush()}
+  else{const r=await rpc0('acc_login',{p_name:n,p_pass:w},1);if(r&&r.err)throw new Error(r.err);
+   const o=r&&r.save;if(o&&o.v===1){for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(+o.t||Date.now()))}
+   toast(t('accIn',r.name),3000);setTimeout(()=>location.reload(),1500)}}
+ catch(e){const m=String(e&&e.message);toast(t(E[m]||'accErr'),4000)}finally{b.disabled=false}};
+$('#accW').addEventListener('keydown',e=>{if(e.key==='Enter')$('#accGo').click()});
 window.KAPI={get me(){return me},sim:()=>sim(),get code(){return code},FLEET,shipName:x=>shipName(x),get lang(){return lang},curPet:()=>curPet(),curCap:()=>curCap(),CAPN,CAPS,t:(...a)=>t(...a),get ysdk(){return ysdk},SFX,get soundOn(){return soundOn},get opp(){return opp},get mode(){return mode},hold:()=>({e:holdEnemy,m:holdMine}),hideMine};
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
