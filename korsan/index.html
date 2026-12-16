@@ -3,7 +3,7 @@
 <head>
 <script>window.PEER_SRC="../peerjs.min.js";window.SB_SRC="../supabase.js"</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Cannon Clash: Pirates</title>
 <meta name="description" content="Korsan gemilerini diz, düşmanı batır! Arkadaşınla ya da dünyadan korsanlarla oyna.">
 <meta property="og:type" content="website">
@@ -782,7 +782,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
  body.ingame.battle,body.ingame.battle:not(.x){--S:min(calc(100dvh - var(--topH,52px)),calc(100vw - 400px))}
 }
 </style>
-<link rel="stylesheet" href="korsan.css?v=22ea4c93">
+<link rel="stylesheet" href="korsan.css?v=89b1c4ee">
 </head>
 <body>
 <header>
@@ -1900,6 +1900,8 @@ async function sbClient(){if(sbc)return sbc;await loadSB();
  sbc=c;return c}
 // Bağlantı kaydı oyunculara görünmez; Ayarlar başlığına 5 kez dokununca açılır (hata ararken)
 let dbgN=0,dbgT=0;document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#mSet h3'))return;if(Date.now()-dbgT>2000)dbgN=0;dbgT=Date.now();if(++dbgN>=5){dbgN=0;window.__dbgLog=!window.__dbgLog;const L=$('#sbLog'),a=lsGet('ab:sblog');if(L){const ok=Array.isArray(a)&&a.length;L.classList.toggle('hidden',!ok||!window.__dbgLog);if(ok)L.textContent=t('netLog')+'\n'+a.slice(-6).join('\n')}}},true);
+// Çift dokunma / iki parmakla yakınlaştırma kapalı (oyun ekranı kaymasın)
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 const sbLog=[];function sbNote(fn,m){sbLog.push(new Date().toTimeString().slice(0,8)+' '+fn+': '+m);if(sbLog.length>12)sbLog.shift();try{lsSet('ab:sblog',sbLog)}catch(e){}}
 const SB_FATAL=new Set(['nofn','used','w','n','dup','turn','over','round','notready','noopp','nomatch','cell','fleet','touch','taken','notfound','full','code']);
 // korsan: eşleşme/sıralama Amiral Battı'dan ayrı (sunucuda p_game); eski SQL'de parametresiz çağrıya düşer
