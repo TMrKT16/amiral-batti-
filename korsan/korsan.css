@@ -43,7 +43,7 @@ body :is(h1,h2,h3,h4,button,.big,.mb,.pname,.prank b,.thead,.ricon,.chlbl,.code,
 .thead{border-bottom:1px solid rgba(255,211,77,.3)!important;color:var(--kgold);font-size:clamp(13px,calc(var(--s)*1.45),23px)!important;text-shadow:0 2px 0 #4a2000}
 .thead>svg{display:none}.thead>span:first-of-type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .thead .tleft{color:#f7e2b0}
-.tx{background:none!important;border:0!important;width:clamp(22px,calc(var(--s)*2.2),34px)!important;height:clamp(22px,calc(var(--s)*2.2),34px)!important;font-size:0!important;background:url(img/kapat-x.webp) center/contain no-repeat!important}
+.tx{background:none!important;border:0!important;width:clamp(22px,calc(var(--s)*2.2),34px)!important;height:clamp(22px,calc(var(--s)*2.2),34px)!important;font-size:0!important;background:url(img/kapat-x.webp?v=2) center/contain no-repeat!important}
 .trow{border-bottom:1px solid rgba(255,211,77,.14)!important;grid-template-columns:clamp(28px,calc(var(--s)*3.4),52px) 1fr auto!important}
 .trow .tic{grid-row:span 2;width:100%;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .trow .tn{color:var(--kcream);font-weight:600;font-size:clamp(11px,calc(var(--s)*1.15),18px)!important}.trow .tn em{color:var(--kgold)!important}
@@ -88,7 +88,7 @@ body :is(h1,h2,h3,h4,button,.big,.mb,.pname,.prank b,.thead,.ricon,.chlbl,.code,
 .mbox h3{font-family:'Balsamiq Sans',sans-serif!important;text-transform:none!important;font-size:30px!important}
 .mbox p,.mbox .note,.mbox label b{color:#f7e2b0!important}
 .mbox .note{background:rgba(0,0,0,.25)!important;border:1px solid rgba(255,211,77,.25)!important}
-.mclose{background:url(img/kapat-x.webp) center/contain no-repeat!important;border:0!important;width:42px!important;height:42px!important;font-size:0!important}
+.mclose{background:url(img/kapat-x.webp?v=2) center/contain no-repeat!important;border:0!important;width:42px!important;height:42px!important;font-size:0!important}
 .mbox input,#fbTx{background:#fff3d6!important;color:#3b1d08!important;border:2px solid #b07a2a!important;border-radius:10px!important;font-weight:700}
 .sgrid div{background:rgba(0,0,0,.25)!important;border:1px solid rgba(255,211,77,.3)!important;border-radius:10px}
 .sgrid b{color:var(--kgold)!important}.sgrid span{color:#f7e2b0!important}
