@@ -782,7 +782,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
  body.ingame.battle,body.ingame.battle:not(.x){--S:min(calc(100dvh - var(--topH,52px)),calc(100vw - 400px))}
 }
 </style>
-<link rel="stylesheet" href="korsan.css?v=39e76f42">
+<link rel="stylesheet" href="korsan.css?v=0f47019a">
 </head>
 <body>
 <header>
@@ -849,6 +849,10 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <ol class="a2st hidden" id="a2And"><li><svg class="i" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span data-th="a2a1"></span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span data-th="a2a2"></span></li></ol>
    <p class="a2note" id="a2Note"></p>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mOut"><div class="mbox plate outbox"><h3 data-t="accOut"></h3>
+   <div id="outA"><p data-t="outP"></p><button class="mb pri2" id="outKeep"><span data-t="outKeep"></span></button><small class="outex" data-t="outKeepEx"></small><button class="mb gb sm outdel" id="outDel"><span data-t="outDel"></span></button><small class="outex" data-t="outDelEx"></small></div>
+   <div id="outB" class="hidden"><p class="outwarn" data-t="outWarn"></p><button class="mb pri2" id="outDelGo"><span data-t="outDelGo"></span></button><button class="mb gb sm" id="outBack"><span data-t="outBack"></span></button></div>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mAcc"><div class="mbox plate"><h3 id="accH"></h3><p id="accP"></p>
    <label for="accN"><b data-t="accName"></b></label><input id="accN" maxlength="16" autocomplete="username" autocapitalize="off">
    <label for="accW"><b data-t="accPass"></b></label><input id="accW" type="password" maxlength="64" autocomplete="current-password">
@@ -874,7 +878,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <label for="nm"><b data-t="nameLbl"></b></label><input id="nm" maxlength="16" data-tp="namePh" placeholder="" autocomplete="off">
    <div class="pfrank"><span class="ins" id="pfIns"></span><div><b id="pfRank"></b><div class="bar"><i id="pfBar"></i></div><small id="pfTxt"></small></div></div>
    <div class="sgrid" id="pfStats"></div>
-   <div class="accbox hidden" id="accBox"><p id="accTx"></p><div class="row2" id="accBtns"><button class="mb gb sm" id="accReg"><span data-t="accReg"></span></button><button class="mb gb sm" id="accLog"><span data-t="accLog"></span></button><button class="mb gb sm hidden" id="accG"><span data-t="accG"></span></button></div><div id="accGg" class="hidden"></div></div>
+   <div class="accbox hidden" id="accBox"><p id="accTx"></p><div class="row2" id="accBtns"><button class="mb gb sm" id="accReg"><span data-t="accReg"></span></button><button class="mb gb sm" id="accLog"><span data-t="accLog"></span></button><button class="mb gb sm hidden" id="accG"><span data-t="accG"></span></button></div><div id="accGg" class="hidden"></div><button class="mb gb sm hidden" id="accOut"><span data-t="accOut"></span></button></div>
    <button class="mb pri2" data-close><span data-t="saveClose"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mFb"><div class="mbox plate"><h3 data-t="fbT"></h3><p data-t="fbP"></p>
    <textarea id="fbTx" maxlength="1000" rows="5"></textarea><small id="fbN"></small>
@@ -1210,19 +1214,19 @@ frAddOpp:'В друзья',frNeedNet:'Для друзей нужен интер�
 frNote:'Создай аккаунт в профиле, чтобы не потерять друзей на новом телефоне.'}};
 for(const l in F)Object.assign(I18N[l],F[l]);
 const H={
-tr:{accG:'Google ile giriş',accOnG:'Google hesabınla giriş yaptın ✓ Kaydın sunucuda yedekleniyor.',accGErr:'Google girişi yapılamadı, tekrar dene.',accReg:'Hesap oluştur',accLog:'Giriş yap',accName:'Korsan adı',accPass:'Şifre (en az 4 karakter)',
+tr:{outKeepEx:'Adın, rütben, istatistiklerin ve arkadaşların hesabında saklanır. Tekrar giriş yapınca ya da yeni telefonda kaldığın yerden devam edersin.',outDelEx:'Hesabın ve bütün ilerlemen kalıcı olarak silinir. Oyunu bırakmak istiyorsan seç; geri alınamaz.',outP:'Çıkınca bu telefondaki kayıt temizlenir, oyun yeni bir oyuncu gibi açılır. Verilerin ne olsun?',outKeep:'Çıkış yap, verilerim kalsın',outDel:'Hesabımı ve verilerimi sil',outWarn:'Hesabın, adın, rütben, istatistiklerin ve arkadaş listen kalıcı olarak silinecek. Bu geri alınamaz.',outDelGo:'Evet, kalıcı olarak sil',outBack:'Vazgeç',outDelOk:'Hesabın ve verilerin silindi.',accOut:'Çıkış yap',accOutQ:'Emin misin? Tekrar dokun',accOutOk:'Çıkış yaptın. Kaydın hesabında duruyor, istediğinde tekrar gir.',accG:'Google ile giriş',accOnG:'Google hesabınla giriş yaptın ✓ Kaydın sunucuda yedekleniyor.',accGErr:'Google girişi yapılamadı, tekrar dene.',accReg:'Hesap oluştur',accLog:'Giriş yap',accName:'Korsan adı',accPass:'Şifre (en az 4 karakter)',
 accOff:'Kaydın bu telefonda duruyor. iPhone uzun süre girilmeyen oyunların kaydını silebilir. Hesap oluşturursan ad, rütbe, istatistik ve arkadaşların yedeklenir; başka telefonda da giriş yapabilirsin.',
 accOn:'Hesap: {0} ✓ Kaydın sunucuda yedekleniyor.',accRegH:'Hesap oluştur',accRegP:'Bir ad ve şifre seç. Telefon kaydı silerse ya da yeni telefona geçersen bu ikisiyle girersin.',
 accLogH:'Giriş yap',accLogP:'Daha önce oluşturduğun hesabın adını ve şifresini yaz. Bu telefondaki kayıt, hesabındaki kayıtla değişir.',
 accOk:'Hesap oluşturuldu! Kaydın artık yedekleniyor.',accIn:'Hoş geldin, {0}! Kaydın geri geldi.',accTaken:'Bu ad alınmış, başka bir ad dene.',accBadName:'Ad 3-16 karakter olmalı.',accBadPass:'Şifre en az 4 karakter olmalı.',
 accWrong:'Ad ya da şifre yanlış.',accLocked:'Çok fazla yanlış deneme. 15 dakika sonra tekrar dene.',accHas:'Bu telefon zaten bir hesaba bağlı.',accErr:'Şu an yapılamadı, internetini kontrol edip tekrar dene.'},
-en:{accG:'Sign in with Google',accOnG:'Signed in with Google ✓ Your progress is backed up.',accGErr:'Google sign-in failed, try again.',accReg:'Create account',accLog:'Sign in',accName:'Pirate name',accPass:'Password (at least 4 characters)',
+en:{outKeepEx:'Your name, rank, stats and friends stay in your account. Sign in again, even on a new phone, and continue where you left off.',outDelEx:'Your account and all progress are deleted for good. Choose this only if you are leaving the game; it cannot be undone.',outP:'Signing out clears this phone and the game starts as a new player. What should happen to your data?',outKeep:'Sign out, keep my data',outDel:'Delete my account and data',outWarn:'Your account, name, rank, stats and friend list will be deleted for good. This cannot be undone.',outDelGo:'Yes, delete for good',outBack:'Cancel',outDelOk:'Your account and data were deleted.',accOut:'Sign out',accOutQ:'Sure? Tap again',accOutOk:'Signed out. Your progress stays in your account; sign in any time.',accG:'Sign in with Google',accOnG:'Signed in with Google ✓ Your progress is backed up.',accGErr:'Google sign-in failed, try again.',accReg:'Create account',accLog:'Sign in',accName:'Pirate name',accPass:'Password (at least 4 characters)',
 accOff:'Your progress is saved on this phone only. iPhones may delete data of games not opened for a while. With an account your name, rank, stats and friends are backed up, and you can sign in on another phone.',
 accOn:'Account: {0} ✓ Your progress is backed up.',accRegH:'Create account',accRegP:'Pick a name and a password. If your phone loses the data or you switch phones, sign in with these two.',
 accLogH:'Sign in',accLogP:'Type the name and password of your account. The progress on this phone is replaced by your account\'s progress.',
 accOk:'Account created! Your progress is now backed up.',accIn:'Welcome back, {0}! Your progress is restored.',accTaken:'This name is taken, try another.',accBadName:'Names have 3-16 characters.',accBadPass:'Passwords need at least 4 characters.',
 accWrong:'Wrong name or password.',accLocked:'Too many wrong tries. Try again in 15 minutes.',accHas:'This phone is already linked to an account.',accErr:'Could not do that now. Check your internet and try again.'},
-ru:{accG:'Войти через Google',accOnG:'Вход через Google ✓ Прогресс сохраняется на сервере.',accGErr:'Не удалось войти через Google, попробуй снова.',accReg:'Создать аккаунт',accLog:'Войти',accName:'Пиратское имя',accPass:'Пароль (не меньше 4 символов)',
+ru:{outKeepEx:'Имя, звание, статистика и друзья сохранятся в аккаунте. Войди снова, даже на новом телефоне, и продолжай с того же места.',outDelEx:'Аккаунт и весь прогресс удаляются навсегда. Выбирай, только если уходишь из игры; это нельзя отменить.',outP:'После выхода данные на этом телефоне очищаются, игра начнётся как для нового игрока. Что сделать с твоими данными?',outKeep:'Выйти, сохранить данные',outDel:'Удалить аккаунт и данные',outWarn:'Аккаунт, имя, звание, статистика и список друзей будут удалены навсегда. Это нельзя отменить.',outDelGo:'Да, удалить навсегда',outBack:'Отмена',outDelOk:'Аккаунт и данные удалены.',accOut:'Выйти',accOutQ:'Точно? Нажми ещё раз',accOutOk:'Ты вышел. Прогресс остаётся в аккаунте, войди в любой момент.',accG:'Войти через Google',accOnG:'Вход через Google ✓ Прогресс сохраняется на сервере.',accGErr:'Не удалось войти через Google, попробуй снова.',accReg:'Создать аккаунт',accLog:'Войти',accName:'Пиратское имя',accPass:'Пароль (не меньше 4 символов)',
 accOff:'Прогресс хранится только на этом телефоне. iPhone может удалить данные игр, которые долго не открывали. С аккаунтом имя, звание, статистика и друзья сохраняются на сервере, можно войти и с другого телефона.',
 accOn:'Аккаунт: {0} ✓ Прогресс сохраняется на сервере.',accRegH:'Создать аккаунт',accRegP:'Выбери имя и пароль. Если данные на телефоне пропадут или сменишь телефон, войди с ними.',
 accLogH:'Войти',accLogP:'Введи имя и пароль аккаунта. Прогресс на этом телефоне заменится прогрессом аккаунта.',
@@ -1906,7 +1910,7 @@ async function rpc0(fn,args,tries){const c=await sbClient();let last='err';
   if(!r.error)return r.data;
   last=String(r.error.message||'err').slice(0,40);if(/could not find the function|PGRST202/i.test(String(r.error.message)+(r.error.code||'')))last='nofn';
   if(SB_FATAL.has(last))break;
-  if(fn!=='heartbeat'&&fn!=='get_state')sbNote(fn,last);
+  if(fn!=='heartbeat'&&fn!=='get_state'&&fn!=='acc_save')sbNote(fn,last);
   if(/jwt|auth|token|401|expired/i.test(last)){try{const x=await c.auth.refreshSession();if(x.error)await c.auth.signInAnonymously()}catch(e){}}
   if(k<(tries||1)-1)await new Promise(ok=>setTimeout(ok,800*(k+1)))}
  throw new Error(last)}
@@ -2356,7 +2360,18 @@ const SYNC_K=['ab:name','ab:pet','ab:rank','ab:st2','ab:stats','ab:tasks','ab:ac
 let cloud=null,cloudT=0;const LOC0=lsGet('ab:locT');
 window.__cd=k=>{if(!SYNC_K.includes(k))return;try{store.setItem('ab:locT',JSON.stringify(Date.now()))}catch(e){}if(!cloud)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,1500)};
 function cloudPack(){const o={v:1,t:Date.now()};for(const k of SYNC_K){const v=lsGet(k);if(v!==null&&v!==undefined)o[k]=v}return o}
-async function cloudPush(){if(!cloud||!cloud.ready)return;try{const o=cloudPack();o.t=Math.max(o.t,lsGet('ab:locT')||0);await cloud.save(o)}catch(e){}}
+// Kayıt sunucuya: aynı anda tek istek, en sık 4 sn'de bir; ağ koparsa (iPhone arka plan, zayıf bağlantı) sessizce sonra tekrar dener
+let cpBusy=false,cpDirty=false,cpFail=0,cpRetryT=0,cpLast=0;
+async function cloudPush(){if(!cloud||!cloud.ready)return;cpDirty=true;if(cpBusy)return;
+ const wait=4000-(Date.now()-cpLast);if(wait>0){clearTimeout(cpRetryT);cpRetryT=setTimeout(cloudPush,wait);return}
+ if(document.hidden&&cpFail>0)return;
+ cpBusy=true;cpDirty=false;cpLast=Date.now();clearTimeout(cpRetryT);
+ try{const o=cloudPack();o.t=Math.max(o.t,lsGet('ab:locT')||0);await cloud.save(o);cpFail=0}
+ catch(e){cpDirty=true;cpFail++;if(cpFail===4&&typeof sbNote==='function')sbNote('acc_save',String(e&&e.message||'net').slice(0,40))}
+ finally{cpBusy=false}
+ if(cpDirty){clearTimeout(cpRetryT);cpRetryT=setTimeout(cloudPush,cpFail?Math.min(60000,5000*Math.pow(2,cpFail-1)):4000)}}
+window.addEventListener('online',()=>{if(cpDirty){cpLast=0;cloudPush()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cpDirty){cpLast=0;cloudPush()}});
 async function cloudPull(){if(!cloud)return;try{const o=await cloud.load();
  const lt=(cloud.art&&LOC0==null)?-1:(lsGet('ab:locT')||0),remote=o&&o.v===1;
  if(remote&&(+o.t||0)>=lt){for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(+o.t||0));
@@ -2478,10 +2493,26 @@ async function accInit(){if(ysdk||isArtifact()||YT)return;await sbWait();if(!sbO
  try{const r=await rpc0('acc_status',{},2);accOK=true;if(r&&r.name){accName=r.name;accIsG=!!r.g;accCloud();await cloudPull()}}catch(e){if(String(e&&e.message)!=='nofn')accOK=true}
  accRender()}
 function accRender(){const b=$('#accBox');if(!b)return;b.classList.toggle('hidden',!accAvail());
- $('#accTx').textContent=accName?(accIsG?t('accOnG'):t('accOn',accName)):t('accOff');$('#accBtns').classList.toggle('hidden',!!accName);
+ $('#accTx').textContent=accName?(accIsG?t('accOnG'):t('accOn',accName)):t('accOff');$('#accBtns').classList.toggle('hidden',!!accName);$('#accOut').classList.toggle('hidden',!accName);
  // Google: kimlik numarası varsa Google'ın kendi düğmesi (pencere oyunun adresinden açılır, uygulama adı görünür); yoksa ya da yüklenemezse eski yönlendirme
  const gis=gOK&&G_CID&&gisOn!==false;$('#accG').classList.toggle('hidden',!gOK||gis);$('#accGg').classList.toggle('hidden',!gis||!!accName);
  if(gis&&!accName&&accAvail())gisInit()}
+
+// Çıkış: kayıt önce hesaba yazılır, sonra bu cihazdaki kayıt temizlenir (telefonu başkası kullanırsa sıfırdan başlar); hesaptaki kayıt durur
+async function accSignOut(del){for(const id of ['outKeep','outDel','outDelGo'])$('#'+id).disabled=true;
+ if(del){try{await rpc0('acc_delete',{},1)}catch(e){toast(t('accErr'),4000);for(const id of ['outKeep','outDel','outDelGo'])$('#'+id).disabled=false;return}}
+ else{try{if(cloud){const o=cloudPack();o.t=Math.max(o.t,lsGet('ab:locT')||0);await cloud.save(o)}}catch(e){}}
+ try{window.google&&google.accounts&&google.accounts.id&&google.accounts.id.disableAutoSelect()}catch(e){}
+ try{const c=await sbClient();await c.auth.signOut({scope:'local'})}catch(e){}
+ const keep=['ab:lang','ab:snd','ab:shake','ab:gfx','ab:tut','ab:fshint'];for(const k of SYNC_K)if(!keep.includes(k))store.removeItem(k);
+ for(const k of ['ab:locT','ab:last','ab:frlink'])store.removeItem(k);
+ try{for(const k of Object.keys(localStorage))if(/^sb-|^ab:sb|^abk:sb/.test(k))localStorage.removeItem(k)}catch(e){}
+ toast(t(del?'outDelOk':'accOutOk'),3000);setTimeout(()=>location.reload(),1600)}
+$('#accOut').onclick=()=>{au();$('#outA').classList.remove('hidden');$('#outB').classList.add('hidden');$('#mProf').classList.add('hidden');openM('mOut')};
+$('#outKeep').onclick=()=>{au();accSignOut(false)};
+$('#outDel').onclick=()=>{au();$('#outA').classList.add('hidden');$('#outB').classList.remove('hidden')};
+$('#outBack').onclick=()=>{au();$('#outB').classList.add('hidden');$('#outA').classList.remove('hidden')};
+$('#outDelGo').onclick=()=>{au();accSignOut(true)};
 const G_CID=window.G_CID||'';let gisOn=null,gisP=null,gNonce='';
 function gisLoad(){return gisP||(gisP=new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.id)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=no;document.head.appendChild(s);setTimeout(no,9000)}))}
 async function sha256h(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}

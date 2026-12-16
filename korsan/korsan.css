@@ -677,3 +677,14 @@ html body .onl.a2hs{cursor:pointer;color:#ffd34d!important;font-weight:700;margi
 .a2st b,.a2note b{color:#ffd34d}.a2note{font-size:13.5px;opacity:.9;margin:4px 0 0}
 html body .mnu .onl.a2hs,html body .onl.a2hs{border-radius:99px!important;padding:6px 14px!important;background:rgba(40,20,6,.85)!important;border:1.5px solid #ffd34d!important;font:700 15px 'Balsamiq Sans',sans-serif!important;gap:8px}
 @media (max-height:520px){.a2box h3{margin-bottom:2px}.a2box>p{font-size:13.5px;margin:2px 0}.a2st{gap:6px;margin:4px 0}.a2st li{padding:5px 10px;font-size:14px}.a2st .i{width:26px;height:26px}.a2st li::before{width:22px;height:22px}.a2note{font-size:12.5px}}
+.accbox #accOut{justify-self:center;width:auto;min-width:150px}
+.outbox{max-width:min(520px,94vw)}.outbox #outA,.outbox #outB{display:grid;gap:10px;justify-items:center}.outbox .hidden{display:none!important}
+.outbox p{margin:0;font-size:15px;line-height:1.4;text-align:center}.outbox .outwarn{color:#ffb4a8;font-weight:700}
+.outbox .mb{white-space:nowrap}.outbox .outdel{opacity:.85;font-size:14px!important}
+.outbox .outex{font-size:13px;opacity:.85;text-align:center;line-height:1.35;margin:-4px 6px 4px;max-width:440px}
+/* Bilgisayarda diziliş: üstteki büyük yazı panelin üstüne binmesin (yazı panelin hizasında, panel onun altında) */
+@media (min-height:521px){
+html body.ingame:not(.battle) .banner{left:var(--KX)!important;right:14px!important;top:54px!important}
+html body.ingame:not(.battle) .banner .big{font-size:clamp(17px,1.9vw,28px)!important;text-align:center;white-space:normal}
+html body.ingame:not(.battle) .dock{top:calc(54px + clamp(17px,1.9vw,28px)*2.6)!important;transform:none!important;max-height:calc(100dvh - 54px - clamp(17px,1.9vw,28px)*2.6 - 10px);overflow:auto}
+}
