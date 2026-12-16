@@ -2499,7 +2499,9 @@ async function accInit(){if(ysdk||isArtifact()||YT)return;await sbWait();if(!sbO
 function accRender(){const b=$('#accBox');if(!b)return;b.classList.toggle('hidden',!accAvail());
  $('#accTx').textContent=accName?(accIsG?t('accOnG'):t('accOn',accName)):t('accOff');$('#accBtns').classList.toggle('hidden',!!accName);$('#accOut').classList.toggle('hidden',!accName);
  // Google: kimlik numarası varsa Google'ın kendi düğmesi (pencere oyunun adresinden açılır, uygulama adı görünür); yoksa ya da yüklenemezse eski yönlendirme
- const gis=gOK&&G_CID&&gisOn!==false;$('#accG').classList.toggle('hidden',!gOK||gis);$('#accGg').classList.toggle('hidden',!gis||!!accName);
+ // Ana ekran uygulamasında (iPhone) Google'ın kendi düğmesi dokunmayı almıyor → orada eski yönlendirmeli giriş
+ const pwa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+ const gis=gOK&&G_CID&&gisOn!==false&&!pwa;$('#accG').classList.toggle('hidden',!gOK||gis);$('#accGg').classList.toggle('hidden',!gis||!!accName);
  if(gis&&!accName&&accAvail())gisInit()}
 
 // Çıkış: kayıt önce hesaba yazılır, sonra bu cihazdaki kayıt temizlenir (telefonu başkası kullanırsa sıfırdan başlar); hesaptaki kayıt durur
