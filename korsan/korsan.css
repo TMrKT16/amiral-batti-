@@ -696,3 +696,15 @@ html,body{touch-action:manipulation}html body *{touch-action:manipulation}
 #accGg{color-scheme:light;background:transparent}
 #accGg iframe{color-scheme:light!important;background:transparent!important}
 #accGg>div{border-radius:999px;overflow:hidden;line-height:0}
+/* Maymun suya düşme animasyonu */
+.scene .kmarm{position:absolute;top:-6%;width:0;transform-origin:50% 0;z-index:3;pointer-events:none}
+.scene .kmrope{position:absolute;left:-.22vw;top:0;width:.44vw;min-width:4px;height:100%;transform-origin:50% 0;transform:scaleY(0);border-radius:3px;
+ background:repeating-linear-gradient(160deg,#c89a5b 0 5px,#8a5a2b 5px 8px,#e0b878 8px 11px);box-shadow:0 0 0 1px rgba(60,30,10,.5)}
+.scene .kmhang{position:absolute;left:0;top:auto;bottom:-2%;animation:none;width:auto;transform:translate(-50%,0);opacity:0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.scene .kmfly{position:absolute;animation:none;width:auto;transform:translate(-50%,-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.scene .kmsplash{position:absolute;width:16%;aspect-ratio:1;transform:translate(-50%,-62%);z-index:3;pointer-events:none;background:url(img/fx-sicrama.webp) 0 0/400% 100% no-repeat;animation:kmspl 1s steps(1) forwards}
+@keyframes kmspl{0%{background-position:0 0}25%{background-position:33.33% 0}50%{background-position:66.66% 0}75%{background-position:100% 0}100%{background-position:100% 0;opacity:0}}
+.scene .kmclimb{position:absolute;width:20%;transform:translateX(-50%);overflow:hidden;z-index:3;pointer-events:none}
+.scene .kmclimb img{position:absolute;left:50%;top:auto;bottom:0;animation:none;height:86%;width:auto;transform:translate(-50%,105%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.35)) saturate(.85) brightness(.95)}
+.scene .kmdrop{position:absolute;width:.5%;min-width:4px;aspect-ratio:.7;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff,#8fd8ff 60%,#3aa0d8);opacity:0;animation:kmdrop .9s ease-in infinite}
+@keyframes kmdrop{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(260%)}}

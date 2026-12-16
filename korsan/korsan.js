@@ -136,7 +136,57 @@ function voice(k,d,force){const now=performance.now();if(KS.voiceBusy()&&k!=='za
 // isabet = sevinç (ben vurunca / batırınca), battı = kızgın (benim gemim batınca)
 let oppShotT=0;window.kShot=(r,mine)=>{if(!mine&&performance.now()-oppShotT>600){oppShotT=performance.now();try{A().SFX.fire(r.w)}catch(e){}}if(!r.hit)return;if(mine){if(r.sunk)voice('isabet',2.1,true)}else if(r.sunk)voice('batti',2.1,true)};
 // menüde hayvana dokun → ses + zıplama
-{const pi=$('#petImg');if(pi){pi.style.pointerEvents='auto';pi.style.cursor='pointer';pi.addEventListener('click',()=>{if(pi.classList.contains('lock'))return;KS.play('hayvan-'+petName(),'vo');if(petName()==='papagan'&&!pi.dataset.flap){pi.dataset.flap=1;const a=pi.src,b='img/papagan-kanat.webp';let k=0;const t=setInterval(()=>{pi.src=(k%2===0)?b:a;k++;if(k>=9){clearInterval(t);pi.src=a;delete pi.dataset.flap}},110);return}pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump')})}}
+{const pi=$('#petImg');if(pi){pi.style.pointerEvents='auto';pi.style.cursor='pointer';pi.addEventListener('click',()=>{if(pi.classList.contains('lock'))return;if(petName()==='maymun'&&mkBusy)return;KS.play('hayvan-'+petName(),'vo');if(petName()==='papagan'&&!pi.dataset.flap){pi.dataset.flap=1;const a=pi.src,b='img/papagan-kanat.webp';let k=0;const t=setInterval(()=>{pi.src=(k%2===0)?b:a;k++;if(k>=9){clearInterval(t);pi.src=a;delete pi.dataset.flap}},110);return}if(petName()==='maymun'){if(window.MK_DIVE)monkeyDive(pi);else monkeyJoy(pi);return}pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump')})}}
+
+// Maymun: dokununca yukarıdan ip sarkar, maymun ipe tutunup sallanır, denize düşer, güverteye tırmanır, ıslak/üzgün durur, sonra normale döner
+let mkBusy=false;
+// maymun sevinç: dokununca sevinç pozuna geçip iki kez zıplar, sonra normal hale döner
+// (suya düşme animasyonu monkeyDive yeni görseller gelince açılacak: window.MK_DIVE)
+function monkeyJoy(pi){if(mkBusy)return;mkBusy=true;const a=pi.src;pi.src='img/maymun-sevinc.webp';
+ const j=()=>{pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump')};j();
+ setTimeout(j,700);setTimeout(()=>{if(petName()==='maymun')pi.src=a;pi.classList.remove('kjump');mkBusy=false},1500)}
+function monkeyDive(pi){if(mkBusy)return;mkBusy=true;const sc=document.getElementById('scene');if(!sc){mkBusy=false;return}
+ const mk=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;sc.appendChild(e);return e};
+ const SR=()=>sc.getBoundingClientRect();
+ const pr=pi.getBoundingClientRect(),s0=SR();const px=(pr.left+pr.width/2-s0.left)/s0.width*100,pt=(pr.top-s0.top)/s0.height*100,ph=pr.height/s0.height*100,pb=(pr.bottom-s0.top)/s0.height*100;
+ // ip + asılı maymun (üstten dönen kol)
+ const arm=mk('div','kmarm');arm.style.left=px+'%';arm.style.height=(pt+ph*0.35+6)+'%';
+ const rope=document.createElement('i');rope.className='kmrope';arm.appendChild(rope);
+ const hang=document.createElement('img');hang.className='kmhang';hang.src='img/maymun-asili.webp';hang.style.height=(ph/(pt+ph*0.35+6)*100*0.95)+'%';arm.appendChild(hang);
+ rope.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:550,easing:'cubic-bezier(.3,1.3,.6,1)',fill:'forwards'});
+ const W=ms=>new Promise(r=>setTimeout(r,ms));
+ (async()=>{try{
+  await W(560);
+  // maymun ipe sıçrar
+  pi.style.visibility='hidden';hang.style.opacity='1';
+  hang.animate([{transform:'translate(-50%,40%) scale(.9)'},{transform:'translate(-50%,0) scale(1)'}],{duration:260,easing:'ease-out'});
+  await W(260);
+  const sw=arm.animate([{transform:'rotate(0deg)'},{transform:'rotate(-16deg)'},{transform:'rotate(20deg)'},{transform:'rotate(-12deg)'},{transform:'rotate(26deg)'}],{duration:1900,easing:'ease-in-out',fill:'forwards'});
+  await sw.finished;
+  // bırakır: uçan maymun asılı olanın yerinden başlar
+  const hr=hang.getBoundingClientRect(),s1=SR();hang.style.opacity='0';
+  const fly=mk('img','kmfly');fly.src='img/maymun-saskin.webp';
+  const fx=(hr.left+hr.width/2-s1.left)/s1.width*100,fy=(hr.top+hr.height/2-s1.top)/s1.height*100;
+  fly.style.left=fx+'%';fly.style.top=fy+'%';fly.style.height=(hr.height/s1.height*100)+'%';
+  arm.animate([{transform:'rotate(26deg)'},{transform:'rotate(0deg)'}],{duration:500,fill:'forwards'});
+  rope.animate([{transform:'scaleY(1)'},{transform:'scaleY(0)'}],{duration:700,delay:200,easing:'ease-in',fill:'forwards'});
+  const tx=px-3,ty=pt+5; // deniz: maymunun sol arkası, ufka yakın
+  await fly.animate([{transform:'translate(-50%,-50%) scale(1) rotate(0)',offset:0},{transform:`translate(calc(-50% + ${(tx-fx)*0.5/100*SR().width}px),calc(-50% - ${0.12*SR().height}px)) scale(.75) rotate(-120deg)`,offset:.45},{transform:`translate(calc(-50% + ${(tx-fx)/100*SR().width}px),calc(-50% + ${(ty-fy)/100*SR().height}px)) scale(.5) rotate(-300deg)`,offset:1}],{duration:800,easing:'ease-in',fill:'forwards'}).finished;
+  fly.remove();
+  const sp=mk('div','kmsplash');sp.style.left=tx+'%';sp.style.top=ty+'%';
+  try{KS.play('savas-iska','fx',{v:.9})}catch(e){}
+  await W(1500);sp.remove();arm.remove();
+  // güverteye tırmanır (korkuluğun arkasından yükselir)
+  const box=mk('div','kmclimb');box.style.left=px+'%';box.style.top=(pb-ph*1.05)+'%';box.style.height=(ph*1.05)+'%';
+  const up=document.createElement('img');up.src='img/maymun-uzgun.webp';box.appendChild(up);
+  await up.animate([{transform:'translate(-50%,105%)'},{transform:'translate(-50%,40%) rotate(-6deg)',offset:.5},{transform:'translate(-50%,0) rotate(0)'}],{duration:1100,easing:'ease-out',fill:'forwards'}).finished;
+  // damlalar
+  for(let k=0;k<9;k++){const d=document.createElement('b');d.className='kmdrop';d.style.left=(25+Math.random()*50)+'%';d.style.top=(30+Math.random()*40)+'%';d.style.animationDelay=(k*0.28)+'s';box.appendChild(d)}
+  await W(2800);
+  box.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});pi.style.visibility='';pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump');
+  await W(260);box.remove();
+ }catch(e){}finally{pi.style.visibility='';for(const e of sc.querySelectorAll('.kmarm,.kmfly,.kmsplash,.kmclimb'))e.remove();mkBusy=false}})()}
+{for(const f of ['maymun-sevinc']){const i=new Image();i.src='img/'+f+'.webp'}}
 {const pre=new Image();pre.src='img/papagan-kanat.webp'}
 // pencere aç/kapa sesleri
 document.querySelectorAll('.overlay,.mov').forEach(o=>{if(o.id==='ov')return;let was=o.classList.contains('hidden');new MutationObserver(()=>{const h=o.classList.contains('hidden');if(h!==was){was=h;KS.play(h?'menu-pencere-kapa':'menu-pencere-ac','fx',{v:.8})}}).observe(o,{attributes:true,attributeFilter:['class']})});
