@@ -5,6 +5,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cannon Clash: Pirates</title>
+<meta name="description" content="Korsan gemilerini diz, düşmanı batır! Arkadaşınla ya da dünyadan korsanlarla oyna.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cannon Clash: Pirates">
+<meta property="og:title" content="Cannon Clash: Pirates ⚓ Gel oynayalım!">
+<meta property="og:description" content="Korsan gemilerini diz, düşmanı batır! Ücretsiz, indirmeden oyna.">
+<meta property="og:url" content="https://tmrkt16.github.io/amiral-batti-/korsan/">
+<meta property="og:image" content="https://tmrkt16.github.io/amiral-batti-/korsan/img/og-kapak.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071B2C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -773,7 +782,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
  body.ingame.battle,body.ingame.battle:not(.x){--S:min(calc(100dvh - var(--topH,52px)),calc(100vw - 400px))}
 }
 </style>
-<link rel="stylesheet" href="korsan.css?v=c86a34ad">
+<link rel="stylesheet" href="korsan.css?v=39e76f42">
 </head>
 <body>
 <header>
@@ -797,6 +806,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    </div>
    <div class="onl hidden" id="onl"><i></i><span id="onlN"></span></div>
    <button class="plate tmini hidden" id="tOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor" stroke="none"/></svg><span data-t="dTasks"></span><em id="tCount"></em></button>
+   <button class="onl a2hs hidden" id="bA2hs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg><span data-t="a2hs"></span></button>
   </div>
   <nav class="mright">
    <button class="ricon" id="iSet" aria-label="settings"><img src="img/ikon-ayarlar.webp" alt=""><span data-t="settings"></span></button>
@@ -830,8 +840,14 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
   <div class="mov hidden" id="mFr"><div class="mbox plate frbox"><h3 data-t="frT"></h3>
    <div class="frtop"><div class="frmy"><span data-t="frMy"></span><b id="frCode">------</b><button class="mb gb sm" id="frCopy"><span data-t="copy"></span></button></div>
    <div class="row"><input id="frIn" maxlength="6" data-tp="frPh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:5px"><button class="mb" id="frAddB"><span data-t="frAdd"></span></button></div></div>
+   <button class="mb pri2" id="frInvite"><span data-t="frInvite"></span></button>
    <div class="frlist" id="frList"></div>
    <p class="frnote" data-t="frNote"></p>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mA2hs"><div class="mbox plate a2box"><h3 data-t="a2hsT"></h3><p data-t="a2hsP"></p>
+   <ol class="a2st" id="a2Ios"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-th="a2i1"></span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span data-th="a2i2"></span></li><li><b class="a2ok" data-t="a2add"></b><span data-th="a2i3"></span></li></ol>
+   <ol class="a2st hidden" id="a2And"><li><svg class="i" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span data-th="a2a1"></span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span data-th="a2a2"></span></li></ol>
+   <p class="a2note" id="a2Note"></p>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mAcc"><div class="mbox plate"><h3 id="accH"></h3><p id="accP"></p>
    <label for="accN"><b data-t="accName"></b></label><input id="accN" maxlength="16" autocomplete="username" autocapitalize="off">
@@ -858,7 +874,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <label for="nm"><b data-t="nameLbl"></b></label><input id="nm" maxlength="16" data-tp="namePh" placeholder="" autocomplete="off">
    <div class="pfrank"><span class="ins" id="pfIns"></span><div><b id="pfRank"></b><div class="bar"><i id="pfBar"></i></div><small id="pfTxt"></small></div></div>
    <div class="sgrid" id="pfStats"></div>
-   <div class="accbox hidden" id="accBox"><p id="accTx"></p><div class="row2" id="accBtns"><button class="mb gb sm" id="accReg"><span data-t="accReg"></span></button><button class="mb gb sm" id="accLog"><span data-t="accLog"></span></button><button class="mb gb sm hidden" id="accG"><span data-t="accG"></span></button></div></div>
+   <div class="accbox hidden" id="accBox"><p id="accTx"></p><div class="row2" id="accBtns"><button class="mb gb sm" id="accReg"><span data-t="accReg"></span></button><button class="mb gb sm" id="accLog"><span data-t="accLog"></span></button><button class="mb gb sm hidden" id="accG"><span data-t="accG"></span></button></div><div id="accGg" class="hidden"></div></div>
    <button class="mb pri2" data-close><span data-t="saveClose"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mFb"><div class="mbox plate"><h3 data-t="fbT"></h3><p data-t="fbP"></p>
    <textarea id="fbTx" maxlength="1000" rows="5"></textarea><small id="fbN"></small>
@@ -942,6 +958,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    Boş bırakılırsa oyun eskisi gibi PeerJS ile doğrudan bağlanır. */
 window.SB_URL=window.SB_URL||'https://ysymsiycckogniycxcro.supabase.co';
 window.SB_KEY=window.SB_KEY||'sb_publishable_OH6WVdyTGXc_oT7Utv7yLQ_ECvwHNAV';
+window.G_CID=window.G_CID||'829742741227-46clt4pulhjrvvc1t665bbebaj863vfs.apps.googleusercontent.com'; // Google OAuth Web istemci kimliği (herkese açık bilgi, gizli değil)
 </script>
 <script>
 {
@@ -1175,22 +1192,22 @@ frOn:'Çevrim içi',frBusy:'Maçta',frOff:'Çevrim dışı · {0} önce',frLong:
 frPlay:'Oyna',frSentS:'Gönderildi',frFr:'Arkadaşsınız',frAcc:'Kabul et',frSent:'İstek gönderildi',frReq:'Arkadaş olmak istiyor',frDel:'Sil?',frSentT:'Arkadaş isteği gönderildi.',frNowFr:'Artık arkadaşsınız!',
 frNF:'Bu kodla oyuncu bulunamadı.',frSelf:'Bu senin kendi kodun.',frLimit:'Çok fazla istek gönderdin, biraz sonra tekrar dene.',frCode6:'Arkadaş kodu 6 harf.',
 frInv:'{0} seni maça çağırıyor!',frYes:'Kabul',frNo:'Şimdi değil',frInvSent:'{0} davet edildi, cevabı bekleniyor…',frDec:'{0} şu an gelemiyor.',frInvErr:'Davet gönderilemedi.',
-frAddOpp:'Arkadaş ekle',frNeedNet:'Arkadaşlar için internet bağlantısı gerekir.',frShare:'Cannon Clash: Pirates arkadaş kodum: {0}',
-frNote:'Arkadaş listen bu cihaza kayıtlı. Telefon ya da tarayıcı değişirse yeni kod alırsın.'},
+frAddOpp:'Arkadaş ekle',frNeedNet:'Arkadaşlar için internet bağlantısı gerekir.',a2hs:'Ana ekrana ekle',a2hsT:'Ana ekrana ekle',a2hsP:'Oyun telefonunda uygulama gibi tam ekran açılır, tek dokunuşla girersin.',a2i1:'Alttaki <b>Paylaş</b> simgesine dokun. Görmüyorsan önce <b>⋯</b> düğmesine dokun.',a2i2:'Listeyi biraz aşağı kaydır, <b>Ana Ekrana Ekle</b>\'yi seç.',a2add:'Ekle',a2i3:'Sağ üstteki <b>Ekle</b>\'ye dokun. Hepsi bu!',a2a1:'Sağ üstteki <b>⋮</b> menüye dokun.',a2a2:'<b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>\'yi seç.',a2wa:'WhatsApp ya da Instagram içinden açtıysan önce oyunu <b>Safari</b>\'de aç (menüden "Safari\'de Aç" ya da pusula simgesi).',a2cri:'Chrome\'da Paylaş simgesi adres çubuğunun sağındadır.',a2done:'Oyun ana ekrana eklendi ⚓',frInvite:'Arkadaşını davet et',frInvTx:'Benimle Cannon Clash: Pirates oyna! ⚓ Linke dokun, arkadaş olalım:',frFromLink:'Davet linkiyle geldin! Arkadaşlık isteğin gönderildi ✓',frShare:'Cannon Clash: Pirates arkadaş kodum: {0}',
+frNote:'Telefon değişirse arkadaşlarını kaybetmemek için profilinden hesap oluştur.'},
 en:{frOnT:'Friends online',frT:'Friends',frMy:'Your friend code',frPh:'Friend code',frAdd:'Add',frEmpty:'No friends yet. Send your code to a friend or type theirs.',
 frOn:'Online',frBusy:'In a battle',frOff:'Offline · {0} ago',frLong:'Offline',frM:'{0} min',frH:'{0} h',frD:'{0} d',frNow:'moments',
 frPlay:'Play',frSentS:'Sent',frFr:'Friends',frAcc:'Accept',frSent:'Request sent',frReq:'Wants to be friends',frDel:'Remove?',frSentT:'Friend request sent.',frNowFr:'You are now friends!',
 frNF:'No player with this code.',frSelf:'That is your own code.',frLimit:'Too many requests, try again later.',frCode6:'Friend codes have 6 characters.',
 frInv:'{0} invites you to a battle!',frYes:'Accept',frNo:'Not now',frInvSent:'{0} invited, waiting for an answer…',frDec:'{0} can\'t come right now.',frInvErr:'The invite could not be sent.',
-frAddOpp:'Add friend',frNeedNet:'Friends need an internet connection.',frShare:'My Cannon Clash: Pirates friend code: {0}',
-frNote:'Your friend list is saved on this device. On a new phone or browser you get a new code.'},
+frAddOpp:'Add friend',frNeedNet:'Friends need an internet connection.',a2hs:'Add to Home Screen',a2hsT:'Add to Home Screen',a2hsP:'The game opens full screen like an app, one tap away.',a2i1:'Tap the <b>Share</b> icon at the bottom. Don\'t see it? Tap <b>⋯</b> first.',a2i2:'Scroll down a little and choose <b>Add to Home Screen</b>.',a2add:'Add',a2i3:'Tap <b>Add</b> at the top right. That\'s it!',a2a1:'Tap the <b>⋮</b> menu at the top right.',a2a2:'Choose <b>Add to Home screen</b> or <b>Install app</b>.',a2wa:'Opened from WhatsApp or Instagram? First open the game in <b>Safari</b> (menu → "Open in Safari" or the compass icon).',a2cri:'In Chrome the Share icon is on the right of the address bar.',a2done:'Game added to your home screen ⚓',frInvite:'Invite a friend',frInvTx:'Play Cannon Clash: Pirates with me! ⚓ Tap the link to be friends:',frFromLink:'You came with an invite link! Friend request sent ✓',frShare:'My Cannon Clash: Pirates friend code: {0}',
+frNote:'Create an account in your profile to keep your friends on a new phone.'},
 ru:{frOnT:'Друзья в сети',frT:'Друзья',frMy:'Твой код друга',frPh:'Код друга',frAdd:'Добавить',frEmpty:'Друзей пока нет. Отправь свой код другу или введи его код.',
 frOn:'В сети',frBusy:'В бою',frOff:'Не в сети · {0} назад',frLong:'Не в сети',frM:'{0} мин',frH:'{0} ч',frD:'{0} дн',frNow:'только что',
 frPlay:'Играть',frSentS:'Отправлено',frFr:'Друзья',frAcc:'Принять',frSent:'Запрос отправлен',frReq:'Хочет дружить',frDel:'Удалить?',frSentT:'Запрос в друзья отправлен.',frNowFr:'Теперь вы друзья!',
 frNF:'Игрок с таким кодом не найден.',frSelf:'Это твой собственный код.',frLimit:'Слишком много запросов, попробуй позже.',frCode6:'Код друга из 6 символов.',
 frInv:'{0} зовёт тебя в бой!',frYes:'Принять',frNo:'Не сейчас',frInvSent:'{0} приглашён, ждём ответа…',frDec:'{0} сейчас не может.',frInvErr:'Не удалось отправить приглашение.',
-frAddOpp:'В друзья',frNeedNet:'Для друзей нужен интернет.',frShare:'Мой код друга в Cannon Clash: Pirates: {0}',
-frNote:'Список друзей хранится на этом устройстве. На новом телефоне или в другом браузере будет новый код.'}};
+frAddOpp:'В друзья',frNeedNet:'Для друзей нужен интернет.',a2hs:'На главный экран',a2hsT:'Добавить на главный экран',a2hsP:'Игра откроется на весь экран, как приложение, в одно касание.',a2i1:'Нажми значок <b>Поделиться</b> внизу. Не видно? Сначала нажми <b>⋯</b>.',a2i2:'Прокрути вниз и выбери <b>На экран «Домой»</b>.',a2add:'Добавить',a2i3:'Нажми <b>Добавить</b> вверху справа. Готово!',a2a1:'Нажми меню <b>⋮</b> вверху справа.',a2a2:'Выбери <b>Добавить на главный экран</b> или <b>Установить приложение</b>.',a2wa:'Открыл из WhatsApp или Instagram? Сначала открой игру в <b>Safari</b> (меню → «Открыть в Safari» или значок компаса).',a2cri:'В Chrome значок «Поделиться» справа в адресной строке.',a2done:'Игра добавлена на главный экран ⚓',frInvite:'Пригласить друга',frInvTx:'Сыграй со мной в Cannon Clash: Pirates! ⚓ Нажми на ссылку, и мы станем друзьями:',frFromLink:'Ты пришёл по приглашению! Запрос в друзья отправлен ✓',frShare:'Мой код друга в Cannon Clash: Pirates: {0}',
+frNote:'Создай аккаунт в профиле, чтобы не потерять друзей на новом телефоне.'}};
 for(const l in F)Object.assign(I18N[l],F[l]);
 const H={
 tr:{accG:'Google ile giriş',accOnG:'Google hesabınla giriş yaptın ✓ Kaydın sunucuda yedekleniyor.',accGErr:'Google girişi yapılamadı, tekrar dene.',accReg:'Hesap oluştur',accLog:'Giriş yap',accName:'Korsan adı',accPass:'Şifre (en az 4 karakter)',
@@ -1221,6 +1238,7 @@ function applyLang(){document.documentElement.lang=lang;document.title=t('title1
  const lg=$('#logo');lg.textContent=t('title1')+' ';const sp=document.createElement('span');sp.textContent=t('title2');lg.append(sp);
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
  for(const e of document.querySelectorAll('[data-tp]'))e.placeholder=t(e.dataset.tp);
+ for(const e of document.querySelectorAll('[data-th]'))e.innerHTML=t(e.dataset.th);
  sndUI();showStats();if(typeof renderMenu==='function')renderMenu()}
 function showStats(){const s=lsGet('ab:stats')||{w:0,l:0};$('#stats').textContent=t('stats',s.w,s.l)}
 const shipName=id=>t('s_'+id);
@@ -1655,7 +1673,7 @@ function autoFire(){const st=sim();if(!st||st.turn!=='me'||st.pending||busy||out
  if(iOS&&!lsGet('ab:fshint')){const d=document.createElement('div');d.className='fshint';
   d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span></span><button></button>';
   
-  d.querySelector('button').onclick=()=>{lsSet('ab:fshint',1);d.remove()};setTimeout(()=>{d.querySelector('span').innerHTML=t('fsHint');d.querySelector('button').textContent=t('close');document.body.append(d)},1500)}})();
+  d.querySelector('button').onclick=e=>{e.stopPropagation();lsSet('ab:fshint',1);d.remove()};d.onclick=()=>{lsSet('ab:fshint',1);d.remove();$('#bA2hs').click()};setTimeout(()=>{d.querySelector('span').innerHTML=t('fsHint');d.querySelector('button').textContent=t('close');document.body.append(d)},1500)}})();
 
 // Atış efektleri: düşen mermi, halka dalga, sıçrama, patlama, duman, batma
 function fxEl(cls,x,y,st){const e=document.createElement('div');e.className=cls;e.style.left=x+'px';e.style.top=y+'px';if(st)Object.assign(e.style,st);$('#fxl').append(e);setTimeout(()=>e.remove(),2200);return e}
@@ -2372,7 +2390,7 @@ async function start(){
  if(ysdk){try{yPlayer=await ysdk.getPlayer({scopes:false})}catch(e){}try{await Promise.race([yCloud(),new Promise(ok=>setTimeout(ok,4000))])}catch(e){}}
  if(isArtifact()){try{await Promise.race([aCloud(),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}}
  if(!ysdk&&!isArtifact()){try{await Promise.race([accInit(),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}}
- boot();
+ boot();frFromLink();
  // kayıt tutulamıyorsa (gizli sekme, uygulama içi tarayıcı, çerez engeli) oyuncuyu uyar
  if(!isArtifact()&&!ysdk){let ok=false;try{const L=window.localStorage;L.setItem('abk:__t','1');ok=L.getItem('abk:__t')==='1';L.removeItem('abk:__t')}catch(e){}
   if(!ok)setTimeout(()=>toast({tr:'Bu tarayıcı kayıt tutmuyor (gizli sekme ya da uygulama içi tarayıcı). Adın ve skorların için oyunu Safari veya Chrome\'da aç.',en:'This browser does not keep saves (private tab or in-app browser). Open the game in Safari or Chrome to keep your name and scores.',ru:'Этот браузер не сохраняет прогресс (приватная вкладка или встроенный браузер). Откройте игру в Safari или Chrome.'}[lang]||'',9000),2500)}
@@ -2407,6 +2425,27 @@ async function frAct(fn,c,kind){au();try{const r=await rpc0(fn,{p_code:c},1);
 $('#iFr').onclick=()=>{au();frDelArm=null;$('#mFr').classList.remove('hidden');frRender();onlTick()};
 $('#frAddB').onclick=()=>{const c=$('#frIn').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){toast(t('frCode6'));$('#frIn').focus();return}$('#frIn').value='';frAct('friend_add',c,'add')};
 $('#frIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#frAddB').click()});
+
+/* ---------- Ana ekrana ekle: Android/Chrome'da doğrudan yükleme, iPhone'da resimli yönerge ---------- */
+let a2P=null;
+const A2={standalone:()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,
+ iOS:()=>/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ frame:()=>{try{return window.top!==window}catch(e){return true}}};
+function a2Show(){const b=$('#bA2hs');if(!b)return;const ok=!A2.standalone()&&!A2.frame()&&!ysdk&&!YT&&!isArtifact()&&(a2P||A2.iOS()||matchMedia('(pointer:coarse)').matches);b.classList.toggle('hidden',!ok)}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();a2P=e;a2Show()});
+window.addEventListener('appinstalled',()=>{a2P=null;toast(t('a2done'),4000);a2Show()});
+$('#bA2hs').onclick=async()=>{au();if(a2P){const p=a2P;a2P=null;try{await p.prompt();const r=await p.userChoice;if(r&&r.outcome==='accepted'){a2Show();return}}catch(e){}a2Show()}
+ const ios=A2.iOS(),ua=navigator.userAgent,oth=/CriOS|EdgiOS|FxiOS/.test(ua);$('#a2Ios').classList.toggle('hidden',!ios);$('#a2And').classList.toggle('hidden',ios);
+ $('#a2Note').innerHTML=ios?(oth?t('a2cri'):t('a2wa')):'';$('#a2Note').classList.toggle('hidden',!ios);openM('mA2hs')};
+a2Show();
+function invUrl(c){return location.href.split('#')[0].split('?')[0]+'?fr='+c}
+$('#frInvite').onclick=async()=>{au();const c=frD&&frD.code;if(!c){toast(t('frNeedNet'));return}const u=invUrl(c),tx=t('frInvTx');
+ if(navigator.share){try{await navigator.share({title:'Cannon Clash: Pirates',text:tx,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(tx+' '+u);toast(t('linkCopied'))}catch(e){toast(u,6000)}};
+// davet linkiyle gelen: ?fr=KOD → arkadaş isteği gönderilir (kendi kodumsa ya da zaten arkadaşsak sunucu bir şey yapmaz)
+async function frFromLink(){let c=null;try{c=(new URLSearchParams(location.search).get('fr')||'').toUpperCase()}catch(e){}
+ if(!/^[A-Z0-9]{6}$/.test(c||''))return;try{history.replaceState(null,'',location.href.split('?')[0]+location.hash)}catch(e){}
+ if(lsGet('ab:frlink')===c)return;await sbWait();if(!sbOn())return;try{const r=await rpc0('friend_add',{p_code:c},2);lsSet('ab:frlink',c);if(r!=='self')toast(t('frFromLink'),5000);setTimeout(()=>{try{onlTick&&onlTick()}catch(e){}},500)}catch(e){}}
 $('#frCopy').onclick=async()=>{const c=frD&&frD.code;if(!c)return;try{await navigator.clipboard.writeText(t('frShare',c));toast(t('copied'))}catch(e){toast(c)}};
 async function frPlay(f){au();$('#mFr').classList.add('hidden');$('#mFriend').classList.add('hidden');await sbWait();if(!sbOn()){toast(t('frNeedNet'));return}
  await enter(newCode(),'host','sb');let ok=false;
@@ -2439,7 +2478,29 @@ async function accInit(){if(ysdk||isArtifact()||YT)return;await sbWait();if(!sbO
  try{const r=await rpc0('acc_status',{},2);accOK=true;if(r&&r.name){accName=r.name;accIsG=!!r.g;accCloud();await cloudPull()}}catch(e){if(String(e&&e.message)!=='nofn')accOK=true}
  accRender()}
 function accRender(){const b=$('#accBox');if(!b)return;b.classList.toggle('hidden',!accAvail());
- $('#accTx').textContent=accName?(accIsG?t('accOnG'):t('accOn',accName)):t('accOff');$('#accBtns').classList.toggle('hidden',!!accName);$('#accG').classList.toggle('hidden',!gOK)}
+ $('#accTx').textContent=accName?(accIsG?t('accOnG'):t('accOn',accName)):t('accOff');$('#accBtns').classList.toggle('hidden',!!accName);
+ // Google: kimlik numarası varsa Google'ın kendi düğmesi (pencere oyunun adresinden açılır, uygulama adı görünür); yoksa ya da yüklenemezse eski yönlendirme
+ const gis=gOK&&G_CID&&gisOn!==false;$('#accG').classList.toggle('hidden',!gOK||gis);$('#accGg').classList.toggle('hidden',!gis||!!accName);
+ if(gis&&!accName&&accAvail())gisInit()}
+const G_CID=window.G_CID||'';let gisOn=null,gisP=null,gNonce='';
+function gisLoad(){return gisP||(gisP=new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.id)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=no;document.head.appendChild(s);setTimeout(no,9000)}))}
+async function sha256h(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
+async function gisInit(){if(gisOn)return;gisOn=true;try{await gisLoad();gNonce=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(36)).join('');
+ google.accounts.id.initialize({client_id:G_CID,callback:gisCb,nonce:await sha256h(gNonce),ux_mode:'popup',auto_select:false,cancel_on_tap_outside:true});
+ const el=$('#accGg');el.innerHTML='';google.accounts.id.renderButton(el,{type:'standard',theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',locale:lang,width:260})}
+ catch(e){gisOn=false;gisP=null;accRender()}}
+async function gisCb(resp){const tok=resp&&resp.credential;if(!tok)return;
+ try{lsSet('ab:name',myName());const c=await sbClient();const u=(await c.auth.getUser()).data.user;const o={provider:'google',token:tok,nonce:gNonce};
+  if(u&&u.is_anonymous){const r=await c.auth.linkIdentity(o);
+   if(!r||!r.error){try{await c.auth.refreshSession()}catch(e){}await gAfter(false);return}
+   if(!/already|exists/i.test(String(r.error.code||'')+' '+String(r.error.message||'')))throw r.error}
+  // bu Google hesabı zaten başka bir kayda bağlı (ör. yeni telefon): o kayda gir
+  const r2=await c.auth.signInWithIdToken(o);if(r2&&r2.error)throw r2.error;await gAfter(true)}
+ catch(e){toast(t('accGErr'),4000);gisOn=null;accRender()}}
+async function gAfter(sw){const r=await rpc0('acc_google',{p_name:myName()},1);accName=r&&r.name;accIsG=true;accCloud();
+ if(sw){const o=await rpc0('acc_load',{},1);if(o&&o.v===1){for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(+o.t||Date.now()))}
+  toast(t('accOnG'),3000);setTimeout(()=>location.reload(),1500);return}
+ cloud.ready=true;cloudPush();toast(t('accOnG'),4000);accRender()}
 $('#accG').onclick=async()=>{au();try{lsSet('ab:name',myName());const c=await sbClient();const o={provider:'google',options:{redirectTo:gRedir()}};
  const u=(await c.auth.getUser()).data.user;const r=u&&u.is_anonymous&&c.auth.linkIdentity?await c.auth.linkIdentity(o):await c.auth.signInWithOAuth(o);
  if(r&&r.error){const r2=await c.auth.signInWithOAuth(o);if(r2&&r2.error)throw r2.error}}catch(e){toast(t('accGErr'),4000)}};
