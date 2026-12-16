@@ -1910,7 +1910,7 @@ async function rpc0(fn,args,tries){const c=await sbClient();let last='err';
   if(!r.error)return r.data;
   last=String(r.error.message||'err').slice(0,40);if(/could not find the function|PGRST202/i.test(String(r.error.message)+(r.error.code||'')))last='nofn';
   if(SB_FATAL.has(last))break;
-  if(fn!=='heartbeat'&&fn!=='get_state')sbNote(fn,last);
+  if(fn!=='heartbeat'&&fn!=='get_state'&&fn!=='acc_save')sbNote(fn,last);
   if(/jwt|auth|token|401|expired/i.test(last)){try{const x=await c.auth.refreshSession();if(x.error)await c.auth.signInAnonymously()}catch(e){}}
   if(k<(tries||1)-1)await new Promise(ok=>setTimeout(ok,800*(k+1)))}
  throw new Error(last)}
@@ -2360,7 +2360,18 @@ const SYNC_K=['ab:name','ab:pet','ab:rank','ab:st2','ab:stats','ab:tasks','ab:ac
 let cloud=null,cloudT=0;const LOC0=lsGet('ab:locT');
 window.__cd=k=>{if(!SYNC_K.includes(k))return;try{store.setItem('ab:locT',JSON.stringify(Date.now()))}catch(e){}if(!cloud)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,1500)};
 function cloudPack(){const o={v:1,t:Date.now()};for(const k of SYNC_K){const v=lsGet(k);if(v!==null&&v!==undefined)o[k]=v}return o}
-async function cloudPush(){if(!cloud||!cloud.ready)return;try{const o=cloudPack();o.t=Math.max(o.t,lsGet('ab:locT')||0);await cloud.save(o)}catch(e){}}
+// Kayıt sunucuya: aynı anda tek istek, en sık 4 sn'de bir; ağ koparsa (iPhone arka plan, zayıf bağlantı) sessizce sonra tekrar dener
+let cpBusy=false,cpDirty=false,cpFail=0,cpRetryT=0,cpLast=0;
+async function cloudPush(){if(!cloud||!cloud.ready)return;cpDirty=true;if(cpBusy)return;
+ const wait=4000-(Date.now()-cpLast);if(wait>0){clearTimeout(cpRetryT);cpRetryT=setTimeout(cloudPush,wait);return}
+ if(document.hidden&&cpFail>0)return;
+ cpBusy=true;cpDirty=false;cpLast=Date.now();clearTimeout(cpRetryT);
+ try{const o=cloudPack();o.t=Math.max(o.t,lsGet('ab:locT')||0);await cloud.save(o);cpFail=0}
+ catch(e){cpDirty=true;cpFail++;if(cpFail===4&&typeof sbNote==='function')sbNote('acc_save',String(e&&e.message||'net').slice(0,40))}
+ finally{cpBusy=false}
+ if(cpDirty){clearTimeout(cpRetryT);cpRetryT=setTimeout(cloudPush,cpFail?Math.min(60000,5000*Math.pow(2,cpFail-1)):4000)}}
+window.addEventListener('online',()=>{if(cpDirty){cpLast=0;cloudPush()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cpDirty){cpLast=0;cloudPush()}});
 async function cloudPull(){if(!cloud)return;try{const o=await cloud.load();
  const lt=(cloud.art&&LOC0==null)?-1:(lsGet('ab:locT')||0),remote=o&&o.v===1;
  if(remote&&(+o.t||0)>=lt){for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(+o.t||0));
@@ -2490,7 +2501,7 @@ function accRender(){const b=$('#accBox');if(!b)return;b.classList.toggle('hidde
 // Çıkış: kayıt önce hesaba yazılır, sonra bu cihazdaki kayıt temizlenir (telefonu başkası kullanırsa sıfırdan başlar); hesaptaki kayıt durur
 async function accSignOut(del){for(const id of ['outKeep','outDel','outDelGo'])$('#'+id).disabled=true;
  if(del){try{await rpc0('acc_delete',{},1)}catch(e){toast(t('accErr'),4000);for(const id of ['outKeep','outDel','outDelGo'])$('#'+id).disabled=false;return}}
- else{try{if(cloud){cloud.ready=true;await cloudPush()}}catch(e){}}
+ else{try{if(cloud){const o=cloudPack();o.t=Math.max(o.t,lsGet('ab:locT')||0);await cloud.save(o)}}catch(e){}}
  try{window.google&&google.accounts&&google.accounts.id&&google.accounts.id.disableAutoSelect()}catch(e){}
  try{const c=await sbClient();await c.auth.signOut({scope:'local'})}catch(e){}
  const keep=['ab:lang','ab:snd','ab:shake','ab:gfx','ab:tut','ab:fshint'];for(const k of SYNC_K)if(!keep.includes(k))store.removeItem(k);
