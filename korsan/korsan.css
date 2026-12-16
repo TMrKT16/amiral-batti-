@@ -663,3 +663,17 @@ html body #ov #bAddFr span{white-space:nowrap;font-size:.88em}
 .accbox .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .mbox .accbox .mb{font-size:15px!important;border-width:12px 18px!important;border-image-width:12px 18px!important;white-space:nowrap}
 #mAcc label b{font-size:15px}#mAcc p{margin:0;font-size:14px;opacity:.9}
+#accGg{display:flex;justify-content:center;min-height:44px}#accGg.hidden{display:none}
+.mbox #frInvite{display:block;margin:2px auto;white-space:nowrap;font-size:17px!important}
+/* Ana ekrana ekle */
+html body .onl.a2hs{cursor:pointer;color:#ffd34d!important;font-weight:700;margin-top:6px;border-color:#ffd34d!important;box-shadow:0 0 10px rgba(255,211,77,.35)}
+.onl.a2hs svg{width:18px;height:18px;flex:none}
+.a2box{max-width:min(560px,94vw)}
+.a2st{list-style:none;counter-reset:a2;margin:6px 0;padding:0;display:grid;gap:10px;text-align:left}
+.a2st li{counter-increment:a2;display:flex;align-items:center;gap:12px;background:rgba(40,18,4,.45);border:1px solid rgba(255,211,77,.25);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.35}
+.a2st li::before{content:counter(a2);flex:none;width:26px;height:26px;border-radius:50%;background:#ffd34d;color:#4a2300;font-weight:800;display:grid;place-items:center}
+.a2st .i{width:30px;height:30px;flex:none;color:#4FC3DB;background:#0b2a3f;border-radius:8px;padding:4px}
+.a2st .a2ok{flex:none;color:#4FC3DB;background:#0b2a3f;border-radius:8px;padding:5px 9px;font-size:14px}
+.a2st b,.a2note b{color:#ffd34d}.a2note{font-size:13.5px;opacity:.9;margin:4px 0 0}
+html body .mnu .onl.a2hs,html body .onl.a2hs{border-radius:99px!important;padding:6px 14px!important;background:rgba(40,20,6,.85)!important;border:1.5px solid #ffd34d!important;font:700 15px 'Balsamiq Sans',sans-serif!important;gap:8px}
+@media (max-height:520px){.a2box h3{margin-bottom:2px}.a2box>p{font-size:13.5px;margin:2px 0}.a2st{gap:6px;margin:4px 0}.a2st li{padding:5px 10px;font-size:14px}.a2st .i{width:26px;height:26px}.a2st li::before{width:22px;height:22px}.a2note{font-size:12.5px}}
