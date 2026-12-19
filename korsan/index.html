@@ -781,6 +781,13 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
  body.ingame.battle .side.show h3{display:none!important}
  body.ingame.battle,body.ingame.battle:not(.x){--S:min(calc(100dvh - var(--topH,52px)),calc(100vw - 400px))}
 }
+.lglink{text-decoration:none;display:flex;align-items:center;justify-content:center}
+.lgsmall{font-size:14px;line-height:1.45;margin:0;text-align:left}.lgsmall a{color:inherit}
+.tmsel{font:inherit;font-size:17px;padding:6px 10px;border-radius:8px;min-width:110px}
+.ovmod{display:flex!important;flex-direction:row;gap:4px 10px;justify-content:center;flex-wrap:wrap;align-items:center}.ovmod.hidden{display:none!important}.ovmod .ovlink{width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;flex:0 0 auto;margin:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;clip-path:none!important;line-height:1.3!important}
+.ovlink{background:none;border:0;color:inherit;opacity:.85;font:inherit;font-size:13px;text-decoration:underline;padding:4px 6px;cursor:pointer}.ovlink:disabled{opacity:.45;text-decoration:none}
+#mLegal .mbox{grid-template-columns:1fr 1fr}#mLegal .mbox>:not(.lglink){grid-column:1/-1}#mLegal .lglink{font-size:15px;line-height:1.2;padding:8px 10px;min-height:52px;text-align:center}
+.nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
 <link rel="stylesheet" href="korsan.css?v=af4793c0">
 </head>
@@ -875,7 +882,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <h3 style="font-size:19px;margin-top:6px"><span data-t="achT"></span> <small id="achN"></small></h3><div class="achg" id="achg"></div>
    <h3 style="font-size:19px;margin-top:6px" data-t="ranksT"></h3><div class="rkl" id="rkl"></div><p data-t="rules"></p><button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mProf"><div class="mbox plate"><h3 data-t="profT"></h3>
-   <label for="nm"><b data-t="nameLbl"></b></label><input id="nm" maxlength="16" data-tp="namePh" placeholder="" autocomplete="off">
+   <label for="nm"><b data-t="nameLbl"></b></label><div class="nmrow"><input id="nm" maxlength="16" data-tp="namePh" placeholder="" autocomplete="off"><button class="mb gb sm hidden" id="nmDice" aria-label="🎲">🎲</button></div>
    <div class="pfrank"><span class="ins" id="pfIns"></span><div><b id="pfRank"></b><div class="bar"><i id="pfBar"></i></div><small id="pfTxt"></small></div></div>
    <div class="sgrid" id="pfStats"></div>
    <div class="accbox hidden" id="accBox"><p id="accTx"></p><div class="row2" id="accBtns"><button class="mb gb sm" id="accReg"><span data-t="accReg"></span></button><button class="mb gb sm" id="accLog"><span data-t="accLog"></span></button><button class="mb gb sm hidden" id="accG"><span data-t="accG"></span></button></div><div id="accGg" class="hidden"></div><button class="mb gb sm hidden" id="accOut"><span data-t="accOut"></span></button></div>
@@ -894,8 +901,21 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <div class="srow"><b data-t="gfxLbl"></b><div class="seg2" id="sgGfx"><button data-v="hi" data-t="gfxHi"></button><button data-v="lo" data-t="gfxLo"></button></div></div>
    <button class="mb" id="bTut"><span data-t="tutBtn"></span></button>
    <button class="mb hidden" id="bFb"><span data-t="fbBtn"></span></button>
+   <button class="mb" id="bLegal"><span data-t="lgBtn"></span></button>
    <div class="sblog hidden" id="sbLog"></div>
    <button class="mb pri2" data-close><span data-t="close"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mLegal"><div class="mbox plate"><h3 data-t="lgT"></h3>
+   <a class="mb lglink" href="gizlilik.html" target="_blank" rel="noopener"><span data-t="lgPriv"></span></a>
+   <a class="mb lglink" href="kosullar.html" target="_blank" rel="noopener"><span data-t="lgTerms"></span></a>
+   <a class="mb lglink" href="sil.html" target="_blank" rel="noopener"><span data-t="lgDel"></span></a>
+   <a class="mb lglink" href="lisanslar.html" target="_blank" rel="noopener"><span data-t="lgLic"></span></a>
+   <p class="lgsmall"><b data-t="lgEpiT"></b> <span data-t="lgEpi"></span></p>
+   <p class="lgsmall"><b data-t="lgMailT"></b> <a id="lgMail" href="#"></a></p>
+   <button class="mb pri2" data-close><span data-t="close"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mTerms"><div class="mbox plate"><h3 data-t="tmT"></h3>
+   <div class="srow"><b data-t="tmAge"></b><select id="tmYear" class="tmsel"></select></div>
+   <p class="lgsmall" id="tmTx"></p>
+   <button class="mb pri2" id="tmOk" disabled><span data-t="tmOk"></span></button></div></div>
  </section>
 
  <section id="game" class="hidden">
@@ -939,7 +959,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
   <p class="endrow" style="margin-top:20px"><button class="sec mb gb hidden" id="bNew" data-t="newOpp"></button> <button class="ghost mb gb" id="bLeave" data-t="leave">Odadan çık</button></p>
  </section>
 </main>
-<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
+<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><div class="ovmod hidden" id="ovMod"><button class="ovlink" id="bRep">🚩 <span data-t="rpBtn"></span></button><button class="ovlink" id="bBlk">⛔ <span id="bBlkT" data-t="blBtn"></span></button></div><div class="ovmod hidden" id="ovRep"><button class="ovlink" data-why="name"><span data-t="rpName"></span></button><button class="ovlink" data-why="cheat"><span data-t="rpCheat"></span></button><button class="ovlink" data-why="other"><span data-t="rpOther"></span></button></div><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9aa5"/><stop offset=".45" stop-color="#66767f"/><stop offset="1" stop-color="#46535b"/></linearGradient>
  <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8b1"/><stop offset="1" stop-color="#7c8b95"/></linearGradient>
@@ -1233,6 +1253,31 @@ accLogH:'Войти',accLogP:'Введи имя и пароль аккаунта
 accOk:'Аккаунт создан! Прогресс теперь сохраняется.',accIn:'С возвращением, {0}! Прогресс восстановлен.',accTaken:'Это имя занято, попробуй другое.',accBadName:'Имя от 3 до 16 символов.',accBadPass:'Пароль не короче 4 символов.',
 accWrong:'Неверное имя или пароль.',accLocked:'Слишком много ошибок. Попробуй через 15 минут.',accHas:'Этот телефон уже привязан к аккаунту.',accErr:'Сейчас не получилось. Проверь интернет и попробуй снова.'}};
 for(const l in H)Object.assign(I18N[l],H[l]);
+// Yasal bölüm, ilk açılış onayı, şikayet/engelle (2026-12-19)
+const LG={
+tr:{lgBtn:'Yasal ve gizlilik',lgT:'Yasal ve gizlilik',lgPriv:'Gizlilik ve KVKK',lgTerms:'Kullanım koşulları',lgDel:'Hesabımı ve verilerimi silme',lgLic:'Lisanslar ve emeği geçenler',
+ lgEpiT:'Işığa duyarlılık uyarısı:',lgEpi:'Oyunda şimşek, patlama ve yanıp sönen ışıklar var. Işığa duyarlı epilepsin varsa oynamadan önce doktoruna danış; baş dönmesi ya da göz seğirmesi olursa hemen ara ver.',lgMailT:'İletişim:',
+ tmT:'Hoş geldin, kaptan!',tmAge:'Doğum yılın',tmOk:'Kabul ediyorum, başla',
+ tmTx:'Oynamaya devam ederek <a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>\'nı kabul etmiş ve <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik ve KVKK Aydınlatma Metni</a>\'ni okumuş olursun. Online oyun için adın ve oyun kayıtların Almanya\'daki (AB) sunucularda tutulur. Uygunsuz adlar ve hile yasaktır.',
+ rpBtn:'Şikayet et',rpName:'Uygunsuz ad',rpCheat:'Hile',rpOther:'Kötü davranış',rpOk:'Şikayetin alındı, teşekkürler. İnceleyeceğiz.',rpErr:'Şikayet gönderilemedi, biraz sonra tekrar dene.',
+ blBtn:'Engelle',blSure:'Emin misin? Engelle',blOk:'{0} engellendi. Bir daha karşına çıkmaz.',blErr:'Engellenemedi, biraz sonra tekrar dene.',
+ accBadWord:'Bu ad uygun değil, başka bir ad seç.',nmBad:'Bu ad uygun değil; başkaları seni "Kaptan" olarak görür.'},
+en:{lgBtn:'Legal & privacy',lgT:'Legal & privacy',lgPriv:'Privacy policy',lgTerms:'Terms of use',lgDel:'Delete my account and data',lgLic:'Licenses & credits',
+ lgEpiT:'Photosensitivity warning:',lgEpi:'The game has lightning, explosions and flashing lights. If you have photosensitive epilepsy, ask your doctor before playing; if you feel dizzy or your eyes twitch, stop right away.',lgMailT:'Contact:',
+ tmT:'Welcome aboard, captain!',tmAge:'Year of birth',tmOk:'I agree, let\'s play',
+ tmTx:'By continuing you accept the <a href="kosullar.html" target="_blank" rel="noopener">Terms of Use</a> and confirm you have read the <a href="gizlilik.html" target="_blank" rel="noopener">Privacy Policy</a>. For online play your name and game progress are stored on servers in Germany (EU). Offensive names and cheating are not allowed.',
+ rpBtn:'Report',rpName:'Offensive name',rpCheat:'Cheating',rpOther:'Bad behaviour',rpOk:'Report received, thank you. We will look into it.',rpErr:'Could not send the report, try again later.',
+ blBtn:'Block',blSure:'Sure? Block',blOk:'{0} is blocked. You won\'t meet again.',blErr:'Could not block, try again later.',
+ accBadWord:'This name is not allowed, pick another one.',nmBad:'This name is not allowed; others will see you as "Captain".'},
+ru:{lgBtn:'Правовая информация',lgT:'Правовая информация',lgPriv:'Политика конфиденциальности',lgTerms:'Условия использования',lgDel:'Удалить аккаунт и данные',lgLic:'Лицензии и авторы',
+ lgEpiT:'Предупреждение о светочувствительности:',lgEpi:'В игре есть молнии, взрывы и мигающий свет. Если у вас светочувствительная эпилепсия, посоветуйтесь с врачом; при головокружении или подёргивании глаз сразу сделайте перерыв.',lgMailT:'Связь:',
+ tmT:'Добро пожаловать, капитан!',tmAge:'Год рождения',tmOk:'Принимаю, играть',
+ tmTx:'Продолжая, вы принимаете <a href="kosullar.html" target="_blank" rel="noopener">Условия использования</a> и подтверждаете, что прочитали <a href="gizlilik.html" target="_blank" rel="noopener">Политику конфиденциальности</a>. Для онлайн-игры имя и прогресс хранятся на серверах в Германии (ЕС). Оскорбительные имена и читерство запрещены.',
+ rpBtn:'Пожаловаться',rpName:'Плохое имя',rpCheat:'Читерство',rpOther:'Плохое поведение',rpOk:'Жалоба получена, спасибо. Мы разберёмся.',rpErr:'Не удалось отправить жалобу, попробуйте позже.',
+ blBtn:'Заблокировать',blSure:'Точно? Заблокировать',blOk:'{0} заблокирован. Вы больше не встретитесь.',blErr:'Не удалось заблокировать, попробуйте позже.',
+ accBadWord:'Это имя недопустимо, выберите другое.',nmBad:'Это имя недопустимо; другие увидят вас как «Капитан».'}};
+for(const l in LG)Object.assign(I18N[l],LG[l]);
+
 })();
 
 let lang='tr';
@@ -1331,7 +1376,10 @@ function log(t){logs.unshift(t);logs.length=Math.min(logs.length,6);$('#log').re
 function newDoc(role,round=0){return{name:myName(),role,round,ships:[],ready:false,shots:[],res:[],commit:null,reveal:null,salt:null,joined:Date.now()}}
 let NSUF=lsGet('ab:nsuf');if(!NSUF){NSUF=10+Math.floor(Math.random()*90);lsSet('ab:nsuf',NSUF)}
 const CID=lsGet('ab:cid')||(()=>{const c=Math.random().toString(36).slice(2,10);lsSet('ab:cid',c);return c})();
-function myName(){return($('#nm').value.trim()||t('captain')+' '+NSUF).slice(0,16)}
+const BAD_C=/(orospu|orosbu|oruspu|aminako|aminak|amcik|yarak|sikerim|sikeyim|siktir|sikik|sikis|siktig|gotveren|ibne|pezevenk|kahpe|kaltak|yavsak|gavat|pust|serefsiz|surtuk|fahise|kancik|anani|bacini|sokayim|fuck|shit|bitch|ashole|pusy|whore|slut|niga|niger|fagot|bastard|retard|porn|penis|vagina|nazi|hitler|хуй|хуе|пизд|ебат|ебан|ебал|бляд|блят|мудак|гандон|пидор|пидар|шлюх|залуп|дроч|сука)/,BAD_W=/ (amk|aq|oc|pic|sik|got|cunt|rape|sex|fag|dick|cock|бля|еб) /;
+function badName(p){const F='ışğçöüâîû0134578@$!|ё',T='isgcouaiuoieastbasiiе';let s=String(p||'').toLowerCase().replace(/i\u0307/g,'i');s=Array.from(s,ch=>{const k=F.indexOf(ch);return k<0?ch:T[k]}).join('');
+ s=s.replace(/([a-zа-я])\1+/g,'$1');const c=s.replace(/[^a-zа-я]/g,''),w=' '+s.replace(/[^a-zа-я]+/g,' ').trim()+' ';return BAD_C.test(c)||BAD_W.test(w)}
+function myName(){const v=$('#nm').value.trim();return((badName(v)?'':v)||t('captain')+' '+NSUF).slice(0,16)}
 
 /* ---------- Kalkan: hile koruması ----------
  Gemiler rakibe gönderilmez. Hazır olunca filonun mühürü (SHA-256, gizli tuzla) gönderilir.
@@ -2314,7 +2362,7 @@ function renderStats(){const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0,k:0,b:0,x:0};co
  $('#sgrid').replaceChildren(...[[s.g,'st_g'],[s.w,'st_w'],[pct(s.w,s.g),'st_r'],[s.s,'st_s'],[pct(s.h,s.s),'st_a'],[s.k,'st_k'],[s.b||'–','st_b'],[s.x,'st_x'],[prog0().rp,'rpShort']].map(([v,k])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=v;const sp=document.createElement('span');sp.textContent=t(k);d.append(b,sp);return d}));
  const cur=rankOf(prog0().rp);$('#rkl').replaceChildren(...RANK_AT.flatMap((v,k)=>{const i=document.createElement('span');i.className='ins';i.innerHTML=insignia(k);const n=document.createElement('span');n.textContent=rankName(k);if(k===cur)n.className='cur';const e=document.createElement('em');e.textContent=v+' '+t('rpShort');return[i,n,e]}))}
 function openM(id){$('#'+id).classList.remove('hidden')}
-for(const m of document.querySelectorAll('.mov'))m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]')){m.classList.add('hidden');lsSet('ab:name',myName());renderProfile()}});
+for(const m of document.querySelectorAll('.mov'))m.addEventListener('click',e=>{if((e.target===m&&m.id!=='mTerms')||e.target.closest('[data-close]')){m.classList.add('hidden');lsSet('ab:name',myName());renderProfile()}});
 $('#bFriend').onclick=()=>{au();$('#tourBox').classList.toggle('hidden',!sbOn());$('#tourSleep').classList.toggle('hidden',!sbDown);if(tourCode&&sbOn()){tourOpen();return}frOnRender();openM('mFriend');setTimeout(()=>{if($('#frOnl').classList.contains('hidden'))$('#cin').focus()},50)};
 $('#iStats').onclick=()=>{renderStats();renderAch();showStats();openM('mStats')};
 $('#pName').onclick=()=>{renderProf();accRender();openM('mProf')};
@@ -2330,14 +2378,14 @@ $('#sgLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.
 $('#sgGfx').onclick=e=>{const b=e.target.closest('button');if(!b)return;lsSet('ab:gfx',b.dataset.v);document.body.classList.toggle('gfxlo',b.dataset.v==='lo');try{if(document.body.classList.contains('ingame')){OCEAN.stop();OCEAN.start()}if(document.body.classList.contains('inmenu')){MSEA.stop();MSEA.start()}}catch(e){}renderSet()};
 $('#sgShake').onclick=e=>{const b=e.target.closest('button');if(!b)return;lsSet('ab:shake',+b.dataset.v);document.body.classList.toggle('noshake',b.dataset.v==='0');renderSet()};
 document.body.classList.toggle('noshake',lsGet('ab:shake')===0);document.body.classList.toggle('gfxlo',lsGet('ab:gfx')==='lo');
-$('#nm').addEventListener('input',()=>{renderProfile();clearTimeout(window.__nmT);window.__nmT=setTimeout(()=>lsSet('ab:name',myName()),600)});$('#nm').addEventListener('change',()=>lsSet('ab:name',myName()));
+$('#nm').addEventListener('input',()=>{renderProfile();clearTimeout(window.__nmT);window.__nmT=setTimeout(()=>lsSet('ab:name',myName()),600)});$('#nm').addEventListener('change',()=>{lsSet('ab:name',myName());if(badName($('#nm').value))toast(t('nmBad'),4000)});
 $('#iSnd').onclick=()=>sndBtn.click();
 $('#chPrev').onclick=()=>{SFX.click&&SFX.click();setChar(-1)};$('#chNext').onclick=()=>{SFX.click&&SFX.click();setChar(1)};$('#petPrev').onclick=()=>{SFX.click&&SFX.click();setPet(-1)};$('#petNext').onclick=()=>{SFX.click&&SFX.click();setPet(1)};$('#iHelp').onclick=()=>tutOpen();
 $('#tClose').onclick=()=>{lsSet('ab:tclosed',1);$('#tasks').classList.add('hidden');$('#tOpen').classList.remove('hidden')};
 $('#tOpen').onclick=()=>{lsSet('ab:tclosed',0);$('#tasks').classList.remove('hidden');$('#tOpen').classList.add('hidden')};
 if(lsGet('ab:tclosed')){$('#tasks').classList.add('hidden');$('#tOpen').classList.remove('hidden')}
 setInterval(()=>{if(!me)renderTasks()},30000);
-function renderMenu(){renderProfile();renderTasks();setChar(0);petView=null;setPet(0);if(!window.__sc){window.__sc=1;setTimeout(seasonCheck,3000)}if(!lsGet('ab:tut'))setTimeout(()=>{if(!me&&!lsGet('ab:tut'))tutOpen()},700)}
+function renderMenu(){renderProfile();renderTasks();setChar(0);petView=null;setPet(0);if(!window.__sc){window.__sc=1;setTimeout(seasonCheck,3000)}if(termsNeed())setTimeout(()=>{if(!me&&termsNeed())termsOpen()},500);else if(!lsGet('ab:tut'))setTimeout(()=>{if(!me&&!lsGet('ab:tut'))tutOpen()},700)}
 const TUT=[['selam','tut0'],['goster','tut1'],['gulle','tut2'],['durbun','tut3'],['sevinc','tut4']];let tutK=0;
 function tutOpen(){tutK=0;$('#mSet').classList.add('hidden');$('#tut').classList.remove('hidden');tutShow()}
 function tutShow(){const [ic,k]=TUT[tutK];const [h,p]=t(k).split('|');$('#tutI').innerHTML=`<img src="img/papagan-${ic}.webp" alt="">`;$('#tutH').textContent=h;$('#tutP').textContent=p;
@@ -2476,14 +2524,14 @@ function frHideInv(){clearTimeout(frInvT);$('#frInv').classList.add('hidden');fr
 $('#frInvY').onclick=async()=>{const iv=frCur;frHideInv();if(!iv)return;au();try{await rpc0('invite_reply',{p_id:iv.id,p_ok:true},1)}catch(e){}
  if(mode)leave();for(const m of document.querySelectorAll('.mov'))m.classList.add('hidden');await sbWait();enter(iv.room,'guest','sb')};
 $('#frInvN').onclick=async()=>{const iv=frCur;frHideInv();if(iv)try{await rpc0('invite_reply',{p_id:iv.id,p_ok:false},1)}catch(e){}};
-function frEndBtn(){const b=$('#bAddFr');b.disabled=false;b.classList.toggle('hidden',!(mode==='sb'&&window.sbMid&&frD&&!tourCtx));const sp=b.querySelector('span');if(sp)sp.textContent=t('frAddOpp')}
+function frEndBtn(){const b=$('#bAddFr');b.disabled=false;b.classList.toggle('hidden',!(mode==='sb'&&window.sbMid&&frD&&!tourCtx));const sp=b.querySelector('span');if(sp)sp.textContent=t('frAddOpp');modEndBtn()}
 $('#bAddFr').onclick=async()=>{const b=$('#bAddFr');if(b.disabled||!window.sbMid)return;b.disabled=true;au();
  try{const r=await rpc0('friend_add_opp',{p_match:window.sbMid},1);toast(r==='ok'?t('frNowFr'):t('frSentT'));b.querySelector('span').textContent=(r==='ok'?t('frFr'):t('frSentS'))+' ✓';onlTick()}
  catch(e){b.disabled=false;toast(t('frNeedNet'))}};
 
 // ===== Hesap (isteğe bağlı): ad + şifre ile sunucuda yedek, başka cihazda geri yükleme =====
 let accName=null,accMode='reg',accOK=false,accIsG=false,gOK=false;
-const accAvail=()=>sbOn()&&!ysdk&&!isArtifact()&&!YT&&accOK;
+const accAvail=()=>sbOn()&&!ysdk&&!isArtifact()&&!YT&&accOK&&!lsGet('ab:kid');
 function accCloud(){cloud={load:()=>rpc0('acc_load',{},2),save:o=>rpc0('acc_save',{p_save:o},1)}}
 const SBU=()=>String(window.SB_URL).replace(/\/+$/,'');
 function gRedir(){return location.href.split('#')[0].split('?')[0]}
@@ -2545,8 +2593,8 @@ function accOpen(m){accMode=m;$('#accH').textContent=t(m==='reg'?'accRegH':'accL
  $('#accN').value=m==='reg'?myName():'';$('#accW').value='';$('#accW').autocomplete=m==='reg'?'new-password':'current-password';$('#mProf').classList.add('hidden');openM('mAcc')}
 $('#accReg').onclick=()=>{au();accOpen('reg')};$('#accLog').onclick=()=>{au();accOpen('log')};
 $('#accGo').onclick=async()=>{const b=$('#accGo');if(b.disabled)return;const n=$('#accN').value.trim().replace(/\s+/g,' '),w=$('#accW').value;
- if(n.length<3||n.length>16){toast(t('accBadName'));return}if(w.length<4){toast(t('accBadPass'));return}
- b.disabled=true;au();const E={taken:'accTaken',name:'accBadName',pass:'accBadPass',has:'accHas',locked:'accLocked',wrong:'accWrong'};
+ if(n.length<3||n.length>16){toast(t('accBadName'));return}if(accMode==='reg'&&badName(n)){toast(t('accBadWord'),4000);return}if(w.length<4){toast(t('accBadPass'));return}
+ b.disabled=true;au();const E={badname:'accBadWord',taken:'accTaken',name:'accBadName',pass:'accBadPass',has:'accHas',locked:'accLocked',wrong:'accWrong'};
  try{if(accMode==='reg'){await rpc0('acc_register',{p_name:n,p_pass:w,p_save:cloudPack()},1);accName=n;accCloud();cloud.ready=true;
    if(!lsGet('ab:name')){$('#nm').value=n;lsSet('ab:name',n)}toast(t('accOk'),4000);$('#mAcc').classList.add('hidden');accRender();cloudPush()}
   else{const r=await rpc0('acc_login',{p_name:n,p_pass:w},1);if(r&&r.err)throw new Error(r.err);
@@ -2554,6 +2602,37 @@ $('#accGo').onclick=async()=>{const b=$('#accGo');if(b.disabled)return;const n=$
    toast(t('accIn',r.name),3000);setTimeout(()=>location.reload(),1500)}}
  catch(e){const m=String(e&&e.message);toast(t(E[m]||'accErr'),4000)}finally{b.disabled=false}};
 $('#accW').addEventListener('keydown',e=>{if(e.key==='Enter')$('#accGo').click()});
+
+// ---------- Yasal: ilk açılış onayı + yaş sorusu, Yasal penceresi, şikayet / engelle ----------
+const LEGAL_MAIL=window.LEGAL_MAIL||'';const TERMS_V=1;
+const termsNeed=()=>!YT&&!ysdk&&(+lsGet('ab:terms')||0)<TERMS_V;
+// 13 yaş altı: hesap/Google girişi kapalı, ad hazır listeden (yazılmaz)
+const KIDA={tr:['Cesur','Neşeli','Hızlı','Akıllı','Şanslı','Usta','Minik','Yiğit'],en:['Brave','Happy','Swift','Clever','Lucky','Bold','Tiny','Jolly'],ru:['Смелый','Весёлый','Быстрый','Умный','Ловкий','Храбрый']};
+const KIDB={tr:['Martı','Yunus','Balina','Ahtapot','Kaptan','Denizci','Fener','Pusula'],en:['Gull','Dolphin','Whale','Octopus','Captain','Sailor','Compass','Anchor'],ru:['Дельфин','Кит','Капитан','Моряк','Якорь','Компас','Осьминог']};
+function kidName(){const A=KIDA[lang]||KIDA.tr,B=KIDB[lang]||KIDB.tr;return(A[Math.floor(Math.random()*A.length)]+' '+B[Math.floor(Math.random()*B.length)]).slice(0,16)}
+function kidApply(){const k=!!lsGet('ab:kid');$('#nm').readOnly=k;$('#nmDice').classList.toggle('hidden',!k);try{accRender()}catch(e){}}
+$('#nmDice').onclick=()=>{au();$('#nm').value=kidName();lsSet('ab:name',myName());renderProfile()};
+function termsOpen(){const s=$('#tmYear');if(!s.options.length){const y=new Date().getFullYear();const o0=document.createElement('option');o0.value='';o0.textContent='—';s.append(o0);
+  for(let k=y;k>=y-100;k--){const o=document.createElement('option');o.value=k;o.textContent=k;s.append(o)}}
+ $('#tmTx').innerHTML=t('tmTx');$('#tmOk').disabled=!s.value;openM('mTerms')}
+$('#tmYear').onchange=()=>{$('#tmOk').disabled=!$('#tmYear').value};
+$('#tmOk').onclick=()=>{const y=+$('#tmYear').value;if(!y)return;au();const kid=new Date().getFullYear()-y<=12;
+ lsSet('ab:terms',TERMS_V);lsSet('ab:kid',kid?1:0);if(kid){$('#nm').value=kidName();lsSet('ab:name',myName())}
+ $('#mTerms').classList.add('hidden');kidApply();renderProfile();if(!lsGet('ab:tut'))setTimeout(()=>{if(!me&&!lsGet('ab:tut'))tutOpen()},400)};
+$('#bLegal').onclick=()=>{au();$('#mSet').classList.add('hidden');const m=$('#lgMail');m.textContent=LEGAL_MAIL;m.href=LEGAL_MAIL?'mailto:'+LEGAL_MAIL:'#';m.parentNode.classList.toggle('hidden',!LEGAL_MAIL);openM('mLegal')};
+let blkArm=0,modMid=null;
+function modEndBtn(){const ok=!!(mode==='sb'&&window.sbMid&&opp);modMid=window.sbMid||null;blkArm=0;$('#ovMod').classList.toggle('hidden',!ok);$('#ovRep').classList.add('hidden');
+ $('#bBlk').disabled=false;$('#bRep').disabled=false;$('#bBlkT').textContent=t('blBtn')}
+$('#bRep').onclick=()=>{au();$('#ovMod').classList.add('hidden');$('#ovRep').classList.remove('hidden')};
+for(const b of document.querySelectorAll('#ovRep [data-why]'))b.onclick=async()=>{au();const why=b.dataset.why,mid=modMid,nm=opp?opp.name:'';$('#ovRep').classList.add('hidden');$('#ovMod').classList.remove('hidden');$('#bRep').disabled=true;
+ try{await rpc0('report_opp',{p_match:mid,p_why:why},2);toast(t('rpOk'),3500)}
+ catch(e){if(String(e&&e.message)==='nofn'){try{await rpc0('send_feedback',{p_msg:'[ŞİKAYET] '+why+' · '+nm+' · maç '+mid,p_info:{report:why,match:mid,name:nm}},2);toast(t('rpOk'),3500);return}catch(x){}}
+  $('#bRep').disabled=false;toast(t('rpErr'),3500)}};
+$('#bBlk').onclick=async()=>{au();if(!blkArm){blkArm=1;$('#bBlkT').textContent=t('blSure');return}
+ const b=$('#bBlk'),nm=opp?opp.name:'';b.disabled=true;
+ try{await rpc0('block_opp',{p_match:modMid},2);$('#bBlkT').textContent=t('blBtn')+' ✓';$('#bAgain').classList.add('hidden');$('#bAddFr').classList.add('hidden');toast(t('blOk',nm),4000);try{onlTick&&onlTick()}catch(e){}}
+ catch(e){b.disabled=false;blkArm=0;$('#bBlkT').textContent=t('blBtn');toast(t('blErr'),3500)}};
+kidApply();
 window.KAPI={get me(){return me},sim:()=>sim(),get code(){return code},FLEET,shipName:x=>shipName(x),get lang(){return lang},curPet:()=>curPet(),curCap:()=>curCap(),CAPN,CAPS,t:(...a)=>t(...a),get ysdk(){return ysdk},SFX,get soundOn(){return soundOn},get opp(){return opp},get mode(){return mode},hold:()=>({e:holdEnemy,m:holdMine}),hideMine};
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
