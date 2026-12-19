@@ -79,14 +79,14 @@ if(ov)new MutationObserver(()=>{const vis=!ov.classList.contains('hidden');
 const KS=(()=>{
  const DEF={mus:30,amb:25,fx:55,vo:60};
  const vol=k=>{let v=null;try{v=localStorage.getItem('abk:v_'+k)}catch(e){}return (v===null?DEF[k]:+v)/100};
- let ctx=null,bus={},buf={},loading={},mus=null,amb=null,ambK='',musK='',voiceOn=0,last={},muted=false;
+ let ctx=null,bus={},buf={},raw={},loading={},mus=null,amb=null,ambK='',musK='',voiceOn=0,last={},muted=false;
  const ok=()=>{try{return A().soundOn!==false}catch(e){return true}};
  function init(){if(ctx)return ctx;try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}
   const m=ctx.createGain();m.connect(ctx.destination);bus.master=m;
   for(const k of ['mus','amb','fx','vo']){const g=ctx.createGain();g.gain.value=vol(k);g.connect(m);bus[k]=g}
   bus.duck=ctx.createGain();bus.duck.connect(bus.mus);bus.duckA=ctx.createGain();bus.duckA.connect(bus.amb);return ctx}
  function load(n){if(buf[n])return Promise.resolve(buf[n]);if(loading[n])return loading[n];if(!init())return Promise.reject();
-  return loading[n]=fetch('ses/'+n+'.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a,res,rej))).then(b=>{
+  return loading[n]=(raw[n]?Promise.resolve(raw[n]):fetch('ses/'+n+'.mp3').then(r=>r.arrayBuffer()).then(a=>{if(/^(muzik|ortam)-/.test(n))raw[n]=a;return a})).then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a.slice(0),res,rej))).then(b=>{
    // mp3 baş/son boşluğunu bul (döngü kesintisiz olsun)
    const d=b.getChannelData(0);let s=0,e=d.length-1;while(s<d.length&&Math.abs(d[s])<2e-4)s++;while(e>s&&Math.abs(d[e])<2e-4)e--;b._s=s/b.sampleRate;b._e=(e+1)/b.sampleRate;return buf[n]=b})}
  function resume(){if(ctx&&ctx.state!=='running'&&ctx.state!=='closed'&&!muted&&ok()&&!document.hidden)ctx.resume().catch(()=>{})}
@@ -99,17 +99,23 @@ const KS=(()=>{
    if(ch==='vo'){voiceOn++;duck(true);src.onended=()=>{voiceOn--;if(!voiceOn)duck(false)}}}).catch(()=>{})}
  function duck(on){if(!ctx)return;const t=ctx.currentTime;for(const g of [bus.duck,bus.duckA]){g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(on?.3:1,t,on?.08:.4)}}
  function loopTo(cur,n,ch,fade){// döngü çalar; n boşsa durdurur
-  if(cur&&cur.n===n&&!cur.dead)return cur;if(cur){if(!cur.src)cur.dead=1;const g=cur.g,t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+fade);try{cur.src.stop(t+fade+.05)}catch(e){}}
+  if(cur&&cur.n===n&&!cur.dead)return cur;if(cur){if(!cur.src)cur.dead=1;const g=cur.g,t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+fade);try{cur.src.stop(t+fade+.05)}catch(e){}drop(cur.n,fade)}
   if(!n)return null;const me={n,g:ctx.createGain(),src:null};me.g.gain.value=0;me.g.connect(ch==='mus'?bus.duck:bus.duckA);
   load(n).then(b=>{if(me.dead)return;const src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.loopStart=b._s;src.loopEnd=b._e;src.connect(me.g);src.start(0,b._s);me.src=src;
    const t=ctx.currentTime;me.g.gain.setValueAtTime(0,t);me.g.gain.linearRampToValueAtTime(1,t+fade)}).catch(()=>{});
   const stop=me.src;return me}
- function kill(o){if(o){o.dead=1;try{o.src&&o.src.stop()}catch(e){}}}
+ function kill(o){if(o){o.dead=1;try{o.src&&o.src.stop()}catch(e){}drop(o.n,0)}}
+ // biten müzik/ortam döngüsünün çözülmüş sesini bellekten at (2 dk'lık müzik ~40 MB yer tutuyor; iPhone'da sekme çökmesin). Sıkıştırılmış mp3 raw'da kalır, yeniden indirilmez.
+ function drop(n,after){if(!n)return;setTimeout(()=>{if((mus&&mus.n===n&&!mus.dead)||(amb&&amb.n===n&&!amb.dead))return;delete buf[n];delete loading[n]},after*1000+500)}
+ // savaşa girince kısa efektleri sırayla önceden yükle (ilk atışta ses gecikmesin)
+ let pre=0;function preFx(){if(pre)return;pre=1;let c='';try{c=capName()}catch(e){}
+  const L=['savas-top','savas-islik','savas-iska','savas-isabet','savas-batis','savas-sira','savas-yangin','savas-tik','savas-gecersiz'];if(c)L.push('kaptan-'+c+'-isabet','kaptan-'+c+'-batti');
+  (function nx(){const n=L.shift();if(n)load(n).catch(()=>{}).then(()=>setTimeout(nx,150))})()}
  let mode='';
  function tick(){if(!ctx||muted)return;resume();if(!ok()){if(mus){kill(mus);mus=null}if(amb){kill(amb);amb=null}return}
   const b=document.body.classList;let m='',a='';
   if(b.contains('kendon')){m='';a=''}
-  else if(b.contains('ingame')){let fin=false;try{const o=A().opp;fin=A().mode==='bot'&&o&&/Kraken|Кракен/.test(o.name||'')}catch(e){}m=fin?'muzik-final':'muzik-savas';a=b.contains('wx-rain')?'ortam-firtina':b.contains('tod-night')?'ortam-gece':'ortam-dalga'}
+  else if(b.contains('ingame')){preFx();let fin=false;try{const o=A().opp;fin=A().mode==='bot'&&o&&/Kraken|Кракен/.test(o.name||'')}catch(e){}m=fin?'muzik-final':'muzik-savas';a=b.contains('wx-rain')?'ortam-firtina':b.contains('tod-night')?'ortam-gece':'ortam-dalga'}
   else {m='muzik-menu';a='ortam-dalga'}
   if(!mus||mus.n!==m){const old=mus;mus=m?loopTo(old,m,'mus',1.2):(old&&loopTo(old,'', 'mus',.6),null);if(!m&&old)old.dead=0}
   if(!amb||amb.n!==a){const old=amb;amb=a?loopTo(old,a,'amb',1.5):(old&&loopTo(old,'','amb',.6),null)}
