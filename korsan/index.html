@@ -783,6 +783,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 }
 .lglink{text-decoration:none;display:flex;align-items:center;justify-content:center}
 .lgsmall{font-size:14px;line-height:1.45;margin:0;text-align:left}.lgsmall a{color:inherit}
+.tmchk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;text-align:left;cursor:pointer}.tmchk input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0}
 .tmsel{font:inherit;font-size:17px;padding:6px 10px;border-radius:8px;min-width:110px}
 .ovmod{display:flex!important;flex-direction:row;gap:4px 10px;justify-content:center;flex-wrap:wrap;align-items:center}.ovmod.hidden{display:none!important}.ovmod .ovlink{width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;flex:0 0 auto;margin:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;clip-path:none!important;line-height:1.3!important}
 .ovlink{background:none;border:0;color:inherit;opacity:.85;font:inherit;font-size:13px;text-decoration:underline;padding:4px 6px;cursor:pointer}.ovlink:disabled{opacity:.45;text-decoration:none}
@@ -911,10 +912,14 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <a class="mb lglink" href="lisanslar.html" target="_blank" rel="noopener"><span data-t="lgLic"></span></a>
    <p class="lgsmall"><b data-t="lgEpiT"></b> <span data-t="lgEpi"></span></p>
    <p class="lgsmall"><b data-t="lgMailT"></b> <a id="lgMail" href="#"></a></p>
+   <p class="lgsmall"><b data-t="xfT"></b> <span id="lgXfS"></span> <button class="ovlink" id="lgXfB"></button></p>
    <button class="mb pri2" data-close><span data-t="close"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mXfer"><div class="mbox plate"><h3 data-t="xfT"></h3><p class="lgsmall" data-t="xfP"></p>
+   <button class="mb pri2" id="xfYes"><span data-t="xfYes"></span></button><button class="mb" data-close><span data-t="xfNo"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mTerms"><div class="mbox plate"><h3 data-t="tmT"></h3>
-   <div class="srow"><b data-t="tmAge"></b><select id="tmYear" class="tmsel"></select></div>
+   <div class="srow" id="tmAgeRow"><b data-t="tmAge"></b><select id="tmYear" class="tmsel"></select></div>
    <p class="lgsmall" id="tmTx"></p>
+   <label class="tmchk"><input type="checkbox" id="tmXfer"><span data-t="xfChk"></span></label>
    <button class="mb pri2" id="tmOk" disabled><span data-t="tmOk"></span></button></div></div>
  </section>
 
@@ -1258,24 +1263,24 @@ const LG={
 tr:{lgBtn:'Yasal ve gizlilik',lgT:'Yasal ve gizlilik',lgPriv:'Gizlilik ve KVKK',lgTerms:'Kullanım koşulları',lgDel:'Hesabımı ve verilerimi silme',lgLic:'Lisanslar ve emeği geçenler',
  lgEpiT:'Işığa duyarlılık uyarısı:',lgEpi:'Oyunda şimşek, patlama ve yanıp sönen ışıklar var. Işığa duyarlı epilepsin varsa oynamadan önce doktoruna danış; baş dönmesi ya da göz seğirmesi olursa hemen ara ver.',lgMailT:'İletişim:',
  tmT:'Hoş geldin, kaptan!',tmAge:'Doğum yılın',tmOk:'Kabul ediyorum, başla',
- tmTx:'Oynamaya devam ederek <a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>\'nı kabul etmiş ve <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik ve KVKK Aydınlatma Metni</a>\'ni okumuş olursun. Online oyun için adın ve oyun kayıtların Almanya\'daki (AB) sunucularda tutulur. Uygunsuz adlar ve hile yasaktır.',
+ tmTx:'Oynamaya devam ederek <a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>\'nı kabul etmiş ve <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik ve KVKK Aydınlatma Metni</a>\'ni okumuş olursun. Uygunsuz adlar ve hile yasaktır.',
  rpBtn:'Şikayet et',rpName:'Uygunsuz ad',rpCheat:'Hile',rpOther:'Kötü davranış',rpOk:'Şikayetin alındı, teşekkürler. İnceleyeceğiz.',rpErr:'Şikayet gönderilemedi, biraz sonra tekrar dene.',
  blBtn:'Engelle',blSure:'Emin misin? Engelle',blOk:'{0} engellendi. Bir daha karşına çıkmaz.',blErr:'Engellenemedi, biraz sonra tekrar dene.',
- accBadWord:'Bu ad uygun değil, başka bir ad seç.',nmBad:'Bu ad uygun değil; başkaları seni "Kaptan" olarak görür.'},
+ xfChk:'İsteğe bağlı: Online oyun için adımın ve oyun kayıtlarımın Almanya\'daki (AB) sunuculara aktarılmasına açık rıza veriyorum. Vermezsen bilgisayara karşı oynayabilirsin.',xfT:'Yurt dışı aktarım onayı',xfP:'Online maç, arkadaşlar, sıralama ve hesap için adın ve oyun kayıtların Almanya\'daki (AB) sunuculara aktarılır. Buna açık rıza verir misin? Onayını istediğin zaman Ayarlar → Yasal ve gizlilik bölümünden geri çekebilirsin. Vermezsen bilgisayara karşı oynamaya devam edebilirsin.',xfYes:'Onay veriyorum',xfNo:'Şimdi değil',xfOn:'Verildi ✓',xfOff:'Verilmedi',xfGive:'Onay ver',xfTake:'Geri çek',xfTook:'Onay geri çekildi. Sunucudaki verilerini silmek için: Profil → Çıkış yap → Hesabımı ve verilerimi sil.',accBadWord:'Bu ad uygun değil, başka bir ad seç.',nmBad:'Bu ad uygun değil; başkaları seni "Kaptan" olarak görür.'},
 en:{lgBtn:'Legal & privacy',lgT:'Legal & privacy',lgPriv:'Privacy policy',lgTerms:'Terms of use',lgDel:'Delete my account and data',lgLic:'Licenses & credits',
  lgEpiT:'Photosensitivity warning:',lgEpi:'The game has lightning, explosions and flashing lights. If you have photosensitive epilepsy, ask your doctor before playing; if you feel dizzy or your eyes twitch, stop right away.',lgMailT:'Contact:',
  tmT:'Welcome aboard, captain!',tmAge:'Year of birth',tmOk:'I agree, let\'s play',
- tmTx:'By continuing you accept the <a href="kosullar.html" target="_blank" rel="noopener">Terms of Use</a> and confirm you have read the <a href="gizlilik.html" target="_blank" rel="noopener">Privacy Policy</a>. For online play your name and game progress are stored on servers in Germany (EU). Offensive names and cheating are not allowed.',
+ tmTx:'By continuing you accept the <a href="kosullar.html" target="_blank" rel="noopener">Terms of Use</a> and confirm you have read the <a href="gizlilik.html" target="_blank" rel="noopener">Privacy Policy</a>. Offensive names and cheating are not allowed.',
  rpBtn:'Report',rpName:'Offensive name',rpCheat:'Cheating',rpOther:'Bad behaviour',rpOk:'Report received, thank you. We will look into it.',rpErr:'Could not send the report, try again later.',
  blBtn:'Block',blSure:'Sure? Block',blOk:'{0} is blocked. You won\'t meet again.',blErr:'Could not block, try again later.',
- accBadWord:'This name is not allowed, pick another one.',nmBad:'This name is not allowed; others will see you as "Captain".'},
+ xfChk:'Optional: I consent to my name and game progress being transferred to servers in Germany (EU) for online play. Without it you can still play against the computer.',xfT:'Data transfer consent',xfP:'Online matches, friends, the leaderboard and accounts send your name and game progress to servers in Germany (EU). Do you consent? You can withdraw any time in Settings → Legal & privacy. Without it you can keep playing against the computer.',xfYes:'I consent',xfNo:'Not now',xfOn:'Given ✓',xfOff:'Not given',xfGive:'Give consent',xfTake:'Withdraw',xfTook:'Consent withdrawn. To delete your data on the server: Profile → Sign out → Delete my account and data.',accBadWord:'This name is not allowed, pick another one.',nmBad:'This name is not allowed; others will see you as "Captain".'},
 ru:{lgBtn:'Правовая информация',lgT:'Правовая информация',lgPriv:'Политика конфиденциальности',lgTerms:'Условия использования',lgDel:'Удалить аккаунт и данные',lgLic:'Лицензии и авторы',
  lgEpiT:'Предупреждение о светочувствительности:',lgEpi:'В игре есть молнии, взрывы и мигающий свет. Если у вас светочувствительная эпилепсия, посоветуйтесь с врачом; при головокружении или подёргивании глаз сразу сделайте перерыв.',lgMailT:'Связь:',
  tmT:'Добро пожаловать, капитан!',tmAge:'Год рождения',tmOk:'Принимаю, играть',
- tmTx:'Продолжая, вы принимаете <a href="kosullar.html" target="_blank" rel="noopener">Условия использования</a> и подтверждаете, что прочитали <a href="gizlilik.html" target="_blank" rel="noopener">Политику конфиденциальности</a>. Для онлайн-игры имя и прогресс хранятся на серверах в Германии (ЕС). Оскорбительные имена и читерство запрещены.',
+ tmTx:'Продолжая, вы принимаете <a href="kosullar.html" target="_blank" rel="noopener">Условия использования</a> и подтверждаете, что прочитали <a href="gizlilik.html" target="_blank" rel="noopener">Политику конфиденциальности</a>. Оскорбительные имена и читерство запрещены.',
  rpBtn:'Пожаловаться',rpName:'Плохое имя',rpCheat:'Читерство',rpOther:'Плохое поведение',rpOk:'Жалоба получена, спасибо. Мы разберёмся.',rpErr:'Не удалось отправить жалобу, попробуйте позже.',
  blBtn:'Заблокировать',blSure:'Точно? Заблокировать',blOk:'{0} заблокирован. Вы больше не встретитесь.',blErr:'Не удалось заблокировать, попробуйте позже.',
- accBadWord:'Это имя недопустимо, выберите другое.',nmBad:'Это имя недопустимо; другие увидят вас как «Капитан».'}};
+ xfChk:'По желанию: я согласен(на) на передачу имени и прогресса на серверы в Германии (ЕС) для онлайн-игры. Без этого можно играть с компьютером.',xfT:'Согласие на передачу данных',xfP:'Для онлайн-матчей, друзей, рейтинга и аккаунта имя и прогресс передаются на серверы в Германии (ЕС). Вы согласны? Согласие можно отозвать в Настройки → Правовая информация. Без него можно играть с компьютером.',xfYes:'Согласен',xfNo:'Не сейчас',xfOn:'Дано ✓',xfOff:'Не дано',xfGive:'Дать согласие',xfTake:'Отозвать',xfTook:'Согласие отозвано. Удалить данные на сервере: Профиль → Выйти → Удалить аккаунт и данные.',accBadWord:'Это имя недопустимо, выберите другое.',nmBad:'Это имя недопустимо; другие увидят вас как «Капитан».'}};
 for(const l in LG)Object.assign(I18N[l],LG[l]);
 
 })();
@@ -1926,7 +1931,7 @@ function showDenied(){toast(t('denied'),7000);setConn(t('viewOnly'))}
 
 // Supabase: sunucu doğrulamalı çevrimiçi oyun (gemiler sunucuda gizli, her atışı sunucu karara bağlar)
 let sbDown=false,sbWarned=false;
-const sbOn=()=>!!(window.SB_URL&&window.SB_KEY)&&!isArtifact()&&!sbDown;
+const sbOn=()=>!!(window.SB_URL&&window.SB_KEY)&&!isArtifact()&&!sbDown&&xferOk();
 let onlT=0,noSocial=false;async function onlTick(){clearTimeout(onlT);onlT=setTimeout(onlTick,mode||noSocial?30000:15000);const el=$('#onl');if(!el)return;
  if(!sbOn()||document.hidden||window.YT_BUILD){el.classList.add('hidden');return}
  if(!noSocial){try{const r=await rpc0('social_ping',{p_name:myName(),p_busy:!!mode},1);frData(r);const n=r&&r.n;if(Number.isInteger(n)&&n>0){$('#onlN').textContent=t('online',n);el.classList.remove('hidden')}else el.classList.add('hidden');return}
@@ -1934,7 +1939,7 @@ let onlT=0,noSocial=false;async function onlTick(){clearTimeout(onlT);onlT=setTi
  try{const n=await rpc('ping_online',{},1);if(Number.isInteger(n)&&n>0){$('#onlN').textContent=t('online',n);el.classList.remove('hidden')}else el.classList.add('hidden')}catch(e){el.classList.add('hidden')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)onlTick()});setTimeout(onlTick,2500);
 // Sunucu uykuda mı (ücretsiz Supabase projesi bir hafta kullanılmayınca duraklatılır)? Ulaşılamazsa doğrudan bağlantıya (PeerJS) geçilir.
-async function sbProbe(){if(!window.SB_URL||!window.SB_KEY||isArtifact()||YT)return;
+async function sbProbe(){if(!window.SB_URL||!window.SB_KEY||isArtifact()||YT||!xferOk())return;
  try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),6000);const r=await fetch(String(window.SB_URL).replace(/\/+$/,'')+'/auth/v1/health',{headers:{apikey:window.SB_KEY},signal:c.signal});clearTimeout(tm);sbDown=r.status>=500}
  catch(e){sbDown=true}
  if(sbDown){const b=$('#tourBox');if(b)b.classList.add('hidden')}}
@@ -1942,7 +1947,7 @@ let sbReady=null;const sbWait=()=>{if(!sbReady)sbReady=sbProbe();return Promise.
 function sbSleepNote(){if(sbDown&&!sbWarned&&window.SB_URL&&!isArtifact()){sbWarned=true;toast(t('srvSleep'),6000)}}
 let sbc=null;
 function loadSB(){return new Promise((ok,no)=>{if(window.supabase&&window.supabase.createClient)return ok();const s=document.createElement('script');s.src=window.SB_SRC||'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';s.onload=()=>ok();s.onerror=()=>no(new Error('net'));document.head.append(s)})}
-async function sbClient(){if(sbc)return sbc;await loadSB();
+async function sbClient(){if(sbc)return sbc;if(!xferOk())throw new Error('noxfer');await loadSB();
  const c=window.supabase.createClient(window.SB_URL,window.SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ab:sb'}});
  const {data}=await c.auth.getSession();if(!data||!data.session){const r=await c.auth.signInAnonymously();if(r.error)throw new Error('net')}
  sbc=c;return c}
@@ -2022,7 +2027,7 @@ async function sbNet(room,role,pre){
 async function quickSb(){const x=await rpc('quick_match',{p_name:myName()});return{room:x.code,role:x.role,pre:{id:x.id}}}
 
 // Claude dışında: PeerJS ile doğrudan bağlantı
-function loadPeer(){return new Promise((ok,no)=>{if(window.Peer)return ok();const s=document.createElement('script');s.src=window.PEER_SRC||'https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js';s.onload=()=>ok();s.onerror=()=>no(new Error('peerjs'));document.head.append(s)})}
+function loadPeer(){return new Promise((ok,no)=>{if(!xferOk())return no(new Error('noxfer'));if(window.Peer)return ok();const s=document.createElement('script');s.src=window.PEER_SRC||'https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js';s.onload=()=>ok();s.onerror=()=>no(new Error('peerjs'));document.head.append(s)})}
 const mkPeer=id=>id?new Peer(id,window.PEER_OPTS||{}):new Peer(window.PEER_OPTS||{});
 const pid=room=>'amiralbatti-tr-'+room.toLowerCase();
 async function peerNet(room,role,pre){await loadPeer();const hostId=pid(room);let conn=null,peer=null,closed=false,oppCid=null;
@@ -2456,7 +2461,7 @@ async function start(){
  if(ysdk){try{ysdk.on('game_api_pause',()=>{hiddenNow=true;muteAll(true);gpSet(false)});ysdk.on('game_api_resume',()=>{hiddenNow=false;muteAll(false);if(me)render()})}catch(e){}}
  if(ysdk){try{yPlayer=await ysdk.getPlayer({scopes:false})}catch(e){}try{await Promise.race([yCloud(),new Promise(ok=>setTimeout(ok,4000))])}catch(e){}}
  if(isArtifact()){try{await Promise.race([aCloud(),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}}
- if(!ysdk&&!isArtifact()){try{await Promise.race([accInit(),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}}
+ if(!ysdk&&!isArtifact()&&xferOk()){try{await Promise.race([accInit(),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}}
  boot();frFromLink();
  // kayıt tutulamıyorsa (gizli sekme, uygulama içi tarayıcı, çerez engeli) oyuncuyu uyar
  if(!isArtifact()&&!ysdk){let ok=false;try{const L=window.localStorage;L.setItem('abk:__t','1');ok=L.getItem('abk:__t')==='1';L.removeItem('abk:__t')}catch(e){}
@@ -2604,7 +2609,8 @@ $('#accGo').onclick=async()=>{const b=$('#accGo');if(b.disabled)return;const n=$
 $('#accW').addEventListener('keydown',e=>{if(e.key==='Enter')$('#accGo').click()});
 
 // ---------- Yasal: ilk açılış onayı + yaş sorusu, Yasal penceresi, şikayet / engelle ----------
-const LEGAL_MAIL=window.LEGAL_MAIL||'temirkutofficial@gmail.com';const TERMS_V=1;
+function xferOk(){return !!(YT||ysdk||isArtifact()||lsGet('ab:xfer')===1)}
+const LEGAL_MAIL=window.LEGAL_MAIL||'temirkutofficial@gmail.com';const TERMS_V=2;
 const termsNeed=()=>!YT&&!ysdk&&(+lsGet('ab:terms')||0)<TERMS_V;
 // 13 yaş altı: hesap/Google girişi kapalı, ad hazır listeden (yazılmaz)
 const KIDA={tr:['Cesur','Neşeli','Hızlı','Akıllı','Şanslı','Usta','Minik','Yiğit'],en:['Brave','Happy','Swift','Clever','Lucky','Bold','Tiny','Jolly'],ru:['Смелый','Весёлый','Быстрый','Умный','Ловкий','Храбрый']};
@@ -2614,12 +2620,15 @@ function kidApply(){const k=!!lsGet('ab:kid');$('#nm').readOnly=k;$('#nmDice').c
 $('#nmDice').onclick=()=>{au();$('#nm').value=kidName();lsSet('ab:name',myName());renderProfile()};
 function termsOpen(){const s=$('#tmYear');if(!s.options.length){const y=new Date().getFullYear();const o0=document.createElement('option');o0.value='';o0.textContent='—';s.append(o0);
   for(let k=y;k>=y-100;k--){const o=document.createElement('option');o.value=k;o.textContent=k;s.append(o)}}
- $('#tmTx').innerHTML=t('tmTx');$('#tmOk').disabled=!s.value;openM('mTerms')}
+ const aged=lsGet('ab:kid')===0||lsGet('ab:kid')===1;$('#tmAgeRow').classList.toggle('hidden',aged);$('#tmXfer').checked=false;$('#tmTx').innerHTML=t('tmTx');$('#tmOk').disabled=!aged&&!s.value;openM('mTerms')}
 $('#tmYear').onchange=()=>{$('#tmOk').disabled=!$('#tmYear').value};
-$('#tmOk').onclick=()=>{const y=+$('#tmYear').value;if(!y)return;au();const kid=new Date().getFullYear()-y<=12;
- lsSet('ab:terms',TERMS_V);lsSet('ab:kid',kid?1:0);if(kid){$('#nm').value=kidName();lsSet('ab:name',myName())}
+const XF_BTN='#bQuick,#bFriend,#bLB,#iFr';
+$('#tmOk').onclick=()=>{const aged=$('#tmAgeRow').classList.contains('hidden'),y=+$('#tmYear').value;if(!aged&&!y)return;au();
+ const was=xferOk(),x=$('#tmXfer').checked;lsSet('ab:terms',TERMS_V);lsSet('ab:xfer',x?1:0);
+ if(!aged){const kid=new Date().getFullYear()-y<=12;lsSet('ab:kid',kid?1:0);if(kid){$('#nm').value=kidName();lsSet('ab:name',myName())}}
+ if(x&&!was){$('#mTerms').classList.add('hidden');setTimeout(()=>location.reload(),300);return}
  $('#mTerms').classList.add('hidden');kidApply();renderProfile();if(!lsGet('ab:tut'))setTimeout(()=>{if(!me&&!lsGet('ab:tut'))tutOpen()},400)};
-$('#bLegal').onclick=()=>{au();$('#mSet').classList.add('hidden');const m=$('#lgMail');m.textContent=LEGAL_MAIL;m.href=LEGAL_MAIL?'mailto:'+LEGAL_MAIL:'#';m.parentNode.classList.toggle('hidden',!LEGAL_MAIL);openM('mLegal')};
+$('#bLegal').onclick=()=>{au();$('#mSet').classList.add('hidden');const m=$('#lgMail');m.textContent=LEGAL_MAIL;m.href=LEGAL_MAIL?'mailto:'+LEGAL_MAIL:'#';m.parentNode.classList.toggle('hidden',!LEGAL_MAIL);xfRender();openM('mLegal')};
 let blkArm=0,modMid=null;
 function modEndBtn(){const ok=!!(mode==='sb'&&window.sbMid&&opp);modMid=window.sbMid||null;blkArm=0;$('#ovMod').classList.toggle('hidden',!ok);$('#ovRep').classList.add('hidden');
  $('#bBlk').disabled=false;$('#bRep').disabled=false;$('#bBlkT').textContent=t('blBtn')}
@@ -2632,6 +2641,12 @@ $('#bBlk').onclick=async()=>{au();if(!blkArm){blkArm=1;$('#bBlkT').textContent=t
  const b=$('#bBlk'),nm=opp?opp.name:'';b.disabled=true;
  try{await rpc0('block_opp',{p_match:modMid},2);$('#bBlkT').textContent=t('blBtn')+' ✓';$('#bAgain').classList.add('hidden');$('#bAddFr').classList.add('hidden');toast(t('blOk',nm),4000);try{onlTick&&onlTick()}catch(e){}}
  catch(e){b.disabled=false;blkArm=0;$('#bBlkT').textContent=t('blBtn');toast(t('blErr'),3500)}};
+
+// Yurt dışı aktarım rızası yoksa online düğmeleri önce rıza ister
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest(XF_BTN);if(b&&!xferOk()){e.stopImmediatePropagation();e.preventDefault();au();openM('mXfer')}},true);
+$('#xfYes').onclick=()=>{au();lsSet('ab:xfer',1);$('#mXfer').classList.add('hidden');setTimeout(()=>location.reload(),300)};
+function xfRender(){if(YT||ysdk||isArtifact()){$('#lgXfS').parentNode.classList.add('hidden');return}const ok=xferOk();$('#lgXfS').textContent=t(ok?'xfOn':'xfOff');$('#lgXfB').textContent=t(ok?'xfTake':'xfGive')}
+$('#lgXfB').onclick=()=>{au();if(xferOk()){lsSet('ab:xfer',0);toast(t('xfTook'),6000);setTimeout(()=>location.reload(),2500)}else{$('#mLegal').classList.add('hidden');openM('mXfer')}};
 kidApply();
 window.KAPI={get me(){return me},sim:()=>sim(),get code(){return code},FLEET,shipName:x=>shipName(x),get lang(){return lang},curPet:()=>curPet(),curCap:()=>curCap(),CAPN,CAPS,t:(...a)=>t(...a),get ysdk(){return ysdk},SFX,get soundOn(){return soundOn},get opp(){return opp},get mode(){return mode},hold:()=>({e:holdEnemy,m:holdMine}),hideMine};
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
