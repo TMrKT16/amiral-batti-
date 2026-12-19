@@ -539,12 +539,14 @@ body.ingame.battle .kfr .kwin{background:#113b5a!important}
 #ksea .w2{opacity:.45;animation:kseaB 4.3s ease-in-out infinite alternate}
 @keyframes kseaA{from{transform:translate(-.35%,-.12%)}to{transform:translate(.35%,.12%)}}
 @keyframes kseaB{from{transform:translate(.4%,.18%) scaleY(1.01)}to{transform:translate(-.3%,-.1%)}}
-#ksea .g{position:absolute;inset:0;background-size:16% auto;mix-blend-mode:screen;will-change:opacity,background-position}
-#ksea .g1{background-image:url(img/deniz-parilti-1.png);animation:kglA 2.2s ease-in-out infinite alternate,kgmv 40s linear infinite}
-#ksea .g2{background-image:url(img/deniz-parilti-2.png);background-size:22% auto;animation:kglB 2.9s ease-in-out infinite alternate,kgmv 55s linear infinite reverse}
+/* parıltı kayması transform ile (background-position her karede yeniden boyatıyordu); genişlik 190%, desen boyu eskisiyle aynı */
+#ksea .g{position:absolute;top:0;bottom:0;left:-90%;width:190%;background-size:8.421% auto;mix-blend-mode:screen;will-change:opacity,transform}
+#ksea .g1{background-image:url(img/deniz-parilti-1.png);animation:kglA 2.2s ease-in-out infinite alternate,kgm1 40s linear infinite}
+#ksea .g2{background-image:url(img/deniz-parilti-2.png);background-size:11.579% auto;animation:kglB 2.9s ease-in-out infinite alternate,kgm2 55s linear infinite reverse}
 @keyframes kglA{from{opacity:0}to{opacity:.55}}
 @keyframes kglB{from{opacity:.5}to{opacity:0}}
-@keyframes kgmv{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes kgm1{from{transform:translateX(0)}to{transform:translateX(44.21%)}}
+@keyframes kgm2{from{transform:translateX(0)}to{transform:translateX(41.05%)}}
 @media (prefers-reduced-motion:reduce){#ksea .w,#ksea .g{animation:none}}
 /* === SADE TERSANE (diziliş ekranı, deneme) === */
 body.ingame:not(.battle){--BB:min(calc(100dvh - 24px),calc(100vw - 360px));--KX:calc(var(--BB) + 30px)}
