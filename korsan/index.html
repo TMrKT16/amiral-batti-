@@ -783,7 +783,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 }
 .lglink{text-decoration:none;display:flex;align-items:center;justify-content:center}
 .lgsmall{font-size:14px;line-height:1.45;margin:0;text-align:left}.lgsmall a{color:inherit}
-.tmchk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;text-align:left;cursor:pointer}.tmchk input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0}
+.tmchk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;text-align:left;cursor:pointer}.tmchk a{color:inherit;text-decoration:underline}.tmchk input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0}
 .tmsel{font:inherit;font-size:17px;padding:6px 10px;border-radius:8px;min-width:110px}
 .ovmod{display:flex!important;flex-direction:row;gap:4px 10px;justify-content:center;flex-wrap:wrap;align-items:center}.ovmod.hidden{display:none!important}.ovmod .ovlink{width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;flex:0 0 auto;margin:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;clip-path:none!important;line-height:1.3!important}
 .ovlink{background:none;border:0;color:inherit;opacity:.85;font:inherit;font-size:13px;text-decoration:underline;padding:4px 6px;cursor:pointer}.ovlink:disabled{opacity:.45;text-decoration:none}
@@ -914,12 +914,12 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <p class="lgsmall"><b data-t="lgMailT"></b> <a id="lgMail" href="#"></a></p>
    <p class="lgsmall"><b data-t="xfT"></b> <span id="lgXfS"></span> <button class="ovlink" id="lgXfB"></button></p>
    <button class="mb pri2" data-close><span data-t="close"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
-  <div class="mov hidden" id="mXfer"><div class="mbox plate"><h3 data-t="xfT"></h3><p class="lgsmall" data-t="xfP"></p>
+  <div class="mov hidden" id="mXfer"><div class="mbox plate"><h3 data-t="xfT"></h3><p class="lgsmall" id="xfPT"></p>
    <button class="mb pri2" id="xfYes"><span data-t="xfYes"></span></button><button class="mb" data-close><span data-t="xfNo"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mTerms"><div class="mbox plate"><h3 data-t="tmT"></h3>
    <div class="srow" id="tmAgeRow"><b data-t="tmAge"></b><select id="tmYear" class="tmsel"></select></div>
    <p class="lgsmall" id="tmTx"></p>
-   <label class="tmchk"><input type="checkbox" id="tmXfer"><span data-t="xfChk"></span></label>
+   <label class="tmchk"><input type="checkbox" id="tmXfer"><span id="tmXfT"></span></label>
    <button class="mb pri2" id="tmOk" disabled><span data-t="tmOk"></span></button></div></div>
  </section>
 
@@ -1266,21 +1266,21 @@ tr:{lgBtn:'Yasal ve gizlilik',lgT:'Yasal ve gizlilik',lgPriv:'Gizlilik ve KVKK',
  tmTx:'Oynamaya devam ederek <a href="kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>\'nı kabul etmiş ve <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik ve KVKK Aydınlatma Metni</a>\'ni okumuş olursun. Uygunsuz adlar ve hile yasaktır.',
  rpBtn:'Şikayet et',rpName:'Uygunsuz ad',rpCheat:'Hile',rpOther:'Kötü davranış',rpOk:'Şikayetin alındı, teşekkürler. İnceleyeceğiz.',rpErr:'Şikayet gönderilemedi, biraz sonra tekrar dene.',
  blBtn:'Engelle',blSure:'Emin misin? Engelle',blOk:'{0} engellendi. Bir daha karşına çıkmaz.',blErr:'Engellenemedi, biraz sonra tekrar dene.',
- xfChk:'İsteğe bağlı: Online oyun için adımın ve oyun kayıtlarımın Almanya\'daki (AB) sunuculara aktarılmasına açık rıza veriyorum. Vermezsen bilgisayara karşı oynayabilirsin.',xfT:'Yurt dışı aktarım onayı',xfP:'Online maç, arkadaşlar, sıralama ve hesap için adın ve oyun kayıtların Almanya\'daki (AB) sunuculara aktarılır. Buna açık rıza verir misin? Onayını istediğin zaman Ayarlar → Yasal ve gizlilik bölümünden geri çekebilirsin. Vermezsen bilgisayara karşı oynamaya devam edebilirsin.',xfYes:'Onay veriyorum',xfNo:'Şimdi değil',xfOn:'Verildi ✓',xfOff:'Verilmedi',xfGive:'Onay ver',xfTake:'Geri çek',xfTook:'Onay geri çekildi. Sunucudaki verilerini silmek için: Profil → Çıkış yap → Hesabımı ve verilerimi sil.',accBadWord:'Bu ad uygun değil, başka bir ad seç.',nmBad:'Bu ad uygun değil; başkaları seni "Kaptan" olarak görür.'},
+ xfChk:'İsteğe bağlı: Online oynamak için adımın ve skorlarımın oyun sunucusuna kaydedilmesine onay veriyorum. Vermezsen bilgisayara karşı oynayabilirsin. <a href="gizlilik.html#aktarim" target="_blank" rel="noopener">Ayrıntı</a>',xfT:'Online oyun onayı',xfP:'Online maç, arkadaşlar, sıralama ve hesap için adın ve skorların oyun sunucusuna kaydedilir. Onay verir misin? Onayını istediğin zaman Ayarlar → Yasal ve gizlilik bölümünden geri çekebilirsin. Vermezsen bilgisayara karşı oynamaya devam edebilirsin. <a href="gizlilik.html#aktarim" target="_blank" rel="noopener">Ayrıntı</a>',xfYes:'Onay veriyorum',xfNo:'Şimdi değil',xfOn:'Verildi ✓',xfOff:'Verilmedi',xfGive:'Onay ver',xfTake:'Geri çek',xfTook:'Onay geri çekildi. Sunucudaki verilerini silmek için: Profil → Çıkış yap → Hesabımı ve verilerimi sil.',accBadWord:'Bu ad uygun değil, başka bir ad seç.',nmBad:'Bu ad uygun değil; başkaları seni "Kaptan" olarak görür.'},
 en:{lgBtn:'Legal & privacy',lgT:'Legal & privacy',lgPriv:'Privacy policy',lgTerms:'Terms of use',lgDel:'Delete my account and data',lgLic:'Licenses & credits',
  lgEpiT:'Photosensitivity warning:',lgEpi:'The game has lightning, explosions and flashing lights. If you have photosensitive epilepsy, ask your doctor before playing; if you feel dizzy or your eyes twitch, stop right away.',lgMailT:'Contact:',
  tmT:'Welcome aboard, captain!',tmAge:'Year of birth',tmOk:'I agree, let\'s play',
  tmTx:'By continuing you accept the <a href="kosullar.html" target="_blank" rel="noopener">Terms of Use</a> and confirm you have read the <a href="gizlilik.html" target="_blank" rel="noopener">Privacy Policy</a>. Offensive names and cheating are not allowed.',
  rpBtn:'Report',rpName:'Offensive name',rpCheat:'Cheating',rpOther:'Bad behaviour',rpOk:'Report received, thank you. We will look into it.',rpErr:'Could not send the report, try again later.',
  blBtn:'Block',blSure:'Sure? Block',blOk:'{0} is blocked. You won\'t meet again.',blErr:'Could not block, try again later.',
- xfChk:'Optional: I consent to my name and game progress being transferred to servers in Germany (EU) for online play. Without it you can still play against the computer.',xfT:'Data transfer consent',xfP:'Online matches, friends, the leaderboard and accounts send your name and game progress to servers in Germany (EU). Do you consent? You can withdraw any time in Settings → Legal & privacy. Without it you can keep playing against the computer.',xfYes:'I consent',xfNo:'Not now',xfOn:'Given ✓',xfOff:'Not given',xfGive:'Give consent',xfTake:'Withdraw',xfTook:'Consent withdrawn. To delete your data on the server: Profile → Sign out → Delete my account and data.',accBadWord:'This name is not allowed, pick another one.',nmBad:'This name is not allowed; others will see you as "Captain".'},
+ xfChk:'Optional: I agree that my name and scores are saved on the game server for online play. Without it you can still play against the computer. <a href="gizlilik.html#en" target="_blank" rel="noopener">Details</a>',xfT:'Online play consent',xfP:'Online matches, friends, the leaderboard and accounts save your name and scores on the game server. Do you agree? You can withdraw any time in Settings → Legal & privacy. Without it you can keep playing against the computer. <a href="gizlilik.html#en" target="_blank" rel="noopener">Details</a>',xfYes:'I consent',xfNo:'Not now',xfOn:'Given ✓',xfOff:'Not given',xfGive:'Give consent',xfTake:'Withdraw',xfTook:'Consent withdrawn. To delete your data on the server: Profile → Sign out → Delete my account and data.',accBadWord:'This name is not allowed, pick another one.',nmBad:'This name is not allowed; others will see you as "Captain".'},
 ru:{lgBtn:'Правовая информация',lgT:'Правовая информация',lgPriv:'Политика конфиденциальности',lgTerms:'Условия использования',lgDel:'Удалить аккаунт и данные',lgLic:'Лицензии и авторы',
  lgEpiT:'Предупреждение о светочувствительности:',lgEpi:'В игре есть молнии, взрывы и мигающий свет. Если у вас светочувствительная эпилепсия, посоветуйтесь с врачом; при головокружении или подёргивании глаз сразу сделайте перерыв.',lgMailT:'Связь:',
  tmT:'Добро пожаловать, капитан!',tmAge:'Год рождения',tmOk:'Принимаю, играть',
  tmTx:'Продолжая, вы принимаете <a href="kosullar.html" target="_blank" rel="noopener">Условия использования</a> и подтверждаете, что прочитали <a href="gizlilik.html" target="_blank" rel="noopener">Политику конфиденциальности</a>. Оскорбительные имена и читерство запрещены.',
  rpBtn:'Пожаловаться',rpName:'Плохое имя',rpCheat:'Читерство',rpOther:'Плохое поведение',rpOk:'Жалоба получена, спасибо. Мы разберёмся.',rpErr:'Не удалось отправить жалобу, попробуйте позже.',
  blBtn:'Заблокировать',blSure:'Точно? Заблокировать',blOk:'{0} заблокирован. Вы больше не встретитесь.',blErr:'Не удалось заблокировать, попробуйте позже.',
- xfChk:'По желанию: я согласен(на) на передачу имени и прогресса на серверы в Германии (ЕС) для онлайн-игры. Без этого можно играть с компьютером.',xfT:'Согласие на передачу данных',xfP:'Для онлайн-матчей, друзей, рейтинга и аккаунта имя и прогресс передаются на серверы в Германии (ЕС). Вы согласны? Согласие можно отозвать в Настройки → Правовая информация. Без него можно играть с компьютером.',xfYes:'Согласен',xfNo:'Не сейчас',xfOn:'Дано ✓',xfOff:'Не дано',xfGive:'Дать согласие',xfTake:'Отозвать',xfTook:'Согласие отозвано. Удалить данные на сервере: Профиль → Выйти → Удалить аккаунт и данные.',accBadWord:'Это имя недопустимо, выберите другое.',nmBad:'Это имя недопустимо; другие увидят вас как «Капитан».'}};
+ xfChk:'По желанию: я согласен(на), чтобы имя и очки сохранялись на игровом сервере для онлайн-игры. Без этого можно играть с компьютером. <a href="gizlilik.html#ru" target="_blank" rel="noopener">Подробнее</a>',xfT:'Согласие на онлайн-игру',xfP:'Для онлайн-матчей, друзей, рейтинга и аккаунта имя и очки сохраняются на игровом сервере. Вы согласны? Согласие можно отозвать в Настройки → Правовая информация. Без него можно играть с компьютером. <a href="gizlilik.html#ru" target="_blank" rel="noopener">Подробнее</a>',xfYes:'Согласен',xfNo:'Не сейчас',xfOn:'Дано ✓',xfOff:'Не дано',xfGive:'Дать согласие',xfTake:'Отозвать',xfTook:'Согласие отозвано. Удалить данные на сервере: Профиль → Выйти → Удалить аккаунт и данные.',accBadWord:'Это имя недопустимо, выберите другое.',nmBad:'Это имя недопустимо; другие увидят вас как «Капитан».'}};
 for(const l in LG)Object.assign(I18N[l],LG[l]);
 
 })();
@@ -2620,7 +2620,7 @@ function kidApply(){const k=!!lsGet('ab:kid');$('#nm').readOnly=k;$('#nmDice').c
 $('#nmDice').onclick=()=>{au();$('#nm').value=kidName();lsSet('ab:name',myName());renderProfile()};
 function termsOpen(){const s=$('#tmYear');if(!s.options.length){const y=new Date().getFullYear();const o0=document.createElement('option');o0.value='';o0.textContent='—';s.append(o0);
   for(let k=y;k>=y-100;k--){const o=document.createElement('option');o.value=k;o.textContent=k;s.append(o)}}
- const aged=lsGet('ab:kid')===0||lsGet('ab:kid')===1;$('#tmAgeRow').classList.toggle('hidden',aged);$('#tmXfer').checked=false;$('#tmTx').innerHTML=t('tmTx');$('#tmOk').disabled=!aged&&!s.value;openM('mTerms')}
+ const aged=lsGet('ab:kid')===0||lsGet('ab:kid')===1;$('#tmAgeRow').classList.toggle('hidden',aged);$('#tmXfer').checked=false;$('#tmTx').innerHTML=t('tmTx');$('#tmXfT').innerHTML=t('xfChk');$('#tmOk').disabled=!aged&&!s.value;openM('mTerms')}
 $('#tmYear').onchange=()=>{$('#tmOk').disabled=!$('#tmYear').value};
 const XF_BTN='#bQuick,#bFriend,#bLB,#iFr';
 $('#tmOk').onclick=()=>{const aged=$('#tmAgeRow').classList.contains('hidden'),y=+$('#tmYear').value;if(!aged&&!y)return;au();
@@ -2643,10 +2643,10 @@ $('#bBlk').onclick=async()=>{au();if(!blkArm){blkArm=1;$('#bBlkT').textContent=t
  catch(e){b.disabled=false;blkArm=0;$('#bBlkT').textContent=t('blBtn');toast(t('blErr'),3500)}};
 
 // Yurt dışı aktarım rızası yoksa online düğmeleri önce rıza ister
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest(XF_BTN);if(b&&!xferOk()){e.stopImmediatePropagation();e.preventDefault();au();openM('mXfer')}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest(XF_BTN);if(b&&!xferOk()){e.stopImmediatePropagation();e.preventDefault();au();($('#xfPT').innerHTML=t('xfP'),openM('mXfer'))}},true);
 $('#xfYes').onclick=()=>{au();lsSet('ab:xfer',1);$('#mXfer').classList.add('hidden');setTimeout(()=>location.reload(),300)};
 function xfRender(){if(YT||ysdk||isArtifact()){$('#lgXfS').parentNode.classList.add('hidden');return}const ok=xferOk();$('#lgXfS').textContent=t(ok?'xfOn':'xfOff');$('#lgXfB').textContent=t(ok?'xfTake':'xfGive')}
-$('#lgXfB').onclick=()=>{au();if(xferOk()){lsSet('ab:xfer',0);toast(t('xfTook'),6000);setTimeout(()=>location.reload(),2500)}else{$('#mLegal').classList.add('hidden');openM('mXfer')}};
+$('#lgXfB').onclick=()=>{au();if(xferOk()){lsSet('ab:xfer',0);toast(t('xfTook'),6000);setTimeout(()=>location.reload(),2500)}else{$('#mLegal').classList.add('hidden');($('#xfPT').innerHTML=t('xfP'),openM('mXfer'))}};
 kidApply();
 window.KAPI={get me(){return me},sim:()=>sim(),get code(){return code},FLEET,shipName:x=>shipName(x),get lang(){return lang},curPet:()=>curPet(),curCap:()=>curCap(),CAPN,CAPS,t:(...a)=>t(...a),get ysdk(){return ysdk},SFX,get soundOn(){return soundOn},get opp(){return opp},get mode(){return mode},hold:()=>({e:holdEnemy,m:holdMine}),hideMine};
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
