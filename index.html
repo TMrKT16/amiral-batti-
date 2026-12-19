@@ -1688,7 +1688,7 @@ async function rpc(fn,args,tries){const c=await sbClient();let last='err';
  throw new Error(last)}
 async function sbNet(room,role,pre){
  let info=pre&&pre.id?pre:null;
- for(let k=0;!info&&k<5;k++){try{info=await rpc('enter_room',{p_code:room,p_name:myName(),p_host:role==='host'})}
+ for(let k=0;!info&&k<5;k++){try{info=await rpc('enter_room',{p_code:room,p_name:myName(),p_host:role==='host'});if(info&&info.err)throw new Error(info.err)}
   catch(e){if(e.message==='taken'&&role==='host'){room=newCode();code=room;if(me)lsSet('ab:last',{room,role,m:'sb'});try{if(!ysdk&&!quick)location.hash=room}catch(x){}continue}
    if(e.message==='notfound'||e.message==='full'){toast(t(e.message==='full'?'roomFull':'notFound'),5000);setTimeout(leave,50);return{send(){},close(){}}}throw e}}
  if(!info)throw new Error('net');
