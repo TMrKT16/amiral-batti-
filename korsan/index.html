@@ -2436,8 +2436,8 @@ function renderProfile(){if(!$('#pName'))return;const p=prog0(),k=rankOf(p.rp);
  $('#pName').textContent=myName();$('#rkName').textContent=rankName(k);$('#ins').innerHTML=insignia(k);
  const lo=RANK_AT[k],hi=RANK_AT[k+1];$('#rkBar').style.width=(hi?(p.rp-lo)/(hi-lo)*100:100)+'%';$('#rkTxt').textContent=hi?p.rp+' / '+hi+' '+t('rpShort'):t('maxRank');}
 /* Korsan kaptanları ve hayvanları */
-const CAPS=['kizilsakal','firtina','genc','yasli'];
-const CAPN={tr:['Kızıl Sakal','Fırtına Kraliçesi','Genç Kaşif','Yaşlı Kurt'],en:['Redbeard','Storm Queen','Young Explorer','Old Wolf'],ru:['Рыжая Борода','Королева Бурь','Юная Исследовательница','Старый Волк'],de:["Rotbart", "Sturmkönigin", "Junge Entdeckerin", "Alter Wolf"]};
+const CAPS=['kizilsakal','genc','firtina','yasli'];
+const CAPN={tr:['Kızıl Sakal','Genç Kaşif','Fırtına Kraliçesi','Yaşlı Kurt'],en:['Redbeard','Young Explorer','Storm Queen','Old Wolf'],ru:['Рыжая Борода','Юная Исследовательница','Королева Бурь','Старый Волк'],de:["Rotbart","Junge Entdeckerin","Sturmkönigin","Alter Wolf"]};
 const PETS=['papagan','maymun','kedi','iguana'],PET_RANK=[0,2,4,6];
 const PETN={tr:['Papağan','Maymun','Gemi kedisi','İguana'],en:['Parrot','Monkey','Ship\'s cat','Iguana'],ru:['Попугай','Обезьянка','Корабельный кот','Игуана'],de:["Papagei", "Äffchen", "Schiffskatze", "Leguan"]};
 function curCap(){const c=lsGet('ab:char');if(c==='f')return 'firtina';return CAPS.includes(c)?c:'kizilsakal'}
@@ -2448,10 +2448,11 @@ function setChar(dir){const cur=CAPS.indexOf(curCap());const nx=CAPS[(cur+(dir|0
  const lb=$('#chLbl');if(lb)lb.textContent=(CAPN[lang]||CAPN.tr)[CAPS.indexOf(nx)];
  const av=$('#pAva');if(av)av.src=`img/kaptan-${nx}-mini.webp`;
  renderProfile()}
+const lockImg=(im,on)=>{if(im.classList.contains('lock')===!!on)return;im.classList.toggle('lock',!!on);im.style.animation='none';void im.offsetWidth;im.style.animation=''};
 let petView=null;
 function setPet(dir){let k=petView===null?PETS.indexOf(curPet()):petView;if(dir)k=(k+dir+PETS.length)%PETS.length;petView=k;const open=petOpen(k);if(open)lsSet('ab:pet',PETS[k]);
  const im=$('#petImg');const src=`img/hayvan-${PETS[k]}-menu.webp`;if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.classList.remove('sw')},160)}else im.src=src;
- im.classList.toggle('lock',!open);const L=$('#petLbl');if(L)L.textContent=open?(PETN[lang]||PETN.tr)[k]:'🔒 '+t('petLock',rankName(PET_RANK[k]))}
+ lockImg(im,!open);const L=$('#petLbl');if(L)L.textContent=open?(PETN[lang]||PETN.tr)[k]:'🔒 '+t('petLock',rankName(PET_RANK[k]))}
 function renderStats(){try{renderTitles()}catch(e){}const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0,k:0,b:0,x:0};const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
  $('#sgrid').replaceChildren(...[[s.g,'st_g'],[s.w,'st_w'],[pct(s.w,s.g),'st_r'],[s.s,'st_s'],[pct(s.h,s.s),'st_a'],[s.k,'st_k'],[s.b||'–','st_b'],[s.x,'st_x'],[prog0().rp,'rpShort']].map(([v,k])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=v;const sp=document.createElement('span');sp.textContent=t(k);d.append(b,sp);return d}));
  const cur=rankOf(prog0().rp);$('#rkl').replaceChildren(...RANK_AT.flatMap((v,k)=>{const i=document.createElement('span');i.className='ins';i.innerHTML=insignia(k);const n=document.createElement('span');n.textContent=rankName(k);if(k===cur)n.className='cur';const e=document.createElement('em');e.textContent=v+' '+t('rpShort');return[i,n,e]}))}
@@ -2521,7 +2522,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cpDirty){
 async function cloudPull(){if(!cloud)return;try{const o=await cloud.load();
  const lt=(cloud.art&&LOC0==null)?-1:(lsGet('ab:locT')||0),remote=o&&o.v===1;
  if(remote&&(+o.t||0)>=lt){for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(+o.t||0));
-  try{$('#nm').value=lsGet('ab:name')||'';NSUF=lsGet('ab:nsuf')||NSUF}catch(e){}}
+  try{$('#nm').value=lsGet('ab:name')||'';NSUF=lsGet('ab:nsuf')||NSUF}catch(e){}
+  try{setChar(0);petView=null;setPet(0);renderProfile()}catch(e){}}
  cloud.ready=true;if(!remote||(+o.t||0)<lt)cloudPush()}catch(e){if(cloud&&!cloud.art)cloud.ready=true}}
 // Claude içinde: kayıt kişinin kendi özel db belgesinde (yerel depolama her açılışta silinebiliyor)
 async function aCloud(){if(!isArtifact())return;const db=await claude.use('db');if(!db)return;const u=await claude.use('user');const id=u?await u.id():null;if(!id)return;
@@ -2764,7 +2766,7 @@ let chView=null;
 window.setChar=setChar=function(dir){let k=chView===null?CAPS.indexOf(curCap()):chView;if(dir)k=(k+dir+CAPS.length)%CAPS.length;chView=k;
  const nx=CAPS[k],open=capOpen(nx);if(open)lsSet('ab:char',nx);const im=$('#chImg');const src=`img/kaptan-${nx}-menu.webp`;
  if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.onload=()=>im.classList.remove('sw');setTimeout(()=>im.classList.remove('sw'),300)},180)}else im.src=src;
- im.classList.toggle('lock',!open);
+ lockImg(im,!open);
  const lb=$('#chLbl'),nm=(CAPN[lang]||CAPN.tr)[k];if(lb)lb.textContent=open?nm:'🔒 '+t('capLock',rankName(CAP_RANK[nx]));
  const av=$('#pAva');if(av)av.src=`img/kaptan-${curCap()}-mini.webp`;renderProfile()};
 setChar(0);
