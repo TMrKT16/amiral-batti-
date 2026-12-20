@@ -790,7 +790,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 #mLegal .mbox{grid-template-columns:1fr 1fr}#mLegal .mbox>:not(.lglink){grid-column:1/-1}#mLegal .lglink{font-size:15px;line-height:1.2;padding:8px 10px;min-height:52px;text-align:center}
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
-<link rel="stylesheet" href="korsan.css?v=479115e1">
+<link rel="stylesheet" href="korsan.css?v=f0b63c74">
 </head>
 <body>
 <header>
@@ -880,6 +880,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <button class="mb pri2 hidden" id="tPlay"><span data-t="tourPlay"></span></button><button class="mb hidden" id="tLeave"><span data-t="tourLeave"></span></button>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mStats"><div class="mbox plate"><h3 data-t="statsT"></h3><div class="sgrid" id="sgrid"></div><p class="stats" id="stats"></p>
+   <h3 style="font-size:19px;margin-top:6px"><span data-t="ttlT"></span> <small id="ttlN"></small></h3><p class="ttlp" data-t="ttlP"></p><div class="ttlg" id="ttlg"></div>
    <h3 style="font-size:19px;margin-top:6px"><span data-t="achT"></span> <small id="achN"></small></h3><div class="achg" id="achg"></div>
    <h3 style="font-size:19px;margin-top:6px" data-t="ranksT"></h3><div class="rkl" id="rkl"></div><p data-t="rules"></p><button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mProf"><div class="mbox plate"><h3 data-t="profT"></h3>
@@ -964,7 +965,9 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
   <p class="endrow" style="margin-top:20px"><button class="sec mb gb hidden" id="bNew" data-t="newOpp"></button> <button class="ghost mb gb" id="bLeave" data-t="leave">Odadan çık</button></p>
  </section>
 </main>
-<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><div class="ovmod hidden" id="ovMod"><button class="ovlink" id="bRep">🚩 <span data-t="rpBtn"></span></button><button class="ovlink" id="bBlk">⛔ <span id="bBlkT" data-t="blBtn"></span></button></div><div class="ovmod hidden" id="ovRep"><button class="ovlink" data-why="name"><span data-t="rpName"></span></button><button class="ovlink" data-why="cheat"><span data-t="rpCheat"></span></button><button class="ovlink" data-why="other"><span data-t="rpOther"></span></button></div><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
+<div class="hidden" id="kvs"><div class="vcard me" id="vsMe"></div><div class="vsmid"><div class="vsx">VS</div><div class="vsch" id="vsCh"><div class="vschh"><img src="img/papagan-goster.webp" alt=""><p id="vsAsk"></p></div><div class="vsopts" id="vsOpts"></div></div><button class="vsskip" id="vsSkip"></button></div><div class="vcard op" id="vsOp"></div></div>
+<div class="chpill hidden" id="chPill"><img src="img/papagan-goster.webp" alt=""><span id="chPillT"></span></div>
+<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><p class="ovch hidden" id="ovCh"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><div class="ovmod hidden" id="ovMod"><button class="ovlink" id="bRep">🚩 <span data-t="rpBtn"></span></button><button class="ovlink" id="bBlk">⛔ <span id="bBlkT" data-t="blBtn"></span></button></div><div class="ovmod hidden" id="ovRep"><button class="ovlink" data-why="name"><span data-t="rpName"></span></button><button class="ovlink" data-why="cheat"><span data-t="rpCheat"></span></button><button class="ovlink" data-why="other"><span data-t="rpOther"></span></button></div><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9aa5"/><stop offset=".45" stop-color="#66767f"/><stop offset="1" stop-color="#46535b"/></linearGradient>
  <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8b1"/><stop offset="1" stop-color="#7c8b95"/></linearGradient>
@@ -1094,7 +1097,7 @@ tr:{hello:'Yelkenler fora!',title1:'Cannon Clash',title2:'Pirates',intro:'Filonu
 nameLbl:'Korsan adın',namePh:'ör. Kaptan Fırtına',quick:'Düşman ara',searching:'Ufukta düşman aranıyor…',searchBanner:'Ufukta düşman aranıyor… Bu arada filonu diz.',
 nobodyYet:'Ufukta kimse yok, kaptan. Biraz bekle ya da bilgisayara karşı oyna.',create:'Koy kur',join:'Katıl',codePh:'Koy kodu',roomCode:'Koy kodu',orCode:'ya da tayfanın koy kodunu yaz',
 withFriend2:'Tayfanla oyna',vsBot2:'Bilgisayara karşı',friendP:'Koy kur ve kodu tayfana gönder ya da tayfanın kodunu yaz.',dTasks:'Tayfa görevleri',
-taskDone:'Görev tamam! +{0} ün puanı',rpShort:'RP',rankUp:'Terfi! Artık {0} oldun!',maxRank:'Yedi denizlerin zirvesi',ranksT:'Korsan rütbeleri',
+taskDone:'Görev tamam! +{0} ün puanı',chAsk:'Bir meydan okuma seçersen puanını ortaya koyarsın. Başarırsan iki katı ve unvan senin!',chSkip:'Meydan okumasız savaş',chGo:'Savaşa!',chAllDone:'Bütün meydan okumaları başardın, efsane!',chE:'Kolay',chM:'Orta',chH:'Zor',chBet:'Bahis {0}',chWin:'Ödül +{0}',chTitle:'Unvan: {0}',chPicked:'Meydan okuma kabul! {0} ün puanı ortaya kondu.',chOk:'Meydan okuma başarıldı! +{0} ün puanı · Yeni unvan: {1}',chFail:'Meydan okuma başarılamadı. Ortaya konan {0} ün puanı gitti.',ttlT:'Unvanlarım',ttlP:'Kartında görünecek en çok 3 unvan seç. Kilitli unvanlar papağanın meydan okumalarıyla açılır.',vsBot:'Bilgisayar',vsNoT:'Henüz unvan yok',vsWait:'Rakibin kartı geliyor…',rpShort:'RP',rankUp:'Terfi! Artık {0} oldun!',maxRank:'Yedi denizlerin zirvesi',ranksT:'Korsan rütbeleri',
 statsT:'Seyir defteri',settings:'Ayarlar',lbBtn:'Şöhret tahtası',lbTitle:'Şöhret tahtası',lbEmpty:'Tahta bomboş. İlk adını sen kazı, kaptan!',
 carT:'Korsan avı',carD:'10 korsan kaptanı sırayla yen, her biri daha belalı.',carP:'Her zafer yeni bir kaptanı açar ve ün puanı kazandırır.',
 carWin:'{0} denizin dibini boyladı! Sıradaki kaptan seni bekliyor.',carDone:'{0} da düştü! Artık yedi denizlerin efendisi sensin!',
@@ -1135,7 +1138,7 @@ en:{hello:'Hoist the sails!',title1:'Cannon Clash',title2:'Pirates',intro:'Place
 nameLbl:'Your pirate name',namePh:'e.g. Captain Storm',quick:'Find an enemy',searching:'Scanning the horizon for enemies…',searchBanner:'Scanning the horizon for enemies… Place your fleet meanwhile.',
 nobodyYet:'Nobody on the horizon, captain. Wait a bit or play against the computer.',create:'Make a cove',join:'Join',codePh:'Cove code',roomCode:'Cove code',orCode:'or type your crew\'s cove code',
 withFriend2:'Play with your crew',vsBot2:'Vs computer',friendP:'Make a cove and send the code to your crew, or type their code.',dTasks:'Crew tasks',
-taskDone:'Task done! +{0} renown',rpShort:'RP',rankUp:'Promoted! You are now {0}!',maxRank:'Top of the seven seas',ranksT:'Pirate ranks',
+taskDone:'Task done! +{0} renown',chAsk:'Pick a challenge and you put renown on the line. Succeed and you win double plus a title!',chSkip:'Fight without a challenge',chGo:'To battle!',chAllDone:'You beat every challenge. Legend!',chE:'Easy',chM:'Medium',chH:'Hard',chBet:'Bet {0}',chWin:'Prize +{0}',chTitle:'Title: {0}',chPicked:'Challenge accepted! {0} renown on the line.',chOk:'Challenge complete! +{0} renown · New title: {1}',chFail:'Challenge failed. The {0} renown you bet is gone.',ttlT:'My titles',ttlP:'Pick up to 3 titles for your card. Locked titles open with the parrot\'s challenges.',vsBot:'Computer',vsNoT:'No titles yet',vsWait:'Opponent card coming…',rpShort:'RP',rankUp:'Promoted! You are now {0}!',maxRank:'Top of the seven seas',ranksT:'Pirate ranks',
 statsT:'Captain\'s logbook',settings:'Settings',lbBtn:'Hall of fame',lbTitle:'Hall of fame',lbEmpty:'The board is empty. Carve your name first, captain!',
 carT:'Pirate hunt',carD:'Beat 10 pirate captains in a row, each one nastier.',carP:'Every win unlocks the next captain and earns renown.',
 carWin:'{0} went to the bottom! The next captain awaits.',carDone:'{0} has fallen too! You are now master of the seven seas!',
@@ -1176,7 +1179,7 @@ ru:{hello:'Поднять паруса!',title1:'Cannon Clash',title2:'Pirates',
 nameLbl:'Твоё пиратское имя',namePh:'напр. Капитан Буря',quick:'Найти врага',searching:'Ищем врага на горизонте…',searchBanner:'Ищем врага на горизонте… А пока расставь флот.',
 nobodyYet:'На горизонте никого, капитан. Подожди или сыграй с компьютером.',create:'Создать бухту',join:'Войти',codePh:'Код бухты',roomCode:'Код бухты',orCode:'или введи код бухты своей команды',
 withFriend2:'Играть с командой',vsBot2:'Против компьютера',friendP:'Создай бухту и отправь код команде или введи их код.',dTasks:'Задания команды',
-taskDone:'Задание выполнено! +{0} славы',rpShort:'RP',rankUp:'Повышение! Теперь ты {0}!',maxRank:'Вершина семи морей',ranksT:'Пиратские звания',
+taskDone:'Задание выполнено! +{0} славы',chAsk:'Выбери испытание и поставь славу на кон. Справишься — получишь вдвое больше и титул!',chSkip:'Бой без испытания',chGo:'В бой!',chAllDone:'Ты прошёл все испытания. Легенда!',chE:'Лёгкое',chM:'Среднее',chH:'Трудное',chBet:'Ставка {0}',chWin:'Награда +{0}',chTitle:'Титул: {0}',chPicked:'Испытание принято! На кону {0} славы.',chOk:'Испытание пройдено! +{0} славы · Новый титул: {1}',chFail:'Испытание провалено. Поставленные {0} славы потеряны.',ttlT:'Мои титулы',ttlP:'Выбери до 3 титулов для своей карточки. Закрытые титулы открываются испытаниями попугая.',vsBot:'Компьютер',vsNoT:'Пока нет титулов',vsWait:'Карточка соперника загружается…',rpShort:'RP',rankUp:'Повышение! Теперь ты {0}!',maxRank:'Вершина семи морей',ranksT:'Пиратские звания',
 statsT:'Судовой журнал',settings:'Настройки',lbBtn:'Доска славы',lbTitle:'Доска славы',lbEmpty:'Доска пуста. Вырежи своё имя первым, капитан!',
 carT:'Охота на пиратов',carD:'Победи 10 пиратских капитанов подряд, каждый опаснее прежнего.',carP:'Каждая победа открывает следующего капитана и приносит славу.',
 carWin:'{0} пошёл ко дну! Следующий капитан ждёт.',carDone:'{0} тоже пал! Теперь ты властелин семи морей!',
@@ -1366,7 +1369,7 @@ function cleanDoc(d){if(!d||typeof d!=='object')return null;
  const commit=typeof d.commit==='string'&&/^[0-9a-f]{64}$/.test(d.commit)?d.commit:null;
  let reveal=null;if(d.reveal&&typeof d.reveal==='object'&&typeof d.reveal.salt==='string'&&d.reveal.salt.length<=64){const sh=cleanShips(d.reveal.ships);if(sh)reveal={ships:sh,salt:d.reveal.salt}}
  return{name:nm,role:d.role==='host'?'host':'guest',round:Number.isInteger(d.round)&&d.round>=0&&d.round<1e4?d.round:0,
-  ready:!!d.ready,commit,joined:+d.joined||0,shots,res,reveal,chat,brad:d.brad?1:0,ships:null,salt:null}}
+  ready:!!d.ready,commit,joined:+d.joined||0,shots,res,reveal,chat,brad:d.brad?1:0,card:cleanCard(d.card),ships:null,salt:null}}
 const pub=d=>{const {ships,salt,...p}=d;return p};
 
 let botFix=0;let lastView='',swapT=0,swapTo='';let viewPick=null,viewKey='',holdMine=0,holdEnemy=0,oppFxUntil=0;const hideMine=new Set();
@@ -1547,7 +1550,7 @@ function render(){
  $('#invite').classList.toggle('hidden',!(mode!=='bot'&&!opp&&!quick));$('#bNew').classList.toggle('hidden',!quick);$('#bNewOv').classList.toggle('hidden',!quick);$('#icode').textContent=code||'';
  ban.classList.remove('my');
  if(setup)gpSet(false);
- document.body.classList.toggle('battle',!setup);document.body.classList.toggle('kbattle',!setup);
+ document.body.classList.toggle('battle',!setup);document.body.classList.toggle('kbattle',!setup);try{vsCheck(setup)}catch(e){console.warn(e)}
  if(setup){
   const oppSame=opp&&opp.round===me.round;
   if(mode==='bot'&&me.ready&&opp&&!botFix){botFix=setTimeout(()=>{botFix=0;if(mode==='bot'&&me&&me.ready&&opp&&!sim()){opp={...opp,round:me.round,ready:true,ships:(opp.ships&&opp.ships.length===FLEET.length)?opp.ships:randomFleet(),shots:opp.round===me.round?opp.shots:[],res:opp.round===me.round?opp.res:[]};try{sbNote('bot','fix')}catch(e){}publish();render()}},1500)}
@@ -1593,7 +1596,7 @@ function render(){
  $('#fEnemy').replaceChildren(...FLEET.map(f=>{const d=document.createElement('span');const dead=st.sunkOpp.has(f.id);d.className='fs'+(dead?' dead':'');d.textContent=shipName(f.id)+' ';for(let k=0;k<f.len;k++){const i=document.createElement('i');if(dead)i.className='x';d.append(i)}return d}));
  gpSet(!over);
  if(oc&&oc.res!=='checking'&&lastWinner!==me.round+':'+oc.res){lastWinner=me.round+':'+oc.res;
-  const k='ab:res:'+mode+':'+code+':'+me.round;if(!lsGet(k)&&(oc.res==='win'||oc.res==='lose')){lsSet(k,1);const sv=lsGet('ab:stats')||{w:0,l:0};oc.res==='win'?sv.w++:sv.l++;lsSet('ab:stats',sv);try{taskEv('end',{map:window.kMapKey?kMapKey():'',storm:document.body.classList.contains('wx-rain'),night:document.body.classList.contains('tod-night'),won:oc.res==='win',mode,online:mode!=='bot',shots:me.shots.filter(x=>x.n<st.next).length,lost:st.sunkMe.size})}catch(e){}try{careerEnd(oc)}catch(e){}try{achEnd(oc,st)}catch(e){}
+  const k='ab:res:'+mode+':'+code+':'+me.round;if(!lsGet(k)&&(oc.res==='win'||oc.res==='lose')){lsSet(k,1);const sv=lsGet('ab:stats')||{w:0,l:0};oc.res==='win'?sv.w++:sv.l++;lsSet('ab:stats',sv);try{taskEv('end',{map:window.kMapKey?kMapKey():'',storm:document.body.classList.contains('wx-rain'),night:document.body.classList.contains('tod-night'),won:oc.res==='win',mode,online:mode!=='bot',shots:me.shots.filter(x=>x.n<st.next).length,lost:st.sunkMe.size})}catch(e){}try{careerEnd(oc)}catch(e){}try{achEnd(oc,st)}catch(e){}try{chEnd(oc,st)}catch(e){console.warn(e)}
 }
   setTimeout(()=>endScreen(oc),900)}
  if(oc&&oc.res==='win'&&!oc.why&&mode!=='bot'&&verdict[me.round]==='ok'){const k='ab:lb:'+code+':'+me.round+':'+me.joined;if(!lsGet(k)){lsSet(k,1);onlineWin()}}
@@ -1611,7 +1614,7 @@ function victShow(on){const v=$('#vict');if(!v)return;if(!on){v.classList.remove
 function endScreen(oc){if(!me||!opp)return;fxClear();if(ysdk&&!oc._ad&&!YT){oc._ad=1;let done=false;const go=()=>{if(done)return;done=true;muteAll(false);endScreen(oc)};muteAll(true);try{ysdk.adv.showFullscreenAdv({callbacks:{onClose:go,onError:go,onOffline:go}})}catch(e){go()}setTimeout(go,60000);return}const won=oc.res==='win';victShow(won&&!['move','answer','reveal'].includes(oc.why));$('#ov').classList.remove('hidden');$('#bAgain').classList.toggle('hidden',!!tourCtx);$('#bTourBack').classList.toggle('hidden',!tourCtx);$('#ovbox').className='ovbox'+(won?' win':'');
  $('#ovT').textContent=won?(oc.why&&oc.why!=='left'?t('cheatT'):t('won')):oc.res==='lose'?t('lost'):t('noResultT');
  $('#ovP').textContent=won?(oc.why==='move'?t('cheatMove'):oc.why==='answer'?t('cheatAnswer'):oc.why==='reveal'?t('cheatReveal'):oc.why==='left'?t('leftWin'):t('winMsg')):oc.res==='lose'?(oc.why==='afk'?t('afkLose'):t('loseMsg',opp.name)+(mode==='peer'||mode==='db'?' '+t('verifiedNote'):'')):t('unverified');
- $('#bAgain').textContent=t('rematch');(won?SFX.win:SFX.lose)();adRPShow(oc);frEndBtn();
+ $('#bAgain').textContent=t('rematch');(won?SFX.win:SFX.lose)();adRPShow(oc);frEndBtn();chEndShow(oc);
 try{window.kEnd&&kEnd(oc.res,$('#ovT').textContent)}catch(e){console.warn(e)}
  if(false&&won&&!reduce){for(let k=0;k<6;k++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,'boom',false),k*250)}}
 function askRematch(){if(tourCtx)return;try{window.kEnd&&kEnd('ask')}catch(e){}$('#ov').classList.remove('hidden');$('#ovbox').className='ovbox';$('#ovT').textContent=t('rematchQ');$('#ovP').textContent=t('wantsRematch',opp.name);$('#bAgain').textContent=t('accept')}
@@ -1774,7 +1777,7 @@ function sinkFx(board,r){const st=sim();let cells=null;
 function radarFx(board,v,mine){if(!me||!opp)return;const [x,y,w]=cellCenter(board,v.i);(SFX.radar||SFX.ping)();
  if(!reduce&&fxOk(board)){fxEl('fxrad',x,y,{width:w*3.3+'px',height:w*3.3+'px'});rings(x,y,w*1.3,3)}
  if(mine){log(t(v.k?'radYesL':'radNoL',cname(v.i)));note(t(v.k?'radYes':'radNo'));try{taskEv('radar',{k:v.k})}catch(e){}if(v.k)achGet('radar')}else{log(t('theyRadar',opp.name,cname(v.i)));note(t('theyRadar',opp.name,cname(v.i)))}}
-function effect(board,r,mine){if(!me||!opp)return;try{window.kShot&&kShot(r,mine)}catch(e){}if(mine)try{taskEv('shot',{hit:!!r.hit,sunk:r.sunk||null,w:r.w?WB(r.w):null});if(r.sunk==='u')achGet('carrier');if(WB(r.w)==='air'&&r.sunk)achGet('air');if(r.w&&r.sunk)taskEv('wsink',{});if(r.w==='tor'&&r.hit)achGet('torp')}catch(e){}const [x,y,w]=cellCenter(board,r.i);
+function effect(board,r,mine){if(!me||!opp)return;try{window.kShot&&kShot(r,mine)}catch(e){}if(mine)try{chTrack(r);taskEv('shot',{hit:!!r.hit,sunk:r.sunk||null,w:r.w?WB(r.w):null});if(r.sunk==='u')achGet('carrier');if(WB(r.w)==='air'&&r.sunk)achGet('air');if(r.w&&r.sunk)taskEv('wsink',{});if(r.w==='tor'&&r.hit)achGet('torp')}catch(e){}const [x,y,w]=cellCenter(board,r.i);
  if(r.hit){const big=!!r.sunk;shellFx(board,r,mine,(x,y,w)=>{big?SFX.sunk():SFX.boom();hitFx(board,x,y,w,big);if(big)setTimeout(()=>sinkFx(board,r),350)});
   const nm=r.sunk?shipName(r.sunk):'';
   log(mine?(r.sunk?t('youSunk',cname(r.i),nm):t('youHit',cname(r.i))):(r.sunk?t('theySunk',opp.name,nm):t('theyHit',opp.name,cname(r.i))));
@@ -1905,7 +1908,7 @@ function densePick(st,shot,blocked,sunkC,open){const left=FLEET.filter(f=>!st.su
 const isArtifact=()=>!!(window.claude&&typeof window.claude.use==='function');
 function setConn(t,on){const p=$('#conn');p.textContent=t;p.classList.toggle('on',!!on)}
 function save(){if(code&&me)lsSet('ab:doc:'+mode+':'+code,me);publish(true)}
-function publish(soft){if(!me)return;if(code)lsSet('ab:doc:'+mode+':'+code,me);if(mode==='bot')lsSet('ab:bot',{v:3,code,me,opp});if(net)net.send(pub(me),soft)}
+function publish(soft){if(!me)return;try{me.card=myCard()}catch(e){}if(code)lsSet('ab:doc:'+mode+':'+code,me);if(mode==='bot')lsSet('ab:bot',{v:3,code,me,opp});if(net)net.send(pub(me),soft)}
 function newCode(){const a='ABCDEFGHJKMNPRSTUVYZ23456789';let s='';for(let k=0;k<4;k++)s+=a[Math.floor(Math.random()*a.length)];return s}
 
 // Claude içinde: ortak veritabanı
@@ -1977,7 +1980,7 @@ async function sbNet(room,role,pre){
   catch(e){if(e.message==='taken'&&role==='host'){room=newCode();code=room;if(me)lsSet('ab:last',{room,role,m:'sb'});try{if(!ysdk&&!quick)location.hash=room}catch(x){}continue}
    if(e.message==='notfound'||e.message==='full'){toast(t(e.message==='full'?'roomFull':'notFound'),5000);setTimeout(leave,50);return{send(){},close(){}}}throw e}}
  if(!info)throw new Error('net');
- const id=info.id;window.sbMid=id;let retryT=0,closed=false,chain=Promise.resolve(),sentReady=-1,inflight=null,pollT=0,beatT=0,refT=0,ch=null,gone=false,claimAt=0,srvRound=null;
+ const id=info.id;window.sbMid=id;rpc('set_card',{p_card:myCard()}).catch(()=>{});let sbCard=null,sbCardT=0,sbCardN=0;let retryT=0,closed=false,chain=Promise.resolve(),sentReady=-1,inflight=null,pollT=0,beatT=0,refT=0,ch=null,gone=false,claimAt=0,srvRound=null;
  const refresh=()=>{clearTimeout(refT);refT=setTimeout(pull,60)};
  let pseq=0,pdone=0;
  async function pull(){if(closed)return;const my=++pseq;let s;try{s=await rpc('get_state',{p_match:id})}catch(e){setConn(t('netIssue'));return}
@@ -1990,7 +1993,8 @@ async function sbNet(room,role,pre){
   if(!s.opp)opp=null;
   else{opp={name:String(s.opp.name||'').slice(0,16)||t('captain'),role:me.role==='host'?'guest':'host',round:+s.opp.round||0,ready:!!s.opp.ready,commit:'srv',joined:0,ships:[],
     shots:list.filter(x=>x.by==='opp').map(mv),res:list.filter(x=>x.by==='me').map(ans),chat:s.opp.say&&Number.isInteger(s.opp.say.k)?{k:s.opp.say.k,t:+s.opp.say.t||0}:null,
-    reveal:same&&s.result&&Array.isArray(s.reveal)?{ships:cleanShips(s.reveal)||[]}:null};
+    reveal:same&&s.result&&Array.isArray(s.reveal)?{ships:cleanShips(s.reveal)||[]}:null};opp.card=sbCard;
+   if(!sbCard&&sbCardN<6&&Date.now()-sbCardT>2500){sbCardT=Date.now();sbCardN++;rpc('opp_card',{p_match:id}).then(c=>{const cc=cleanCard(c);if(cc&&!closed){sbCard=cc;if(opp)opp.card=cc;render()}}).catch(()=>{sbCardN=9})}
    if(same){me.res=list.filter(x=>x.by==='opp').map(ans);
     const mine=list.filter(x=>x.by==='me').map(mv);
     if(inflight&&!mine.some(x=>x.n===inflight.n))mine.push(inflight);
@@ -2131,7 +2135,7 @@ function renderDiff(){const d=lsGet('ab:diff')||'s';for(const b of document.quer
 for(const b of document.querySelectorAll('#mDiff [data-d]'))b.onclick=()=>{au();lsSet('ab:diff',b.dataset.d);lsSet('ab:botcar',null);$('#mDiff').classList.add('hidden');lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};
 $('#bCopy').onclick=async()=>{const codeOnly=isArtifact()||!!ysdk;const txt=codeOnly?code:location.href.split('#')[0]+'#'+code;
  try{await navigator.clipboard.writeText(txt);toast(codeOnly?t('codeCopied',code):t('linkCopied'))}catch(e){toast(t('codeIs',code))}};
-function leave(){qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle','kbattle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');victShow(false);setConn(t('offline'));gpSet(false);showStats();render()}
+function leave(){try{vsClose(1)}catch(e){}qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle','kbattle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');victShow(false);setConn(t('offline'));gpSet(false);showStats();render()}
 $('#bLeave').onclick=leave;$('#bHome').onclick=leave;
 $('#bAgain').onclick=()=>{const r=Math.max(me.round,opp?opp.round:0)+(opp&&opp.round>me.round?0:1);
  me={...me,round:r,ships:[],ready:false,shots:[],res:[],commit:null,reveal:null,salt:null};lastWinner=null;$('#ov').classList.add('hidden');victShow(false);
@@ -2270,6 +2274,87 @@ const rankName=k=>(RANKS[lang]||RANKS.tr)[k];
 function insignia(k){return `<img class="rbadge" src="img/rutbe-${String(k+1).padStart(2,'0')}.webp" alt="">`}
 const prog0=()=>({rp:0,...(lsGet('ab:rank')||{})});
 function addRP(n){const p=prog0();const k0=rankOf(p.rp);p.rp+=n;lsSet('ab:rank',p);const k1=rankOf(p.rp);if(k1>k0){setTimeout(()=>{toast(t('rankUp',rankName(k1)),4000);try{SFX.rank&&SFX.rank()}catch(e){}},1200)}renderProfile()}
+/* ---------- MEYDAN OKUMALAR, UNVANLAR, KART KAPIŞMASI (deneme) ---------- */
+// [id, zorluk, koşul(e), yazı, unvan]  — hepsi "ve kazan" ister, hepsi beceriye dayalı
+const CH=[
+ ['e_pure','E',e=>!e.wpn,{tr:'Özel silah kullanmadan kazan',en:'Win without special weapons',ru:'Победи без особого оружия'},{tr:'Eski Usul',en:'Old School',ru:'Старая школа'}],
+ ['e_60','E',e=>e.shots<60,{tr:'60 atıştan az atışla kazan',en:'Win in fewer than 60 shots',ru:'Победи меньше чем за 60 выстрелов'},{tr:'Çevik Topçu',en:'Nimble Gunner',ru:'Ловкий канонир'}],
+ ['e_s3','E',e=>e.max>=3,{tr:'Art arda 3 isabet yap ve kazan',en:'Hit 3 in a row and win',ru:'Попади 3 раза подряд и победи'},{tr:'Üçleme',en:'Hat Trick',ru:'Хет-трик'}],
+ ['e_l4','E',e=>e.lost<=4,{tr:'En çok 4 gemi kaybederek kazan',en:'Win losing at most 4 ships',ru:'Победи, потеряв не больше 4 кораблей'},{tr:'Sağlam Omurga',en:'Sturdy Keel',ru:'Крепкий киль'}],
+ ['e_f20','E',e=>e.first!=null&&e.first<=20,{tr:'İlk 20 atışında bir gemi batır ve kazan',en:'Sink a ship in your first 20 shots and win',ru:'Потопи корабль за первые 20 выстрелов и победи'},{tr:'İlk Kan',en:'First Blood',ru:'Первая кровь'}],
+ ['m_45','M',e=>e.shots<45,{tr:'45 atıştan az atışla kazan',en:'Win in fewer than 45 shots',ru:'Победи меньше чем за 45 выстрелов'},{tr:'Keskin Nişancı',en:'Sharpshooter',ru:'Меткий стрелок'}],
+ ['m_s5','M',e=>e.max>=5,{tr:'Art arda 5 isabet yap ve kazan',en:'Hit 5 in a row and win',ru:'Попади 5 раз подряд и победи'},{tr:'Ateş Yağmuru',en:'Rain of Fire',ru:'Огненный дождь'}],
+ ['m_l2','M',e=>e.lost<=2,{tr:'En çok 2 gemi kaybederek kazan',en:'Win losing at most 2 ships',ru:'Победи, потеряв не больше 2 кораблей'},{tr:'Demir Kaptan',en:'Iron Captain',ru:'Железный капитан'}],
+ ['m_big','M',e=>e.firstId==='u',{tr:'İlk batırdığın gemi düşmanın en büyük gemisi olsun ve kazan',en:'Make the enemy\'s biggest ship your first sink and win',ru:'Первым потопи самый большой корабль врага и победи'},{tr:'Dev Avcısı',en:'Giant Hunter',ru:'Охотник на гигантов'}],
+ ['m_f10','M',e=>e.first!=null&&e.first<=10,{tr:'İlk 10 atışında bir gemi batır ve kazan',en:'Sink a ship in your first 10 shots and win',ru:'Потопи корабль за первые 10 выстрелов и победи'},{tr:'Akıncı',en:'Raider',ru:'Налётчик'}],
+ ['h_38','H',e=>e.shots<38,{tr:'38 atıştan az atışla kazan',en:'Win in fewer than 38 shots',ru:'Победи меньше чем за 38 выстрелов'},{tr:'Kartal Göz',en:'Eagle Eye',ru:'Орлиный глаз'}],
+ ['h_s7','H',e=>e.max>=7,{tr:'Art arda 7 isabet yap ve kazan',en:'Hit 7 in a row and win',ru:'Попади 7 раз подряд и победи'},{tr:'Top Fırtınası',en:'Cannon Storm',ru:'Пушечный шторм'}],
+ ['h_l1','H',e=>e.lost<=1,{tr:'En çok 1 gemi kaybederek kazan',en:'Win losing at most 1 ship',ru:'Победи, потеряв не больше 1 корабля'},{tr:'Yenilmez',en:'Unbreakable',ru:'Несокрушимый'}],
+ ['h_p45','H',e=>!e.wpn&&e.shots<45,{tr:'Özel silah kullanmadan 45 atıştan az atışla kazan',en:'Win in under 45 shots without special weapons',ru:'Победи меньше чем за 45 выстрелов без особого оружия'},{tr:'Saf Nişancı',en:'Pure Marksman',ru:'Чистый стрелок'}],
+ ['h_acc','H',e=>e.acc>60,{tr:'%60\'tan yüksek isabet oranıyla kazan',en:'Win with over 60% accuracy',ru:'Победи с точностью выше 60%'},{tr:'Ölümcül Göz',en:'Deadly Eye',ru:'Смертельный глаз'}]];
+const CH_LEG={tr:'Efsane Korsan',en:'Legendary Pirate',ru:'Легендарный пират'};
+const CH_BET={E:10,M:20,H:40};
+const chL=o=>o[lang]||o.tr;
+const chGet=()=>({done:{},show:[],last:[],act:null,...(lsGet('ab:ch')||{})});
+const chById=id=>CH.find(x=>x[0]===id);
+const ttlName=id=>id==='leg'?chL(CH_LEG):chById(id)?chL(chById(id)[4]):'';
+const ttlEarned=()=>{const d=chGet();const L=CH.filter(x=>d.done[x[0]]).map(x=>x[0]);if(L.length===CH.length)L.unshift('leg');return L};
+function ttlShown(){const d=chGet(),e=ttlEarned();let L=(d.show||[]).filter(x=>e.includes(x)).slice(0,3);if(!L.length&&!(d.show||[]).length)L=e.slice(-3).reverse();return L}
+const chKey=()=>me?mode+':'+code+':'+me.round:'';
+let chT={k:'',cur:0,max:0,first:null,firstId:null},chRes=null;
+function chTrack(r){const k=chKey();if(chT.k!==k)chT={k,cur:0,max:0,first:null,firstId:null};
+ if(r.w==='rad')return;if(r.hit){chT.cur++;chT.max=Math.max(chT.max,chT.cur)}else chT.cur=0;
+ if(r.sunk&&chT.first==null){chT.first=me.shots.length;chT.firstId=r.sunk}}
+function chEnd(oc,st){const d=chGet(),k=chKey();chRes=null;if(!d.act||d.act.k!==k)return;const C=chById(d.act.id);const a=d.act;d.act=null;
+ if(!C){lsSet('ab:ch',d);return}
+ const shots=me.shots.filter(x=>x.n<st.next),hs=st.hits.opp.size,ms=st.miss.opp.size,T=chT.k===k?chT:{max:0,first:null,firstId:null};
+ const e={shots:shots.length,wpn:shots.some(x=>x.w),max:T.max,first:T.first,firstId:T.firstId,lost:st.sunkMe.size,acc:hs+ms?hs/(hs+ms)*100:0};
+ const ok=oc.res==='win'&&!oc.why&&C[2](e);
+ if(ok){d.done[C[0]]=1;const g=a.paid+CH_BET[C[1]]*2;lsSet('ab:ch',d);addRP(g);chRes={ok:1,g,id:C[0]}}
+ else{lsSet('ab:ch',d);chRes={ok:0,lost:a.paid,id:C[0]}}}
+function chEndShow(oc){const el=$('#ovCh');if(!el)return;const k=chKey();if(!chRes||!me){el.classList.add('hidden');return}
+ el.className='ovch '+(chRes.ok?'ok':'bad');el.textContent=chRes.ok?t('chOk',chRes.g,ttlName(chRes.id)):t('chFail',chRes.lost)}
+function chOffer(){const d=chGet();const out=[];for(const tier of ['E','M','H']){let L=CH.filter(x=>x[1]===tier&&!d.done[x[0]]);if(!L.length)continue;
+  const fresh=L.filter(x=>!(d.last||[]).includes(x[0]));if(fresh.length)L=fresh;out.push(L[Math.floor(Math.random()*L.length)])}
+ d.last=out.map(x=>x[0]);lsSet('ab:ch',d);return out}
+function chPick(C){const d=chGet();const p=prog0(),floor=RANK_AT[rankOf(p.rp)],bet=CH_BET[C[1]],paid=Math.max(0,Math.min(bet,p.rp-floor));
+ d.act={k:chKey(),id:C[0],paid};lsSet('ab:ch',d);if(paid){p.rp-=paid;lsSet('ab:rank',p);renderProfile()}toast(t('chPicked',bet),3000);try{SFX.coin&&SFX.coin()}catch(e){}vsClose()}
+function chPillUpd(){const el=$('#chPill');if(!el)return;const d=chGet(),C=d.act&&d.act.k===chKey()?chById(d.act.id):null;el.classList.toggle('hidden',!C||!me);if(C)$('#chPillT').textContent=chL(C[3])}
+// Kart
+function cleanCard(c){if(!c||typeof c!=='object')return null;const I=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:0;
+ return{c:CAPS.includes(c.c)?c.c:'kizilsakal',p:PETS.includes(c.p)?c.p:'papagan',r:I(c.r,0,RANK_AT.length-1),g:I(c.g,0,1e6),w:I(c.w,0,1e6),a:I(c.a,0,100),
+  t:Array.isArray(c.t)?c.t.filter(x=>x==='leg'||chById(x)).slice(0,3):[]}}
+function myCard(){const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0};return{c:curCap(),p:curPet(),r:rankOf(prog0().rp),g:s.g||0,w:s.w||0,a:s.s?Math.round(s.h/s.s*100):0,t:ttlShown()}}
+function botCard(){let h=0;for(const ch of String(code)+'b')h=(h*31+ch.charCodeAt(0))>>>0;const c=(()=>{try{return botCar()}catch(e){return null}})();
+ const df=lsGet('ab:diff')||'s',r=c!=null?Math.min(11,1+c):df==='a'?1:df==='m'?8:4;
+ const pool=CH.filter(x=>x[1]===(r>=8?'H':r>=4?'M':'E')).map(x=>x[0]);const tt=[];for(let i=0;i<Math.min(3,Math.floor(r/3));i++)tt.push(pool[(h>>>(i*3))%pool.length]);
+ const cs=CAPS.filter(x=>x!==curCap());return{c:cs[h%cs.length],p:PETS[(h>>>5)%PETS.length],r,bot:1,t:[...new Set(tt)]}}
+function cardHTML(c,name){const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+ if(!c)return `<div class="vc-n">${esc(name)}</div><p class="vc-wait">${t('vsWait')}</p>`;
+ const pct=c.g?Math.round(c.w/c.g*100)+'%':'–';
+ const st=c.bot?`<div class="vc-st"><span><b>${t('vsBot')}</b></span></div>`:`<div class="vc-st"><span><b>${c.g}</b>${t('st_g')}</span><span><b>${pct}</b>${t('st_r')}</span><span><b>${c.g?c.a+'%':'–'}</b>${t('st_a')}</span></div>`;
+ const tt=c.t.length?c.t.map(x=>`<i class="${x==='leg'?'leg':(chById(x)||[])[1]||''}">${esc(ttlName(x))}</i>`).join(''):`<i class="none">${t('vsNoT')}</i>`;
+ return `<div class="vc-art"><img class="vc-cap" src="img/kaptan-${c.c}-menu.webp" alt=""><img class="vc-pet" src="img/hayvan-${c.p}-menu.webp" alt=""></div><div class="vc-n">${esc(name)}</div><div class="vc-r">${insignia(c.r)}<span>${esc(rankName(c.r))}</span></div>${st}<div class="vc-t">${tt}</div>`}
+let vsK='',vsOppSig='';
+function vsCheck(setup){chPillUpd();if(!me){vsClose(1);return}
+ if(!setup){vsClose(1);return}
+ if(!opp||me.ready||opp.round!==me.round)return;
+ const k=chKey();if($('#kvs').classList.contains('hidden')){if(vsK===k)return;vsK=k;const d=chGet();if(d.act&&d.act.k===k)return;vsOpen()}else vsOppUpd()}
+function vsOppUpd(){const oc=mode==='bot'?botCard():opp&&opp.card,sig=JSON.stringify(oc)+(opp&&opp.name);if(sig===vsOppSig)return;vsOppSig=sig;$('#vsOp').innerHTML=cardHTML(oc,opp?opp.name:'')}
+function vsOpen(){const v=$('#kvs');vsOppSig='';$('#vsMe').innerHTML=cardHTML(myCard(),me.name);vsOppUpd();
+ const L=chOffer();$('#vsCh').classList.toggle('none',!L.length);$('#vsAsk').textContent=L.length?t('chAsk'):t('chAllDone');
+ $('#vsOpts').replaceChildren(...L.map(C=>{const b=document.createElement('button');b.className='vsopt '+C[1];
+  b.innerHTML=`<em>${t('ch'+C[1])}</em><b></b><small>${t('chBet',CH_BET[C[1]])} · ${t('chWin',CH_BET[C[1]]*2)}</small><small class="vt"></small>`;
+  b.querySelector('b').textContent=chL(C[3]);b.querySelector('.vt').textContent=t('chTitle',chL(C[4]));b.onclick=()=>chPick(C);return b}));
+ $('#vsSkip').textContent=L.length?t('chSkip'):t('chGo');
+ v.classList.remove('hidden','on');void v.offsetWidth;v.classList.add('on');try{(SFX.found||SFX.ping)()}catch(e){}}
+function vsClose(silent){const v=$('#kvs');if(!v||v.classList.contains('hidden'))return;v.classList.add('hidden');v.classList.remove('on');chPillUpd()}
+$('#vsSkip').onclick=()=>vsClose();
+function renderTitles(){const d=chGet(),e=ttlEarned(),sh=ttlShown();$('#ttlN').textContent=CH.filter(x=>d.done[x[0]]).length+' / '+CH.length;
+ const all=[...(e.includes('leg')?['leg']:[]),...CH.map(x=>x[0])];
+ $('#ttlg').replaceChildren(...all.map(id=>{const b=document.createElement('button');const got=e.includes(id);const C=chById(id);
+  b.className='ttl '+(C?C[1]:'leg')+(got?'':' lock')+(sh.includes(id)?' on':'');b.innerHTML='<b></b><small></small>';b.querySelector('b').textContent=(got?'':'🔒 ')+ttlName(id);b.querySelector('small').textContent=C?chL(C[3]):'';
+  if(got)b.onclick=()=>{const d2=chGet();let L=ttlShown();L=L.includes(id)?L.filter(x=>x!==id):[...L,id].slice(-3);d2.show=L.length?L:['-'];lsSet('ab:ch',d2);renderTitles();if(me)publish()};return b}))}
 // Görev havuzu: kolay / orta / zor (her gün 00.00'da her gruptan bir tane)
 
 const TASKS=[
@@ -2363,7 +2448,7 @@ let petView=null;
 function setPet(dir){let k=petView===null?PETS.indexOf(curPet()):petView;if(dir)k=(k+dir+PETS.length)%PETS.length;petView=k;const open=petOpen(k);if(open)lsSet('ab:pet',PETS[k]);
  const im=$('#petImg');const src=`img/hayvan-${PETS[k]}-menu.webp`;if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.classList.remove('sw')},160)}else im.src=src;
  im.classList.toggle('lock',!open);const L=$('#petLbl');if(L)L.textContent=open?(PETN[lang]||PETN.tr)[k]:'🔒 '+t('petLock',rankName(PET_RANK[k]))}
-function renderStats(){const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0,k:0,b:0,x:0};const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+function renderStats(){try{renderTitles()}catch(e){}const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0,k:0,b:0,x:0};const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
  $('#sgrid').replaceChildren(...[[s.g,'st_g'],[s.w,'st_w'],[pct(s.w,s.g),'st_r'],[s.s,'st_s'],[pct(s.h,s.s),'st_a'],[s.k,'st_k'],[s.b||'–','st_b'],[s.x,'st_x'],[prog0().rp,'rpShort']].map(([v,k])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=v;const sp=document.createElement('span');sp.textContent=t(k);d.append(b,sp);return d}));
  const cur=rankOf(prog0().rp);$('#rkl').replaceChildren(...RANK_AT.flatMap((v,k)=>{const i=document.createElement('span');i.className='ins';i.innerHTML=insignia(k);const n=document.createElement('span');n.textContent=rankName(k);if(k===cur)n.className='cur';const e=document.createElement('em');e.textContent=v+' '+t('rpShort');return[i,n,e]}))}
 function openM(id){$('#'+id).classList.remove('hidden')}
@@ -2413,7 +2498,7 @@ function boot(){const h=(location.hash||'').slice(1).toUpperCase();const last=ls
  else if(last&&last.room&&(last.m==='bot'||$('#nm').value)){enter(last.room,last.role,last.m)}
  render()}
 /* ---------- Bulut kaydı: platform hesabı varsa ilerleme hesaba yazılır (Yandex oyuncu verisi; ileride YouTube) ---------- */
-const SYNC_K=['ab:name','ab:pet','ab:rank','ab:st2','ab:stats','ab:tasks','ab:ach','ab:char','ab:diff','ab:career','ab:season','ab:tut','ab:lang','ab:snd','ab:shake','ab:nsuf','ab:gfx'];
+const SYNC_K=['ab:name','ab:pet','ab:rank','ab:ch','ab:st2','ab:stats','ab:tasks','ab:ach','ab:char','ab:diff','ab:career','ab:season','ab:tut','ab:lang','ab:snd','ab:shake','ab:nsuf','ab:gfx'];
 let cloud=null,cloudT=0;const LOC0=lsGet('ab:locT');
 window.__cd=k=>{if(!SYNC_K.includes(k))return;try{store.setItem('ab:locT',JSON.stringify(Date.now()))}catch(e){}if(!cloud)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,1500)};
 function cloudPack(){const o={v:1,t:Date.now()};for(const k of SYNC_K){const v=lsGet(k);if(v!==null&&v!==undefined)o[k]=v}return o}
