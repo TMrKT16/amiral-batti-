@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s);
 const A=()=>window.KAPI||{};
 const MAPS=['tortuga','batik','kafatasi','mercan'];
-const MAPN={tr:["Tortuga Koyu","Batık Mezarlığı","Kafatası Adası","Mercan Resifi"],en:['Tortuga Cove','Shipwreck Graveyard','Skull Island','Coral Reef'],ru:['Бухта Тортуга','Кладбище кораблей','Остров Черепа','Коралловый риф']};
+const MAPN={tr:["Tortuga Koyu","Batık Mezarlığı","Kafatası Adası","Mercan Resifi"],en:['Tortuga Cove','Shipwreck Graveyard','Skull Island','Coral Reef'],ru:['Бухта Тортуга','Кладбище кораблей','Остров Черепа','Коралловый риф'],de:["Tortuga-Bucht", "Schiffsfriedhof", "Totenkopfinsel", "Korallenriff"]};
 const POSE={papagan:{aim:'papagan-durbun',hit:'papagan-sevinc',miss:'papagan-saskin',fear:'papagan-korku',sad:'papagan-uzgun',win:'papagan-sevinc'}};
 for(const p of ['maymun','kedi','iguana'])POSE[p]={aim:p+'-nisan',hit:p+'-sevinc',miss:p+'-saskin',fear:p+'-korku',sad:p+'-uzgun',win:p+'-zafer'};
 const SIMGE={u:'u',z:'z',k:'k',d:'d',m:'m',c:'c',h:'h'};
@@ -33,7 +33,7 @@ function paint(){const p=petName(),c=capName();if(face&&!document.body.classList
 function mapFor(){const a=A();try{const f=window.kMapForce&&window.kMapForce();if(f)return f}catch(e){}let h=0;const k=(a.code||'')+':'+(a.me?a.me.round:0);for(const ch of k)h=(h*131+ch.charCodeAt(0))>>>0;return MAPS[(h>>>7)%MAPS.length]}
 window.kMapName=()=>{const m=curMap||mapFor();if(m==='kraken')return ({tr:"Kraken'in İni",en:"Kraken's Lair",ru:'Логово Кракена',de:'Kraken-Höhle'})[A().lang]||"Kraken'in İni";return (MAPN[A().lang]||MAPN.tr)[MAPS.indexOf(m)]};
 window.kMapKey=()=>curMap||mapFor();
-const FLT={tr:['Düşman filosu','Senin filon','gemi'],en:['Enemy fleet','Your fleet','ships'],ru:['Флот врага','Твой флот','кор.']};
+const FLT={tr:['Düşman filosu','Senin filon','gemi'],en:['Enemy fleet','Your fleet','ships'],ru:['Флот врага','Твой флот','кор.'],de:["Feindliche Flotte", "Deine Flotte", "Schiffe"]};
 function vis(){const a=A();let h={e:0,m:0};try{h=a.hold()}catch(e){}const hid=a.hideMine||new Set();return {e:h.e,m:h.m,hid,hits:st=>new Set([...st.hits.me].filter(c=>!hid.has(c)))}}
 function fleet(st){const a=A(),me=a.me,FLEET=a.FLEET,shipName=a.shipName;const el=$('#kFleet');if(!el||!me||!me.ships)return;
  const L=FLT[a.lang]||FLT.tr,enemy=!!(st&&st.turn==='me'&&!st.winner)||!!(st&&st.winner&&st.winner!=='opp'&&false);
@@ -227,7 +227,7 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
   last={...s,round:me.round};
   const ban=$('#banner'),myTurn=st.turn==='me'&&!over&&(!ban||ban.classList.contains('my'));
   if(over)setPose(st.winner==='me'?'win':'sad',0);else if(!poseT||pose===null){pose=myTurn?'aim':null}
-  const f=$('#kFire');f.classList.toggle('on',myTurn);f.querySelector('span').textContent=myTurn?(lang==='ru'?'ОГОНЬ!':lang==='en'?'FIRE!':'ATEŞ!'):(lang==='ru'?'Ждём…':lang==='en'?'Wait…':'Bekle…');
+  const f=$('#kFire');f.classList.toggle('on',myTurn);f.querySelector('span').textContent=myTurn?(lang==='de'?"FEUER!":lang==='ru'?'ОГОНЬ!':lang==='en'?'FIRE!':'ATEŞ!'):(lang==='de'?"Warte…":lang==='ru'?'Ждём…':lang==='en'?'Wait…':'Bekle…');
  }else{last=null;pose=null}
  paint()}
 // minimap: düşman/benim küçük tahtayı kmap konumuna taşı (CSS ile), tıklama mevcut koddan
@@ -253,9 +253,9 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
 })();
 /* SADE SAVAŞ EKRANI (deneme): koordinatlar + başlıklar */
 (function(){
- const T={tr:['Filom','Düşman suları'],en:['My fleet','Enemy waters'],ru:['Мой флот','Воды врага']};
+ const T={tr:['Filom','Düşman suları'],en:['My fleet','Enemy waters'],ru:['Мой флот','Воды врага'],de:["Meine Flotte", "Feindliche Gewässer"]};
  function add(){const L=T[(window.KAPI&&KAPI.lang)||'tr']||T.tr;
-  [['#sideMine',0],['#sideEnemy',1]].forEach(([s,i])=>{const sd=document.querySelector(s);if(!sd)return;const gw=sd.querySelector('.gw');if(!gw||gw.querySelector('.kco'))return;
+  [['#sideMine',0],['#sideEnemy',1]].forEach(([s,i])=>{const sd=document.querySelector(s);if(!sd)return;const gw=sd.querySelector('.gw');if(!gw)return;{const tg=gw.querySelector('.ktag');if(tg){if(tg.textContent!==L[i])tg.textContent=L[i];return}}
    gw.insertAdjacentHTML('beforeend','<div class="kco kc">'+[...Array(10)].map((_,k)=>'<b>'+(k+1)+'</b>').join('')+'</div><div class="kco kr">'+[...'ABCDEFGHIJ'].map(c=>'<b>'+c+'</b>').join('')+'</div><div class="ktag">'+L[i]+'</div>')})}
  function turn(){const e=document.querySelector('#sideEnemy .board'),m=document.querySelector('#sideMine');const en=document.querySelector('#sideEnemy');if(!e||!m)return;
   const my=!e.classList.contains('dim');en.classList.toggle('kturn',my);m.classList.toggle('kturn',!my)}
