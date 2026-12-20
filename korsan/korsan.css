@@ -387,18 +387,18 @@ html body.ingame.battle #bNew{display:none!important}
 #kship.hit b{animation:kboom .9s steps(1) forwards}
 #kship .f{position:absolute;bottom:20%;aspect-ratio:2/3;z-index:2;background:url(img/fx-ates.webp) 0 0/400% 100% no-repeat;transform-origin:50% 100%;opacity:0;transform:scale(.2)}
 #kship .f1{left:36%;width:20%}#kship .f2{left:58%;width:14%;bottom:22%}
-#kship.hit .f{animation:kfl .48s steps(4,jump-none) infinite alternate,kfgrow 1.2s ease-out .25s forwards}
-#kship.hit .f2{animation:kfl .6s steps(4,jump-none) infinite alternate,kfgrow 1.6s ease-out 1.1s forwards}
-@keyframes kfl{to{background-position:100% 0}}
+#kship.hit .f{animation:kflm .48s steps(4,jump-none) infinite alternate,kfgrow 1.2s ease-out .25s forwards}
+#kship.hit .f2{animation:kflm .6s steps(4,jump-none) infinite alternate,kfgrow 1.6s ease-out 1.1s forwards}
+@keyframes kflm{to{background-position:100% 0}}
 @keyframes kfgrow{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:1;transform:scale(1)}}
 #kship .sm{position:absolute;left:44%;bottom:38%;width:0;height:0;z-index:1}
 #kship .sm span{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;opacity:0;
  background:radial-gradient(circle,rgba(58,58,62,.8),rgba(62,62,66,.5) 38%,rgba(66,66,70,.18) 58%,transparent 72%)}
-#kship.hit .sm span{animation:ksmk 2.6s ease-out infinite}
+#kship.hit .sm span{animation:kshsm 2.6s ease-out infinite}
 #kship .sm span:nth-child(2){margin-left:3px}#kship .sm span:nth-child(4){margin-left:-3px}#kship .sm span:nth-child(5){margin-left:10px}
 #kship.hit .sm span:nth-child(2){animation-delay:.5s}#kship.hit .sm span:nth-child(3){animation-delay:1s}
 #kship.hit .sm span:nth-child(4){animation-delay:1.5s}#kship.hit .sm span:nth-child(5){animation-delay:2s}
-@keyframes ksmk{0%{opacity:0;transform:translate(0,0) scale(.45)}12%{opacity:.9}55%{opacity:.6;transform:translate(10px,-45px) scale(2)}100%{opacity:0;transform:translate(30px,-95px) scale(3.4)}}
+@keyframes kshsm{0%{opacity:0;transform:translate(0,0) scale(.45)}12%{opacity:.9}55%{opacity:.6;transform:translate(10px,-45px) scale(2)}100%{opacity:0;transform:translate(30px,-95px) scale(3.4)}}
 #kship .pf{position:absolute;left:50%;top:72%;width:70%;aspect-ratio:1;border-radius:50%;opacity:0;z-index:2;transform:translate(-50%,-50%) scale(.3);
  background:radial-gradient(circle,rgba(90,94,100,.85),rgba(60,64,70,.5) 50%,transparent 70%)}
 #kship.hit .pf{animation:kpuf 1.8s ease-out .15s forwards}
@@ -789,3 +789,8 @@ html body.ingame:not(.battle) #sideMine .gw{box-shadow:inset 0 0 0 2px #c98b52,0
 .ttl small{font-size:10.5px;opacity:.8}.mbox .ttl{background:#6b4a22!important;box-shadow:inset 0 0 0 1.5px #c9a64f}.mbox .ttl.M{background:#2f5d8a!important}.mbox .ttl.H{background:#8a2b23!important}.mbox .ttl.leg{background:linear-gradient(90deg,#b8860b,#ffd34d)!important;color:#3b1d08}
 .ttl.lock{filter:grayscale(1);opacity:.55;cursor:default}
 .mbox .ttl.on{box-shadow:inset 0 0 0 2.5px var(--kgold),0 0 8px rgba(255,210,80,.7)}
+/* hız: canlı deniz katmanları sadece deniz şeridinde çizilsin (maskenin dolu kısmı %40.7–%76.1); görünüm aynı */
+#ksea{top:40.678%;bottom:auto;height:35.381%;overflow:hidden;-webkit-mask:url(img/deniz-maske-k.png) 0 0/100% 100% no-repeat;mask:url(img/deniz-maske-k.png) 0 0/100% 100% no-repeat}
+#ksea .w,#ksea .d{top:-114.970%;bottom:auto;height:282.635%}
+/* parıltılar saf beyaz + saydam: "screen" karışımı normal karışımla aynı sonucu verir, pahalı karışım katmanı gereksiz */
+#ksea .g{mix-blend-mode:normal}
