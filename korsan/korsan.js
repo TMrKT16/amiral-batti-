@@ -30,8 +30,8 @@ function paint(){const p=petName(),c=capName();if(face&&!document.body.classList
  let src;const P=POSE[p];if(pose&&P[pose])src=`img/${P[pose]}.webp`;else src=`img/hayvan-${p}-menu.webp`;
  if(!pe.src.endsWith(src)){pe.classList.remove('pop');void pe.offsetWidth;pe.src=src;pe.classList.add('pop')}
  try{const a=A();$('#kName').textContent=(a.CAPN[a.lang]||a.CAPN.tr)[a.CAPS.indexOf(c)]}catch(e){}}
-function mapFor(){const a=A();let h=0;const k=(a.code||'')+':'+(a.me?a.me.round:0);for(const ch of k)h=(h*131+ch.charCodeAt(0))>>>0;return MAPS[(h>>>7)%MAPS.length]}
-window.kMapName=()=>{const m=curMap||mapFor();return (MAPN[A().lang]||MAPN.tr)[MAPS.indexOf(m)]};
+function mapFor(){const a=A();try{const f=window.kMapForce&&window.kMapForce();if(f)return f}catch(e){}let h=0;const k=(a.code||'')+':'+(a.me?a.me.round:0);for(const ch of k)h=(h*131+ch.charCodeAt(0))>>>0;return MAPS[(h>>>7)%MAPS.length]}
+window.kMapName=()=>{const m=curMap||mapFor();if(m==='kraken')return ({tr:"Kraken'in İni",en:"Kraken's Lair",ru:'Логово Кракена',de:'Kraken-Höhle'})[A().lang]||"Kraken'in İni";return (MAPN[A().lang]||MAPN.tr)[MAPS.indexOf(m)]};
 window.kMapKey=()=>curMap||mapFor();
 const FLT={tr:['Düşman filosu','Senin filon','gemi'],en:['Enemy fleet','Your fleet','ships'],ru:['Флот врага','Твой флот','кор.']};
 function vis(){const a=A();let h={e:0,m:0};try{h=a.hold()}catch(e){}const hid=a.hideMine||new Set();return {e:h.e,m:h.m,hid,hits:st=>new Set([...st.hits.me].filter(c=>!hid.has(c)))}}
@@ -116,6 +116,7 @@ const KS=(()=>{
   const b=document.body.classList;let m='',a='';
   if(b.contains('kendon')){m='';a=''}
   else if(b.contains('ingame')){preFx();let fin=false;try{const o=A().opp;fin=A().mode==='bot'&&o&&/Kraken|Кракен/.test(o.name||'')}catch(e){}m=fin?'muzik-final':'muzik-savas';a=b.contains('wx-rain')?'ortam-firtina':b.contains('tod-night')?'ortam-gece':'ortam-dalga'}
+  else if(b.contains('hkstory')){m='';a=b.contains('hkplay')?'':'ortam-dalga'}
   else {m='muzik-menu';a='ortam-dalga'}
   if(!mus||mus.n!==m){const old=mus;mus=m?loopTo(old,m,'mus',1.2):(old&&loopTo(old,'', 'mus',.6),null);if(!m&&old)old.dead=0}
   if(!amb||amb.n!==a){const old=amb;amb=a?loopTo(old,a,'amb',1.5):(old&&loopTo(old,'','amb',.6),null)}
