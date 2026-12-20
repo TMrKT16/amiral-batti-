@@ -791,6 +791,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
 <link rel="stylesheet" href="korsan.css?v=f0b63c74">
+<link rel="stylesheet" href="hikaye.css?v=565d5a2b">
 </head>
 <body>
 <header>
@@ -2499,7 +2500,7 @@ function boot(){const h=(location.hash||'').slice(1).toUpperCase();const last=ls
  else if(last&&last.room&&(last.m==='bot'||$('#nm').value)){enter(last.room,last.role,last.m)}
  render()}
 /* ---------- Bulut kaydı: platform hesabı varsa ilerleme hesaba yazılır (Yandex oyuncu verisi; ileride YouTube) ---------- */
-const SYNC_K=['ab:name','ab:pet','ab:rank','ab:ch','ab:st2','ab:stats','ab:tasks','ab:ach','ab:char','ab:diff','ab:career','ab:season','ab:tut','ab:lang','ab:snd','ab:shake','ab:nsuf','ab:gfx'];
+const SYNC_K=['ab:name','ab:pet','ab:rank','ab:ch','ab:st2','ab:stats','ab:tasks','ab:ach','ab:char','ab:diff','ab:career','ab:story','ab:season','ab:tut','ab:lang','ab:snd','ab:shake','ab:nsuf','ab:gfx'];
 let cloud=null,cloudT=0;const LOC0=lsGet('ab:locT');
 window.__cd=k=>{if(!SYNC_K.includes(k))return;try{store.setItem('ab:locT',JSON.stringify(Date.now()))}catch(e){}if(!cloud)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,1500)};
 function cloudPack(){const o={v:1,t:Date.now()};for(const k of SYNC_K){const v=lsGet(k);if(v!==null&&v!==undefined)o[k]=v}return o}
@@ -2742,9 +2743,189 @@ function xfRender(){if(YT||ysdk||isArtifact()){$('#lgXfS').parentNode.classList.
 $('#lgXfB').onclick=()=>{au();if(xferOk()){lsSet('ab:xfer',0);toast(t('xfTook'),6000);setTimeout(()=>location.reload(),2500)}else{$('#mLegal').classList.add('hidden');($('#xfPT').innerHTML=t('xfP'),openM('mXfer'))}};
 kidApply();
 window.KAPI={get me(){return me},sim:()=>sim(),get code(){return code},FLEET,shipName:x=>shipName(x),get lang(){return lang},curPet:()=>curPet(),curCap:()=>curCap(),CAPN,CAPS,t:(...a)=>t(...a),get ysdk(){return ysdk},SFX,get soundOn(){return soundOn},get opp(){return opp},get mode(){return mode},hold:()=>({e:holdEnemy,m:holdMine}),hideMine};
+/* ===== HİKAYE MODU (deneme) ===== */
+/* ===== HİKAYE MODU (deneme): Deniz Kalbi'nin peşinde ===== */
+(function(){
+const $=s=>document.querySelector(s);
+const TR={tr:{carT:'Hikaye',carD:"Deniz Kalbi'nin peşinde: 10 korsan, 10 gizli sandık, tek final.",capLock:'{0} rütbesinde açılır'},
+ en:{carT:'Story',carD:'Hunt for the Heart of the Sea: 10 pirates, 10 secret chests, one finale.',capLock:'Unlocks at {0}'},
+ ru:{carT:'История',carD:'В поисках Сердца Моря: 10 пиратов, 10 тайных сундуков, один финал.',capLock:'Откроется на звании «{0}»'},
+ de:{carT:'Geschichte',carD:'Jagd nach dem Herz des Meeres: 10 Piraten, 10 geheime Truhen, ein Finale.',capLock:'Freigeschaltet ab {0}'}};
+for(const l in I18N)Object.assign(I18N[l],TR[l]||TR.tr);
+
+/* ---- 1) Kaptan kilitleri: başta Kızıl Sakal ve Genç Kaşif açık ---- */
+const CAP_RANK={kizilsakal:0,genc:0,firtina:3,yasli:5};
+const HK_TEST=false; // DENEME: bütün kilitler açık. Asıl oyuna koyarken false yap.
+const capOpen=c=>HK_TEST||rankOf(prog0().rp)>=(CAP_RANK[c]||0);
+window.curCap=curCap=function(){let c=lsGet('ab:char');if(c==='f')c='firtina';return CAPS.includes(c)&&capOpen(c)?c:'kizilsakal'};
+let chView=null;
+window.setChar=setChar=function(dir){let k=chView===null?CAPS.indexOf(curCap()):chView;if(dir)k=(k+dir+CAPS.length)%CAPS.length;chView=k;
+ const nx=CAPS[k],open=capOpen(nx);if(open)lsSet('ab:char',nx);const im=$('#chImg');const src=`img/kaptan-${nx}-menu.webp`;
+ if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.onload=()=>im.classList.remove('sw');setTimeout(()=>im.classList.remove('sw'),300)},180)}else im.src=src;
+ im.classList.toggle('lock',!open);
+ const lb=$('#chLbl'),nm=(CAPN[lang]||CAPN.tr)[k];if(lb)lb.textContent=open?nm:'🔒 '+t('capLock',rankName(CAP_RANK[nx]));
+ const av=$('#pAva');if(av)av.src=`img/kaptan-${curCap()}-mini.webp`;renderProfile()};
+setChar(0);
+// menüden çıkınca kilitli kaptan görünümünde kalmasın
+for(const id of ['#bQuick','#bBot','#bFriend'])$(id)&&$(id).addEventListener('click',()=>{if(chView!==null&&!capOpen(CAPS[chView])){chView=null;setChar(0)}},true);
+
+/* ---- 3) Hikaye verisi ---- */
+// konuşmacı: C=kaptan (yüz: mini/kahkaha/kizgin/uzgun), P=papağan (poz), R=rakip
+const PLACE=['Tortuga Limanı','Tuz Adası','Mercan Resifi','Sandık Adası','Batık Koyu','Martı Kayalıkları','Yanardağ Adası','Fırtına Denizi','Sis Kayalıkları','Kafatası Adası'];
+const POS=[[15,74],[24,83],[22,55],[36,64],[40,80],[42,41],[58,49],[75.5,63],[73,39],[83,22]];
+// Ortak: yerler, rakip sözleri, papağanın giriş sözleri. Kaptana özel: kaptanın sözü, sandık notu, bölüm sonu tepkisi.
+const PI=[['selam',"Tortuga'ya hoş geldin kaptan! Şu çaylak sana kafa tutuyor."],['goster','Notta adı geçen Tuzlu Tom bu!'],['durbun',"Mercan Resifi'nde Tek Gözlü Lola bekliyor. Tek gözü var ama ok gibi nişan alır!"],['korku','Kanca Bill! Efendi peşimize adam salmış!'],['saskin',"Burası gemi mezarlığı. Paslı Kılıç'ın gemisi eski bir donanma gemisi!"],['korku',"İşte Kara Martı! Efendi'nin sağ kolu."],['goster','Altın Diş Rosa! Onu yenersek bize yol gösterecekmiş.'],['korku','Burada fırtına hiç dinmez! Gök Gürültüsü yaklaşıyor!'],['korku','Sis Kayalıkları... Burada hayalet bir kaptan dolaşırmış. Tüylerim diken diken!'],['korku','Son savaş kaptan! Dokuz not bizde, bir tek o kaldı!']];
+const RL=['Bu liman benim! Defol git buradan!',"O notlar Kraken'in Efendisi'nin malı. Ona dokunan yaşamaz!",'Sandık bende. Almak istiyorsan vur bakalım!','Efendi beni seni durdurmak için yolladı. Buradan öteye geçemezsin!','Bu koyda batan gemilerin arasına seninkini de ekleyeceğim.',"Sandıkların kalanı Efendi'de. Sen oraya hiç varamayacaksın.","Efendi'den bıktım. Ama sana yardım etmeden önce ne kadar güçlü olduğunu görmeliyim!",'Fırtınanın efendisi benim. Dalgalar seni yutacak!',"Kimse geçemez... Efendi'nin laneti beni burada tutuyor.",'Demek buraya kadar geldin. Deniz Kalbi benim! Bütün denizler benim!'];
+const SUB={kizilsakal:"Kızıl Sakal'ın intikamı",genc:"Genç Kaşif ve babasının günlüğü",firtina:"Fırtına Kraliçesi'nin adaleti",yasli:"Yaşlı Kurt'un son seferi"};
+const NOTF={kizilsakal:'gizli sandığından',genc:'sandığından çıkan günlük sayfası',firtina:'sandığından çıkan gizli emir',yasli:'sandığından çıkan mektup'};
+const CS={
+kizilsakal:{c:[['kahkaha','Kızıl Sakal kimseden kaçmaz, evlat!'],['kizgin','Gemimi çalanlara yardım edenlerin hepsi hesap verecek!'],['kahkaha','Tek gözle mi? Ben iki gözüm kapalı da vururum!'],['kizgin','Hazinemin bekçisi sen misin? Çekil!'],['kahkaha','Paslı kılıç kesmez, dostum!'],['kizgin','KARA MARTI! Gemimi ve hazinemi çalan hain! Bugün hesap günü!'],['kahkaha','Sınav mı? Ben sınav yaparım, sınava girmem!'],['kahkaha','Ben fırtınada doğdum, sakalım ondan kızıl!'],['kahkaha','Hayalet miymiş? Benim güllelerim hayaletleri de deler!'],['kizgin','Hazinem de gemim de geri gelecek! Denizler senin malın değil!']],
+ n:["Kızıl Sakal'ın gemisi Alev'i Kara Martı'ya teslim ettik. Payımızı Tuz Adası'nda Tom'dan alın.","Martı çalınan hazineyi Efendi'ye götürüyor. Yolda Mercan Resifi'nde Lola'ya uğrayacak.","Hazinenin yarısı Sandık Adası'nda. Kanca Bill bekçilik ediyor.","Kızıl Sakal peşimizde. Batık Koyu'nda Paslı Kılıç onu oyalasın. — Martı","Alev, Martı Kayalıkları'nda demirli. Martı geminin adını bile değiştirmedi.","Hazineyi Rosa'ya bıraktım. Bana bir şey olursa Efendi'ye götürsün. — Martı","Hazinen Efendi'de, Fırtına Denizi'nin ötesinde. Bir de... Fırtına Kraliçesi adında biri hâlâ seni soruyor. — Rosa","Kızıl Sakal'ı bir kez yakalamıştık. Bir subay onu gece gizlice serbest bıraktı. O subayın adı: Fırtına. — Amiral G.G.","Yaşlı Kurt'un eski miçosu sen misin? Ustana söyle, Kaptan Deniz onu hiç unutmadı. — Hayalet Kaptan"],
+ o:{5:['kahkaha',"Martı'yı yendim, Alev yeniden benim! Ama hazinem hâlâ kayıp."],6:['mini','Fırtına Kraliçesi beni mi arıyor? Hah, gelsin bakalım!'],7:['kahkaha',"Demek o gece beni kaçıran subay Fırtına'ydı! Ona bir teşekkür borçluyum."],8:['mini',"Ustam Yaşlı Kurt'u tanıyor demek. Bütün yollar aynı yere çıkıyor: Efendi."]},
+ fin:['kahkaha','Kara Martı da Efendi de düştü. Gemim, hazinem ve üstüne Deniz Kalbi! Hahaha!']},
+genc:{c:[['kahkaha','İlk savaşım! Babam olsa gurur duyardı.'],['mini','Babam bu adaya uğramış! Tom bir şey biliyor.'],['kizgin','Babamı ele veren sendin, Lola!'],['uzgun','Korkmuyorum! ...Pek değil.'],['uzgun','Babamın gemisi burada mı battı?'],['kizgin','Babamın bayrağı sende! Geri ver!'],['kahkaha','Babama yardım eden sendin! Ama önce kazanmalıyım.'],['uzgun','Babamı buradan geçirmek istemeyen sendin!'],['uzgun','O ses... Baba? Sen misin?!'],['kizgin','Babamı lanetleyen sendin! Bunun hesabını vereceksin!']],
+ n:["Günlük, 1. sayfa: Kızım, bu sayfaları bulursan beni ara. Rotam Tuz Adası. — Baban, Kaptan Deniz","2. sayfa: Tom bana Deniz Kalbi'nden bahsetti. Mercan Resifi'nde bir iz var.","3. sayfa: Lola'ya güvendim, hata ettim. Beni Efendi'nin adamlarına ispiyonladı.","4. sayfa: Sandık Adası'nda eski dostum Yaşlı Kurt'un işaretini buldum. O da Efendi'nin peşinde.","5. sayfa: Batık Koyu'nda geminin yarısını kaybettim. Tayfam dağıldı.","6. sayfa: Kara Martı bayrağımı çaldı. Kızıl Sakal adında genç bir korsan da onu kovalıyordu.","7. sayfa: Rosa bana Fırtına Denizi'nin sırrını verdi: şimşek çaktıktan hemen sonra dümen sola.","8. sayfa: Gök Gürültüsü gemimi batırmak istedi. Fırtına adında bir subay kadın emri reddetti ve beni kurtardı.","Son sayfa: Efendi beni lanetledi. Lanet ancak o yenilince kalkar. Seni seviyorum kızım."],
+ o:{5:['kahkaha','Babamın bayrağı yeniden bende!'],6:['kahkaha','Şimşekten sonra dümen sola! Tıpkı babamın yazdığı gibi.'],7:['uzgun','Babamı kurtaran bir subay varmış: Fırtına. Onu bulup teşekkür edeceğim.'],8:['uzgun','Babacığım! Laneti kaldıracağım, söz veriyorum!']},
+ fin:['kahkaha','Lanet kalktı, babam eve dönüyor! Haritayı tamamladım, sırada yeni keşifler var!']},
+firtina:{c:[['mini','Ödül avcısı mı? Bir çocukla vakit kaybedecek değilim.'],['mini',"Demek beni Efendi'ye ihbar edecektin, Tom."],['mini','Resif dar, dikkatli ol. Hata kaldırmaz.'],['mini','Beni durdurmaya çalışan ilk kişi değilsin, Bill.'],['kizgin','O gemi benim eski fırkateynim Sadık! Geri alacağım!'],['mini',"Sağ kol mu? O zaman Efendi'ye bir adım daha yaklaştım."],['mini','Güven kazanılır, Rosa. Göster bakalım.'],['kizgin','Amiral Gök Gürültüsü! Bana o haksız emri sen vermiştin!'],['uzgun','O tüccar gemisinin kaptanı... Sendin.'],['kizgin','Amirallere rüşvet verip denizleri sattın. Bitti, Efendi!']],
+ n:["Donanma emri: Kaçak subay Fırtına'yı yakalayana ödül. Tortuga'ya ilan asın. — Amiral G.G.","Tom'a ödeme yapıldı. Kaçak subayın yerini Efendi'ye bildirecek.","Gizli emir: Donanma, Efendi'nin gemilerine ateş açmayacak. Karşılığı altın. — G.G.","Bill, kaçak subay yaklaşıyor. Onu Sandık Adası'nda durdur. — E.","Paslı Kılıç'a verilen gemi: donanma fırkateyni Sadık. Kayıtlardan silindi.","Martı, Kızıl Sakal'ın gemisini çaldın, iyi iş. Ama kaçak subay ondan da tehlikeli. — E.","Senin gibi dürüst bir subay görmedim. Gök Gürültüsü Fırtına Denizi'nde seni bekliyor. — Rosa","O gün batırmanı istediğim tüccar gemisi Kaptan Deniz'indi. Efendi istemişti. — G.G.","Beni batırmayı reddeden subay sen miydin? Teşekkür ederim. Kızım beni arıyor... — Hayalet Kaptan"],
+ o:{5:['mini','Efendi beni tanıyor. Demek doğru yoldayım.'],6:['mini',"Rosa'ya borçlandım. Unutmayacağım."],7:['uzgun',"Kaptan Deniz'in gemisi... Ben reddettim ama başkası batırdı."],8:['mini','Kızınızı bulacağım Kaptan. Söz.']},
+ fin:['mini','Deniz Kalbi kimsenin elinde silah olmayacak. Onu denizin dibine bırakıyorum. Artık özgürüm.']},
+yasli:{c:[['mini','Bu limanda senin deden bile bana selam verirdi.'],['mini','Tom, eskiden sadık bir tayfaydın. Ne oldu sana?'],['kahkaha','Lola, beni eski hikayelerle oyalayamazsın.'],['kahkaha','Kancanı ben takmıştım sana, unuttun mu?'],['uzgun','Bu batıkların arasında benim eski gemim de var.'],['uzgun','Martı... Seni tayfamdan kovduğum gün söylemiştim: kötü biteceksin.'],['kahkaha','Altın dişini benden kazanmıştın, hatırlıyor musun?'],['mini','Bu fırtınayı da gördüm, ondan büyüğünü de.'],['uzgun','Deniz, eski dostum... Seni bu hale Efendi mi getirdi?'],['mini','Sana her şeyi ben öğrettim, çırak. Son dersi de ben vereceğim.']],
+ n:["Eski ustama: Emekli oldun diye duydum. Güldüm. Denizler artık benim. — E.","Ustam, bana öğrettiğin her şeyi sana karşı kullanacağım. — E.","Lola, Yaşlı Kurt yolda. Ona eski günleri hatırlat, oyalanır. — E.","Kancamı sen takmıştın Kurt. Ama artık Efendi'ye hizmet ediyorum. — Bill","Batıklar arasında senin eski gemin de var Kurt. Hatırlıyor musun? — E.","Martı'yı tayfandan kovdun, ben aldım. Eski miçon Kızıl Sakal'ın gemisini de o çaldı, haberin olsun. — E.","Altın dişimi senden kazanmıştım. Borcumu ödüyorum: yol Fırtına Denizi'nden geçer. — Rosa","Fırtına adında bir subay emrimi reddetti. Senin kadar inatçı. — G.G.","Kurt, eski dostum... Kızımı gördün mü? Genç bir kaşif olmuş. — Kaptan Deniz"],
+ o:{5:['uzgun','Miçom Kızıl Sakal\'ın gemisini de mi çaldılar... Vah evlat.'],6:['kahkaha','Borcunu ödedin Rosa. Hesap kapandı.'],7:['kahkaha','Bir subay emri reddetmiş ha? Bu kızı sevdim.'],8:['uzgun','Kızın iyi Deniz. Onu ben de gözetirim.']},
+ fin:['kahkaha','Son seferim efsane oldu. Artık rahat uyuyabilirim... Belki bir sefer daha?']}};
+// Açılış hikayesi, bölüm öncesi anlatıcı sayfası ve papağanın not açıklamaları
+const PRO={
+kizilsakal:"Kızıl Sakal, Karayiplerin en gürültülü korsanıydı. Bir gece Tortuga'da uyurken eski tayfası Kara Martı, gemisi Alev'i ve bütün hazinesini çalıp kaçtı. Şimdi Kızıl Sakal'ın elinde küçük bir kiralık gemi ve büyük bir öfke var. Martı'nın izini sürüp hem gemisini hem hazinesini geri alacak.",
+genc:"Genç Kaşif küçükken babası Kaptan Deniz büyük bir keşfe çıktı ve bir daha dönmedi. Yıllar sonra Tortuga'da babasının günlüğünden yırtılmış bir sayfa buldu. Sayfada babasının izinin on adaya dağıldığı yazıyordu. Şimdi bütün sayfaları toplayıp babasını bulacak.",
+firtina:"Fırtına, donanmanın en iyi subayıydı. Bir gün amirali Gök Gürültüsü ona masum bir tüccar gemisini batırmasını emretti. Fırtına reddetti ve donanmadan kaçtı, şimdi kaçak sayılıyor. Donanmanın içinde dönen kirli işleri ortaya çıkarıp adını temize çıkaracak.",
+yasli:"Yaşlı Kurt bir zamanlar denizlerin en ünlü korsanıydı. Emekli olup sakin bir hayat sürerken eski çırağından bir mektup aldı. Çırağı artık kendine Kraken'in Efendisi diyor ve bütün denizleri ele geçirmek istiyor. Yaşlı Kurt, kendi yetiştirdiği bu kötülüğü durdurmak için son bir sefere çıkıyor."};
+const NAR={
+kizilsakal:[null,"Çaylak Sam'in sandığından çıkan not, Martı'nın ortaklarından birini gösterdi: Tuz Adası'ndaki Tuzlu Tom.","Tom'un notuna göre Martı hazineyi Kraken'in Efendisi'ne götürüyor. Yolda Mercan Resifi'ne uğramış.","Lola'nın notu hazinenin yarısının Sandık Adası'nda olduğunu söylüyor. Orayı Kanca Bill bekliyor.","Martı, Kızıl Sakal'ın peşinde olduğunu öğrendi ve yolunu kesmesi için Paslı Kılıç'ı gönderdi.","Sonunda iz netleşti: çalınan gemi Alev, Martı Kayalıkları'nda demirli. Hesaplaşma zamanı.","Alev geri alındı ama hazine yok. Martı'nın son sözleri Altın Diş Rosa'yı gösteriyordu.","Rosa hazinenin Efendi'de olduğunu söyledi. Oraya gitmek için Fırtına Denizi'ni geçmek gerek.","Gök Gürültüsü yenildi. Kızıl Sakal, bir zamanlar onu kurtaranın Fırtına adında bir subay olduğunu öğrendi. Şimdi önünde sisler var.","Bütün izler aynı yere çıkıyor: Kafatası Adası. Hazine de Deniz Kalbi de orada."],
+genc:[null,"Babasının ilk sayfası Tuz Adası'nı gösteriyordu. Belki Tuzlu Tom babasını hatırlıyordur.","Babası Tom'dan Deniz Kalbi adlı bir mücevheri duymuş ve Mercan Resifi'ne gitmiş.","Babasını Efendi'ye ispiyonlayan Lola çıktı. Babasının izi şimdi Sandık Adası'nda.","Babası Sandık Adası'nda eski dostu Yaşlı Kurt'un işaretini bulmuş. Sonra Batık Koyu'na gitmiş.","Babası Batık Koyu'nda tayfasını kaybetmiş. Bayrağını çalan Kara Martı'ymış.","Babasının bayrağı geri alındı. Sıradaki sayfa babasına yardım eden birinden bahsediyor: Rosa.","Rosa, babasına verdiği sırrı ona da verdi. Şimdi Fırtına Denizi'ni geçecek.","Fırtınayı geçti ve babasını kurtarmaya çalışan Fırtına adlı subayı öğrendi. Son iz, sisler içinde.","Hayalet Kaptan babası çıktı ve Efendi'nin lanetiyle orada tutuluyor. Laneti kaldırmanın tek yolu Efendi'yi yenmek."],
+firtina:[null,"Tortuga'da Fırtına için ödül ilanı asılmış. Bu ilanı Tuzlu Tom dağıtıyor.","Tom, Fırtına'nın yerini Efendi'ye bildirmek için para almış. Demek donanma ile Efendi iş birliği yapıyor.","Lola'nın sandığından çıkan gizli emir bunu kanıtlıyor: donanma, altın karşılığında Efendi'nin gemilerine dokunmuyor.","Efendi, Fırtına'yı durdurması için Kanca Bill'i gönderdi.","Fırtına'nın eski gemisi Sadık, kayıtlardan silinip Paslı Kılıç'a verilmiş.","Efendi'nin sağ kolu Kara Martı. Fırtına onun gemisinde Efendi'den bir not daha arıyor.","Efendi, Fırtına'yı kendisi için en tehlikeli kişi sayıyor. Rosa ise yardım etmeye hazır görünüyor.","Rosa, Gök Gürültüsü'nün Fırtına Denizi'nde beklediğini söyledi. Eski amiraliyle karşılaşma zamanı.","Gök Gürültüsü itiraf etti: batırılması istenen gemi Kaptan Deniz'inmiş. Fırtına o kaptanın izini Sis Kayalıkları'nda buluyor.","Bütün kirli işlerin başı Kraken'in Efendisi. Fırtına adını temize çıkarmak için son savaşa gidiyor."],
+yasli:[null,"Efendi, Yaşlı Kurt'la alay eden bir mektup bırakmış. Sıradaki mektup Tuzlu Tom'da.","Tom, Kurt'un eski tayfasıydı. Ama artık o da Efendi için çalışıyor.","Efendi, Lola'ya Kurt'u eski hikayelerle oyalamasını söylemiş.","Kurt'un bir zamanlar kancasını taktığı Bill, şimdi Efendi'nin bekçisi.","Batıklar arasında Kurt'un eski gemisi de yatıyor. Efendi bununla onu üzmek istiyor.","Kara Martı'yı yıllar önce tayfasından Kurt kovmuştu. Efendi onu yanına almış.","Kurt eski miçosu Kızıl Sakal'ın da Martı'nın kurbanı olduğunu öğrendi. Sırada Rosa var.","Rosa eski bir borcunu ödüyor ve Kurt'a yolu gösteriyor: Fırtına Denizi.","Gök Gürültüsü'nün emrini reddeden bir subay varmış: Fırtına. Sisler içinde ise eski bir dost bekliyor.","Eski dostu Kaptan Deniz'i lanetleyen de Efendi'ymiş. Kurt, kendi çırağıyla son kez karşılaşacak."]};
+const EXP={
+kizilsakal:['Demek Sam, Martı\'nın adamlarından biri! Payını Tom\'dan alacakmış.','Martı hazineyi patronuna götürüyor: Kraken\'in Efendisi!','Hazinenin yarısı yakında, Bill denen bir bekçide.','Martı peşinde olduğumuzu biliyor. Korkuyor!','Alev\'in yerini bulduk kaptan!','Hazine Rosa\'ya bırakılmış. Ama Rosa güvenilir mi?','Fırtına Kraliçesi seni tanıyor mu? İlginç...','Seni o gece kurtaran Fırtına\'ymış! Hiç bilmiyordun.','Hayalet seni ustan Yaşlı Kurt\'tan tanıyor. Herkes birbirine bağlı!'],
+genc:['Baban seni düşünüp bu sayfaları bırakmış!','Baban Deniz Kalbi\'nin peşindeymiş.','Babana ihanet edilmiş. Ama iz devam ediyor.','Baban Yaşlı Kurt\'un dostuymuş! Ünlü korsan Yaşlı Kurt!','Baban zor günler geçirmiş ama pes etmemiş.','Kızıl Sakal da Martı\'nın peşindeymiş. Aynı düşman!','Fırtına Denizi\'nin sırrı: şimşekten sonra sola dön!','Babanı Fırtına adlı bir subay kurtarmış!','Baban hayatta... ama lanetli. Efendi\'yi yenmeliyiz!'],
+firtina:['Başına ödül konmuş kaptan. Dikkatli olmalıyız.','Tom seni para için satacakmış!','İşte kanıt! Donanma Efendi\'den rüşvet alıyor.','Efendi senden korkuyor, adamlarını üstüne salıyor.','Eski gemini kayıtlardan silmişler, iz kalmasın diye!','Efendi Kızıl Sakal\'ın gemisini çaldırmış. O da kurban!','Rosa sana güveniyor. Bir dost bulduk!','Batırmayı reddettiğin gemi Kaptan Deniz\'inmiş!','Hayalet, kurtarmaya çalıştığın kaptan! Kızı onu arıyor.'],
+yasli:['Çırağın seninle alay ediyor kaptan.','Sana öğrettiklerini sana karşı kullanmak istiyor!','Seni oyalamak istiyorlar. Acele etmeliyiz!','Eski tayfaların bile Efendi\'ye geçmiş...','Eski gemin burada yatıyor. Çok üzücü.','Martı eski miçon Kızıl Sakal\'ı da soymuş!','Rosa borcunu ödedi. Eski günlerin hatırına.','Fırtına adlı subay senin kadar inatçıymış, hah!','Kaptan Deniz\'in kızı genç bir kaşif olmuş!']};
+
+const UTR={title:"Deniz Kalbi'nin Peşinde",notes:'📜 Notlar',ch:'Bölüm',go:'⚔ Savaşa başla',again:'⚔ Tekrar savaş',back:'Haritaya dön',keep:'Notu sakla',gemYours:'Deniz Kalbi senin!',gem:'Deniz Kalbi',skip:'Geç ›',jT:'📜 Sandıklardan çıkan notlar',close:'Kapat',jLock:'🔒 Bu sandık henüz açılmadı.',locked:'Önce {0}. bölümdeki korsanı yen!',done:'Hikaye tamamlandı! Deniz Kalbi artık senin. 🏴‍☠️',finSub:'Bölüm 10 · Son savaş',finT:"Kraken'in İni",winT:'Yedi Denizlerin Efendisi',prev:'Önceki bölümde',next:'Sıradaki durak: {0}!',hooray:'Yaşasın! Yedi denizlerin efendisi sensin kaptan!',open:'📦 Gizli sandığı aç',toMap:'🗺 Haritaya dön',parrot:'Papağan'};
+const TRD={PLACE,PI,RL,SUB,NOTF,CS,PRO,NAR,EXP,U:UTR};
+const G=n=>{const x=(window.HKD||{})[lang];if(!x||!x[n])return TRD[n];if(n==='PI')return TRD.PI.map((p,i)=>[p[0],x.PI[i]||p[1]]);if(n==='CS'){const o={};for(const c in TRD.CS){const T=TRD.CS[c],X=x.CS[c]||{};o[c]={c:T.c.map((v,i)=>[v[0],(X.c||[])[i]||v[1]]),n:T.n.map((v,i)=>(X.n||[])[i]||v),o:Object.fromEntries(Object.entries(T.o).map(([k,v])=>[k,[v[0],(X.o||{})[k]||v[1]]])),fin:[T.fin[0],X.fin||T.fin[1]]}}return o}return x[n]};
+const U=(k,a)=>{const s=(G('U')[k]||UTR[k]);return a===undefined?s:s.replace('{0}',a)};
+const S=k=>{const c=G('CS')[curCap()]||G('CS').kizilsakal,cl=c.c[k];const cap=curCap(),nar=k?(G('NAR')[cap]||G('NAR').kizilsakal)[k]:(G('PRO')[cap]||G('PRO').kizilsakal);const intro=[['N',k?U('prev'):(G('SUB')[cap]||''),nar],['P',G('PI')[k][0],G('PI')[k][1]],['R',G('RL')[k]],['C',cl[0],cl[1]]];
+ if(k===9)return{intro,note:null,outro:[['C',c.fin[0],c.fin[1]],['P','sevinc',U('hooray')]]};
+ const ex=(G('EXP')[cap]||G('EXP').kizilsakal)[k];const outro=[['P','saskin',ex],['P',k%2?'goster':'sevinc',U('next',G('PLACE')[k+1])]];if(c.o[k])outro.push(['C',c.o[k][0],c.o[k][1]]);return{intro,note:c.n[k],outro}};
+// her kaptanın kendi ilerlemesi
+const sLvl=()=>{const s=lsGet('ab:story')||{};return Math.max(0,Math.min(10,s[curCap()]|0))};
+const sSet=v=>{const s=lsGet('ab:story')||{};s[curCap()]=v;lsSet('ab:story',s)};
+/* ---- 4) Harita ekranı ---- */
+const rk=k=>`img/rakip-${String(k+1).padStart(2,'0')}.webp`;
+let ov=null;
+const pathTo=n=>POS.slice(0,n+1).map(([x,y],i)=>{const Y=y*.5625;if(!i)return`M${x} ${Y}`;const [px,py]=POS[i-1];const mx=(px+x)/2,my=(py*.5625+Y)/2-3;return`Q${mx} ${my} ${x} ${Y}`}).join(' ');
+function build(){if(ov)return;ov=document.createElement('div');ov.id='hkOv';ov.className='hidden';
+ ov.innerHTML=`<div class="hkmap"><img class="hkbg" src="img/hikaye-harita.webp" alt=""><svg class="hkpath" viewBox="0 0 100 56.25" preserveAspectRatio="none"><path class="hkp0"/><path class="hkp1"/></svg>
+  <div class="hknodes"></div><img class="hkship" src="img/kalyon-uzak.webp" alt="">
+  <div class="hktop"><b class="hkti"></b><span class="hkn"></span><button class="hktest">🧪 Zafer animasyonu</button><button class="hknotes"></button><button class="hkx" aria-label="x">✕</button></div></div>
+  <div class="hkscene hidden"><div class="hkchap"></div><div class="hkbox"><img class="hkpor" alt=""><div><b class="hkwho"></b><p class="hktxt"></p></div><span class="hknext">▶</span></div>
+   <div class="hkbtns hidden"><button class="mb kb red hkgo">⚔ Savaşa başla</button><button class="mb gb hkback"></button></div></div>
+  <div class="hkchest hidden"><div class="hkcw"><svg class="hkbox3" viewBox="0 0 120 100"><g class="hklid"><path d="M10 45 Q60 5 110 45 Z" fill="#8b4a1e" stroke="#3b1d08" stroke-width="3"/><rect x="54" y="22" width="12" height="23" fill="#e8b830" stroke="#3b1d08" stroke-width="2"/></g>
+   <rect x="10" y="45" width="100" height="48" rx="4" fill="#a0582a" stroke="#3b1d08" stroke-width="3"/><rect x="10" y="45" width="100" height="9" fill="#e8b830" stroke="#3b1d08" stroke-width="2"/><rect x="25" y="45" width="9" height="48" fill="#e8b830" stroke="#3b1d08" stroke-width="2"/><rect x="86" y="45" width="9" height="48" fill="#e8b830" stroke="#3b1d08" stroke-width="2"/><rect x="52" y="52" width="16" height="16" rx="3" fill="#ffd94a" stroke="#3b1d08" stroke-width="2"/></svg>
+   <div class="hkglow"></div><div class="hkpaper"><small></small><p></p></div><button class="mb kb red hkok"></button></div></div>
+  <div class="hkfin hidden"><div class="hkfbg"></div><video class="hkvid" playsinline preload="none"></video><div class="hkfdark"></div><i class="hkeye l"></i><i class="hkeye r"></i><div class="hkflash"></div>
+   <div class="hkgem">💎</div><div class="hksp"></div><div class="hkft"><small></small><b></b></div><button class="hkskip"></button></div>
+  <div class="hkjour hidden"><div class="hkjb"><h3 class="hkjt"></h3><div class="hkjl"></div><button class="mb gb hkjc"></button></div></div>`;
+ document.body.append(ov);
+ ov.querySelector('.hkx').onclick=()=>{au();ov.classList.add('hidden');document.body.classList.remove('hkstory')};
+ ov.querySelector('.hknotes').onclick=()=>{au();journal()};
+ ov.querySelector('.hktest').onclick=()=>{au();playChest(9)};if(!HK_TEST)ov.querySelector('.hktest').remove();
+ ov.querySelector('.hkjc').onclick=()=>ov.querySelector('.hkjour').classList.add('hidden');
+ // rota
+ ov.querySelector('.hkp0').setAttribute('d',pathTo(9));
+ const N=ov.querySelector('.hknodes');POS.forEach(([x,y],k)=>{const b=document.createElement('button');b.className='hknode';b.style.left=x+'%';b.style.top=y+'%';
+  b.innerHTML=`<img src="${rk(k)}" alt=""><i></i><em></em>`;b.onclick=()=>{au();nodeTap(k)};N.append(b)})}
+function render(){const lv=sLvl();ov.querySelector('.hkti').textContent=U('title');ov.querySelector('.hknotes').textContent=U('notes');ov.querySelector('.hkback').textContent=U('back');ov.querySelector('.hkskip').textContent=U('skip');ov.querySelector('.hkjt').textContent=U('jT');ov.querySelector('.hkjc').textContent=U('close');
+ ov.querySelectorAll('.hknode em').forEach((e,k)=>e.textContent=(k+1)+'. '+G('PLACE')[k]);ov.querySelector('.hkn').textContent=(G('SUB')[curCap()]||'')+' · '+Math.min(lv,10)+' / 10';
+ ov.querySelectorAll('.hknode').forEach((b,k)=>{b.className='hknode'+(k<lv?' won':k===lv?' next':HK_TEST?'':' lock');b.querySelector('i').textContent=k<lv?'✓':k===lv||HK_TEST?'⚔':'🔒'});
+ ov.querySelector('.hkp1').setAttribute('d',lv>0?pathTo(Math.min(lv,9)):'');
+ shipAt(Math.min(lv,9))}
+function shipAt(k){const s=ov.querySelector('.hkship'),[x,y]=POS[k];s.style.left=x+'%';s.style.top=y+'%'}
+function nodeTap(k){const lv=sLvl();if(k>lv&&!HK_TEST){toast(U('locked',lv+1),2600);return}const go=()=>playScene(k,S(k).intro,()=>battleBtns(k));if(k===9)finAnim(false,go);else go()}
+function capLine(o){const c=curCap();const v=o.C[c]||o.C.kizilsakal;return['C',v[0],v[1]]}
+function playScene(k,lines,done){const sc=ov.querySelector('.hkscene');sc.classList.remove('hidden');ov.querySelector('.hkbtns').classList.add('hidden');
+ ov.querySelector('.hkchap').textContent=`${U('ch')} ${k+1} · ${G('PLACE')[k]}`;let i=0;const box=ov.querySelector('.hkbox');
+ const show=()=>{let L=lines[i];if(!Array.isArray(L))L=capLine(L);let src,who,txt;
+  if(L[0]==='N'){src='';who='📖 '+L[1];txt=L[2]}
+  else if(L[0]==='C'){const c=curCap();src=`img/kaptan-${c}-${L[1]}.webp`;who=(CAPN[lang]||CAPN.tr)[CAPS.indexOf(c)];txt=L[2]}
+  else if(L[0]==='P'){src=`img/papagan-${L[1]}.webp`;who=(PETN[lang]||PETN.tr)[0];txt=L[2]}
+  else{src=rk(k);who=carNm(k);txt=L[1]}
+  box.classList.toggle('me',L[0]==='C');box.classList.toggle('nar',L[0]==='N');box.classList.remove('in');void box.offsetWidth;box.classList.add('in');
+  ov.querySelector('.hkpor').src=src;ov.querySelector('.hkwho').textContent=who;ov.querySelector('.hktxt').textContent=txt;
+  ov.querySelector('.hknext').style.visibility=i<lines.length-1?'visible':'hidden'};
+ box.onclick=()=>{if(i<lines.length-1){i++;SFX.click&&SFX.click();show()}else{box.onclick=null;done&&done()}};show()}
+function battleBtns(k){const bb=ov.querySelector('.hkbtns');bb.classList.remove('hidden');
+ bb.querySelector('.hkgo').textContent=k<sLvl()?U('again'):U('go');
+ bb.querySelector('.hkgo').onclick=()=>{au();ov.classList.add('hidden');document.body.classList.remove('hkstory','hkplay');ov.querySelector('.hkscene').classList.add('hidden');lsSet('ab:botcar',k);lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};
+ bb.querySelector('.hkback').onclick=()=>{au();ov.querySelector('.hkscene').classList.add('hidden')}}
+function journal(){const lv=sLvl(),J=ov.querySelector('.hkjl');J.replaceChildren();
+ for(let k=0;k<10;k++){if(!S(k).note)continue;const d=document.createElement('div');d.className='hkjn'+(k<lv||HK_TEST?'':' lock');
+  d.innerHTML='<small></small><p></p>';d.querySelector('small').textContent=`${k+1}. ${carNm(k)} · ${G('PLACE')[k]}`;d.querySelector('p').textContent=k<lv||HK_TEST?S(k).note:U('jLock');J.append(d)}
+ ov.querySelector('.hkjour').classList.remove('hidden')}
+function playChest(k){if(!S(k).note){finAnim(true,()=>{lsSet('ab:stPend',null);playScene(k,S(k).outro,()=>{ov.querySelector('.hkscene').classList.add('hidden');render();setTimeout(()=>toast(U('done'),5000),400)})});return}
+const ch=ov.querySelector('.hkchest'),cw=ch.querySelector('.hkcw');ch.classList.remove('hidden');cw.className='hkcw';
+ const fin=!S(k).note,pp=ch.querySelector('.hkpaper');pp.classList.toggle('gem',fin);
+ pp.querySelector('small').textContent=fin?U('gem'):`${carNm(k)} · ${G('NOTF')[curCap()]}`;pp.querySelector('p').textContent=fin?'💎':S(k).note;
+ ch.querySelector('.hkok').textContent=fin?U('gemYours'):U('keep');
+ setTimeout(()=>cw.classList.add('shake'),100);setTimeout(()=>{cw.classList.add('open');try{(SFX.rank||SFX.click)()}catch(e){}},1100);setTimeout(()=>cw.classList.add('paper'),1700);
+ ch.querySelector('.hkok').onclick=()=>{au();ch.classList.add('hidden');lsSet('ab:stPend',null);
+  playScene(k,S(k).outro,()=>{ov.querySelector('.hkscene').classList.add('hidden');render();
+   if(fin)setTimeout(()=>toast(U('done'),5000),400)})}}
+function finVid(src,done,win){const f=ov.querySelector('.hkfin'),v=f.querySelector('.hkvid');let ended=false,tt=0;
+ const end=()=>{if(ended)return;ended=true;clearTimeout(tt);try{v.pause()}catch(e){}v.removeAttribute('src');v.load();f.className='hkfin hidden';document.body.classList.remove('hkplay');done&&done()};
+ f.className='hkfin vid'+(win?' win':'');document.body.classList.add('hkplay');f.querySelector('small').textContent=win?U('gem'):U('finSub');f.querySelector('b').textContent=win?U('winT'):U('finT');f.querySelector('.hksp').replaceChildren();
+ let vol=.55;try{const x=localStorage.getItem('abk:v_fx');if(x!==null)vol=+x/100}catch(e){}
+ v.muted=!soundOn||vol<=0;v.volume=Math.max(0,Math.min(1,vol));v.src=src;
+ v.onended=end;v.onerror=()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');finAnim(!!win,done,true)}};
+ v.ontimeupdate=()=>{if(v.duration&&v.currentTime>v.duration-3.2)f.classList.add('tt')};
+ f.querySelector('.hkskip').onclick=e=>{e.stopPropagation();au();end()};
+ const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');finAnim(!!win,done,true)}})});
+ tt=setTimeout(end,25000)}
+function finAnim(win,done,noVid){if(!noVid){finVid(win?'video/final-zafer.mp4':'video/final-giris.mp4',done,win);return}const f=ov.querySelector('.hkfin');f.className='hkfin '+(win?'win':'intro');void f.offsetWidth;f.classList.add('run');
+ f.querySelector('small').textContent=win?U('gem'):U('finSub');f.querySelector('b').textContent=win?U('winT'):U('finT');
+ const sp=f.querySelector('.hksp');sp.replaceChildren();if(win)for(let i=0;i<26;i++){const s=document.createElement('i');s.textContent=i%3?'✦':'✨';s.style.left=(50+(Math.random()-.5)*70)+'%';s.style.top=(45+(Math.random()-.5)*50)+'%';s.style.animationDelay=(1.6+Math.random()*2.4)+'s';sp.append(s)}
+ const T=[];if(!win){T.push(setTimeout(()=>{try{(SFX.fire||SFX.click)()}catch(e){}},900),setTimeout(()=>{try{(SFX.fire||SFX.click)()}catch(e){}},2300))}else T.push(setTimeout(()=>{try{(SFX.rank||SFX.click)()}catch(e){}},1600));
+ let ended=false;const end=()=>{if(ended)return;ended=true;T.forEach(clearTimeout);f.className='hkfin hidden';done&&done()};
+ T.push(setTimeout(end,win?6500:5200));f.querySelector('.hkskip').onclick=e=>{e.stopPropagation();au();end()}}
+function openStory(){build();render();ov.classList.remove('hidden');document.body.classList.add('hkstory');const q=lsGet('ab:stPend'),p=q&&q.c===curCap()?q.k:null;
+ if(Number.isInteger(p)&&p>=0&&p<10){shipAt(p);setTimeout(()=>playChest(p),500)}}
+window.openStory=openStory;
+$('#bCareer').onclick=()=>{au();$('#mDiff').classList.add('hidden');openStory()};
+
+/* ---- 5) Zafer sonrası: sandık düğmesi ---- */
+const ce=careerEnd;window.careerEnd=careerEnd=function(oc){const c=botCar();const win=mode==='bot'&&c!==null&&oc&&oc.res==='win',first=win&&c===sLvl(),glob=c===carLvl();
+ ce(oc);if(win){if(first){sSet(c+1);lsSet('ab:stPend',{c:curCap(),k:c});if(!glob){addRP(20+c*10);setTimeout(()=>toast(t(c+1>=10?'carDone':'carWin',carNm(c)),4500),1200)}}
+  const box=$('#ovbox');let b=$('#hkOpen');if(!b){b=document.createElement('button');b.id='hkOpen';b.className='pri mb pri2 gb';box.insertBefore(b,$('#bAgain'))}
+  b.classList.remove('hidden');b.textContent=first?U('open'):U('toMap');b.onclick=()=>{au();leave();setTimeout(openStory,150)}}};
+// başka maçlarda düğme görünmesin
+const bh=$('#bHome');if(bh)bh.addEventListener('click',()=>{const b=$('#hkOpen');if(b)b.classList.add('hidden')});
+new MutationObserver(()=>{const b=$('#hkOpen');if(b&&(mode!=='bot'||botCar()===null))b.classList.add('hidden')}).observe($('#ov'),{attributes:true,attributeFilter:['class']});
+})();
+/* ---- 6) Her bölümün kendi savaş haritası ve havası ---- */
+(function(){
+const ST=[['tortuga','day',''],['tortuga','dusk',''],['mercan','day',''],['mercan','dusk',''],['batik','day','wx-fog'],['batik','dusk',''],['mercan','night',''],['batik','dusk','wx-rain'],['batik','night','wx-fog'],['kraken','day','wx-rain']];
+const cur=()=>{try{const c=botCar();return mode==='bot'&&c!==null?ST[c]:null}catch(e){return null}};
+window.kMapForce=()=>{const s=cur();return s?s[0]:null};
+const oa=atmo;window.atmo=atmo=function(){const was=atmoK;oa();if(was===atmoK)return;const s=cur();if(!s)return;
+ const b=document.body.classList;b.remove('tod-day','tod-dusk','tod-night','wx-rain','wx-fog');b.add('tod-'+s[1]);if(s[2])b.add(s[2])};
+})();
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
 </script>
-<script src="korsan.js?v=ddaed214"></script>
+<script src="korsan.js?v=3191bc22"></script>
+<script src="hikaye-dil.js?v=140257ab"></script>
+<script src="hikaye.js?v=f3035311"></script>
 </body>
 </html>
