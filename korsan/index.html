@@ -2340,7 +2340,7 @@ function cardHTML(c,name){const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&am
  const tt=c.t.length?c.t.map(x=>`<i class="${x==='leg'?'leg':(chById(x)||[])[1]||''}">${esc(ttlName(x))}</i>`).join(''):`<i class="none">${t('vsNoT')}</i>`;
  return `<div class="vc-art"><img class="vc-cap" src="img/kaptan-${c.c}-menu.webp" alt=""><img class="vc-pet" src="img/hayvan-${c.p}-menu.webp" alt=""></div><div class="vc-n">${esc(name)}</div><div class="vc-r">${insignia(c.r)}<span>${esc(rankName(c.r))}</span></div>${st}<div class="vc-t">${tt}</div>`}
 let vsK='',vsOppSig='';
-function vsCheck(setup){chPillUpd();if(!me){vsClose(1);return}
+function vsCheck(setup){chPillUpd();if(!me||mode==='bot'){vsClose(1);return} /* kart kapışması ve meydan okuma sadece online */
  if(!setup){vsClose(1);return}
  if(!opp||me.ready||opp.round!==me.round)return;
  const k=chKey();if($('#kvs').classList.contains('hidden')){if(vsK===k)return;vsK=k;const d=chGet();if(d.act&&d.act.k===k)return;vsOpen()}else vsOppUpd()}
