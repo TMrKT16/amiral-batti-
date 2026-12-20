@@ -2448,7 +2448,9 @@ function setChar(dir){const cur=CAPS.indexOf(curCap());const nx=CAPS[(cur+(dir|0
  const lb=$('#chLbl');if(lb)lb.textContent=(CAPN[lang]||CAPN.tr)[CAPS.indexOf(nx)];
  const av=$('#pAva');if(av)av.src=`img/kaptan-${nx}-mini.webp`;
  renderProfile()}
-const lockImg=(im,on)=>{on=!!on;im.style.filter=on?'grayscale(1) brightness(.5)':'';if(im.classList.contains('lock')===on)return;im.classList.toggle('lock',on);im.style.animation='none';void im.offsetWidth;im.style.animation=''};
+const lockImg=(im,on)=>{on=!!on;im.style.filter=on?'grayscale(1) brightness(.5)':'none';if(!on)requestAnimationFrame(()=>{im.style.filter=''});if(im.classList.contains('lock')===on)return;im.classList.toggle('lock',on);
+ // iPhone Safari: animasyonlu resimde filtre değişince eski (gri) görüntü kalabiliyor; resmi bir an gizleyip yeniden çizdir
+ im.style.animation='none';im.style.display='none';void im.offsetWidth;im.style.display='';im.style.animation=''};
 let petView=null;
 function setPet(dir){let k=petView===null?PETS.indexOf(curPet()):petView;if(dir)k=(k+dir+PETS.length)%PETS.length;petView=k;const open=petOpen(k);if(open)lsSet('ab:pet',PETS[k]);
  const im=$('#petImg');const src=`img/hayvan-${PETS[k]}-menu.webp`;if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.classList.remove('sw')},160)}else im.src=src;
