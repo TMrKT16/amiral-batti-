@@ -51,10 +51,14 @@ const nl=document.createElement('div');nl.id='knight';nl.innerHTML='<i style="le
 let rings=[],wxOn=false,flashT=0,lastT=0;
 function wxLoop(t){const b=document.body.classList,on=b.contains('ingame')&&b.contains('wx-rain')&&!b.contains('gfxlo')&&!document.hidden;
  if(on){if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}
+  if(lastT&&t-lastT<30){requestAnimationFrame(wxLoop);return}// hız: yağmur halkaları saniyede ~30 kare yeter
   const dt=Math.min(50,t-(lastT||t));lastT=t;
   const want=cv.width*cv.height/9000;for(let k=0;k<3&&rings.length<want;k++)if(Math.random()<.5)rings.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1,a:.55,m:8+Math.random()*16});
   cx.clearRect(0,0,cv.width,cv.height);cx.lineWidth=1.3;
-  rings=rings.filter(o=>{o.r+=dt*.022*o.m/12;o.a-=dt*.0011;if(o.a<=0)return false;cx.strokeStyle=`rgba(225,240,255,${o.a})`;cx.beginPath();cx.ellipse(o.x,o.y,o.r,o.r*.45,0,0,6.283);cx.stroke();if(o.r>4){cx.beginPath();cx.ellipse(o.x,o.y,o.r*.55,o.r*.25,0,0,6.283);cx.stroke()}return true});
+  // halkalar saydamlığa göre 12 gruba toplanıp grup başına tek çizimle çizilir (yüzlerce ayrı çizim yerine)
+  const G=[];rings=rings.filter(o=>{o.r+=dt*.022*o.m/12;o.a-=dt*.0011;if(o.a<=0)return false;const k=Math.min(11,Math.round(o.a*20));(G[k]||(G[k]=[])).push(o);return true});
+  for(let k=0;k<G.length;k++){const g=G[k];if(!g)continue;cx.strokeStyle=`rgba(225,240,255,${(k/20).toFixed(2)})`;cx.beginPath();
+   for(const o of g){cx.moveTo(o.x+o.r,o.y);cx.ellipse(o.x,o.y,o.r,o.r*.45,0,0,6.283);if(o.r>4){cx.moveTo(o.x+o.r*.55,o.y);cx.ellipse(o.x,o.y,o.r*.55,o.r*.25,0,0,6.283)}}cx.stroke()}
   if(t>flashT){if(flashT){const f=document.createElement('div');f.className='kflash';document.body.prepend(f);setTimeout(()=>f.remove(),600);try{window.kSfx&&kSfx('ortam-simsek')}catch(e){}}flashT=t+7000+Math.random()*9000}
   wxOn=true}else if(wxOn){cx.clearRect(0,0,cv.width,cv.height);rings=[];wxOn=false;flashT=0;lastT=0}
  requestAnimationFrame(wxLoop)}
