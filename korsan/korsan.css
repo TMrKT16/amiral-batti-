@@ -380,19 +380,49 @@ html body.ingame:not(.battle) .chatpop{right:auto!important;left:max(12px,env(sa
 html body.ingame.battle #bNew{display:none!important}
 /* ana menü ufuk gemisi */
 #kship{position:absolute;left:76.39%;top:28.12%;width:9.17%;height:15.49%;clip-path:inset(-30% -30% 10% -30%);pointer-events:none;z-index:1}
-#kship i{position:absolute;inset:0;background:url(img/menu-gemi.webp) center/100% 100% no-repeat;transform-origin:50% 92%;animation:kbob 4.5s ease-in-out infinite;transition:transform 9s cubic-bezier(.35,0,.75,1),filter 1.5s}
-#kship b{position:absolute;left:38%;top:62%;width:28%;z-index:1;aspect-ratio:1;background:url(img/fx-patlama.webp) 0 0/400% 100% no-repeat;opacity:0}
+#kship>i{position:absolute;inset:0;transform-origin:50% 92%;animation:kbob 4.5s ease-in-out infinite}
+#kship .g{position:absolute;inset:0;background:url(img/menu-gemi.webp) center/100% 100% no-repeat;transition:filter 2.5s}
+/* isabet: savaştaki patlama + duman + kıymık; sonra savaştaki alev, yükselen duman, batış, köpük (Melih 2026-12-20) */
+#kship b{position:absolute;left:50%;top:76%;width:54%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;background:url(img/fx-patlama.webp) 0 0/400% 100% no-repeat;opacity:0}
 #kship.hit b{animation:kboom .9s steps(1) forwards}
-#kship.hit i{filter:brightness(.75) sepia(.3)}
-#kship.down i{animation:ksink 9s cubic-bezier(.35,0,.75,1) forwards}
-@keyframes ksink{0%{transform:none}15%{transform:translateY(4%) rotate(-3deg)}100%{transform:translateY(106%) rotate(-10deg)}}
-#kship.down b{opacity:.9;animation:kburn .5s steps(1) infinite}
-@keyframes kburn{0%{background-position:33.33% 0}50%{background-position:66.67% 0}}
-#kship.gone i{opacity:0;transform:none;transition:none;animation:none}
-#kship.come{clip-path:inset(-30% -400% 10% -30%)}#kship.come i{animation:kcome 6s cubic-bezier(.2,.6,.3,1) forwards}
+#kship .f{position:absolute;bottom:20%;aspect-ratio:2/3;z-index:2;background:url(img/fx-ates.webp) 0 0/400% 100% no-repeat;transform-origin:50% 100%;opacity:0;transform:scale(.2)}
+#kship .f1{left:36%;width:20%}#kship .f2{left:58%;width:14%;bottom:22%}
+#kship.hit .f{animation:kfl .48s steps(4,jump-none) infinite alternate,kfgrow 1.2s ease-out .25s forwards}
+#kship.hit .f2{animation:kfl .6s steps(4,jump-none) infinite alternate,kfgrow 1.6s ease-out 1.1s forwards}
+@keyframes kfl{to{background-position:100% 0}}
+@keyframes kfgrow{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:1;transform:scale(1)}}
+#kship .sm{position:absolute;left:44%;bottom:38%;width:0;height:0;z-index:1}
+#kship .sm span{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;opacity:0;
+ background:radial-gradient(circle,rgba(58,58,62,.8),rgba(62,62,66,.5) 38%,rgba(66,66,70,.18) 58%,transparent 72%)}
+#kship.hit .sm span{animation:ksmk 2.6s ease-out infinite}
+#kship .sm span:nth-child(2){margin-left:3px}#kship .sm span:nth-child(4){margin-left:-3px}#kship .sm span:nth-child(5){margin-left:10px}
+#kship.hit .sm span:nth-child(2){animation-delay:.5s}#kship.hit .sm span:nth-child(3){animation-delay:1s}
+#kship.hit .sm span:nth-child(4){animation-delay:1.5s}#kship.hit .sm span:nth-child(5){animation-delay:2s}
+@keyframes ksmk{0%{opacity:0;transform:translate(0,0) scale(.45)}12%{opacity:.9}55%{opacity:.6;transform:translate(10px,-45px) scale(2)}100%{opacity:0;transform:translate(30px,-95px) scale(3.4)}}
+#kship .pf{position:absolute;left:50%;top:72%;width:70%;aspect-ratio:1;border-radius:50%;opacity:0;z-index:2;transform:translate(-50%,-50%) scale(.3);
+ background:radial-gradient(circle,rgba(90,94,100,.85),rgba(60,64,70,.5) 50%,transparent 70%)}
+#kship.hit .pf{animation:kpuf 1.8s ease-out .15s forwards}
+@keyframes kpuf{0%{opacity:.9;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-30%,-120%) scale(1.5)}}
+#kship .db{position:absolute;left:50%;top:76%;width:0;height:0;z-index:3}
+#kship .db span{position:absolute;width:2px;height:1.5px;background:#6b4626;opacity:0}
+#kship.hit .db span{animation:kdeb .9s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes kdeb{0%{opacity:1;transform:translate(0,0) rotate(0)}45%{opacity:.9;transform:translate(var(--x),var(--y)) rotate(200deg)}80%{opacity:0}100%{opacity:0;transform:translate(calc(var(--x)*1.4),calc(var(--y)*-.3)) rotate(420deg)}}
+#kship.hit>i{animation:kjolt .5s ease-out forwards}
+@keyframes kjolt{0%{transform:none}20%{transform:translate(1.5%,1%) rotate(3deg)}55%{transform:translate(-.5%,1.5%) rotate(-1.5deg)}100%{transform:translateY(1.5%) rotate(.5deg)}}
+#kship.hit .g{filter:brightness(.72) sepia(.35)}
+#kship.down .g{filter:brightness(.5) sepia(.45);transition:filter 6s}
+#kship.down>i{animation:ksink 9s cubic-bezier(.4,0,.8,1) forwards}
+@keyframes ksink{0%{transform:translateY(1.5%) rotate(.5deg)}12%{transform:translateY(4%) rotate(2.5deg)}35%{transform:translateY(14%) rotate(-4deg)}100%{transform:translateY(106%) rotate(-13deg)}}
+#kship.down{clip-path:inset(-260% -80% 10% -80%)}
+#kship .spl{position:absolute;left:50%;top:86%;width:110%;aspect-ratio:1;transform:translate(-50%,-62%);z-index:4;background:url(img/fx-sicrama.webp) 0 0/400% 100% no-repeat;opacity:0;pointer-events:none}
+#kship.splash .spl{animation:kboom 1.1s steps(1) forwards}
+#kship.gone>i{opacity:0;transform:none;animation:none}
+#kship.gone *{animation:none!important}
+#kship.come{clip-path:inset(-30% -400% 10% -30%)}#kship.come>i{animation:kcome 6s cubic-bezier(.2,.6,.3,1) forwards}
 @keyframes kbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(1.5%) rotate(.6deg)}}
 @keyframes kboom{0%{opacity:1;background-position:0 0}25%{background-position:33.33% 0}50%{background-position:66.67% 0}75%{background-position:100% 0}100%{opacity:0}}
 @keyframes kcome{0%{opacity:0;transform:translateX(260%)}12%{opacity:1}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#kship .sm,#kship .db{display:none}}
 /* deneme: yeni ateş (256x384 kareler, alta hizalı) */
 html body.ingame .cell.hit::after{inset:-66% -8% 2% -8%!important;background-size:400% 100%!important}
 html body.ingame .cell.sunkc::after{inset:4% 20% 8% 20%!important;background-size:400% 100%!important;opacity:.55!important;filter:drop-shadow(0 0 3px rgba(255,90,30,.5))!important}
@@ -440,7 +470,8 @@ html body.ingame .cell.miss::after{inset:4%!important;filter:drop-shadow(0 0 2px
 @keyframes kmz{0%{opacity:1;background-position:33.33% 0}18%{background-position:33.33% 0}40%{background-position:66.67% 0}65%{background-position:100% 0;opacity:.9}100%{opacity:0;background-position:100% 0}}
 #kcan .ball{position:absolute;left:38.5%;top:1.5%;width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#888,#111 60%);opacity:0}
 #kcan.shoot .ball{animation:kball .45s cubic-bezier(.3,0,.7,1) forwards}
-@keyframes kball{0%{opacity:1;transform:translate(0,0) scale(1)}50%{transform:translate(-60%,-980%) scale(.6)}100%{opacity:1;transform:translate(-127%,-825%) scale(.3)}}
+/* gülle gövdeye iner ve çarpınca kaybolur (yelkende asılı kalmasın) */
+@keyframes kball{0%{opacity:1;transform:translate(0,0) scale(1)}50%{transform:translate(-55%,-760%) scale(.55)}96%{opacity:1}100%{opacity:0;transform:translate(-120%,-610%) scale(.28)}}
 /* sarsıntı sadece tahtada: düğmeler/paneller sabit (deneme) */
 html body #game.gshake{animation:none!important}
 html body.ingame .board.shake{animation:kshk .4s!important}
@@ -710,3 +741,6 @@ html,body{touch-action:manipulation}html body *{touch-action:manipulation}
 .scene .kmclimb img{position:absolute;left:50%;top:auto;bottom:0;animation:none;height:86%;width:auto;transform:translate(-50%,105%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.35)) saturate(.85) brightness(.95)}
 .scene .kmdrop{position:absolute;width:.5%;min-width:4px;aspect-ratio:.7;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff,#8fd8ff 60%,#3aa0d8);opacity:0;animation:kmdrop .9s ease-in infinite}
 @keyframes kmdrop{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(260%)}}
+/* hız: diziliş tahtasında drop-shadow filtresi her dokunuşta bütün tahtayı yeniden işletiyordu; aynı gölge box-shadow ile */
+html body.ingame:not(.battle) .side .gw{filter:none!important}
+html body.ingame:not(.battle) #sideMine .gw{box-shadow:inset 0 0 0 2px #c98b52,0 0 0 2px #4a2810,0 8px 16px rgba(0,30,40,.35),0 8px 12px rgba(0,30,40,.35)!important}
