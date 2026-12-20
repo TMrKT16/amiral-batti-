@@ -233,7 +233,7 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
 })();
 // ana menü: ufuktaki gemiye dokununca batar, sonra yenisi gelir (Melih 2026-12-14)
 (()=>{const sc=document.getElementById('scene');if(!sc)return;
- const w=document.createElement('div');w.id='kship';w.innerHTML='<i><em class="g"></em><div class="sm">'+'<span></span>'.repeat(5)+'</div><span class="f f1"></span><span class="f f2"></span><span class="pf"></span><b></b><div class="db">'+'<span></span>'.repeat(5)+'</div></i><span class="spl"></span>';sc.appendChild(w);
+ const w=document.createElement('div');w.id='kship';w.innerHTML='<i><em class="g"></em><div class="sm">'+'<span></span>'.repeat(5)+'</div><span class="f f1"></span><span class="f f2"></span><span class="pf"></span><b></b><div class="db">'+'<span></span>'.repeat(5)+'</div></i>';sc.appendChild(w);
  let busy=false;
  const cn=document.createElement('div');cn.id='kcan';cn.innerHTML='<i class="mz"></i><i class="ball"></i>';sc.appendChild(cn);
  function fireCannon(){cn.classList.remove('shoot');void cn.offsetWidth;cn.classList.add('shoot');setTimeout(()=>cn.classList.remove('shoot'),1200)}
@@ -243,8 +243,7 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
   const sw=w.getBoundingClientRect().width||60;w.querySelectorAll('.db span').forEach((d,k)=>{const a=-Math.PI*(.15+.7*Math.random()),r=sw*(.25+.35*Math.random());d.style.setProperty('--x',(Math.cos(a)*r).toFixed(1)+'px');d.style.setProperty('--y',(Math.sin(a)*r).toFixed(1)+'px');d.style.animationDelay=(k*15)+'ms'});
   setTimeout(()=>{try{const KS=window.KS;KS.play('savas-isabet','fx',{v:.7});KS.play('savas-yangin','fx',{d:.3,v:.45});KS.play('savas-batis','fx',{d:1.4,v:.8})}catch(e){}w.classList.add('hit')},450);
   setTimeout(()=>w.classList.add('down'),1500);
-  setTimeout(()=>w.classList.add('splash'),8600);
-  setTimeout(()=>{w.classList.remove('hit','down','splash');w.classList.add('gone')},10900);
+  setTimeout(()=>{w.classList.remove('hit','down');w.classList.add('gone')},10900);
   setTimeout(()=>{w.classList.remove('gone');w.classList.add('come');setTimeout(()=>{w.classList.remove('come');busy=false},6100)},13100)}
  document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('ingame'))return;
   const lob=document.getElementById('lobby');if(lob&&(lob.classList.contains('hidden')||getComputedStyle(lob).display==='none'))return;
