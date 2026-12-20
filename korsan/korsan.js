@@ -233,16 +233,19 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
 })();
 // ana menü: ufuktaki gemiye dokununca batar, sonra yenisi gelir (Melih 2026-12-14)
 (()=>{const sc=document.getElementById('scene');if(!sc)return;
- const w=document.createElement('div');w.id='kship';w.innerHTML='<i><b></b></i>';sc.appendChild(w);
+ const w=document.createElement('div');w.id='kship';w.innerHTML='<i><em class="g"></em><div class="sm">'+'<span></span>'.repeat(5)+'</div><span class="f f1"></span><span class="f f2"></span><span class="pf"></span><b></b><div class="db">'+'<span></span>'.repeat(5)+'</div></i><span class="spl"></span>';sc.appendChild(w);
  let busy=false;
  const cn=document.createElement('div');cn.id='kcan';cn.innerHTML='<i class="mz"></i><i class="ball"></i>';sc.appendChild(cn);
  function fireCannon(){cn.classList.remove('shoot');void cn.offsetWidth;cn.classList.add('shoot');setTimeout(()=>cn.classList.remove('shoot'),1200)}
  function sink(){if(busy)return;busy=true;const A_=window.KAPI;fireCannon();
   try{const KS=window.KS;KS.init();KS.play('savas-top','fx',{v:.6})}catch(e){}
-  setTimeout(()=>{try{const KS=window.KS;KS.play('savas-isabet','fx',{v:.7});KS.play('savas-batis','fx',{d:.5,v:.8})}catch(e){}w.classList.add('hit')},450);
-  setTimeout(()=>w.classList.add('down'),900);
-  setTimeout(()=>{w.classList.remove('hit','down');w.classList.add('gone')},10300);
-  setTimeout(()=>{w.classList.remove('gone');w.classList.add('come');setTimeout(()=>{w.classList.remove('come');busy=false},6100)},12500)}
+  // kıymıklar: her atışta farklı yöne savrulsun (gemi boyuna göre px)
+  const sw=w.getBoundingClientRect().width||60;w.querySelectorAll('.db span').forEach((d,k)=>{const a=-Math.PI*(.15+.7*Math.random()),r=sw*(.25+.35*Math.random());d.style.setProperty('--x',(Math.cos(a)*r).toFixed(1)+'px');d.style.setProperty('--y',(Math.sin(a)*r).toFixed(1)+'px');d.style.animationDelay=(k*15)+'ms'});
+  setTimeout(()=>{try{const KS=window.KS;KS.play('savas-isabet','fx',{v:.7});KS.play('savas-yangin','fx',{d:.3,v:.45});KS.play('savas-batis','fx',{d:1.4,v:.8})}catch(e){}w.classList.add('hit')},450);
+  setTimeout(()=>w.classList.add('down'),1500);
+  setTimeout(()=>w.classList.add('splash'),8600);
+  setTimeout(()=>{w.classList.remove('hit','down','splash');w.classList.add('gone')},10900);
+  setTimeout(()=>{w.classList.remove('gone');w.classList.add('come');setTimeout(()=>{w.classList.remove('come');busy=false},6100)},13100)}
  document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('ingame'))return;
   const lob=document.getElementById('lobby');if(lob&&(lob.classList.contains('hidden')||getComputedStyle(lob).display==='none'))return;
   if(e.target.closest('button,a,input,select,textarea,label,.overlay:not(.hidden),.mov,[role=dialog],#tasks,.ricon,.card,.tasks'))return;
@@ -268,3 +271,5 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains('toast'))document.querySelectorAll('body>.toast').forEach(t=>{if(t!==n)t.remove()})}).observe(document.body,{childList:true});
 /* canlı deniz */
 (()=>{const sc=document.getElementById('scene');if(!sc||document.getElementById('ksea'))return;const s=document.createElement('div');s.id='ksea';s.innerHTML='<i class="w w1"></i><i class="w w2"></i><i class="d d1"></i><i class="d d2"></i><i class="g g1"></i><i class="g g2"></i>';const bg=sc.querySelector('.sbg');bg?bg.after(s):sc.prepend(s)})();
+/* hız: eski oyunun WebGL denizi korsanda gizli (#ocean display:none) ama her karede çiziliyordu; kapat */
+try{const O=window.__ocean;if(O){O.stop();O.start=()=>{}}}catch(e){}
