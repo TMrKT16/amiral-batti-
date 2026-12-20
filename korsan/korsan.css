@@ -365,7 +365,7 @@ html body .fxtorp{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,
 
 /* yazı tipi: Balsamiq Sans (Melih 2026-12-13); başlık ve düğmeler kalın */
 body :is(h1,h2,h3,h4,button,.mb,.big,.pname,.thead,.ktitle,.chlbl,.dchoice b,.carr b,.ach b,.srow>b,.wb,.dship,.tmr b,#tmrN){font-weight:700!important}
-html[lang=ru] .mb.kb span{font-size:.78em;letter-spacing:0}
+html[lang=ru] .mb.kb span,html[lang=de] .mb.kb span{font-size:.78em;letter-spacing:0}
 .kflh{grid-column:1/-1;text-align:center;font:700 clamp(12px,1.5vw,20px) 'Balsamiq Sans',sans-serif!important;color:#ffe9b8;text-shadow:0 2px 0 #3b1d08,1px 1px 0 #3b1d08,-1px -1px 0 #3b1d08;margin-bottom:2px}
 .kflh.e{color:#ffb3a1}
 .kfl.enemy .kfs:not(.dead) img{filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)) sepia(.4) hue-rotate(-20deg) saturate(1.6)}
