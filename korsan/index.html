@@ -2448,7 +2448,7 @@ function setChar(dir){const cur=CAPS.indexOf(curCap());const nx=CAPS[(cur+(dir|0
  const lb=$('#chLbl');if(lb)lb.textContent=(CAPN[lang]||CAPN.tr)[CAPS.indexOf(nx)];
  const av=$('#pAva');if(av)av.src=`img/kaptan-${nx}-mini.webp`;
  renderProfile()}
-const lockImg=(im,on)=>{if(im.classList.contains('lock')===!!on)return;im.classList.toggle('lock',!!on);im.style.animation='none';void im.offsetWidth;im.style.animation=''};
+const lockImg=(im,on)=>{on=!!on;im.style.filter=on?'grayscale(1) brightness(.5)':'';if(im.classList.contains('lock')===on)return;im.classList.toggle('lock',on);im.style.animation='none';void im.offsetWidth;im.style.animation=''};
 let petView=null;
 function setPet(dir){let k=petView===null?PETS.indexOf(curPet()):petView;if(dir)k=(k+dir+PETS.length)%PETS.length;petView=k;const open=petOpen(k);if(open)lsSet('ab:pet',PETS[k]);
  const im=$('#petImg');const src=`img/hayvan-${PETS[k]}-menu.webp`;if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.classList.remove('sw')},160)}else im.src=src;
@@ -2771,6 +2771,10 @@ window.setChar=setChar=function(dir){let k=chView===null?CAPS.indexOf(curCap()):
  const av=$('#pAva');if(av)av.src=`img/kaptan-${curCap()}-mini.webp`;renderProfile()};
 setChar(0);
 // menüden çıkınca kilitli kaptan görünümünde kalmasın
+// güvenlik: açık kaptan/hayvan gri kalmasın (menüdeyken 1,5 sn'de bir kontrol)
+setInterval(()=>{try{if(!document.body.classList.contains('inmenu'))return;const ci=$('#chImg'),pi=$('#petImg');
+ if(ci&&ci.classList.contains('lock')&&(chView===null||capOpen(CAPS[chView]))){chView=null;setChar(0)}
+ if(pi&&pi.classList.contains('lock')&&(petView===null||petOpen(petView))){petView=null;setPet(0)}}catch(e){}},1500);
 for(const id of ['#bQuick','#bBot','#bFriend'])$(id)&&$(id).addEventListener('click',()=>{if(chView!==null&&!capOpen(CAPS[chView])){chView=null;setChar(0)}},true);
 
 /* ---- 3) Hikaye verisi ---- */
