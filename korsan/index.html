@@ -2895,14 +2895,14 @@ const ch=ov.querySelector('.hkchest'),cw=ch.querySelector('.hkcw');ch.classList.
   playScene(k,S(k).outro,()=>{ov.querySelector('.hkscene').classList.add('hidden');render();
    if(fin)setTimeout(()=>toast(U('done'),5000),400)})}}
 /* kendi final sahnesi hazır olan kaptanlar: sis dağılır, sonra Efendi'yle hesap kapanır */
-const FINV=['kizilsakal'];
+const FINV=['kizilsakal','genc'],SOZAN={genc:7.8};
 function finVid(src,done,win){const soz=win&&FINV.includes(curCap());const f=ov.querySelector('.hkfin'),v=f.querySelector('.hkvid');let ended=false,tt=0;
  const end=()=>{if(ended)return;ended=true;clearTimeout(tt);try{v.pause()}catch(e){}v.removeAttribute('src');v.load();f.className='hkfin hidden';document.body.classList.remove('hkplay');done&&done()};
  f.className='hkfin vid'+(win?' win':'');document.body.classList.add('hkplay');f.querySelector('small').textContent=win?U('winS'):U('finSub');f.querySelector('b').textContent=win?U('winT'):U('finT');f.querySelector('.hksp').replaceChildren();f.querySelector('.hksoz').textContent=soz?`“${U('son_'+curCap())}”`:'';
  let vol=.55;try{const x=localStorage.getItem('abk:v_fx');if(x!==null)vol=+x/100}catch(e){}
  v.muted=!soundOn||vol<=0;v.volume=Math.max(0,Math.min(1,vol));v.src=src;
  v.onended=end;v.onerror=()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');finAnim(!!win,done,true)}};
- v.ontimeupdate=()=>{if(v.duration&&v.currentTime>v.duration-3.2)f.classList.add('tt');f.classList.toggle('sz',soz&&v.currentTime>6.2&&v.currentTime<11.2)};
+ v.ontimeupdate=()=>{if(v.duration&&v.currentTime>v.duration-3.2)f.classList.add('tt');f.classList.toggle('sz',soz&&v.currentTime>(SOZAN[curCap()]||6.2)&&v.currentTime<11.4)};
  f.querySelector('.hkskip').onclick=e=>{e.stopPropagation();au();end()};
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');finAnim(!!win,done,true)}})});
  tt=setTimeout(end,25000)}
