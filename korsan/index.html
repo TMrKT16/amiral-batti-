@@ -791,7 +791,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
 <link rel="stylesheet" href="korsan.css?v=6966ff9a">
-<link rel="stylesheet" href="hikaye.css?v=2e097f1f">
+<link rel="stylesheet" href="hikaye.css?v=bd8a006b">
 </head>
 <body>
 <header>
@@ -2802,7 +2802,7 @@ genc:{c:[['kahkaha','İlk savaşım! Babam olsa gurur duyardı.'],['mini','Babam
 firtina:{c:[['mini','Ödül avcısı mı? Bir çocukla vakit kaybedecek değilim.'],['mini',"Demek beni Efendi'ye ihbar edecektin, Tom."],['mini','Resif dar, dikkatli ol. Hata kaldırmaz.'],['mini','Beni durdurmaya çalışan ilk kişi değilsin, Bill.'],['kizgin','O gemi benim eski fırkateynim Sadık! Geri alacağım!'],['mini',"Sağ kol mu? O zaman Efendi'ye bir adım daha yaklaştım."],['mini','Güven kazanılır, Rosa. Göster bakalım.'],['kizgin','Amiral Gök Gürültüsü! Bana o haksız emri sen vermiştin!'],['uzgun','O tüccar gemisinin kaptanı... Sendin.'],['kizgin','Amirallere rüşvet verip denizleri sattın. Bitti, Efendi!']],
  n:["Donanma emri: Kaçak subay Fırtına'yı yakalayana ödül. Tortuga'ya ilan asın. — Amiral G.G.","Tom'a ödeme yapıldı. Kaçak subayın yerini Efendi'ye bildirecek.","Gizli emir: Donanma, Efendi'nin gemilerine ateş açmayacak. Karşılığı altın. — G.G.","Bill, kaçak subay yaklaşıyor. Onu Sandık Adası'nda durdur. — E.","Paslı Kılıç'a verilen gemi: donanma fırkateyni Sadık. Kayıtlardan silindi.","Martı, Kızıl Sakal'ın gemisini çaldın, iyi iş. Ama kaçak subay ondan da tehlikeli. — E.","Senin gibi dürüst bir subay görmedim. Gök Gürültüsü Fırtına Denizi'nde seni bekliyor. — Rosa","O gün batırmanı istediğim tüccar gemisi Kaptan Deniz'indi. Efendi istemişti. — G.G.","Beni batırmayı reddeden subay sen miydin? Teşekkür ederim. Kızım beni arıyor... — Hayalet Kaptan"],
  o:{5:['mini','Efendi beni tanıyor. Demek doğru yoldayım.'],6:['mini',"Rosa'ya borçlandım. Unutmayacağım."],7:['uzgun',"Kaptan Deniz'in gemisi... Ben reddettim ama başkası batırdı."],8:['mini','Kızınızı bulacağım Kaptan. Söz.']},
- fin:['mini','Deniz Kalbi kimsenin elinde silah olmayacak. Onu denizin dibine bırakıyorum. Artık özgürüm.']},
+ fin:['mini','Deniz Kalbi kimsenin elinde silah olmayacak. Işığını denize geri verdim. Artık özgürüm.']},
 yasli:{c:[['mini','Bu limanda senin deden bile bana selam verirdi.'],['mini','Tom, eskiden sadık bir tayfaydın. Ne oldu sana?'],['kahkaha','Lola, beni eski hikayelerle oyalayamazsın.'],['kahkaha','Kancanı ben takmıştım sana, unuttun mu?'],['uzgun','Bu batıkların arasında benim eski gemim de var.'],['uzgun','Martı... Seni tayfamdan kovduğum gün söylemiştim: kötü biteceksin.'],['kahkaha','Altın dişini benden kazanmıştın, hatırlıyor musun?'],['mini','Bu fırtınayı da gördüm, ondan büyüğünü de.'],['uzgun','Deniz, eski dostum... Seni bu hale Efendi mi getirdi?'],['mini','Sana her şeyi ben öğrettim, çırak. Son dersi de ben vereceğim.']],
  n:["Eski ustama: Emekli oldun diye duydum. Güldüm. Denizler artık benim. — E.","Ustam, bana öğrettiğin her şeyi sana karşı kullanacağım. — E.","Lola, Yaşlı Kurt yolda. Ona eski günleri hatırlat, oyalanır. — E.","Kancamı sen takmıştın Kurt. Ama artık Efendi'ye hizmet ediyorum. — Bill","Batıklar arasında senin eski gemin de var Kurt. Hatırlıyor musun? — E.","Martı'yı tayfandan kovdun, ben aldım. Eski miçon Kızıl Sakal'ın gemisini de o çaldı, haberin olsun. — E.","Altın dişimi senden kazanmıştım. Borcumu ödüyorum: yol Fırtına Denizi'nden geçer. — Rosa","Fırtına adında bir subay emrimi reddetti. Senin kadar inatçı. — G.G.","Kurt, eski dostum... Kızımı gördün mü? Genç bir kaşif olmuş. — Kaptan Deniz"],
  o:{5:['uzgun','Miçom Kızıl Sakal\'ın gemisini de mi çaldılar... Vah evlat.'],6:['kahkaha','Borcunu ödedin Rosa. Hesap kapandı.'],7:['kahkaha','Bir subay emri reddetmiş ha? Bu kızı sevdim.'],8:['uzgun','Kızın iyi Deniz. Onu ben de gözetirim.']},
@@ -2906,7 +2906,7 @@ function finVid(src,done,win){const soz=win&&FINV.includes(curCap());const f=ov.
  f.querySelector('.hkskip').onclick=e=>{e.stopPropagation();au();end()};
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');finAnim(!!win,done,true)}})});
  tt=setTimeout(end,25000)}
-function finAnim(win,done,noVid){if(!noVid){finVid(win?(FINV.includes(curCap())?`video/final-zafer-${curCap()}.mp4`:'video/final-zafer.mp4?v=2'):'video/final-giris.mp4',done,win);return}const f=ov.querySelector('.hkfin');f.className='hkfin '+(win?'win':'intro');void f.offsetWidth;f.classList.add('run');
+function finAnim(win,done,noVid){if(!noVid){finVid(win?(FINV.includes(curCap())?`video/final-zafer-${curCap()}.mp4?v=2`:'video/final-zafer.mp4?v=2'):'video/final-giris.mp4',done,win);return}const f=ov.querySelector('.hkfin');f.className='hkfin '+(win?'win':'intro');void f.offsetWidth;f.classList.add('run');
  f.querySelector('small').textContent=win?U('winS'):U('finSub');f.querySelector('b').textContent=win?U('winT'):U('finT');
  const sp=f.querySelector('.hksp');sp.replaceChildren();if(win)for(let i=0;i<26;i++){const s=document.createElement('i');s.textContent=i%3?'✦':'✨';s.style.left=(50+(Math.random()-.5)*70)+'%';s.style.top=(45+(Math.random()-.5)*50)+'%';s.style.animationDelay=(1.6+Math.random()*2.4)+'s';sp.append(s)}
  const T=[];if(!win){T.push(setTimeout(()=>{try{(SFX.fire||SFX.click)()}catch(e){}},900),setTimeout(()=>{try{(SFX.fire||SFX.click)()}catch(e){}},2300))}else T.push(setTimeout(()=>{try{(SFX.rank||SFX.click)()}catch(e){}},1600));
@@ -2938,7 +2938,7 @@ let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)sta
 }
 </script>
 <script src="korsan.js?v=87a2b73d"></script>
-<script src="hikaye-dil.js?v=cffe5262"></script>
+<script src="hikaye-dil.js?v=981930ec"></script>
 <script src="hikaye.js?v=f3035311"></script>
 </body>
 </html>
