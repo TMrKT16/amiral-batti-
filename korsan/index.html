@@ -790,7 +790,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 #mLegal .mbox{grid-template-columns:1fr 1fr}#mLegal .mbox>:not(.lglink){grid-column:1/-1}#mLegal .lglink{font-size:15px;line-height:1.2;padding:8px 10px;min-height:52px;text-align:center}
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
-<link rel="stylesheet" href="korsan.css?v=52b5bd95">
+<link rel="stylesheet" href="korsan.css?v=6966ff9a">
 <link rel="stylesheet" href="hikaye.css?v=565d5a2b">
 </head>
 <body>
@@ -2392,13 +2392,13 @@ const TASKS=[
  ['h5','H',1,'end',e=>e.won&&e.shots<45?1:0,{tr:'45 atıştan az atışla kazan',en:'Win with fewer than 45 shots',ru:'Победи меньше чем за 45 выстрелов'}],
  ['h6','H',5,'streak',e=>e.n,{tr:'Art arda 5 isabet yap',en:'Hit 5 times in a row',ru:'Попади 5 раз подряд'}],
  ['h7','H',3,'end',e=>e.online&&e.won?1:0,{tr:'İnternette 3 maç kazan',en:'Win 3 online games',ru:'Выиграй 3 боя онлайн'}],
- ['k1','E',1,'end',e=>e.map==='tortuga'?1:0,{tr:"Tortuga Koyu'nda 1 savaş yap",en:'Fight 1 battle in Tortuga Cove',ru:'Сыграй 1 бой в бухте Тортуга',de:"Kämpfe 1 Schlacht in der Tortuga-Bucht"}],
+ ['k1','E',1,'end',e=>e.map==='tortuga'?1:0,{tr:"Tortuga Limanı'nda 1 savaş yap",en:"Fight 1 battle at Tortuga Harbor",ru:"Сыграй 1 бой в Гавани Тортуги",de:"Kämpfe 1 Schlacht im Hafen von Tortuga"}],
  ['k2','E',1,'end',e=>e.storm?1:0,{tr:'Fırtınalı havada 1 savaş bitir',en:'Finish 1 battle in a storm',ru:'Заверши 1 бой в шторм',de:"Beende 1 Schlacht im Sturm"}],
- ['k3','M',1,'end',e=>e.map==='batik'&&e.won?1:0,{tr:"Batık Mezarlığı'nda 1 savaş kazan",en:'Win 1 battle in the Shipwreck Graveyard',ru:'Выиграй 1 бой на Кладбище кораблей',de:"Gewinne 1 Schlacht auf dem Schiffsfriedhof"}],
+ ['k3','M',1,'end',e=>e.map==='batik'&&e.won?1:0,{tr:"Batık Koyu'nda 1 savaş kazan",en:"Win 1 battle in Wreck Cove",ru:"Выиграй 1 бой в Бухте Затонувших",de:"Gewinne 1 Schlacht in der Wrackbucht"}],
  ['k4','M',1,'end',e=>e.map==='mercan'&&e.won?1:0,{tr:"Mercan Resifi'nde 1 savaş kazan",en:'Win 1 battle at Coral Reef',ru:'Выиграй 1 бой у Кораллового рифа',de:"Gewinne 1 Schlacht am Korallenriff"}],
  ['k5','M',1,'shot',e=>e.w==='tor'&&e.hit?1:0,{tr:'Ateş kayığıyla bir gemiyi vur',en:'Hit a ship with the fire ship',ru:'Подожги корабль брандером',de:"Triff ein Schiff mit dem Brander"}],
  ['k6','M',2,'shot',e=>e.w==='air'&&e.hit?1:0,{tr:'Salvoyla 2 isabet al',en:'Land 2 hits with a broadside',ru:'Попади 2 раза залпом',de:"Erziele 2 Treffer mit einer Breitseite"}],
- ['k7','H',2,'end',e=>e.map==='kafatasi'&&e.won?1:0,{tr:"Kafatası Adası'nda 2 savaş kazan",en:'Win 2 battles at Skull Island',ru:'Выиграй 2 боя у Острова Черепа',de:"Gewinne 2 Schlachten auf der Totenkopfinsel"}],
+ ['k7','H',2,'end',e=>e.map==='yanardag'&&e.won?1:0,{tr:"Yanardağ Adası'nda 2 savaş kazan",en:"Win 2 battles at Volcano Island",ru:"Выиграй 2 боя у Вулканического острова",de:"Gewinne 2 Schlachten auf der Vulkaninsel"}],
  ['k8','H',1,'end',e=>e.night&&e.won&&e.lost===0?1:0,{tr:'Gece savaşında hiç gemi kaybetmeden kazan',en:'Win a night battle without losing a ship',ru:'Выиграй ночной бой, не потеряв ни одного корабля',de:"Gewinne eine Nachtschlacht, ohne ein Schiff zu verlieren"}],
  ['h8','H',6,'end',e=>1,{tr:'6 maç tamamla',en:'Finish 6 games',ru:'Сыграй 6 боёв'}]];
 const KTASK={"e1": {"tr": "1 deniz savaşı bitir", "en": "Finish 1 sea battle", "ru": "Заверши 1 морской бой", "de": "Beende 1 Seeschlacht"}, "e2": {"tr": "20 gülle at", "en": "Fire 20 cannonballs", "ru": "Выпусти 20 ядер", "de": "Feuere 20 Kanonenkugeln ab"}, "e3": {"tr": "5 gülleyi hedefe oturt", "en": "Land 5 hits", "ru": "Попади 5 раз", "de": "Erziele 5 Treffer"}, "e4": {"tr": "2 düşman gemisini batır", "en": "Sink 2 enemy ships", "ru": "Потопи 2 вражеских корабля", "de": "Versenke 2 feindliche Schiffe"}, "e5": {"tr": "Bilgisayara karşı 1 savaş yap", "en": "Fight 1 battle vs the computer", "ru": "Сыграй 1 бой с компьютером", "de": "Kämpfe 1 Schlacht gegen den Computer"}, "e6": {"tr": "Açık denizde 1 savaş yap (online)", "en": "Fight 1 battle on the open sea (online)", "ru": "Сыграй 1 бой в открытом море (онлайн)", "de": "Kämpfe 1 Schlacht auf offener See (online)"}, "e7": {"tr": "Bir filika batır", "en": "Sink a longboat", "ru": "Потопи шлюпку", "de": "Versenke ein Beiboot"}, "e8": {"tr": "1 savaş kazan", "en": "Win 1 battle", "ru": "Выиграй 1 бой", "de": "Gewinne 1 Schlacht"}, "x1": {"tr": "2 özel silah kullan", "en": "Use 2 special weapons", "ru": "Используй 2 особых оружия", "de": "Setze 2 Spezialwaffen ein"}, "m1": {"tr": "3 deniz savaşı bitir", "en": "Finish 3 sea battles", "ru": "Заверши 3 морских боя", "de": "Beende 3 Seeschlachten"}, "m2": {"tr": "15 gülleyi hedefe oturt", "en": "Land 15 hits", "ru": "Попади 15 раз", "de": "Erziele 15 Treffer"}, "m3": {"tr": "6 düşman gemisini batır", "en": "Sink 6 enemy ships", "ru": "Потопи 6 вражеских кораблей", "de": "Versenke 6 feindliche Schiffe"}, "m4": {"tr": "2 savaş kazan", "en": "Win 2 battles", "ru": "Выиграй 2 боя", "de": "Gewinne 2 Schlachten"}, "m5": {"tr": "2 kalyon batır", "en": "Sink 2 galleons", "ru": "Потопи 2 галеона", "de": "Versenke 2 Galeonen"}, "m6": {"tr": "Art arda 3 tam isabet", "en": "3 hits in a row", "ru": "3 попадания подряд", "de": "3 Treffer hintereinander"}, "m7": {"tr": "3 hayalet gemi batır", "en": "Sink 3 ghost ships", "ru": "Потопи 3 корабля-призрака", "de": "Versenke 3 Geisterschiffe"}, "m8": {"tr": "Açık denizde 1 savaş kazan", "en": "Win 1 battle on the open sea", "ru": "Выиграй 1 бой в открытом море", "de": "Gewinne 1 Schlacht auf offener See"}, "x2": {"tr": "Dürbünle bir gemi bul", "en": "Find a ship with the spyglass", "ru": "Найди корабль подзорной трубой", "de": "Finde ein Schiff mit dem Fernrohr"}, "x3": {"tr": "Özel silahla bir gemi batır", "en": "Sink a ship with a special weapon", "ru": "Потопи корабль особым оружием", "de": "Versenke ein Schiff mit einer Spezialwaffe"}, "x4": {"tr": "Korsan avında 1 kaptan yen", "en": "Beat 1 captain in the pirate hunt", "ru": "Победи 1 капитана в охоте на пиратов", "de": "Besiege 1 Kapitän in der Piratenjagd"}, "x7": {"tr": "Açık denizde 2 zafer", "en": "2 victories on the open sea", "ru": "2 победы в открытом море", "de": "2 Siege auf offener See"}, "h1": {"tr": "5 savaş kazan", "en": "Win 5 battles", "ru": "Выиграй 5 боёв", "de": "Gewinne 5 Schlachten"}, "h2": {"tr": "15 düşman gemisini batır", "en": "Sink 15 enemy ships", "ru": "Потопи 15 вражеских кораблей", "de": "Versenke 15 feindliche Schiffe"}, "h3": {"tr": "40 gülleyi hedefe oturt", "en": "Land 40 hits", "ru": "Попади 40 раз", "de": "Erziele 40 Treffer"}, "h4": {"tr": "En çok 2 gemi kaybederek kazan", "en": "Win losing at most 2 ships", "ru": "Победи, потеряв не больше 2 кораблей", "de": "Gewinne und verliere höchstens 2 Schiffe"}, "h5": {"tr": "45 gülleden az atarak kazan", "en": "Win with fewer than 45 shots", "ru": "Победи, сделав меньше 45 выстрелов", "de": "Gewinne mit weniger als 45 Schüssen"}, "h6": {"tr": "Art arda 5 tam isabet", "en": "5 hits in a row", "ru": "5 попаданий подряд", "de": "5 Treffer hintereinander"}, "h7": {"tr": "Açık denizde 3 savaş kazan", "en": "Win 3 battles on the open sea", "ru": "Выиграй 3 боя в открытом море", "de": "Gewinne 3 Schlachten auf offener See"}, "h8": {"tr": "6 deniz savaşı bitir", "en": "Finish 6 sea battles", "ru": "Заверши 6 морских боёв", "de": "Beende 6 Seeschlachten"}, "x5": {"tr": "Korsan avında 2 kaptan yen", "en": "Beat 2 captains in the pirate hunt", "ru": "Победи 2 капитанов в охоте на пиратов", "de": "Besiege 2 Kapitäne in der Piratenjagd"}, "x6": {"tr": "Bir turnuvada yarı finale çık", "en": "Reach a tournament semi-final", "ru": "Выйди в полуфинал турнира", "de": "Erreiche ein Turnier-Halbfinale"}};for(const T of TASKS)if(KTASK[T[0]])T[5]=KTASK[T[0]];
@@ -2409,6 +2409,8 @@ function today(){let d=lsGet('ab:tasks');const k=dayKey();
  if(!d||d.day!==k){const pick=tier=>{const L=TASKS.filter(x=>x[1]===tier);return L[hashStr(k+tier+NSUF)%L.length][0]};
   d={day:k,ids:[pick('E'),pick('M'),pick('H')],p:{},done:{}};lsSet('ab:tasks',d)}return d}
 let streakN=0;
+// bugünkü bitmemiş görev belli bir adada savaş istiyorsa o ada
+window.kTaskMap=()=>{const M={k1:'tortuga',k3:'batik',k4:'mercan',k7:'yanardag'},d=today(),i=d.ids.find(x=>M[x]&&!d.done[x]);return i?M[i]:null};
 function taskEv(kind,e){const d=today();let changed=false;
  if(kind==='shot')streakN=e.hit?streakN+1:0;
  for(const id of d.ids){const T=TASKS.find(x=>x[0]===id);if(!T||T[3]!==kind||d.done[id])continue;const v=T[4](e)||0;if(!v)continue;
@@ -2925,7 +2927,7 @@ new MutationObserver(()=>{const b=$('#hkOpen');if(b&&(mode!=='bot'||botCar()===n
 })();
 /* ---- 6) Her bölümün kendi savaş haritası ve havası ---- */
 (function(){
-const ST=[['tortuga','day',''],['tortuga','dusk',''],['mercan','day',''],['mercan','dusk',''],['batik','day','wx-fog'],['batik','dusk',''],['mercan','night',''],['batik','dusk','wx-rain'],['batik','night','wx-fog'],['kraken','day','wx-rain']];
+const ST=[['tortuga','day',''],['tuz','dusk',''],['mercan','day',''],['sandik','dusk',''],['batik','day','wx-fog'],['marti','dusk',''],['yanardag','night',''],['firtina','dusk','wx-rain'],['sis','night','wx-fog'],['kraken','day','wx-rain']];
 const cur=()=>{try{const c=botCar();return mode==='bot'&&c!==null?ST[c]:null}catch(e){return null}};
 window.kMapForce=()=>{const s=cur();return s?s[0]:null};
 const oa=atmo;window.atmo=atmo=function(){const was=atmoK;oa();if(was===atmoK)return;const s=cur();if(!s)return;
@@ -2934,7 +2936,7 @@ const oa=atmo;window.atmo=atmo=function(){const was=atmoK;oa();if(was===atmoK)re
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
 </script>
-<script src="korsan.js?v=18183119"></script>
+<script src="korsan.js?v=87a2b73d"></script>
 <script src="hikaye-dil.js?v=140257ab"></script>
 <script src="hikaye.js?v=f3035311"></script>
 </body>

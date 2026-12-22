@@ -2,8 +2,9 @@
 (function(){
 const $=s=>document.querySelector(s);
 const A=()=>window.KAPI||{};
-const MAPS=['tortuga','batik','kafatasi','mercan'];
-const MAPN={tr:["Tortuga Koyu","Batık Mezarlığı","Kafatası Adası","Mercan Resifi"],en:['Tortuga Cove','Shipwreck Graveyard','Skull Island','Coral Reef'],ru:['Бухта Тортуга','Кладбище кораблей','Остров Черепа','Коралловый риф'],de:["Tortuga-Bucht", "Schiffsfriedhof", "Totenkopfinsel", "Korallenriff"]};
+// 9 ada (hikaye sırası). Sıra Godot sürümüyle aynı kalmalı: online maçta harita koy kodundan bu sıraya göre çıkar.
+const MAPS=['tortuga','tuz','mercan','sandik','batik','marti','yanardag','firtina','sis'];
+const MAPN={"tr": ["Tortuga Limanı", "Tuz Adası", "Mercan Resifi", "Sandık Adası", "Batık Koyu", "Martı Kayalıkları", "Yanardağ Adası", "Fırtına Denizi", "Sis Kayalıkları"], "en": ["Tortuga Harbor", "Salt Island", "Coral Reef", "Chest Island", "Wreck Cove", "Gull Rocks", "Volcano Island", "Storm Sea", "Mist Rocks"], "ru": ["Гавань Тортуги", "Соляной остров", "Коралловый риф", "Остров Сундука", "Бухта Затонувших", "Скалы Чаек", "Вулканический остров", "Штормовое море", "Туманные скалы"], "de": ["Hafen von Tortuga", "Salzinsel", "Korallenriff", "Truheninsel", "Wrackbucht", "Möwenfelsen", "Vulkaninsel", "Sturmsee", "Nebelfelsen"]};
 const POSE={papagan:{aim:'papagan-durbun',hit:'papagan-sevinc',miss:'papagan-saskin',fear:'papagan-korku',sad:'papagan-uzgun',win:'papagan-sevinc'}};
 for(const p of ['maymun','kedi','iguana'])POSE[p]={aim:p+'-nisan',hit:p+'-sevinc',miss:p+'-saskin',fear:p+'-korku',sad:p+'-uzgun',win:p+'-zafer'};
 const SIMGE={u:'u',z:'z',k:'k',d:'d',m:'m',c:'c',h:'h'};
@@ -30,7 +31,10 @@ function paint(){const p=petName(),c=capName();if(face&&!document.body.classList
  let src;const P=POSE[p];if(pose&&P[pose])src=`img/${P[pose]}.webp`;else src=`img/hayvan-${p}-menu.webp`;
  if(!pe.src.endsWith(src)){pe.classList.remove('pop');void pe.offsetWidth;pe.src=src;pe.classList.add('pop')}
  try{const a=A();$('#kName').textContent=(a.CAPN[a.lang]||a.CAPN.tr)[a.CAPS.indexOf(c)]}catch(e){}}
-function mapFor(){const a=A();try{const f=window.kMapForce&&window.kMapForce();if(f)return f}catch(e){}let h=0;const k=(a.code||'')+':'+(a.me?a.me.round:0);for(const ch of k)h=(h*131+ch.charCodeAt(0))>>>0;return MAPS[(h>>>7)%MAPS.length]}
+let mapK=null,mapV='';
+function mapFor(){const a=A();try{const f=window.kMapForce&&window.kMapForce();if(f)return f}catch(e){}let h=0;const k=(a.code||'')+':'+(a.me?a.me.round:0);if(k===mapK)return mapV;mapK=k;for(const ch of k)h=(h*131+ch.charCodeAt(0))>>>0;mapV=MAPS[(h>>>7)%MAPS.length];
+ // adalı günlük görev varken bilgisayara karşı o ada daha sık gelsin (görev bir günde bitebilsin)
+ try{const g=a.mode==='bot'&&window.kTaskMap&&kTaskMap();if(g&&Math.random()<.5)mapV=g}catch(e){}return mapV}
 window.kMapName=()=>{const m=curMap||mapFor();if(m==='kraken')return ({tr:"Kraken'in İni",en:"Kraken's Lair",ru:'Логово Кракена',de:'Kraken-Höhle'})[A().lang]||"Kraken'in İni";return (MAPN[A().lang]||MAPN.tr)[MAPS.indexOf(m)]};
 window.kMapKey=()=>curMap||mapFor();
 const FLT={tr:['Düşman filosu','Senin filon','gemi'],en:['Enemy fleet','Your fleet','ships'],ru:['Флот врага','Твой флот','кор.'],de:["Feindliche Flotte", "Deine Flotte", "Schiffe"]};
@@ -47,7 +51,16 @@ function fleet(st){const a=A(),me=a.me,FLEET=a.FLEET,shipName=a.shipName;const e
 
 // ===== hava: fırtınada su halkaları + şimşek; gece fener ışıkları (hepsi gemilerin altında) =====
 const cv=document.createElement('canvas');cv.id='kwx';document.body.prepend(cv);const cx=cv.getContext('2d');
-const nl=document.createElement('div');nl.id='knight';nl.innerHTML='<i style="left:6%;top:18%"></i><i style="left:91%;top:12%"></i><i style="left:4%;top:78%"></i><i style="left:94%;top:84%"></i><i style="left:48%;top:4%"></i>';document.body.prepend(nl);
+const nl=document.createElement('div');nl.id='knight';document.body.prepend(nl);
+// gece parlayan yerler: resimdeki fener, pencere, lav [x, y (resme oranla), boy, renk]
+const SR='255,190,100',LV='255,110,35',MV='110,240,230';
+const LAMPS={tortuga:[[.678,.555,19,SR],[.672,.09,24,SR],[.91,.355,16,SR],[.957,.33,14,SR]],tuz:[[.705,.46,20,SR],[.77,.42,19,SR]],mercan:[[.98,.345,16,SR],[.925,.33,17,SR],[.761,.635,15,MV]],
+ sandik:[[.665,.22,35,SR],[.84,.18,19,SR]],batik:[[.6,.16,20,SR],[.9,.27,20,SR],[.755,.05,20,SR]],marti:[[.84,.54,24,SR],[.94,.93,19,SR]],
+ yanardag:[[.765,.1,39,LV],[.72,.29,28,LV],[.65,.48,28,LV],[.708,.5,28,LV],[.94,.51,20,SR]],firtina:[[.672,.22,19,SR],[.726,.31,17,SR],[.855,.63,19,SR]],
+ sis:[[.636,.245,18,MV],[.605,.335,18,MV],[.675,.65,20,MV],[.88,.7,21,MV]],kraken:[[.91,.12,21,SR],[.94,.84,21,SR]]};
+function lamps(){const s=Math.max(innerWidth/1916,innerHeight/821),W=1916*s,H=821*s;
+ nl.innerHTML=(LAMPS[curMap]||[]).map(([x,y,b,c])=>`<i style="left:${Math.round(x*W)}px;top:${Math.round(innerHeight/2+(y-.5)*H)}px;width:${b}vmin;height:${b}vmin;margin:${-b/2}vmin;--c:${c}"></i>`).join('')}
+addEventListener('resize',()=>{if(curMap)lamps()});
 let rings=[],wxOn=false,flashT=0,lastT=0;
 function wxLoop(t){const b=document.body.classList,on=b.contains('ingame')&&b.contains('wx-rain')&&!b.contains('gfxlo')&&!document.hidden;
  if(on){if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}
@@ -221,7 +234,7 @@ document.querySelectorAll('.mlogo span,.glogo span').forEach(b=>arc(b,.2,7));
   document.addEventListener('pointerdown',e=>{if(T.classList.contains('pop')&&!T.contains(e.target)&&!O.contains(e.target))T.classList.remove('pop')})}}
 window.kAfter=after;
 function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim();const over=st&&st.winner;
- const m=mapFor();if(m!==curMap){curMap=m;mapbg.style.backgroundImage=`url(img/harita-${m}.webp)`}
+ const m=mapFor();if(m!==curMap){curMap=m;mapbg.style.backgroundImage=`url(img/harita-${m}.webp?v=2)`;document.body.dataset.kmap=m;lamps()}
  document.body.classList.toggle('kbattle',!!st&&document.body.classList.contains('battle'));
  fleet(st);
  if(st){const V=vis(),vh=V.hits(st),smv=[...st.sunkMe].filter(id=>{const sh=(me.ships||[]).find(x=>x.id===id);return !(sh&&sh.c.some(x=>V.hid.has(x)))}).length;const s={h:st.hits.opp.size,m:st.miss.opp.size,so:st.sunkOpp.size,hm:vh.size,sm:smv};
