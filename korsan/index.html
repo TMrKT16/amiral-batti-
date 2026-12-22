@@ -2510,7 +2510,7 @@ function boot(){const h=(location.hash||'').slice(1).toUpperCase();const last=ls
  else if(last&&last.room&&(last.m==='bot'||$('#nm').value)){enter(last.room,last.role,last.m)}
  render()}
 /* ---------- Bulut kaydı: platform hesabı varsa ilerleme hesaba yazılır (Yandex oyuncu verisi; ileride YouTube) ---------- */
-const SYNC_K=['ab:name','ab:pet','ab:rank','ab:ch','ab:st2','ab:stats','ab:tasks','ab:ach','ab:char','ab:diff','ab:career','ab:story','ab:season','ab:tut','ab:lang','ab:snd','ab:shake','ab:nsuf','ab:gfx'];
+const SYNC_K=['ab:name','ab:pet','ab:rank','ab:ch','ab:st2','ab:stats','ab:tasks','ab:ach','ab:char','ab:diff','ab:career','ab:story','ab:stPend','ab:season','ab:tut','ab:lang','ab:snd','ab:shake','ab:nsuf','ab:gfx'];
 let cloud=null,cloudT=0;const LOC0=lsGet('ab:locT');
 window.__cd=k=>{if(!SYNC_K.includes(k))return;try{store.setItem('ab:locT',JSON.stringify(Date.now()))}catch(e){}if(!cloud)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,1500)};
 function cloudPack(){const o={v:1,t:Date.now()};for(const k of SYNC_K){const v=lsGet(k);if(v!==null&&v!==undefined)o[k]=v}return o}
@@ -2526,9 +2526,18 @@ async function cloudPush(){if(!cloud||!cloud.ready)return;cpDirty=true;if(cpBusy
  if(cpDirty){clearTimeout(cpRetryT);cpRetryT=setTimeout(cloudPush,cpFail?Math.min(60000,5000*Math.pow(2,cpFail-1)):4000)}}
 window.addEventListener('online',()=>{if(cpDirty){cpLast=0;cloudPush()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cpDirty){cpLast=0;cloudPush()}});
+/* açılmamış hikaye sandıkları {kaptan:bölüm}; eski kayıtta tek sandık vardı {c,k} */
+const stPend=v=>!v||typeof v!=='object'?{}:'c' in v?{[v.c]:v.k|0}:{...v};
+/* iki cihazın hikayesi: her kaptanda ileride olan geçerli, hiçbir kaptan geri gitmez */
+function storyMerge(st,pend,lvl){const cl=v=>Math.max(0,Math.min(10,v|0)),s={...(lsGet('ab:story')||{})},q=stPend(lsGet('ab:stPend')),p=stPend(pend);let ch=false;
+ for(const c in (st&&typeof st==='object'?st:{}))if(cl(st[c])>cl(s[c])){s[c]=cl(st[c]);delete q[c];if(c in p)q[c]=p[c]|0;ch=true}
+ if(ch){lsSet('ab:story',s);lsSet('ab:stPend',q)}
+ const l=(lsGet('ab:career')||{}).lvl|0;if(cl(lvl)>l)lsSet('ab:career',{...(lsGet('ab:career')||{}),lvl:cl(lvl)})}
 async function cloudPull(){if(!cloud)return;try{const o=await cloud.load();
  const lt=(cloud.art&&LOC0==null)?-1:(lsGet('ab:locT')||0),remote=o&&o.v===1;
- if(remote&&(+o.t||0)>=lt){for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(+o.t||0));
+ const L=[lsGet('ab:story'),lsGet('ab:stPend'),(lsGet('ab:career')||{}).lvl];
+ if(remote&&(+o.t||0)<lt)storyMerge(o['ab:story'],o['ab:stPend'],(o['ab:career']||{}).lvl);
+ if(remote&&(+o.t||0)>=lt){for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(+o.t||0));storyMerge(...L);
   try{$('#nm').value=lsGet('ab:name')||'';NSUF=lsGet('ab:nsuf')||NSUF}catch(e){}
   try{setChar(0);petView=null;setPet(0);renderProfile()}catch(e){}}
  cloud.ready=true;if(!remote||(+o.t||0)<lt)cloudPush()}catch(e){if(cloud&&!cloud.art)cloud.ready=true}}
@@ -2900,13 +2909,14 @@ function journal(){const lv=sLvl(),J=ov.querySelector('.hkjl');J.replaceChildren
  for(let k=0;k<10;k++){if(!S(k).note)continue;const d=document.createElement('div');d.className='hkjn'+(k<lv||HK_TEST?'':' lock');
   d.innerHTML='<small></small><p></p>';d.querySelector('small').textContent=`${k+1}. ${carNm(k)} · ${G('PLACE')[k]}`;d.querySelector('p').textContent=k<lv||HK_TEST?S(k).note:U('jLock');J.append(d)}
  ov.querySelector('.hkjour').classList.remove('hidden')}
-function playChest(k){if(!S(k).note){finAnim(true,()=>{lsSet('ab:stPend',null);playScene(k,S(k).outro,()=>{ov.querySelector('.hkscene').classList.add('hidden');render();setTimeout(()=>toast(U('done'),5000),400)})});return}
+const pDone=()=>{const q=stPend(lsGet('ab:stPend'));delete q[curCap()];lsSet('ab:stPend',q)};
+function playChest(k){if(!S(k).note){finAnim(true,()=>{pDone();playScene(k,S(k).outro,()=>{ov.querySelector('.hkscene').classList.add('hidden');render();setTimeout(()=>toast(U('done'),5000),400)})});return}
 const ch=ov.querySelector('.hkchest'),cw=ch.querySelector('.hkcw');ch.classList.remove('hidden');cw.className='hkcw';
  const fin=!S(k).note,pp=ch.querySelector('.hkpaper');pp.classList.toggle('gem',fin);
  pp.querySelector('small').textContent=fin?U('gem'):`${carNm(k)} · ${G('NOTF')[curCap()]}`;pp.querySelector('p').textContent=fin?'💎':S(k).note;
  ch.querySelector('.hkok').textContent=fin?U('gemYours'):U('keep');
  setTimeout(()=>cw.classList.add('shake'),100);setTimeout(()=>{cw.classList.add('open');try{(SFX.rank||SFX.click)()}catch(e){}},1100);setTimeout(()=>cw.classList.add('paper'),1700);
- ch.querySelector('.hkok').onclick=()=>{au();ch.classList.add('hidden');lsSet('ab:stPend',null);
+ ch.querySelector('.hkok').onclick=()=>{au();ch.classList.add('hidden');pDone();
   playScene(k,S(k).outro,()=>{ov.querySelector('.hkscene').classList.add('hidden');render();
    if(fin)setTimeout(()=>toast(U('done'),5000),400)})}}
 /* kendi final sahnesi hazır olan kaptanlar: sis dağılır, sonra Efendi'yle hesap kapanır */
@@ -2927,14 +2937,14 @@ function finAnim(win,done,noVid){if(!noVid){finVid(win?(FINV.includes(curCap())?
  const T=[];if(!win){T.push(setTimeout(()=>{try{(SFX.fire||SFX.click)()}catch(e){}},900),setTimeout(()=>{try{(SFX.fire||SFX.click)()}catch(e){}},2300))}else T.push(setTimeout(()=>{try{(SFX.rank||SFX.click)()}catch(e){}},1600));
  let ended=false;const end=()=>{if(ended)return;ended=true;T.forEach(clearTimeout);f.className='hkfin hidden';done&&done()};
  T.push(setTimeout(end,win?6500:5200));f.querySelector('.hkskip').onclick=e=>{e.stopPropagation();au();end()}}
-function openStory(){build();render();ov.classList.remove('hidden');document.body.classList.add('hkstory');const q=lsGet('ab:stPend'),p=q&&q.c===curCap()?q.k:null;
+function openStory(){build();render();ov.classList.remove('hidden');document.body.classList.add('hkstory');const p=stPend(lsGet('ab:stPend'))[curCap()];
  if(Number.isInteger(p)&&p>=0&&p<10){shipAt(p);setTimeout(()=>playChest(p),500)}}
 window.openStory=openStory;
 $('#bCareer').onclick=()=>{au();$('#mDiff').classList.add('hidden');openStory()};
 
 /* ---- 5) Zafer sonrası: sandık düğmesi ---- */
 const ce=careerEnd;window.careerEnd=careerEnd=function(oc){const c=botCar();const win=mode==='bot'&&c!==null&&oc&&oc.res==='win',first=win&&c===sLvl(),glob=c===carLvl();
- ce(oc);if(win){if(first){sSet(c+1);lsSet('ab:stPend',{c:curCap(),k:c});if(!glob){addRP(20+c*10);setTimeout(()=>toast(t(c+1>=10?'carDone':'carWin',carNm(c)),4500),1200)}}
+ ce(oc);if(win){if(first){sSet(c+1);lsSet('ab:stPend',{...stPend(lsGet('ab:stPend')),[curCap()]:c});if(!glob){addRP(20+c*10);setTimeout(()=>toast(t(c+1>=10?'carDone':'carWin',carNm(c)),4500),1200)}}
   const box=$('#ovbox');let b=$('#hkOpen');if(!b){b=document.createElement('button');b.id='hkOpen';b.className='pri mb pri2 gb';box.insertBefore(b,$('#bAgain'))}
   b.classList.remove('hidden');b.textContent=first?U('open'):U('toMap');b.onclick=()=>{au();leave();setTimeout(openStory,150)}}};
 // başka maçlarda düğme görünmesin
