@@ -791,7 +791,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
 <link rel="stylesheet" href="korsan.css?v=6966ff9a">
-<link rel="stylesheet" href="hikaye.css?v=e67ec8eb">
+<link rel="stylesheet" href="hikaye.css?v=2e097f1f">
 </head>
 <body>
 <header>
@@ -2895,7 +2895,7 @@ const ch=ov.querySelector('.hkchest'),cw=ch.querySelector('.hkcw');ch.classList.
   playScene(k,S(k).outro,()=>{ov.querySelector('.hkscene').classList.add('hidden');render();
    if(fin)setTimeout(()=>toast(U('done'),5000),400)})}}
 /* kendi final sahnesi hazır olan kaptanlar: sis dağılır, sonra Efendi'yle hesap kapanır */
-const FINV=['kizilsakal','genc'],SOZAN={genc:7.8};
+const FINV=['kizilsakal','genc','firtina','yasli'],SOZAN={genc:7.8};
 function finVid(src,done,win){const soz=win&&FINV.includes(curCap());const f=ov.querySelector('.hkfin'),v=f.querySelector('.hkvid');let ended=false,tt=0;
  const end=()=>{if(ended)return;ended=true;clearTimeout(tt);try{v.pause()}catch(e){}v.removeAttribute('src');v.load();f.className='hkfin hidden';document.body.classList.remove('hkplay');done&&done()};
  f.className='hkfin vid'+(win?' win':'');document.body.classList.add('hkplay');f.querySelector('small').textContent=win?U('winS'):U('finSub');f.querySelector('b').textContent=win?U('winT'):U('finT');f.querySelector('.hksp').replaceChildren();f.querySelector('.hksoz').textContent=soz?`“${U('son_'+curCap())}”`:'';
