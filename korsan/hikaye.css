@@ -96,7 +96,7 @@
 @keyframes hkft2{0%,50%{opacity:0;transform:translateY(20px)}62%,100%{opacity:1;transform:none}}
 .hkfin.win .hkft small{color:#9fe8ff}
 .hkvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#05101a}
-.hkfin.vid .hkvid{display:block}
+.hkfin.vid .hkvid{display:block}.hkfin.vid.win .hkvid{object-position:50% 15%}
 .hksoz{text-wrap:balance;position:absolute;left:8%;right:8%;bottom:5%;margin:0;z-index:3;text-align:center;font-weight:700;font-size:clamp(17px,2.6vw,38px);line-height:1.3;color:#fff3cf;text-shadow:0 0 6px #000,0 2px 4px #000,0 0 14px #000;opacity:0;transition:opacity .5s;pointer-events:none}
 .hkfin.sz .hksoz{opacity:1}
 .hkfin.vid .hkeye,.hkfin.vid .hkfdark{display:none}
