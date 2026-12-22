@@ -802,3 +802,6 @@ html body.ingame.battle.tod-night .side:not(.show) .board{background:rgba(6,85,1
 /* Fırtına Denizi'nin resmi zaten koyu */
 body.ingame.wx-rain[data-kmap=firtina] #kmapbg{filter:brightness(.9) saturate(.85)}
 body.ingame.tod-night[data-kmap=firtina] #kmapbg{filter:brightness(.72) saturate(.8)}
+
+/* Ateş / Bekle göstergesi kalktı (2026-12-22): düğme gibi duruyor ama işe yaramıyordu; sıra üst yazıda görünür */
+html body .kfire{display:none!important}
