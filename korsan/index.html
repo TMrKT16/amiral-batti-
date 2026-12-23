@@ -791,7 +791,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
 <link rel="stylesheet" href="korsan.css?v=d028461a">
-<link rel="stylesheet" href="hikaye.css?v=bd8a006b">
+<link rel="stylesheet" href="hikaye.css?v=97f6af60">
 </head>
 <body>
 <header>
@@ -2129,7 +2129,7 @@ const CAREER=[['Çaylak Sam','a',0],['Tuzlu Tom','a',.15],['Tek Gözlü Lola','s
 const carLvl=()=>Math.min(CAREER.length,Math.max(0,+(lsGet('ab:career')||{}).lvl||0));
 const botCar=()=>{const c=lsGet('ab:botcar');return Number.isInteger(c)&&CAREER[c]?c:null};
 function botDiff(){const c=botCar();return c!==null?CAREER[c][1]:(lsGet('ab:diff')||'s')}
-const CARN={en:['Rookie Sam','Salty Tom','One-Eyed Lola','Hook Bill','Rusty Blade','Black Gull','Gold Tooth Rosa','Thunder','Ghost Captain','Master of the Kraken'],ru:['Салага Сэм','Солёный Том','Одноглазая Лола','Билл Крюк','Ржавый Клинок','Чёрная Чайка','Золотой Зуб Роза','Гром','Капитан-призрак','Повелитель Кракена'],de:["Grünschnabel Sam", "Salziger Tom", "Einäugige Lola", "Haken-Bill", "Rostige Klinge", "Schwarze Möwe", "Goldzahn-Rosa", "Donner", "Geisterkapitän", "Herr des Kraken"]};
+const CARN={en:['Rookie Sam','Salty Tom','One-Eyed Lola','Hook Bill','Rusty Blade','Black Gull','Gold Tooth Rosa','Thunder','Ghost Captain','Master of the Kraken'],ru:['Салага Сэм','Солёный Том','Одноглазая Лола','Билл Крюк','Ржавый Клинок','Чёрная Чайка','Золотой Зуб Роза','Гром','Капитан-призрак','Повелитель Кракена'],de:["Grünschnabel Sam", "Salziger Tom", "Einäugige Lola", "Haken-Bill", "Rostklinge", "Schwarze Möwe", "Goldzahn-Rosa", "Donner", "Geisterkapitän", "Meister des Kraken"]};
 const carNm=c=>(CARN[lang]||[])[c]||CAREER[c][0];
 function botName(){const c=botCar();return c!==null?carNm(c):t('botName')}
 function renderCareer(){const L=$('#carList'),lv=carLvl();$('#carN').textContent=lv+' / '+CAREER.length;
@@ -2853,15 +2853,23 @@ genc:['Baban seni düşünüp bu sayfaları bırakmış!','Baban Deniz Kalbi\'ni
 firtina:['Başına ödül konmuş kaptan. Dikkatli olmalıyız.','Tom seni para için satacakmış!','İşte kanıt! Donanma Efendi\'den rüşvet alıyor.','Efendi senden korkuyor, adamlarını üstüne salıyor.','Eski gemini kayıtlardan silmişler, iz kalmasın diye!','Efendi Kızıl Sakal\'ın gemisini çaldırmış. O da kurban!','Rosa sana güveniyor. Bir dost bulduk!','Batırmayı reddettiğin gemi Kaptan Deniz\'inmiş!','Hayalet, kurtarmaya çalıştığın kaptan! Kızı onu arıyor.'],
 yasli:['Çırağın seninle alay ediyor kaptan.','Sana öğrettiklerini sana karşı kullanmak istiyor!','Seni oyalamak istiyorlar. Acele etmeliyiz!','Eski tayfaların bile Efendi\'ye geçmiş...','Eski gemin burada yatıyor. Çok üzücü.','Martı eski miçon Kızıl Sakal\'ı da soymuş!','Rosa borcunu ödedi. Eski günlerin hatırına.','Fırtına adlı subay senin kadar inatçıymış, hah!','Kaptan Deniz\'in kızı genç bir kaşif olmuş!']};
 
-const UTR={son_kizilsakal:"Hazinemi çalan da çaldıran da yenildi. Bu hikaye burada biter, Efendi!",son_genc:"Babamı benden alan adamın hikayesi bitti. Bizimki yeni başlıyor.",son_firtina:"Denizler satılık değil, Efendi. Senin hikayen de benim kaçışım da burada bitti.",son_yasli:"Son ders buydu, çırak. Senin hikayen de benim son seferim de burada biter.",winS:"Kraken'in Efendisi yenildi",title:"Deniz Kalbi'nin Peşinde",notes:'📜 Notlar',ch:'Bölüm',go:'⚔ Savaşa başla',again:'⚔ Tekrar savaş',back:'Haritaya dön',keep:'Notu sakla',gemYours:'Deniz Kalbi senin!',gem:'Deniz Kalbi',skip:'Geç ›',jT:'📜 Sandıklardan çıkan notlar',close:'Kapat',jLock:'🔒 Bu sandık henüz açılmadı.',locked:'Önce {0}. bölümdeki korsanı yen!',done:'Hikaye tamamlandı! 🏴‍☠️',finSub:'Bölüm 10 · Son savaş',finT:"Kraken'in İni",winT:'Yedi Denizlerin Efendisi',prev:'Önceki bölümde',next:'Sıradaki durak: {0}!',hooray:'Yaşasın! Yedi denizlerin efendisi sensin kaptan!',open:'📦 Gizli sandığı aç',toMap:'🗺 Haritaya dön',parrot:'Papağan'};
+const UTR={son_kizilsakal:"Hazinemi çalan da çaldıran da yenildi. Bu hikaye burada biter, Efendi!",son_genc:"Babamı benden alan adamın hikayesi bitti. Bizimki yeni başlıyor.",son_firtina:"Denizler satılık değil, Efendi. Senin hikayen de benim kaçışım da burada bitti.",son_yasli:"Son ders buydu, çırak. Senin hikayen de benim son seferim de burada biter.",winS:"Kraken'in Efendisi yenildi",title:"Deniz Kalbi'nin Peşinde",notes:'📜 Notlar',ch:'Bölüm',go:'⚔ Savaşa başla',again:'⚔ Tekrar savaş',back:'Haritaya dön',keep:'Notu sakla',gemYours:'Deniz Kalbi senin!',gem:'Deniz Kalbi',skip:'Geç ›',jT:'📜 Sandıklardan çıkan notlar',close:'Kapat',jLock:'🔒 Bu sandık henüz açılmadı.',locked:'Önce {0}. bölümdeki korsanı yen!',done:'Hikaye tamamlandı! 🏴‍☠️',finSub:'Bölüm 10 · Son savaş',finT:"Kraken'in İni",winT:'Yedi Denizlerin Efendisi',prev:'Önceki bölümde',next:'Sıradaki durak: {0}!',hooray:'Yaşasın! Yedi denizlerin efendisi sensin kaptan!',open:'📦 Gizli sandığı aç',toMap:'🗺 Haritaya dön',parrot:'Papağan',book:'📖 Hikaye Defteri',chs:'‹ Bölümler',nextCh:'Sonraki bölüm ›',bLock:'Bu bölümü bitirince burada okuyabilirsin.',fight:'Savaş: {0}',capDone:'{0} / 10 bölüm',pgBack:'Önceki sayfa',tWin:'🧪 Savaşı kazan'};
 const TRD={PLACE,PI,RL,SUB,NOTF,CS,PRO,NAR,EXP,U:UTR};
 const G=n=>{const x=(window.HKD||{})[lang];if(!x||!x[n])return TRD[n];if(n==='PI')return TRD.PI.map((p,i)=>[p[0],x.PI[i]||p[1]]);if(n==='CS'){const o={};for(const c in TRD.CS){const T=TRD.CS[c],X=x.CS[c]||{};o[c]={c:T.c.map((v,i)=>[v[0],(X.c||[])[i]||v[1]]),n:T.n.map((v,i)=>(X.n||[])[i]||v),o:Object.fromEntries(Object.entries(T.o).map(([k,v])=>[k,[v[0],(X.o||{})[k]||v[1]]])),fin:[T.fin[0],X.fin||T.fin[1]]}}return o}return x[n]};
 const U=(k,a)=>{const s=(G('U')[k]||UTR[k]);return a===undefined?s:s.replace('{0}',a)};
 const S=k=>{const c=G('CS')[curCap()]||G('CS').kizilsakal,cl=c.c[k];const cap=curCap(),nar=k?(G('NAR')[cap]||G('NAR').kizilsakal)[k]:(G('PRO')[cap]||G('PRO').kizilsakal);const intro=[['N',k?U('prev'):(G('SUB')[cap]||''),nar],['P',G('PI')[k][0],G('PI')[k][1]],['R',G('RL')[k]],['C',cl[0],cl[1]]];
  if(k===9)return{intro,note:null,outro:[['C',c.fin[0],c.fin[1]],['P','sevinc',U('hooray')]]};
  const ex=(G('EXP')[cap]||G('EXP').kizilsakal)[k];const outro=[['P','saskin',ex],['P',k%2?'goster':'sevinc',U('next',G('PLACE')[k+1])]];if(c.o[k])outro.push(['C',c.o[k][0],c.o[k][1]]);return{intro,note:c.n[k],outro}};
+/* Roman gibi hikaye metni: sadece hikaye ekranı açılınca, seçili dilde iner. İnmezse yukarıdaki kısa sözler kullanılır. */
+const HKMV='1d950977';let hkmP={};
+const hkmLoad=()=>{const l=lang;if((window.HKM||{})[l])return Promise.resolve();return hkmP[l]=hkmP[l]||new Promise(r=>{const e=document.createElement('script');const end=()=>{delete hkmP[l];r()};
+ e.onload=e.onerror=end;setTimeout(end,6000);e.src=`hikaye-metin-${l}.js?v=${HKMV}`;document.head.append(e)})};
+const RC=c=>((window.HKM||{})[lang]||{})[c||curCap()]||null;
+const RM=(k,c)=>{const x=RC(c);return x?x.b[k]:null};
+/* Açılış videosu hazır olan kaptanlar. Dosya: video/acilis-<kaptan>.mp4 ; hazır olunca adını buraya ekle. */
+const ACILIS=[];
 // her kaptanın kendi ilerlemesi
-const sLvl=()=>{const s=lsGet('ab:story')||{};return Math.max(0,Math.min(10,s[curCap()]|0))};
+const sLvl=c=>{const s=lsGet('ab:story')||{};return Math.max(0,Math.min(10,s[c||curCap()]|0))};
 const sSet=v=>{const s=lsGet('ab:story')||{};s[curCap()]=v;lsSet('ab:story',s)};
 /* ---- 4) Harita ekranı ---- */
 const rk=k=>`img/rakip-${String(k+1).padStart(2,'0')}.webp`;
@@ -2870,32 +2878,78 @@ const pathTo=n=>POS.slice(0,n+1).map(([x,y],i)=>{const Y=y*.5625;if(!i)return`M$
 function build(){if(ov)return;ov=document.createElement('div');ov.id='hkOv';ov.className='hidden';
  ov.innerHTML=`<div class="hkmap"><img class="hkbg" src="img/hikaye-harita.webp" alt=""><svg class="hkpath" viewBox="0 0 100 56.25" preserveAspectRatio="none"><path class="hkp0"/><path class="hkp1"/></svg>
   <div class="hknodes"></div><img class="hkship" src="img/kalyon-uzak.webp" alt="">
-  <div class="hktop"><b class="hkti"></b><span class="hkn"></span><button class="hktest">🧪 Zafer animasyonu</button><button class="hknotes"></button><button class="hkx" aria-label="x">✕</button></div></div>
+  <div class="hktop"><b class="hkti"></b><span class="hkn"></span><button class="hknotes"></button><button class="hkx" aria-label="x">✕</button></div></div>
   <div class="hkscene hidden"><div class="hkchap"></div><div class="hkbox"><img class="hkpor" alt=""><div><b class="hkwho"></b><p class="hktxt"></p></div><span class="hknext">▶</span></div>
-   <div class="hkbtns hidden"><button class="mb kb red hkgo">⚔ Savaşa başla</button><button class="mb gb hkback"></button></div></div>
+   <div class="hkpage hidden"><img class="hkpc" alt=""><div class="hkpt"></div><img class="hkpr" alt=""><button class="hkpb">‹</button><small class="hkpn"></small><span class="hkpf">▶</span></div><button class="hkpskip hidden"></button>
+   <div class="hkbtns hidden"><button class="mb kb red hkgo">⚔ Savaşa başla</button><button class="mb gb hkback"></button>${HK_TEST?'<button class="mb gb hktw"></button>':''}</div></div>
   <div class="hkchest hidden"><div class="hkcw"><div class="hkbox3"><img class="hkkap" src="img/sandik-kapali.webp" alt=""><img class="hkac" src="img/sandik-acik.webp" alt=""></div>
    <div class="hkglow"></div><div class="hkpaper"><small></small><p></p></div><button class="mb kb red hkok"></button></div></div>
   <div class="hkfin hidden"><div class="hkfbg"></div><video class="hkvid" playsinline preload="none"></video><p class="hksoz"></p><div class="hkfdark"></div><i class="hkeye l"></i><i class="hkeye r"></i><div class="hkflash"></div>
    <div class="hksp"></div><div class="hkft"><small></small><b></b></div><button class="hkskip"></button></div>
-  <div class="hkjour hidden"><div class="hkjb"><h3 class="hkjt"></h3><div class="hkjl"></div><button class="mb gb hkjc"></button></div></div>`;
+  <div class="hkjour hidden"><div class="hkjb"><h3 class="hkjt"></h3><div class="hkjl"></div><button class="mb gb hkjc"></button></div></div>
+  <div class="hkbook hidden"><div class="hkbk"><div class="hkbt"></div><div class="hkbm"></div><button class="hkbx" aria-label="x">✕</button></div></div>`;
  document.body.append(ov);
  ov.querySelector('.hkx').onclick=()=>{au();ov.classList.add('hidden');document.body.classList.remove('hkstory')};
- ov.querySelector('.hknotes').onclick=()=>{au();journal()};
- ov.querySelector('.hktest').onclick=()=>{au();playChest(9)};if(!HK_TEST)ov.querySelector('.hktest').remove();
+ ov.querySelector('.hknotes').onclick=()=>{au();hkmLoad().then(()=>RC()?book():journal())};
+ ov.querySelector('.hkbx').onclick=()=>{au();ov.querySelector('.hkbook').classList.add('hidden')};
  ov.querySelector('.hkjc').onclick=()=>ov.querySelector('.hkjour').classList.add('hidden');
  // rota
  ov.querySelector('.hkp0').setAttribute('d',pathTo(9));
  const N=ov.querySelector('.hknodes');POS.forEach(([x,y],k)=>{const b=document.createElement('button');b.className='hknode';b.style.left=x+'%';b.style.top=y+'%';
   b.innerHTML=`<img src="${rk(k)}" alt=""><i></i><em></em>`;b.onclick=()=>{au();nodeTap(k)};N.append(b)})}
-function render(){const lv=sLvl();ov.querySelector('.hkti').textContent=U('title');ov.querySelector('.hknotes').textContent=U('notes');ov.querySelector('.hkback').textContent=U('back');ov.querySelector('.hkskip').textContent=U('skip');ov.querySelector('.hkjt').textContent=U('jT');ov.querySelector('.hkjc').textContent=U('close');
+function render(){const lv=sLvl();ov.querySelector('.hkti').textContent=U('title');ov.querySelector('.hknotes').textContent=U('book');ov.querySelector('.hkback').textContent=U('back');ov.querySelector('.hkskip').textContent=U('skip');ov.querySelector('.hkjt').textContent=U('jT');ov.querySelector('.hkjc').textContent=U('close');
  ov.querySelectorAll('.hknode em').forEach((e,k)=>e.textContent=(k+1)+'. '+G('PLACE')[k]);ov.querySelector('.hkn').textContent=(G('SUB')[curCap()]||'')+' · '+Math.min(lv,10)+' / 10';
  ov.querySelectorAll('.hknode').forEach((b,k)=>{b.className='hknode'+(k<lv?' won':k===lv?' next':HK_TEST?'':' lock');b.querySelector('i').textContent=k<lv?'✓':k===lv||HK_TEST?'⚔':'🔒'});
  ov.querySelector('.hkp1').setAttribute('d',lv>0?pathTo(Math.min(lv,9)):'');
  shipAt(Math.min(lv,9))}
 function shipAt(k){const s=ov.querySelector('.hkship'),[x,y]=POS[k];s.style.left=x+'%';s.style.top=y+'%'}
-function nodeTap(k){const lv=sLvl();if(k>lv&&!HK_TEST){toast(U('locked',lv+1),2600);return}const go=()=>playScene(k,S(k).intro,()=>battleBtns(k));if(k===9)finAnim(false,go);else go()}
+function nodeTap(k){const lv=sLvl();if(k>lv&&!HK_TEST){toast(U('locked',lv+1),2600);return}const go=()=>RM(k)?playPages(k,'a',()=>battleBtns(k)):playScene(k,S(k).intro,()=>battleBtns(k));
+ hkmLoad().then(()=>{if(k===9)finAnim(false,go);else if(k===0&&ACILIS.includes(curCap()))finVid(`video/acilis-${curCap()}.mp4`,go,false,[U('ch')+' 1',G('SUB')[curCap()]]);else go()})}
+/* ---- Kitap sayfaları: dokundukça ilerler, ‹ geri döner, Geç hepsini atlar ---- */
+const HF={m:'mini',k:'kahkaha',z:'kizgin',u:'uzgun'};
+function paras(el,txt){for(const l of txt.split('\n')){const p=document.createElement('p'),les=l.startsWith('> ');if(les)p.className='les';
+  (les?l.slice(2):l).split('*').forEach((x,i)=>{if(!x)return;if(i%2){const e=document.createElement('i');e.textContent=x;p.append(e)}else p.append(x)});el.append(p)}}
+function playPages(k,part,done){const c=curCap(),b=RM(k,c),q=x=>ov.querySelector(x),sc=q('.hkscene'),pg=q('.hkpage'),bx=q('.hkbox'),sk=q('.hkpskip'),ft=k===0&&part==='a',P=[];
+ if(ft)P.push(['',null,0]);const pi='abc'.indexOf(part);b[part].forEach((x,i)=>P.push([x,b.y[pi][i],b.r[pi][i]==='1']));
+ const end=()=>{pg.onclick=null;pg.classList.add('hidden');sk.classList.add('hidden');bx.classList.remove('hidden');done&&done()};
+ if(!P.length){end();return}
+ sc.classList.remove('hidden');q('.hkbtns').classList.add('hidden');bx.classList.add('hidden');pg.classList.remove('hidden');
+ q('.hkchap').textContent=`${U('ch')} ${k+1} · ${b.t}`;sk.textContent=U('skip');q('.hkpb').setAttribute('aria-label',U('pgBack'));
+ let i=0;const last=()=>i===P.length-1;
+ const show=()=>{const [x,f,r]=P[i],T=q('.hkpt'),C=q('.hkpc'),V=q('.hkpr');T.replaceChildren();T.scrollTop=0;
+  pg.classList.toggle('cover',f===null);C.classList.toggle('hidden',f===null);V.classList.toggle('hidden',!r);
+  if(f===null){const h=document.createElement('h3');h.textContent=RC(c).t;T.append(h);paras(T,'*'+RC(c).g+'*')}
+  else{C.src=`img/kaptan-${c}-${HF[f]}.webp`;if(r)V.src=rk(k);paras(T,x)}
+  pg.classList.remove('in');void pg.offsetWidth;pg.classList.add('in');
+  q('.hkpn').textContent=(i+1)+' / '+P.length;q('.hkpb').style.visibility=i?'visible':'hidden';
+  const fin=part==='a'&&last();q('.hkpf').style.visibility=fin?'hidden':'visible';sk.classList.toggle('hidden',fin);
+  pg.classList.toggle('son',fin);if(fin)done&&done();else q('.hkbtns').classList.add('hidden');
+  // küçük telefonda uzun sayfa taşmasın: yazı sığana kadar küçülür
+  T.style.fontSize='';let z=parseFloat(getComputedStyle(T).fontSize);while(T.scrollHeight>T.clientHeight+1&&z>12){z-=.5;T.style.fontSize=z+'px'}};
+ pg.onclick=()=>{if(!last()){i++;SFX.click&&SFX.click();show()}else if(part!=='a')end()};
+ q('.hkpb').onclick=e=>{e.stopPropagation();if(i){i--;SFX.click&&SFX.click();show()}};
+ sk.onclick=e=>{e.stopPropagation();au();if(part==='a'){i=P.length-1;show()}else end()};show()}
+/* ---- Hikaye Defteri: biten bölümler baştan sona okunur ---- */
+let bkCap=null;
+const bkOpen=(c,k)=>HK_TEST||(k<sLvl(c)&&stPend(lsGet('ab:stPend'))[c]!==k);
+function book(){bkCap=curCap();ov.querySelector('.hkbook').classList.remove('hidden');bookTabs();bookList()}
+function bookTabs(){const T=ov.querySelector('.hkbt');T.replaceChildren(...CAPS.map((c,n)=>{const b=document.createElement('button');b.className=(c===bkCap?'on':'')+(bkOpen(c,0)?'':' dim');
+  const im=document.createElement('img');im.src=`img/kaptan-${c}-mini.webp`;im.alt='';const s=document.createElement('small');s.textContent=(CAPN[lang]||CAPN.tr)[n];b.append(im,s);
+  b.onclick=()=>{au();bkCap=c;bookTabs();bookList()};return b}))}
+function bookList(){const M=ov.querySelector('.hkbm'),R=RC(bkCap);M.replaceChildren();M.scrollTop=0;const h=document.createElement('h3');h.textContent=R.t;const g=document.createElement('p');g.className='epi';g.textContent=R.g;
+ const n=document.createElement('p');n.className='cnt';n.textContent=U('capDone',HK_TEST?10:sLvl(bkCap));M.append(h,g,n);
+ R.b.forEach((b,k)=>{const o=bkOpen(bkCap,k),e=document.createElement('button');e.className='hkbc'+(o?'':' lock');e.textContent=`${o?'':'🔒 '}${k+1}. ${o?b.t:G('PLACE')[k]}`;
+  e.onclick=()=>{au();if(o)bookRead(k);else toast(U('bLock'),2600)};M.append(e)})}
+function bookRead(k){const M=ov.querySelector('.hkbm'),b=RM(k,bkCap);M.replaceChildren();M.scrollTop=0;
+ const nav=()=>{const d=document.createElement('div');d.className='hkbn';const l=document.createElement('button');l.textContent=U('chs');l.onclick=()=>{au();bookList()};d.append(l);
+  if(k<9&&bkOpen(bkCap,k+1)){const r=document.createElement('button');r.textContent=U('nextCh');r.onclick=()=>{au();bookRead(k+1)};d.append(r)}return d};
+ const h=document.createElement('h3');h.textContent=`${U('ch')} ${k+1}: ${b.t}`;const X=document.createElement('div');X.className='hkbtx';
+ paras(X,b.a.join('\n'));const w=document.createElement('div');w.className='hkbw';const im=document.createElement('img');im.src=rk(k);im.alt='';const wt=document.createElement('b');wt.textContent='⚔ '+U('fight',carNm(k));w.append(im,wt);X.append(w);
+ if(b.b.length)paras(X,b.b.join('\n'));const nt=(G('CS')[bkCap]||{n:[]}).n[k];if(nt){const q=document.createElement('blockquote');q.textContent=nt;X.append(q)}
+ if(b.c.length)paras(X,b.c.join('\n'));M.append(nav(),h,X,nav())}
 function capLine(o){const c=curCap();const v=o.C[c]||o.C.kizilsakal;return['C',v[0],v[1]]}
 function playScene(k,lines,done){const sc=ov.querySelector('.hkscene');sc.classList.remove('hidden');ov.querySelector('.hkbtns').classList.add('hidden');
+ for(const x of ['.hkpage','.hkpskip'])ov.querySelector(x).classList.add('hidden');ov.querySelector('.hkbox').classList.remove('hidden');
  ov.querySelector('.hkchap').textContent=`${U('ch')} ${k+1} · ${G('PLACE')[k]}`;let i=0;const box=ov.querySelector('.hkbox');
  const show=()=>{let L=lines[i];if(!Array.isArray(L))L=capLine(L);let src,who,txt;
   if(L[0]==='N'){src='';who='📖 '+L[1];txt=L[2]}
@@ -2909,32 +2963,34 @@ function playScene(k,lines,done){const sc=ov.querySelector('.hkscene');sc.classL
 function battleBtns(k){const bb=ov.querySelector('.hkbtns');bb.classList.remove('hidden');
  bb.querySelector('.hkgo').textContent=k<sLvl()?U('again'):U('go');
  bb.querySelector('.hkgo').onclick=()=>{au();ov.classList.add('hidden');document.body.classList.remove('hkstory','hkplay');ov.querySelector('.hkscene').classList.add('hidden');lsSet('ab:botcar',k);lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};
+ const tw=bb.querySelector('.hktw');if(tw){tw.textContent=U('tWin');tw.onclick=()=>{au();if(k>=sLvl())sSet(k+1);ov.querySelector('.hkscene').classList.add('hidden');render();playChest(k)}}
  bb.querySelector('.hkback').onclick=()=>{au();ov.querySelector('.hkscene').classList.add('hidden')}}
 function journal(){const lv=sLvl(),J=ov.querySelector('.hkjl');J.replaceChildren();
  for(let k=0;k<10;k++){if(!S(k).note)continue;const d=document.createElement('div');d.className='hkjn'+(k<lv||HK_TEST?'':' lock');
   d.innerHTML='<small></small><p></p>';d.querySelector('small').textContent=`${k+1}. ${carNm(k)} · ${G('PLACE')[k]}`;d.querySelector('p').textContent=k<lv||HK_TEST?S(k).note:U('jLock');J.append(d)}
  ov.querySelector('.hkjour').classList.remove('hidden')}
 const pDone=()=>{const q=stPend(lsGet('ab:stPend'));delete q[curCap()];lsSet('ab:stPend',q)};
-function playChest(k){if(!S(k).note){finAnim(true,()=>{pDone();playScene(k,S(k).outro,()=>{ov.querySelector('.hkscene').classList.add('hidden');render();setTimeout(()=>toast(U('done'),5000),400)})});return}
-const ch=ov.querySelector('.hkchest'),cw=ch.querySelector('.hkcw');ch.classList.remove('hidden');cw.className='hkcw';
+function playChest(k){const hide=()=>{ov.querySelector('.hkscene').classList.add('hidden');render()},after=(f)=>RM(k)?playPages(k,'c',f):playScene(k,S(k).outro,f);
+ if(!S(k).note){finAnim(true,()=>{pDone();after(()=>{hide();setTimeout(()=>toast(U('done'),5000),400)})});return}
+ if(RM(k))playPages(k,'b',()=>{ov.querySelector('.hkscene').classList.add('hidden');openChest(k,()=>after(()=>{hide();toast(U('next',G('PLACE')[k+1]),3200)}))});
+ else openChest(k,()=>after(hide))}
+function openChest(k,done){const ch=ov.querySelector('.hkchest'),cw=ch.querySelector('.hkcw');ch.classList.remove('hidden');cw.className='hkcw';
  const fin=!S(k).note,pp=ch.querySelector('.hkpaper');pp.classList.toggle('gem',fin);
  pp.querySelector('small').textContent=fin?U('gem'):`${carNm(k)} · ${G('NOTF')[curCap()]}`;pp.querySelector('p').textContent=fin?'💎':S(k).note;
  ch.querySelector('.hkok').textContent=fin?U('gemYours'):U('keep');
  setTimeout(()=>cw.classList.add('shake'),100);setTimeout(()=>{cw.classList.add('open');try{(SFX.rank||SFX.click)()}catch(e){}},1100);setTimeout(()=>cw.classList.add('paper'),1700);
- ch.querySelector('.hkok').onclick=()=>{au();ch.classList.add('hidden');pDone();
-  playScene(k,S(k).outro,()=>{ov.querySelector('.hkscene').classList.add('hidden');render();
-   if(fin)setTimeout(()=>toast(U('done'),5000),400)})}}
+ ch.querySelector('.hkok').onclick=()=>{au();ch.classList.add('hidden');pDone();done()}}
 /* kendi final sahnesi hazır olan kaptanlar: sis dağılır, sonra Efendi'yle hesap kapanır */
 const FINV=['kizilsakal','genc','firtina','yasli'],SOZAN={genc:7.8};
-function finVid(src,done,win){const soz=win&&FINV.includes(curCap());const f=ov.querySelector('.hkfin'),v=f.querySelector('.hkvid');let ended=false,tt=0;
+function finVid(src,done,win,ttl){const soz=win&&FINV.includes(curCap());const f=ov.querySelector('.hkfin'),v=f.querySelector('.hkvid');let ended=false,tt=0;
  const end=()=>{if(ended)return;ended=true;clearTimeout(tt);try{v.pause()}catch(e){}v.removeAttribute('src');v.load();f.className='hkfin hidden';document.body.classList.remove('hkplay');done&&done()};
- f.className='hkfin vid'+(win?' win':'');document.body.classList.add('hkplay');f.querySelector('small').textContent=win?U('winS'):U('finSub');f.querySelector('b').textContent=win?U('winT'):U('finT');f.querySelector('.hksp').replaceChildren();f.querySelector('.hksoz').textContent=soz?`“${U('son_'+curCap())}”`:'';
+ f.className='hkfin vid'+(win?' win':'');document.body.classList.add('hkplay');f.querySelector('small').textContent=ttl?ttl[0]:win?U('winS'):U('finSub');f.querySelector('b').textContent=ttl?ttl[1]:win?U('winT'):U('finT');f.querySelector('.hksp').replaceChildren();f.querySelector('.hksoz').textContent=soz?`“${U('son_'+curCap())}”`:'';
  let vol=.55;try{const x=localStorage.getItem('abk:v_fx');if(x!==null)vol=+x/100}catch(e){}
  v.muted=!soundOn||vol<=0;v.volume=Math.max(0,Math.min(1,vol));v.src=src;
- v.onended=end;v.onerror=()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');finAnim(!!win,done,true)}};
+ v.onended=end;v.onerror=()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');ttl?done():finAnim(!!win,done,true)}};
  v.ontimeupdate=()=>{if(v.duration&&v.currentTime>v.duration-3.2)f.classList.add('tt');f.classList.toggle('sz',soz&&v.currentTime>(SOZAN[curCap()]||6.2)&&v.currentTime<11.4)};
  f.querySelector('.hkskip').onclick=e=>{e.stopPropagation();au();end()};
- const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');finAnim(!!win,done,true)}})});
+ const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');ttl?done():finAnim(!!win,done,true)}})});
  tt=setTimeout(end,25000)}
 function finAnim(win,done,noVid){if(!noVid){finVid(win?(FINV.includes(curCap())?`video/final-zafer-${curCap()}.mp4?v=2`:'video/final-zafer.mp4?v=2'):'video/final-giris.mp4',done,win);return}const f=ov.querySelector('.hkfin');f.className='hkfin '+(win?'win':'intro');void f.offsetWidth;f.classList.add('run');
  f.querySelector('small').textContent=win?U('winS'):U('finSub');f.querySelector('b').textContent=win?U('winT'):U('finT');
@@ -2943,7 +2999,7 @@ function finAnim(win,done,noVid){if(!noVid){finVid(win?(FINV.includes(curCap())?
  let ended=false;const end=()=>{if(ended)return;ended=true;T.forEach(clearTimeout);f.className='hkfin hidden';done&&done()};
  T.push(setTimeout(end,win?6500:5200));f.querySelector('.hkskip').onclick=e=>{e.stopPropagation();au();end()}}
 function openStory(){build();render();ov.classList.remove('hidden');document.body.classList.add('hkstory');const p=stPend(lsGet('ab:stPend'))[curCap()];
- if(Number.isInteger(p)&&p>=0&&p<10){shipAt(p);setTimeout(()=>playChest(p),500)}}
+ if(Number.isInteger(p)&&p>=0&&p<10){shipAt(p);hkmLoad().then(()=>setTimeout(()=>playChest(p),400))}else hkmLoad()}
 window.openStory=openStory;
 $('#bCareer').onclick=()=>{au();$('#mDiff').classList.add('hidden');openStory()};
 
@@ -2968,7 +3024,7 @@ let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)sta
 }
 </script>
 <script src="korsan.js?v=9227792c"></script>
-<script src="hikaye-dil.js?v=981930ec"></script>
+<script src="hikaye-dil.js?v=b68902ef"></script>
 <script src="hikaye.js?v=353a6247"></script>
 </body>
 </html>
