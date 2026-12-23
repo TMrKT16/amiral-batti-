@@ -791,7 +791,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
 <link rel="stylesheet" href="korsan.css?v=d028461a">
-<link rel="stylesheet" href="hikaye.css?v=97f6af60">
+<link rel="stylesheet" href="hikaye.css?v=982f5124">
 </head>
 <body>
 <header>
@@ -2861,13 +2861,13 @@ const S=k=>{const c=G('CS')[curCap()]||G('CS').kizilsakal,cl=c.c[k];const cap=cu
  if(k===9)return{intro,note:null,outro:[['C',c.fin[0],c.fin[1]],['P','sevinc',U('hooray')]]};
  const ex=(G('EXP')[cap]||G('EXP').kizilsakal)[k];const outro=[['P','saskin',ex],['P',k%2?'goster':'sevinc',U('next',G('PLACE')[k+1])]];if(c.o[k])outro.push(['C',c.o[k][0],c.o[k][1]]);return{intro,note:c.n[k],outro}};
 /* Roman gibi hikaye metni: sadece hikaye ekranı açılınca, seçili dilde iner. İnmezse yukarıdaki kısa sözler kullanılır. */
-const HKMV='1d950977';let hkmP={};
+const HKMV='d4083784';let hkmP={};
 const hkmLoad=()=>{const l=lang;if((window.HKM||{})[l])return Promise.resolve();return hkmP[l]=hkmP[l]||new Promise(r=>{const e=document.createElement('script');const end=()=>{delete hkmP[l];r()};
  e.onload=e.onerror=end;setTimeout(end,6000);e.src=`hikaye-metin-${l}.js?v=${HKMV}`;document.head.append(e)})};
 const RC=c=>((window.HKM||{})[lang]||{})[c||curCap()]||null;
 const RM=(k,c)=>{const x=RC(c);return x?x.b[k]:null};
 /* Açılış videosu hazır olan kaptanlar. Dosya: video/acilis-<kaptan>.mp4 ; hazır olunca adını buraya ekle. */
-const ACILIS=[];
+const ACILIS=['kizilsakal'];
 // her kaptanın kendi ilerlemesi
 const sLvl=c=>{const s=lsGet('ab:story')||{};return Math.max(0,Math.min(10,s[c||curCap()]|0))};
 const sSet=v=>{const s=lsGet('ab:story')||{};s[curCap()]=v;lsSet('ab:story',s)};
@@ -2984,7 +2984,7 @@ function openChest(k,done){const ch=ov.querySelector('.hkchest'),cw=ch.querySele
 const FINV=['kizilsakal','genc','firtina','yasli'],SOZAN={genc:7.8};
 function finVid(src,done,win,ttl){const soz=win&&FINV.includes(curCap());const f=ov.querySelector('.hkfin'),v=f.querySelector('.hkvid');let ended=false,tt=0;
  const end=()=>{if(ended)return;ended=true;clearTimeout(tt);try{v.pause()}catch(e){}v.removeAttribute('src');v.load();f.className='hkfin hidden';document.body.classList.remove('hkplay');done&&done()};
- f.className='hkfin vid'+(win?' win':'');document.body.classList.add('hkplay');f.querySelector('small').textContent=ttl?ttl[0]:win?U('winS'):U('finSub');f.querySelector('b').textContent=ttl?ttl[1]:win?U('winT'):U('finT');f.querySelector('.hksp').replaceChildren();f.querySelector('.hksoz').textContent=soz?`“${U('son_'+curCap())}”`:'';
+ f.className='hkfin vid'+(win?' win':'')+(ttl?' aci':'');document.body.classList.add('hkplay');f.querySelector('small').textContent=ttl?ttl[0]:win?U('winS'):U('finSub');f.querySelector('b').textContent=ttl?ttl[1]:win?U('winT'):U('finT');f.querySelector('.hksp').replaceChildren();f.querySelector('.hksoz').textContent=soz?`“${U('son_'+curCap())}”`:'';
  let vol=.55;try{const x=localStorage.getItem('abk:v_fx');if(x!==null)vol=+x/100}catch(e){}
  v.muted=!soundOn||vol<=0;v.volume=Math.max(0,Math.min(1,vol));v.src=src;
  v.onended=end;v.onerror=()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');ttl?done():finAnim(!!win,done,true)}};
