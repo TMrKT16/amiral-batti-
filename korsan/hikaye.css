@@ -106,3 +106,49 @@
 .hkbox.nar .hkpor{display:none}
 .hkbox.nar .hkwho{color:#5a3412}
 .hkbox.nar .hktxt{font-style:italic;font-size:clamp(15px,2vw,21px)}
+
+/* ===== Kitap sayfaları ===== */
+.hkpage{position:relative;display:flex;align-items:center;gap:14px;width:min(900px,95vw);min-height:min(236px,46vh);box-sizing:border-box;background:linear-gradient(90deg,#ecd49a,#fbf0cf 7%,#fbf0cf 93%,#ecd49a);border:4px solid #5a3412;border-radius:16px;padding:12px 16px 30px;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer;color:#2b1606;-webkit-user-select:none;user-select:none}
+.hkpage.in .hkpt{animation:hkin .25s ease}
+.hkpc,.hkpr{flex:none;width:clamp(76px,13vw,140px);height:clamp(76px,13vw,140px);object-fit:contain;border-radius:12px;border:2px solid #a07a3c;background:radial-gradient(#fff8e2,#e8cf93)}
+.hkpr{object-fit:cover;border-radius:50%}
+.hkpt{flex:1;min-width:0;max-height:calc(100vh - 170px);overflow:auto;font-size:clamp(15px,2.05vw,22px)}
+.hkpage.son .hkpt{max-height:calc(100vh - 190px)}
+.hkpt p{margin:0 0 .45em;font-size:1em;line-height:1.36;text-wrap:pretty}
+.hkpt p:last-child{margin-bottom:0}
+.hkpt p.les,.hkbtx p.les{font-style:italic;color:#8b1c12;font-weight:700}
+.hkpage.cover .hkpt{text-align:center}
+.hkpage.cover h3{margin:0 0 .4em;font-size:clamp(22px,3.6vw,38px);color:#8b1c12;line-height:1.15}
+.hkpn{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-weight:700;color:#8a6230;font-size:13px;pointer-events:none}
+.hkpf{position:absolute;right:16px;bottom:6px;font-size:18px;color:#8b1c12;animation:hkblink 1s infinite;pointer-events:none}
+.hkpb{position:absolute;left:0;bottom:0;width:64px;height:40px;border:0;background:none;font:700 28px/1 'Balsamiq Sans',sans-serif;color:#8b1c12;cursor:pointer}
+.hkpskip{position:absolute;right:2%;top:4vh;font:700 16px 'Balsamiq Sans',sans-serif;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 16px;cursor:pointer}
+.hkbtns .hktw{min-width:0}
+/* ===== Hikaye Defteri ===== */
+.hkbook{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:5}
+.hkbk{position:relative;display:flex;width:min(940px,96vw);height:min(620px,94vh);background:#fbf0cf;border:4px solid #5a3412;border-radius:16px;overflow:hidden;color:#2b1606}
+.hkbt{flex:none;width:clamp(88px,14vw,132px);display:grid;grid-template-rows:repeat(4,1fr);background:#d9b872;border-right:3px solid #5a3412}
+.hkbt button{border:0;border-bottom:2px solid #a07a3c;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;padding:3px;cursor:pointer;color:#3b1d08;font:700 12px/1.1 'Balsamiq Sans',sans-serif}
+.hkbt button.on{background:#fbf0cf}
+.hkbt img{height:min(62%,84px);aspect-ratio:1;object-fit:contain}
+.hkbt .dim img{filter:grayscale(1) brightness(.7)}
+.hkbt small{font-size:12px}
+.hkbm{flex:1;min-width:0;overflow:auto;padding:14px clamp(14px,3vw,34px) 24px;-webkit-overflow-scrolling:touch}
+.hkbm h3{margin:0 40px 6px 0;color:#8b1c12;font-size:clamp(20px,2.8vw,28px);line-height:1.2}
+.hkbm .epi{font-style:italic;margin:0 0 6px;font-size:15px}
+.hkbm .cnt{margin:0 0 10px;font-weight:700;color:#8a6230;font-size:14px}
+.hkbc{display:block;width:100%;text-align:left;margin:0 0 7px;padding:10px 14px;min-height:44px;border:2px solid #a07a3c;border-radius:10px;background:#fff8e2;color:#2b1606;font:700 16px 'Balsamiq Sans',sans-serif;cursor:pointer}
+.hkbc.lock{opacity:.6;font-weight:400}
+.hkbtx p{margin:0 0 .75em;font-size:clamp(16px,1.9vw,19px);line-height:1.5;text-wrap:pretty}
+.hkbtx blockquote{margin:4px 0 16px;padding:12px 16px;background:linear-gradient(#fff8e2,#f0dba6);border:2px solid #8a6230;border-radius:4px 14px 6px 12px;font-style:italic;font-size:clamp(16px,1.9vw,19px);line-height:1.4;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.hkbw{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 14px;padding:6px 0;border-top:2px dashed #a07a3c;border-bottom:2px dashed #a07a3c;color:#8b1c12;font-size:18px}
+.hkbw img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #a07a3c}
+.hkbn{display:flex;justify-content:space-between;gap:10px;margin:0 44px 10px 0}
+.hkbtx+.hkbn{margin:6px 0 0}
+.hkbn button{font:700 15px 'Balsamiq Sans',sans-serif;min-height:44px;border:2px solid #5a3412;background:#fff4d6;color:#3b1d08;border-radius:10px;padding:4px 14px;cursor:pointer}
+.hkbx{position:absolute;right:8px;top:8px;width:44px;height:44px;border:2px solid #5a3412;background:#fff4d6;color:#3b1d08;border-radius:10px;font:700 18px 'Balsamiq Sans',sans-serif;cursor:pointer}
+.hkscene .hkchap{white-space:nowrap;max-width:calc(100% - 290px);overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+@media (max-height:400px){.hkscene .hkchap{top:6px;padding:3px 14px;font-size:clamp(13px,2.3vw,17px)}.hkpskip{top:4px;padding:6px 14px;font-size:15px}.hkscene{padding-bottom:8px}.hkpage{padding:9px 14px 25px}.hkbtns{margin-top:7px}
+.hkpt{max-height:calc(100vh - 92px)}.hkpage.son .hkpt{max-height:calc(100vh - 156px)}.hkpb{height:44px}.hkpn{bottom:5px}.hkpf{bottom:3px}}
+.hkbt button{overflow:hidden}.hkbt small{max-width:100%;hyphens:auto;overflow-wrap:anywhere}
+@media (max-height:400px){.hkbt small{font-size:10.5px;line-height:1.05}}
