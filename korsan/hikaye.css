@@ -155,3 +155,4 @@
 /* açılış videoları gündüz sahnesi: başlık açık zeminde de okunsun */
 .hkfin.aci .hkft small{color:#fff4d6}.hkfin.aci .hkft small,.hkfin.aci .hkft b{text-shadow:0 0 3px #2a1606,0 2px 5px #2a1606,0 0 16px rgba(42,22,6,.85)}
 .hkfin.aci .hkvid{object-position:50% 0}   /* geniş ekranda şapka kesilmesin */
+.hkfin.aci .hkft{bottom:6%}.hkfin.aci .hkft b{display:block;font-size:clamp(22px,4.4vw,60px);line-height:1.1;padding:0 12px}
