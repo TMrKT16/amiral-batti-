@@ -1825,7 +1825,7 @@ const CHATS={tr:['Ahoy! 👋','Rüzgâr arkanda olsun!','Tam on ikiden! 🎯','H
  en:['Ahoy! 👋','Fair winds to you!','Bullseye! 🎯','Blast and thunder! 😱','Almost there, matey!','The sand is running, captain ⏳','An honourable battle 🤝','One more round? 🏴‍☠️'],
  ru:['Ахой! 👋','Попутного ветра!','В яблочко! 🎯','Тысяча чертей! 😱','Почти, приятель!','Песок сыплется, капитан ⏳','Достойный бой 🤝','Ещё раунд? 🏴‍☠️'],de:["Ahoi! 👋", "Allzeit guten Wind!", "Volltreffer! 🎯", "Tausend Donnerwetter! 😱", "Fast geschafft, Kamerad!", "Der Sand rinnt, Kapitän ⏳", "Eine ehrenvolle Schlacht 🤝", "Noch eine Runde? 🏴‍☠️"]};
 let chatSeen,chatLast=0;
-function bubble(who,k){const b=$(who==='me'?'#bubMe':'#bubOpp');if(!b)return;b.textContent=(who==='me'?'':(opp?opp.name+': ':''))+(CHATS[lang]||CHATS.tr)[k];b.classList.remove('hidden','pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.add('hidden'),3800)}
+function bubble(who,k){const b=$(who==='me'?'#bubMe':'#bubOpp');if(!b)return;b.textContent=(who==='me'?'':(opp?opp.name+': ':''))+(CHATS[lang]||CHATS.tr)[k];b.classList.remove('hidden','pop');void b.offsetWidth;b.classList.add('pop');window.kBub&&kBub(b);clearTimeout(b._t);b._t=setTimeout(()=>b.classList.add('hidden'),3800)}
 function checkChat(){if(!opp){return}const tt=opp.chat?opp.chat.t:0;if(chatSeen===undefined){chatSeen=tt;return}if(tt!==chatSeen){chatSeen=tt;if(opp.chat){bubble('opp',opp.chat.k);(SFX.msg||SFX.click)()}}}
 function sendChat(k){if(!me||mode==='bot'||Date.now()-chatLast<2500)return;chatLast=Date.now();$('#chatPop').classList.add('hidden');bubble('me',k);
  if(mode==='sb'){net&&net.say&&net.say(k)}else{me.chat={k,t:Date.now()};publish()}}
@@ -2962,8 +2962,8 @@ const oa=atmo;window.atmo=atmo=function(){const was=atmoK;oa();if(was===atmoK)re
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
 </script>
-<script src="korsan.js?v=87a2b73d"></script>
+<script src="korsan.js?v=9b4a78ff"></script>
 <script src="hikaye-dil.js?v=981930ec"></script>
-<script src="hikaye.js?v=f3035311"></script>
+<script src="hikaye.js?v=353a6247"></script>
 </body>
 </html>
