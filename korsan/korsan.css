@@ -812,3 +812,13 @@ html body .kfire{display:none!important}
 .kdur .cam{position:absolute;inset:7.2%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 calc(var(--w)*.03) #3a1d06;background:#0aa7c4}
 .kdur .dun{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0;filter:brightness(1.15)}
 .kdur .cam::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 34% 16% at 30% 20%,rgba(255,255,255,.6),transparent 70%),radial-gradient(circle,transparent 58%,rgba(0,25,40,.65) 100%)}
+/* yan yana iki eşit düğme (turnuva: 4 / 8 kişilik kur): yazı tek satır, düğmeye sığar */
+.mbox .row.esit{grid-template-columns:1fr 1fr}
+.mbox .row.esit .mb{padding:0!important;min-width:0;white-space:nowrap;font-size:clamp(14px,2.1vw,18px)!important}
+/* pencere + köşesine sabit çarpı (korsan.js sarar) */
+.kcerc{position:relative;display:grid;max-width:100%}
+.kcerc.lb2{width:100%;max-width:440px}
+.kcerc>.mclose{position:absolute!important;top:-8px;right:max(-32px,calc(50% - 50vw + 4px));margin:0!important;z-index:4}
+/* uzun yazılı düğmeler: yasal bağlantılar ve onay düğmeleri yazıya göre uzar */
+#mLegal .mbox .lglink{height:auto!important;font-size:13px!important;padding:0!important;border-width:12px 14px!important;border-image-width:12px 14px!important;hyphens:auto;display:grid;place-items:center}
+#mVeli #veYes,#mTerms #tmOk{height:auto;min-height:58px;line-height:1.15}
