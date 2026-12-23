@@ -822,3 +822,29 @@ html body .kfire{display:none!important}
 /* uzun yazılı düğmeler: yasal bağlantılar ve onay düğmeleri yazıya göre uzar */
 #mLegal .mbox .lglink{height:auto!important;font-size:13px!important;padding:0!important;border-width:12px 14px!important;border-image-width:12px 14px!important;hyphens:auto;display:grid;place-items:center}
 #mVeli #veYes,#mTerms #tmOk{height:auto;min-height:58px;line-height:1.15}
+/* pencere satırları: iPhone (WebKit) içerik sığmayınca satırları eziyordu, yazı ve resimler kutudan taşıyordu */
+.mbox{grid-auto-rows:max-content}
+/* zorluk seçimi: resimler aynı boy kutuda, geniş pencerede açıklamalar tek satır */
+#mDiff .mbox{width:min(680px,92vw)}
+#mDiff .mbox .dimg{width:58px;height:50px;object-fit:contain}
+@media (max-height:430px){#mDiff .mbox{gap:7px}#mDiff .dchoice{padding:6px 14px!important}}
+/* arkadaşlar: iki sekme, liste bütün pencereyi kullanır */
+.frhd{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-right:14px}
+.frhd h3{margin:0!important}
+.frhd .seg2{margin-left:auto}
+.frhd .seg2 button{min-height:36px;padding:0 16px;font-size:15px!important;letter-spacing:.02em!important;display:flex;align-items:center;gap:6px}
+.frtn{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--kred);color:#fff;font:700 12px/20px 'Balsamiq Sans',sans-serif;text-align:center}
+.frtn.hidden{display:none}
+.frpane{display:grid;gap:12px;align-content:start;min-height:min(250px,calc(100dvh - 130px))}
+.frpane.hidden{display:none}
+.frpane .frlist{align-content:start;max-height:min(60vh,420px)}
+@media (max-height:430px){.frpane .frlist{max-height:calc(100dvh - 128px)}}
+/* dizilişte üst yazı sığmazsa kayar */
+html body.ingame:not(.battle) .banner{padding:4px 0!important;margin-top:-4px!important}
+html body.ingame:not(.battle) .banner.kayar{display:block;text-overflow:clip;-webkit-mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent)}
+html body.ingame:not(.battle) .banner.kayar .big{display:inline-flex;width:max-content;animation:kkay var(--kd,10s) linear infinite!important}
+.banner.kayar .big span{flex:none;padding:0 56px 0 14px}
+@keyframes kkay{0%,12%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){html body.ingame:not(.battle) .banner.kayar .big{display:block;width:auto;white-space:normal;font-size:13px!important;line-height:1.1;animation:none!important}}
+/* oda kodu kutusu gemi listesini kapatmasın: telefonda üst yazının yerine geçer ("rakip henüz girmedi" panelin altında zaten yazıyor) */
+@media (max-height:520px){html body.ingame:not(.battle) .banner:has(#invite:not(.hidden)) .big{display:none}html body.ingame:not(.battle) .banner #invite{padding:0 8px!important}}
