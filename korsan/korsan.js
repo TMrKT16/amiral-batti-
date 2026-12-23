@@ -314,6 +314,8 @@ window.kRadar=(board,cx,cy,w)=>{const L=document.getElementById('fxl'),lo=L.getB
   k.style.opacity=Math.min(1,t/.2,(T-t)/.25);cer.style.transform=`translate(${x}px,${y}px) scale(${s})`;
   dun.style.transform=`scale(${Z/s}) translate(${-(lo.left+cx+x)}px,${-(lo.top+cy+y)}px)`;requestAnimationFrame(kare)};kare();
  return T*1000};
+/* kırmızı çarpı pencerenin köşesinde sabit: kaydırılan içeriğin dışında durur, düğmelerin üstüne binmez */
+document.querySelectorAll('.mbox>.mclose,.ovbox.lb>.mclose').forEach(x=>{const k=x.parentElement,c=document.createElement('div');c.className='kcerc'+(k.classList.contains('lb')?' lb2':'');k.before(c);c.append(k,x)});
 /* canlı deniz */
 (()=>{const sc=document.getElementById('scene');if(!sc||document.getElementById('ksea'))return;const s=document.createElement('div');s.id='ksea';s.innerHTML='<i class="w w1"></i><i class="w w2"></i><i class="d d1"></i><i class="d d2"></i><i class="g g1"></i><i class="g g2"></i>';const bg=sc.querySelector('.sbg');bg?bg.after(s):sc.prepend(s)})();
 /* hız: eski oyunun WebGL denizi korsanda gizli (#ocean display:none) ama her karede çiziliyordu; kapat */
