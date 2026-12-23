@@ -265,6 +265,8 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
   setTimeout(()=>{w.classList.remove('gone');w.classList.add('come');setTimeout(()=>{w.classList.remove('come');busy=false},6100)},13100)}
  document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('ingame'))return;
   const lob=document.getElementById('lobby');if(lob&&(lob.classList.contains('hidden')||getComputedStyle(lob).display==='none'))return;
+  // sadece menünün kendisine dokununca: üstte hikaye haritası ya da başka ekran açıksa top ateş etmez
+  const h=e.target;if(h!==document.body&&h!==document.documentElement&&!sc.contains(h)&&!(lob&&lob.contains(h)))return;
   if(e.target.closest('button,a,input,select,textarea,label,.overlay:not(.hidden),.mov,[role=dialog],#tasks,.ricon,.card,.tasks'))return;
   for(const el of [w,cn]){const r=el.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){sink();return}}},true);
 })();
