@@ -1961,7 +1961,7 @@ function sbSleepNote(){if(sbDown&&!sbWarned&&window.SB_URL&&!isArtifact()){sbWar
 let sbc=null;
 function loadSB(){return new Promise((ok,no)=>{if(window.supabase&&window.supabase.createClient)return ok();const s=document.createElement('script');s.src=window.SB_SRC||'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';s.onload=()=>ok();s.onerror=()=>no(new Error('net'));document.head.append(s)})}
 async function sbClient(){if(sbc)return sbc;if(!xferOk())throw new Error('noxfer');await loadSB();
- const c=window.supabase.createClient(window.SB_URL,window.SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ab:sb'}});
+ const c=window.supabase.createClient(window.SB_URL,window.SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ab:sb',flowType:'pkce'}});
  const {data}=await c.auth.getSession();if(!data||!data.session){const r=await c.auth.signInAnonymously();if(r.error)throw new Error('net')}
  sbc=c;return c}
 // Bağlantı kaydı oyunculara görünmez; Ayarlar başlığına 5 kez dokununca açılır (hata ararken)
@@ -2470,7 +2470,7 @@ function openM(id){$('#'+id).classList.remove('hidden')}
 for(const m of document.querySelectorAll('.mov'))m.addEventListener('click',e=>{if((e.target===m&&m.id!=='mTerms')||e.target.closest('[data-close]')){m.classList.add('hidden');lsSet('ab:name',myName());renderProfile()}});
 $('#bFriend').onclick=()=>{au();$('#tourBox').classList.toggle('hidden',!sbOn());$('#tourSleep').classList.toggle('hidden',!sbDown);if(tourCode&&sbOn()){tourOpen();return}frOnRender();openM('mFriend');setTimeout(()=>{if($('#frOnl').classList.contains('hidden'))$('#cin').focus()},50)};
 $('#iStats').onclick=()=>{renderStats();renderAch();showStats();openM('mStats')};
-$('#pName').onclick=()=>{renderProf();accRender();openM('mProf')};
+$('#pName').onclick=()=>{profSeen=true;renderProf();accRender();openM('mProf')};
 $('#iSet').onclick=()=>{renderSet();openM('mSet')};
 function renderProf(){const p=prog0(),k=rankOf(p.rp),lo=RANK_AT[k],hi=RANK_AT[k+1];$('#pfIns').innerHTML=insignia(k);$('#pfRank').textContent=rankName(k);
  $('#pfBar').style.width=(hi?(p.rp-lo)/(hi-lo)*100:100)+'%';$('#pfTxt').textContent=hi?p.rp+' / '+hi+' '+t('rpShort'):t('maxRank');
@@ -2672,7 +2672,7 @@ function accRender(){const b=$('#accBox');if(!b)return;b.classList.toggle('hidde
  // Ana ekran uygulamasında (iPhone) Google'ın kendi düğmesi dokunmayı almıyor → orada eski yönlendirmeli giriş
  const pwa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
  const gv=gOK&&!lsGet('ab:kid'),gis=gv&&G_CID&&gisOn!==false&&!pwa;$('#accG').classList.toggle('hidden',!gv||gis);$('#accGg').classList.toggle('hidden',!gis||!!accName);
- if(gis&&!accName&&accAvail())gisInit()}
+ if(gis&&!accName&&accAvail()&&profSeen)gisInit()}
 
 // Çıkış: kayıt önce hesaba yazılır, sonra bu cihazdaki kayıt temizlenir (telefonu başkası kullanırsa sıfırdan başlar); hesaptaki kayıt durur
 async function accSignOut(del){for(const id of ['outKeep','outDel','outDelGo'])$('#'+id).disabled=true;
@@ -2690,6 +2690,8 @@ $('#outDel').onclick=()=>{au();$('#outA').classList.add('hidden');$('#outB').cla
 $('#outBack').onclick=()=>{au();$('#outB').classList.add('hidden');$('#outA').classList.remove('hidden')};
 $('#outDelGo').onclick=()=>{au();accSignOut(true)};
 const G_CID=window.G_CID||'';let gisOn=null,gisP=null,gNonce='';
+// Google betiği sadece oyuncu Profil penceresini açınca yüklenir (açmayanın bilgisi Google'a gitmez)
+var profSeen=false;
 function gisLoad(){return gisP||(gisP=new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.id)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=no;document.head.appendChild(s);setTimeout(no,9000)}))}
 async function sha256h(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
 async function gisInit(){if(gisOn)return;gisOn=true;try{await gisLoad();gNonce=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(36)).join('');
@@ -2753,7 +2755,7 @@ $('#tmYear').onchange=()=>{$('#tmOk').disabled=!$('#tmYear').value};
 const XF_BTN='#bQuick,#bFriend,#bLB,#iFr';
 $('#tmOk').onclick=()=>{const aged=$('#tmAgeRow').classList.contains('hidden'),y=+$('#tmYear').value;if(!aged&&!y)return;au();
  const was=xferOk(),x=$('#tmXfer').checked;lsSet('ab:terms',TERMS_V);lsSet('ab:xfer',x?1:0);
- if(!aged){const kid=new Date().getFullYear()-y<=12;lsSet('ab:kid',kid?1:0);if(kid){$('#nm').value=kidName();lsSet('ab:name',myName())}}
+ if(!aged){const kid=new Date().getFullYear()-y<=13;/* sadece yıl soruluyor: bu yıl 13 olacaklar da çocuk sayılır (Büyük onayıyla açılır) */lsSet('ab:kid',kid?1:0);if(kid){$('#nm').value=kidName();lsSet('ab:name',myName())}}
  if(x&&kidLock()){lsSet('ab:xfer',0);$('#mTerms').classList.add('hidden');kidApply();renderProfile();veOpen();return}
  if(x&&!was){$('#mTerms').classList.add('hidden');setTimeout(()=>location.reload(),300);return}
  $('#mTerms').classList.add('hidden');kidApply();renderProfile();if(!lsGet('ab:tut'))setTimeout(()=>{if(!me&&!lsGet('ab:tut'))tutOpen()},400)};
