@@ -805,3 +805,10 @@ body.ingame.tod-night[data-kmap=firtina] #kmapbg{filter:brightness(.72) saturate
 
 /* Ateş / Bekle göstergesi kalktı (2026-12-22): düğme gibi duruyor ama işe yaramıyordu; sıra üst yazıda görünür */
 html body .kfire{display:none!important}
+/* dürbünden bakış (kRadar) */
+.kdur{position:absolute;width:0;height:0;pointer-events:none;z-index:32;opacity:0}
+.kdur .los{position:absolute;width:calc(var(--w)*8);height:calc(var(--w)*8);left:calc(var(--w)*-4);top:calc(var(--w)*-4);background:radial-gradient(circle,rgba(2,8,15,.62) 52%,rgba(2,8,15,0) 70%)}
+.kdur .cer{position:absolute;--d:calc(var(--w)*3.62);width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);border-radius:50%;will-change:transform;background:linear-gradient(145deg,#ffe08a,#d9982f 32%,#9a5c17 62%,#5a2f0a);box-shadow:0 0 0 calc(var(--w)*.03) #3a1d06,0 calc(var(--w)*.08) calc(var(--w)*.25) rgba(0,0,0,.5)}
+.kdur .cam{position:absolute;inset:7.2%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 calc(var(--w)*.03) #3a1d06;background:#0aa7c4}
+.kdur .dun{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0;filter:brightness(1.15)}
+.kdur .cam::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 34% 16% at 30% 20%,rgba(255,255,255,.6),transparent 70%),radial-gradient(circle,transparent 58%,rgba(0,25,40,.65) 100%)}
