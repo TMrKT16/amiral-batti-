@@ -286,6 +286,16 @@ function after(){const a=A(),me=a.me,lang=a.lang;if(!me){return}const st=a.sim()
 
 /* bildirimler: yalnızca en yenisi görünsün (üst üste binmesin) */
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains('toast'))document.querySelectorAll('body>.toast').forEach(t=>{if(t!==n)t.remove()})}).observe(document.body,{childList:true});
+/* savaşta konuşma parşömenleri ızgarayı kapatmasın: benimki kum saati ile silahların arasında, rakibinki küçük haritanın üstünde */
+window.kBub=b=>{const s=b.style,h=document.getElementById('kHour').getBoundingClientRect(),p=document.getElementById('kpanel').getBoundingClientRect(),w=document.getElementById('wbar').getBoundingClientRect(),g=document.body.classList;
+ for(const k of ['left','right','top','bottom','maxWidth','fontSize','transform','width','textAlign'])s[k]='';
+ if(!g.contains('battle')||!h.width||!p.width)return;
+ const cx=h.left+h.width/2,me=b.id==='bubMe',alt=w.height?w.top:innerHeight-60,yer=alt-h.bottom;
+ const set=(k,v)=>s.setProperty(k,v,'important');
+ set('right','auto');set('bottom','auto');set('transform','none');set('width','max-content');set('max-width',Math.max(140,2*(p.left-cx-6))+'px');set('left','0px');set('top','0px');
+ set('text-align','center');for(let f=innerHeight>520?20:15;f>=11;f--){set('font-size',f+'px');if(b.offsetHeight<=yer)break}
+ set('left',Math.round(cx-b.offsetWidth/2)+'px');
+ set('top',Math.round(me?h.bottom+Math.max(0,(yer-b.offsetHeight)/2):document.getElementById('btxt').getBoundingClientRect().bottom)+'px')};
 /* canlı deniz */
 (()=>{const sc=document.getElementById('scene');if(!sc||document.getElementById('ksea'))return;const s=document.createElement('div');s.id='ksea';s.innerHTML='<i class="w w1"></i><i class="w w2"></i><i class="d d1"></i><i class="d d2"></i><i class="g g1"></i><i class="g g2"></i>';const bg=sc.querySelector('.sbg');bg?bg.after(s):sc.prepend(s)})();
 /* hız: eski oyunun WebGL denizi korsanda gizli (#ocean display:none) ama her karede çiziliyordu; kapat */
