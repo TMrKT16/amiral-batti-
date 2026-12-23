@@ -2867,7 +2867,7 @@ const hkmLoad=()=>{const l=lang;if((window.HKM||{})[l])return Promise.resolve();
 const RC=c=>((window.HKM||{})[lang]||{})[c||curCap()]||null;
 const RM=(k,c)=>{const x=RC(c);return x?x.b[k]:null};
 /* Açılış videosu hazır olan kaptanlar. Dosya: video/acilis-<kaptan>.mp4 ; hazır olunca adını buraya ekle. */
-const ACILIS=['kizilsakal','genc'];
+const ACILIS=['kizilsakal','genc','firtina'];
 // her kaptanın kendi ilerlemesi
 const sLvl=c=>{const s=lsGet('ab:story')||{};return Math.max(0,Math.min(10,s[c||curCap()]|0))};
 const sSet=v=>{const s=lsGet('ab:story')||{};s[curCap()]=v;lsSet('ab:story',s)};
