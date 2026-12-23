@@ -298,6 +298,22 @@ window.kBub=b=>{const s=b.style,h=document.getElementById('kHour').getBoundingCl
  set('text-align','center');for(let f=innerHeight>520?20:15;f>=11;f--){set('font-size',f+'px');if(b.offsetHeight<=yer)break}
  set('left',Math.round(cx-b.offsetWidth/2)+'px');
  set('top',Math.round(me?h.bottom+Math.max(0,(yer-b.offsetHeight)/2):document.getElementById('btxt').getBoundingClientRect().bottom)+'px')};
+/* dürbünden bakış: pirinç çerçeveli mercek 3x3 alanı gezer, denizi büyütür, sonra alanın tamamını içine alır */
+window.kRadar=(board,cx,cy,w)=>{const L=document.getElementById('fxl'),lo=L.getBoundingClientRect(),br=board.getBoundingClientRect(),mb=document.getElementById('kmapbg'),R=1.55,Z=1.35;
+ const k=document.createElement('div');k.className='kdur';k.style.cssText=`left:${cx}px;top:${cy}px;--w:${w}px`;k.innerHTML='<i class="los"></i><div class="cer"><div class="cam"><div class="dun"></div></div></div>';
+ const cer=k.querySelector('.cer'),dun=k.querySelector('.dun'),m=mb.cloneNode(),b=board.cloneNode(true),cs=getComputedStyle(mb);
+ m.removeAttribute('id');m.style.cssText=`position:absolute;left:0;top:0;width:${innerWidth}px;height:${innerHeight}px;background:${cs.background};filter:${cs.filter}`;
+ b.removeAttribute('id');b.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));b.querySelectorAll('.aimr,.aimc,.aimx,.radar').forEach(e=>e.remove());b.classList.remove('aim','shake');
+ for(const [a,v] of [['position','absolute'],['left',br.left+'px'],['top',br.top+'px'],['width',br.width+'px'],['height',br.height+'px'],['margin','0'],['transform','none']])b.style.setProperty(a,v,'important');
+ dun.append(m,b);L.append(k);
+ // [süre, x, y, yarıçap] kare cinsinden
+ const D=[[.25,-.8,-.7,.95],[.32,.8,-.5,.95],[.32,-.7,.7,.95],[.32,0,0,R],[.2,0,0,R],[.25,0,0,R]],T=D.reduce((s,d)=>s+d[0],0),t0=performance.now();
+ const kare=()=>{if(!k.isConnected)return;const t=(performance.now()-t0)/1000;if(t>=T){k.remove();return}
+  let a=[0,-.8,-.7,.5],u=t,i=0;while(u>D[i][0]){u-=D[i][0];a=D[i++]}
+  const d=D[i],e=(1-Math.cos(Math.PI*u/d[0]))/2,n=q=>a[q]+(d[q]-a[q])*e,x=n(1)*w,y=n(2)*w,s=n(3)/R;
+  k.style.opacity=Math.min(1,t/.2,(T-t)/.25);cer.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  dun.style.transform=`scale(${Z/s}) translate(${-(lo.left+cx+x)}px,${-(lo.top+cy+y)}px)`;requestAnimationFrame(kare)};kare();
+ return T*1000};
 /* canlı deniz */
 (()=>{const sc=document.getElementById('scene');if(!sc||document.getElementById('ksea'))return;const s=document.createElement('div');s.id='ksea';s.innerHTML='<i class="w w1"></i><i class="w w2"></i><i class="d d1"></i><i class="d d2"></i><i class="g g1"></i><i class="g g2"></i>';const bg=sc.querySelector('.sbg');bg?bg.after(s):sc.prepend(s)})();
 /* hız: eski oyunun WebGL denizi korsanda gizli (#ocean display:none) ama her karede çiziliyordu; kapat */

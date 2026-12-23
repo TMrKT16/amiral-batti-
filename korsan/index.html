@@ -790,7 +790,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 #mLegal .mbox{grid-template-columns:1fr 1fr}#mLegal .mbox>:not(.lglink){grid-column:1/-1}#mLegal .lglink{font-size:15px;line-height:1.2;padding:8px 10px;min-height:52px;text-align:center}
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
-<link rel="stylesheet" href="korsan.css?v=1ecc247a">
+<link rel="stylesheet" href="korsan.css?v=5929ab9d">
 <link rel="stylesheet" href="hikaye.css?v=bd8a006b">
 </head>
 <body>
@@ -1585,7 +1585,7 @@ function render(){
  const sunkOppCells=new Set([...st.sunkOpp.values()].flat());
  const sunkMeCells=new Set(me.ships.filter(x=>st.sunkMe.has(x.id)).flatMap(x=>x.c));
  paintCells(enemyB,st.hits.opp,st.miss.opp,sunkOppCells,myTurn&&!busy&&Date.now()>=holdMine);
- {const cs=enemyB.querySelector('.cells').children,yes=new Set(),no=new Set();for(const r of st.radar.opp)for(const c of neigh(r.i))(r.k?yes:no).add(c);
+ {const cs=enemyB.querySelector('.cells').children,yes=new Set(),no=new Set();for(const r of st.radar.opp)if(!holdRad.has(r.n))for(const c of neigh(r.i))(r.k?yes:no).add(c);
   for(let i=0;i<100;i++){const sh=st.hits.opp.has(i)||st.miss.opp.has(i);cs[i].classList.toggle('rdy',!sh&&yes.has(i)&&!no.has(i));cs[i].classList.toggle('rdn',!sh&&no.has(i))}}
  if(!myTurn)arm=null;atmo();renderWbar(st,myTurn,over);$('#bChat').classList.toggle('hidden',mode==='bot'||!opp);
  {const hid=c=>!hideMine.has(c),f=S=>new Set([...S].filter(hid));paintCells(mineB,f(st.hits.me),f(st.miss.me),f(sunkMeCells),false);
@@ -1781,8 +1781,11 @@ function sinkFx(board,r){const st=sim();let cells=null;
  if(board===enemyB){const c=st&&st.sunkOpp.get(r.sunk);cells=c||null}else{const s=me.ships.find(x=>x.id===r.sunk);cells=s?s.c:null}
  sinkAt[board.id+':'+r.sunk]=Date.now();render();if(cells)smokeFx(board,cells);
  }
+const holdRad=new Set();   // dürbün gezerken sonuç işaretleri bekler
 function radarFx(board,v,mine){if(!me||!opp)return;const [x,y,w]=cellCenter(board,v.i);(SFX.radar||SFX.ping)();
- if(!reduce&&fxOk(board)){fxEl('fxrad',x,y,{width:w*3.3+'px',height:w*3.3+'px'});rings(x,y,w*1.3,3)}
+ const kd=!reduce&&fxOk(board)&&window.kRadar?kRadar(board,x,y,w):0;
+ if(mine&&kd){const g=me;holdRad.add(v.n);setTimeout(()=>{holdRad.delete(v.n);if(me!==g||!opp)return;render();radarSon(v,true)},kd-150)}else radarSon(v,mine)}
+function radarSon(v,mine){
  if(mine){log(t(v.k?'radYesL':'radNoL',cname(v.i)));note(t(v.k?'radYes':'radNo'));try{taskEv('radar',{k:v.k})}catch(e){}if(v.k)achGet('radar')}else{log(t('theyRadar',opp.name,cname(v.i)));note(t('theyRadar',opp.name,cname(v.i)))}}
 function effect(board,r,mine){if(!me||!opp)return;try{window.kShot&&kShot(r,mine)}catch(e){}if(mine)try{chTrack(r);taskEv('shot',{hit:!!r.hit,sunk:r.sunk||null,w:r.w?WB(r.w):null});if(r.sunk==='u')achGet('carrier');if(WB(r.w)==='air'&&r.sunk)achGet('air');if(r.w&&r.sunk)taskEv('wsink',{});if(r.w==='tor'&&r.hit)achGet('torp')}catch(e){}const [x,y,w]=cellCenter(board,r.i);
  if(r.hit){const big=!!r.sunk;shellFx(board,r,mine,(x,y,w)=>{big?SFX.sunk():SFX.boom();hitFx(board,x,y,w,big);if(big)setTimeout(()=>sinkFx(board,r),350)});
@@ -1803,7 +1806,7 @@ function onSync(){if(!me)return;let changed=false;
   fresh.forEach(v=>seen.add(sk(v)));
   if(!firstSync){const mine_=fresh.filter(v=>v.by==='me');let lag=0;
    const grp=v=>fresh.filter(u=>u.by===v.by&&u.n===v.n).map(u=>u.i);
-   mine_.forEach(v=>{if(v.w==='rad'){radarFx(enemyB,v,true);lag=Math.max(lag,600);return}if(v.w&&!v.j)wpnFx(enemyB,v.w,grp(v));const d=reduce?0:(v.j||0)*(WB(v.w)==='tor'?160:240);lag=Math.max(lag,d);d?setTimeout(()=>effect(enemyB,v,true),d):effect(enemyB,v,true)});
+   mine_.forEach(v=>{if(v.w==='rad'){radarFx(enemyB,v,true);lag=Math.max(lag,900);return}if(v.w&&!v.j)wpnFx(enemyB,v.w,grp(v));const d=reduce?0:(v.j||0)*(WB(v.w)==='tor'?160:240);lag=Math.max(lag,d);d?setTimeout(()=>effect(enemyB,v,true),d):effect(enemyB,v,true)});
    // sahne değişimi efektleri kesmesin: önce kendi atışının efekti biter, sonra tahta değişir, sonra rakibin atışları oynar
    if(mine_.length&&!reduce){holdEnemy=Math.max(holdEnemy,Date.now()+1700+lag);setTimeout(render,1750+lag)}
    // rakibin atışları sıraya girer: her biri büyük tahtada efekti bitince bir sonraki başlar; oynanana kadar karede görünmez
@@ -1812,7 +1815,7 @@ function onSync(){if(!me)return;let changed=false;
    const theirs=fresh.filter(v=>v.by==='opp');
    theirs.forEach((v,ix)=>{const now=Date.now();const at=Math.max(now+(holdEnemy>now?holdEnemy-now+(reduce?0:450):0),oppFxUntil,now);
     const nx=theirs[ix+1],same=nx&&nx.n===v.n;
-    oppFxUntil=at+(reduce?0:(v.w==='rad'?1600:same?(WB(v.w)==='tor'?170:260):(v.sunk?1900:v.hit?1300:1050)));if(v.w!=='rad')hideMine.add(v.i);
+    oppFxUntil=at+(reduce?0:(v.w==='rad'?1900:same?(WB(v.w)==='tor'?170:260):(v.sunk?1900:v.hit?1300:1050)));if(v.w!=='rad')hideMine.add(v.i);
     if(v.w==='rad'){setTimeout(()=>radarFx(mineB,v,false),at-now);return}
     setTimeout(()=>{if(!v.j){SFX.fire();if(v.w)wpnFx(mineB,v.w,grp(v))}setTimeout(()=>{hideMine.delete(v.i);render();effect(mineB,v,false)},reduce?0:380)},at-now)});
    if(theirs.length){const d=oppFxUntil-Date.now()+(reduce?0:700);holdMine=Date.now()+d;setTimeout(render,d+50);
@@ -2962,7 +2965,7 @@ const oa=atmo;window.atmo=atmo=function(){const was=atmoK;oa();if(was===atmoK)re
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
 </script>
-<script src="korsan.js?v=78a52d04"></script>
+<script src="korsan.js?v=6c75aaf1"></script>
 <script src="hikaye-dil.js?v=981930ec"></script>
 <script src="hikaye.js?v=353a6247"></script>
 </body>
