@@ -152,3 +152,6 @@
 .hkpt{max-height:calc(100vh - 92px)}.hkpage.son .hkpt{max-height:calc(100vh - 156px)}.hkpb{height:44px}.hkpn{bottom:5px}.hkpf{bottom:3px}}
 .hkbt button{overflow:hidden}.hkbt small{max-width:100%;hyphens:auto;overflow-wrap:anywhere}
 @media (max-height:400px){.hkbt small{font-size:10.5px;line-height:1.05}}
+/* açılış videoları gündüz sahnesi: başlık açık zeminde de okunsun */
+.hkfin.aci .hkft small{color:#fff4d6}.hkfin.aci .hkft small,.hkfin.aci .hkft b{text-shadow:0 0 3px #2a1606,0 2px 5px #2a1606,0 0 16px rgba(42,22,6,.85)}
+.hkfin.aci .hkvid{object-position:50% 0}   /* geniş ekranda şapka kesilmesin */
