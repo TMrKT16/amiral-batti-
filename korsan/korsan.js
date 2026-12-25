@@ -112,7 +112,7 @@ const KS=(()=>{
   load(n).then(b=>{if(!ok()||muted)return;
    if(ch==='fx'&&last[n]&&last[n].src){try{last[n].src.stop()}catch(e){}}// aynı efekt tekrarında öncekini kes
    const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;g.gain.value=o.v||1;src.connect(g).connect(bus[ch]);
-   src.start(ctx.currentTime+(o.d||0),b._s);if(o.dur){g.gain.setValueAtTime(o.v||1,ctx.currentTime+(o.d||0)+o.dur-.4);g.gain.linearRampToValueAtTime(0,ctx.currentTime+(o.d||0)+o.dur);try{src.stop(ctx.currentTime+(o.d||0)+o.dur+.05)}catch(e){}}if(ch==='fx')last[n]={src,t:now};
+   src.start(ctx.currentTime+(o.d||0),b._s);if(o.dur){g.gain.setValueAtTime(o.v||1,ctx.currentTime+(o.d||0)+o.dur-.4);g.gain.linearRampToValueAtTime(0,ctx.currentTime+(o.d||0)+o.dur);try{src.stop(ctx.currentTime+(o.d||0)+o.dur+.05)}catch(e){}}if(ch==='fx')last[n]={src,t:now};if(o.on)o.on(src,g);
    if(ch==='vo'){voiceOn++;duck(true);src.onended=()=>{voiceOn--;if(!voiceOn)duck(false)}}}).catch(()=>{})}
  function duck(on){if(!ctx)return;const t=ctx.currentTime;for(const g of [bus.duck,bus.duckA]){g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(on?.3:1,t,on?.08:.4)}}
  function loopTo(cur,n,ch,fade){// döngü çalar; n boşsa durdurur
@@ -128,9 +128,11 @@ const KS=(()=>{
  let pre=0;function preFx(){if(pre)return;pre=1;let c='';try{c=capName()}catch(e){}
   const L=['savas-top','savas-islik','savas-iska','savas-isabet','savas-batis','savas-sira','savas-yangin','savas-tik','savas-gecersiz'];if(c)L.push('kaptan-'+c+'-isabet','kaptan-'+c+'-batti');
   (function nx(){const n=L.shift();if(n)load(n).catch(()=>{}).then(()=>setTimeout(nx,150))})()}
+ // zafer/yenilgi müziği: maç sonu ekranı kapanınca söner, yeni müziğin üstüne binmez
+ let jin=null;function endJ(){const o=jin;jin=null;if(!o)return;o.dead=1;if(o.src){const t=ctx.currentTime;o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+.5);try{o.src.stop(t+.55)}catch(e){}}}
  let mode='';
  function tick(){if(!ctx||muted)return;resume();if(!ok()){if(mus){kill(mus);mus=null}if(amb){kill(amb);amb=null}return}
-  const b=document.body.classList;let m='',a='';
+  const b=document.body.classList;let m='',a='';if(jin){if(b.contains('kendon'))jin.seen=1;else if(jin.seen)endJ()}
   if(b.contains('kendon')){m='';a=''}
   else if(b.contains('ingame')){preFx();let fin=false;try{const o=A().opp;fin=A().mode==='bot'&&o&&/Kraken|Кракен/.test(o.name||'')}catch(e){}m=fin?'muzik-final':'muzik-savas';a=b.contains('wx-rain')?'ortam-firtina':b.contains('tod-night')?'ortam-gece':'ortam-dalga'}
   else if(b.contains('hkstory')){m='';a=b.contains('hkplay')?'':'ortam-dalga'}
@@ -144,7 +146,7 @@ const KS=(()=>{
  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else{resume();tick()}});addEventListener('pageshow',()=>{resume();tick()});
  return {play,setVol(k,v){try{localStorage.setItem('abk:v_'+k,Math.round(v*100))}catch(e){}if(bus[k])bus[k].gain.setTargetAtTime(v,ctx.currentTime,.05)},vol,
   mute(m){muted=m;if(!ctx)return;m?ctx.suspend():(ok()&&ctx.resume());if(!m)tick()},
-  jingle(n){if(!ok()||muted||!init())return;if(mus){loopTo(mus,'','mus',.4);mus=null}play(n,'mus')},voiceBusy:()=>voiceOn>0,init}
+  jingle(n){if(!ok()||muted||!init())return;if(mus){loopTo(mus,'','mus',.4);mus=null}endJ();const o=jin={seen:0};play(n,'mus',{on:(src,g)=>{if(o.dead){try{src.stop()}catch(e){}return}o.src=src;o.g=g}})},voiceBusy:()=>voiceOn>0,init}
 })();
 window.KS=KS;window.kMute=m=>KS.mute(m);
 // oyunun SFX'lerini korsan seslerine bağla
