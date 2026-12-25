@@ -2111,6 +2111,7 @@ async function findOpponent(retry){au();if(net)leave();$('#bQuick').disabled=tru
 /* ---------- Oda kurma / katılma ---------- */
 async function enter(room,role,m,opts={}){quick=!!opts.quick;
  lsSet('ab:name',myName());
+ if(room!==tmr.room){tmr.room=room;tmr.key='';tmr.afk=0;for(const k in ffd)delete ffd[k]}
  mode=m;code=room;sbRes={};chatSeen=undefined;arm=null;streakN=0;firstSync=true;seen=new Set();opp=null;lastWinner=null;busy=false;
  const saved=lsGet('ab:doc:'+m+':'+room);me=saved&&saved.role===role&&(!saved.ready||saved.commit||m==='bot')&&(saved.ships||[]).every(x=>FLEET0.some(f=>f.id===x.id))?{...cleanDoc(saved),ships:cleanShips(saved.ships)||[],salt:typeof saved.salt==='string'?saved.salt:null,name:myName()}:newDoc(role);
  const bs=m==='bot'?lsGet('ab:bot'):null;
