@@ -162,15 +162,16 @@ function voice(k,d,force){const now=performance.now();if(KS.voiceBusy()&&k!=='za
 // isabet = sevinç (ben vurunca / batırınca), battı = kızgın (benim gemim batınca)
 let oppShotT=0;window.kShot=(r,mine)=>{if(!mine&&performance.now()-oppShotT>600){oppShotT=performance.now();try{A().SFX.fire(r.w)}catch(e){}}if(!r.hit)return;if(mine){if(r.sunk)voice('isabet',2.1,true)}else if(r.sunk)voice('batti',2.1,true)};
 // menüde hayvana dokun → ses + zıplama
-{const pi=$('#petImg');if(pi){pi.style.pointerEvents='auto';pi.style.cursor='pointer';pi.addEventListener('click',()=>{if(pi.classList.contains('lock'))return;if(petName()==='maymun'&&mkBusy)return;KS.play('hayvan-'+petName(),'vo');if(petName()==='papagan'&&!pi.dataset.flap){pi.dataset.flap=1;const a=pi.src,b='img/papagan-kanat.webp';let k=0;const t=setInterval(()=>{pi.src=(k%2===0)?b:a;k++;if(k>=9){clearInterval(t);pi.src=a;delete pi.dataset.flap}},110);return}if(petName()==='maymun'){if(window.MK_DIVE)monkeyDive(pi);else monkeyJoy(pi);return}pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump')})}}
+{const pi=$('#petImg');if(pi){pi.style.pointerEvents='auto';pi.style.cursor='pointer';pi.addEventListener('click',()=>{if(pi.classList.contains('lock'))return;if(mkBusy||pi.dataset.flap)return;KS.play('hayvan-'+petName(),'vo');if(petName()==='papagan'&&!pi.dataset.flap){pi.dataset.flap=1;const a=pi.src,b='img/papagan-kanat.webp';let k=0;const t=setInterval(()=>{pi.src=(k%2===0)?b:a;k++;if(k>=9){clearInterval(t);pi.src=a;delete pi.dataset.flap}},110);return}if(window.MK_DIVE&&petName()==='maymun'){monkeyDive(pi);return}petJoy(pi)})}}
 
 // Maymun: dokununca yukarıdan ip sarkar, maymun ipe tutunup sallanır, denize düşer, güverteye tırmanır, ıslak/üzgün durur, sonra normale döner
 let mkBusy=false;
-// maymun sevinç: dokununca sevinç pozuna geçip iki kez zıplar, sonra normal hale döner
-// (suya düşme animasyonu monkeyDive yeni görseller gelince açılacak: window.MK_DIVE)
-function monkeyJoy(pi){if(mkBusy)return;mkBusy=true;const a=pi.src;pi.src='img/maymun-sevinc.webp';
- const j=()=>{pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump')};j();
- setTimeout(j,700);setTimeout(()=>{if(petName()==='maymun')pi.src=a;pi.classList.remove('kjump');mkBusy=false},1500)}
+// dokununca (papağan dışındakiler) sevinç pozuna geçip iki kez zıplar, sonra normal hale döner; iguananın sevinç resmi sağa baktığı için aynalanır
+// (suya düşme animasyonu monkeyDive kapalı: window.MK_DIVE)
+function petJoy(pi){if(mkBusy)return;mkBusy=true;const p=petName(),a=pi.src,im=new Image();im.src=`img/${p}-sevinc.webp`;
+ const j=()=>{pi.classList.remove('kjump');void pi.offsetWidth;pi.classList.add('kjump')},bit=()=>{pi.classList.remove('kjump','kters');mkBusy=false};
+ let gec=false;const poz=im.decode?im.decode().then(()=>{if(!gec&&pi.src===a){pi.src=im.src;pi.classList.toggle('kters',p==='iguana')}},()=>{}):Promise.resolve();
+ Promise.race([poz,new Promise(r=>setTimeout(r,500))]).then(()=>{gec=true;const b=pi.src;j();setTimeout(()=>{if(pi.src===b)j()},700);setTimeout(()=>{if(pi.src===b)pi.src=a;bit()},1500)})}
 function monkeyDive(pi){if(mkBusy)return;mkBusy=true;const sc=document.getElementById('scene');if(!sc){mkBusy=false;return}
  const mk=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;sc.appendChild(e);return e};
  const SR=()=>sc.getBoundingClientRect();
