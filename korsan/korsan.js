@@ -4,7 +4,6 @@ const $=s=>document.querySelector(s);
 const A=()=>window.KAPI||{};
 // 9 ada (hikaye sırası). Sıra Godot sürümüyle aynı kalmalı: online maçta harita koy kodundan bu sıraya göre çıkar.
 const MAPS=['tortuga','tuz','mercan','sandik','batik','marti','yanardag','firtina','sis'];
-const MAPN={"tr": ["Tortuga Limanı", "Tuz Adası", "Mercan Resifi", "Sandık Adası", "Batık Koyu", "Martı Kayalıkları", "Yanardağ Adası", "Fırtına Denizi", "Sis Kayalıkları"], "en": ["Tortuga Harbor", "Salt Island", "Coral Reef", "Chest Island", "Wreck Cove", "Gull Rocks", "Volcano Island", "Storm Sea", "Mist Rocks"], "ru": ["Гавань Тортуги", "Соляной остров", "Коралловый риф", "Остров Сундука", "Бухта Затонувших", "Скалы Чаек", "Вулканический остров", "Штормовое море", "Туманные скалы"], "de": ["Hafen von Tortuga", "Salzinsel", "Korallenriff", "Truheninsel", "Wrackbucht", "Möwenfelsen", "Vulkaninsel", "Sturmsee", "Nebelfelsen"]};
 const POSE={papagan:{aim:'papagan-durbun',hit:'papagan-sevinc',miss:'papagan-saskin',fear:'papagan-korku',sad:'papagan-uzgun',win:'papagan-sevinc'}};
 for(const p of ['maymun','kedi','iguana','murekkep'])POSE[p]={aim:p+'-nisan',hit:p+'-sevinc',miss:p+'-saskin',fear:p+'-korku',sad:p+'-uzgun',win:p+'-zafer'};
 const SIMGE={u:'u',z:'z',k:'k',d:'d',m:'m',c:'c',h:'h'};
@@ -22,7 +21,7 @@ let pose=null,poseT=0,last=null,curMap=null,face=null,faceT=0;const KIZ=true;
 // papağan filo kartının üstüne
 {const fl=$('#kFleet'),pt=$('#kPet'),w=document.createElement('div');w.className='kflw';fl.before(w);w.append(fl,pt)}
 function setFace(f,ms,anim){face=f;clearTimeout(faceT);if(ms)faceT=setTimeout(()=>{face=null;paint()},ms);paint();const fr=$('.kfr');if(anim&&fr){fr.classList.remove('kf-laugh','kf-angry','kf-sad');void fr.offsetWidth;fr.classList.add(anim)}}
-window.kFace=setFace;window.kPose=(k,m)=>setPose(k,m);
+window.kPose=(k,m)=>setPose(k,m);
 function setPose(k,ms){pose=k;clearTimeout(poseT);if(ms)poseT=setTimeout(()=>{pose=null;paint()},ms);paint()}
 function petName(){try{return A().curPet()}catch(e){return 'papagan'}}
 function capName(){try{return A().curCap()}catch(e){return 'kizilsakal'}}
@@ -37,12 +36,11 @@ function mapFor(){const a=A();try{const f=window.kMapForce&&window.kMapForce();i
  if(a.mode==='bot'&&capName()==='efendi'&&h%2)mapV=h>>>9&1?'acikdeniz':'magara';
  // adalı günlük görev varken bilgisayara karşı o ada daha sık gelsin (görev bir günde bitebilsin)
  try{const g=a.mode==='bot'&&window.kTaskMap&&kTaskMap();if(g&&Math.random()<.5)mapV=g}catch(e){}return mapV}
-window.kMapName=()=>{const m=curMap||mapFor();if(EF.Y.harita[m])return EF.Y.harita[m];if(m==='kraken'||m==='kraken-e')return ({tr:"Kraken'in İni",en:"Kraken's Lair",ru:'Логово Кракена',de:'Kraken-Höhle'})[A().lang]||"Kraken'in İni";return (MAPN[A().lang]||MAPN.tr)[MAPS.indexOf(m)]};
 window.kMapKey=()=>curMap||mapFor();
 const FLT={tr:['Düşman filosu','Senin filon','gemi'],en:['Enemy fleet','Your fleet','ships'],ru:['Флот врага','Твой флот','кор.'],de:["Feindliche Flotte", "Deine Flotte", "Schiffe"]};
 function vis(){const a=A();let h={e:0,m:0};try{h=a.hold()}catch(e){}const hid=a.hideMine||new Set();return {e:h.e,m:h.m,hid,hits:st=>new Set([...st.hits.me].filter(c=>!hid.has(c)))}}
 function fleet(st){const a=A(),me=a.me,FLEET=a.FLEET,shipName=a.shipName;const el=$('#kFleet');if(!el||!me||!me.ships)return;
- const kr=!!(window.krOn&&krOn()),L=kr?EF.Y.kalan:FLT[a.lang]||FLT.tr,enemy=!!(st&&st.turn==='me'&&!st.winner)||!!(st&&st.winner&&st.winner!=='opp'&&false);
+ const kr=!!(window.krOn&&krOn()),L=kr?EF.Y.kalan:FLT[a.lang]||FLT.tr;
  const hd=vis();const showE=!!(st&&((st.turn==='me'&&Date.now()>=hd.m)||Date.now()<hd.e));const hit=st?hd.hits(st):new Set();
  const rows=FLEET.map(f=>{let n,dead;if(showE){dead=st.sunkOpp.has(f.id);n=dead?f.len:0}else{const s=me.ships.find(x=>x.id===f.id);n=s?s.c.filter(c=>hit.has(c)).length:0;dead=n===f.len}
   const d=document.createElement('div');d.className='kfs'+(dead?' dead':'');
@@ -98,7 +96,7 @@ if(ov)new MutationObserver(()=>{const vis=!ov.classList.contains('hidden');
 const KS=(()=>{
  const DEF={mus:30,amb:25,fx:55,vo:60};
  const vol=k=>{let v=null;try{v=localStorage.getItem('abk:v_'+k)}catch(e){}return (v===null?DEF[k]:+v)/100};
- let ctx=null,bus={},buf={},raw={},loading={},mus=null,amb=null,ambK='',musK='',voiceOn=0,last={},muted=false;
+ let ctx=null,bus={},buf={},raw={},loading={},mus=null,amb=null,voiceOn=0,last={},muted=false;
  const ok=()=>{try{return A().soundOn!==false}catch(e){return true}};
  function init(){if(ctx)return ctx;try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}
   const m=ctx.createGain();m.connect(ctx.destination);bus.master=m;
@@ -122,7 +120,7 @@ const KS=(()=>{
   if(!n)return null;const me={n,g:ctx.createGain(),src:null};me.g.gain.value=0;me.g.connect(ch==='mus'?bus.duck:bus.duckA);
   load(n).then(b=>{if(me.dead)return;const src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.loopStart=b._s;src.loopEnd=b._e;src.connect(me.g);src.start(0,b._s);me.src=src;
    const t=ctx.currentTime;me.g.gain.setValueAtTime(0,t);me.g.gain.linearRampToValueAtTime(1,t+fade)}).catch(()=>{});
-  const stop=me.src;return me}
+  return me}
  function kill(o){if(o){o.dead=1;try{o.src&&o.src.stop()}catch(e){}drop(o.n,0)}}
  // biten müzik/ortam döngüsünün çözülmüş sesini bellekten at (2 dk'lık müzik ~40 MB yer tutuyor; iPhone'da sekme çökmesin). Sıkıştırılmış mp3 raw'da kalır, yeniden indirilmez.
  function drop(n,after){if(!n)return;setTimeout(()=>{if((mus&&mus.n===n&&!mus.dead)||(amb&&amb.n===n&&!amb.dead))return;delete buf[n];delete loading[n]},after*1000+500)}
@@ -132,7 +130,6 @@ const KS=(()=>{
   (function nx(){const n=L.shift();if(n)load(n).catch(()=>{}).then(()=>setTimeout(nx,150))})()}
  // zafer/yenilgi müziği: maç sonu ekranı kapanınca söner, yeni müziğin üstüne binmez
  let jin=null;function endJ(){const o=jin;jin=null;if(!o)return;o.dead=1;if(o.src){const t=ctx.currentTime;o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+.5);try{o.src.stop(t+.55)}catch(e){}}}
- let mode='';
  function tick(hiz){if(!ctx||muted)return;resume();if(!ok()){if(mus){kill(mus);mus=null}if(amb){kill(amb);amb=null}return}
   const b=document.body.classList;let m='',a='';if(jin){if(b.contains('kendon'))jin.seen=1;else if(jin.seen)endJ()}
   if(b.contains('kendon')){m='';a=''}
@@ -186,8 +183,8 @@ for(const k of ['mus','amb','fx','vo']){const r=$('#v_'+k),n=$('#vn_'+k);if(!r)c
 // logo yazısı tahtanın kavisine otursun: harfler tek tek kavis üzerinde
 function arc(el,A,deg){if(!el||el.dataset.arc)return;const tx=el.textContent;el.dataset.arc=1;const n=tx.length,h=(n-1)/2;el.textContent='';
  [...tx].forEach((ch,i)=>{const t=h?(i-h)/h:0,sp=document.createElement('i');sp.textContent=ch===' '?' ':ch;sp.style.transform=`translateY(${(A*t*t).toFixed(3)}em) rotate(${(deg*t).toFixed(2)}deg)`;el.append(sp)})}
-document.querySelectorAll('.mlogo b,.glogo b').forEach(b=>arc(b,.22,5));
-document.querySelectorAll('.mlogo span,.glogo span').forEach(b=>arc(b,.2,7));
+document.querySelectorAll('.mlogo b').forEach(b=>arc(b,.22,5));
+document.querySelectorAll('.mlogo span').forEach(b=>arc(b,.2,7));
 // küçük telefonda görevler: mini düğmeye basınca ortada açılır pencere
 {const T=$('#tasks'),O=$('#tOpen'),X=$('#tClose'),small=()=>matchMedia('(max-height:420px) and (orientation:landscape)').matches;
  if(T&&O){O.addEventListener('click',e=>{if(small()){T.classList.add('pop');T.classList.remove('hidden');O.classList.remove('hidden')}},true);
@@ -264,7 +261,7 @@ window.kRadar=(board,cx,cy,w)=>{const L=document.getElementById('fxl'),lo=L.getB
  const k=document.createElement('div');k.className='kdur';k.style.cssText=`left:${cx}px;top:${cy}px;--w:${w}px`;k.innerHTML='<i class="los"></i><div class="cer"><div class="cam"><div class="dun"></div></div></div>';
  const cer=k.querySelector('.cer'),dun=k.querySelector('.dun'),m=mb.cloneNode(),b=board.cloneNode(true),cs=getComputedStyle(mb);
  m.removeAttribute('id');m.style.cssText=`position:absolute;left:0;top:0;width:${innerWidth}px;height:${innerHeight}px;background:${cs.background};filter:${cs.filter}`;
- b.removeAttribute('id');b.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));b.querySelectorAll('.aimr,.aimc,.aimx,.radar').forEach(e=>e.remove());b.classList.remove('aim','shake');
+ b.removeAttribute('id');b.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));b.querySelectorAll('.aimr,.aimc,.aimx').forEach(e=>e.remove());b.classList.remove('aim','shake');
  for(const [a,v] of [['position','absolute'],['left',br.left+'px'],['top',br.top+'px'],['width',br.width+'px'],['height',br.height+'px'],['margin','0'],['transform','none']])b.style.setProperty(a,v,'important');
  dun.append(m,b);L.append(k);
  // [süre, x, y, yarıçap] kare cinsinden
@@ -279,5 +276,3 @@ window.kRadar=(board,cx,cy,w)=>{const L=document.getElementById('fxl'),lo=L.getB
 document.querySelectorAll('.mbox>.mclose,.ovbox.lb>.mclose').forEach(x=>{const k=x.parentElement,c=document.createElement('div');c.className='kcerc'+(k.classList.contains('lb')?' lb2':'');k.before(c);c.append(k,x)});
 /* canlı deniz */
 (()=>{const sc=document.getElementById('scene');if(!sc||document.getElementById('ksea'))return;const s=document.createElement('div');s.id='ksea';s.innerHTML='<i class="w w1"></i><i class="w w2"></i><i class="d d1"></i><i class="d d2"></i><i class="g g1"></i><i class="g g2"></i>';const bg=sc.querySelector('.sbg');bg?bg.after(s):sc.prepend(s)})();
-/* hız: eski oyunun WebGL denizi korsanda gizli (#ocean display:none) ama her karede çiziliyordu; kapat */
-try{const O=window.__ocean;if(O){O.stop();O.start=()=>{}}}catch(e){}
