@@ -1,5 +1,5 @@
 // Efendi'nin gece menüsü: kgece(true) geceyi açar, kgece(false) gündüze döner
-window.kgece=ac=>{const sc=document.getElementById('scene');if(!sc)return;document.body.classList.toggle('gece',!!ac);
+window.kgece=ac=>{const sc=document.getElementById('scene');if(!sc||!!ac===document.body.classList.contains('gece'))return;document.body.classList.toggle('gece',!!ac);
  const bg=sc.querySelector('.sbg');bg.src=ac?'img/arka-gece.webp':'img/arka.webp';let k=document.getElementById('kgece');
  if(!ac){k&&k.remove();return}if(k)return;k=document.createElement('div');k.id='kgece';
  const n=(c,x,y,s='')=>`<i class="${c}" style="left:${x}%;top:${y}%;${s}"></i>`,Y=[[29,6],[38.3,5.7],[47.1,17],[50.2,10.8],[53.9,16.2],[57.4,24.3],[63.5,8.1],[86,28.4],[42,21],[61,14],[74.6,13],[45,9.6]],B=[[7,30],[14,34],[20,37],[25,35],[4,25],[30,38]];
