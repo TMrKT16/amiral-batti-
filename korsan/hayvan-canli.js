@@ -1,7 +1,7 @@
-/* ===== CANLI HAYVANLAR: ana menüdeki hayvanı tek resminden oynatır =====
+/* ===== CANLI MENÜ: ana menüdeki hayvanı (#petImg) ve kaptanı (#chImg) tek resminden oynatır =====
    Resim bir ağa (noktalara) yapıştırılır; her karede kuyruk, baş, kulak gibi bölgelerin noktaları kaydırılır.
-   #petImg yerinde durur (dokunma, kilit, ses onda); oynatılamayan telefonda eskisi gibi o görünür.
-   Ölçüler hayvanın menü resminin pikselidir. Yeni hayvan: HC.ekle(ad,{...}) */
+   Asıl <img> yerinde durur (dokunma, kilit, ses onda); oynatılamayan telefonda eskisi gibi o görünür.
+   Ölçüler menü resminin pikselidir. Kaptanlar: kaptan-canli.js. Yeni hayvan: HC.ekle(ad,{...}) */
 (function(){
 const HC=window.HC={},M=Math,sin=M.sin,PI2=M.PI*2;
 const kis=(v,a,b)=>v<a?a:v>b?b:v,ss=HC.ss=(a,b,v)=>{const t=kis((v-a)/(b-a),0,1);return t*t*(3-2*t)};
@@ -86,7 +86,7 @@ HC.ekle('iguana',{goz:[[110,117,21,20.5,[.49,.64,.31],1]],egil:[7,3.6,1.6,4.2],a
 
 /* ---------- çizim ---------- */
 const VS='attribute vec2 p,q;uniform vec4 o;varying vec2 v;void main(){v=q;gl_Position=vec4(p*o.xy+o.zw,0.,1.);}';
-const FS=`precision highp float;varying vec2 v;uniform sampler2D s;uniform vec4 e0,e1;uniform float us;uniform vec3 k0,k1;uniform vec2 b,bak;uniform float g;
+const FS=`precision highp float;varying vec2 v;uniform sampler2D s;uniform vec4 e0,e1;uniform float us,isik,par;uniform vec3 gr;uniform vec3 k0,k1;uniform vec2 b,bak;uniform float g;
 vec4 goz(vec4 c,vec2 u,vec4 e,vec3 k,float b){vec2 n=(u-e.xy)/e.zw;float d=dot(n,n);if(e.z<=0.||d>1.||b<.02)return c;
  float h=sqrt(1.-n.x*n.x),y=.12+.42*(1.-n.x*n.x),a=mix(-h,y,b),z=mix(h,y,b),f=.07;
  float kap=max(1.-smoothstep(a-f,a+f,n.y),smoothstep(z-f,z+f,n.y));
@@ -94,14 +94,16 @@ vec4 goz(vec4 c,vec2 u,vec4 e,vec3 k,float b){vec2 n=(u-e.xy)/e.zw;float d=dot(n
  vec3 dr=k*(1.06-.16*(n.y+1.)*.5);if(us>0.)dr=k*(1.2-.42*d)+vec3(.10,.12,.08)*(1.-smoothstep(0.,.35,length(n-vec2(-.25,-.45))));
  vec3 r=mix(c.rgb,dr,kap);r=mix(r,k*.2,cz);return vec4(mix(c.rgb,r,1.-smoothstep(.86,1.,d)),c.a);}
 vec2 bakis(vec2 u,vec4 e){if(e.z<=0.)return vec2(0.);vec2 n=(u-e.xy)/e.zw;return bak*e.zw*(1.-smoothstep(.12,.8,dot(n,n)));}
-void main(){if(g>0.){gl_FragColor=vec4(0.,0.,0.,texture2D(s,v).a*g);return;}
- vec4 c=texture2D(s,v-bakis(v,e0)-bakis(v,e1));c=goz(c,v,e0,k0,b.x);c=goz(c,v,e1,k1,b.y);gl_FragColor=c;}`;
-const NX=30,NY=36,PAY=.24;let gl,cv,U={},bufP,bufQ,bufI,NI=0,dead=false;
-function gldemo(){cv=document.createElement('canvas');cv.className='pcanli';cv.setAttribute('aria-hidden','true');
+void main(){if(g>0.){float a=texture2D(s,v).a*g;gl_FragColor=vec4(gr*a,a);return;}
+ vec4 c=texture2D(s,v-bakis(v,e0)-bakis(v,e1));c=goz(c,v,e0,k0,b.x);c=goz(c,v,e1,k1,b.y);c.rgb*=isik;
+ if(par>0.){vec2 m=(v-e0.xy)/e0.zw,n=(v-e1.xy)/e1.zw;float p=exp(-dot(m,m)*.55)*(1.-b.x)+exp(-dot(n,n)*.55)*(1.-b.y);c.rgb=min(c.rgb+vec3(.55,.34,.05)*p*par*c.a,vec3(c.a));}gl_FragColor=c;}`;
+/* bir <img>'i canlandırır. o: desen (hangi dosyalar), sinif (tuvalin css sınıfı), pay (kenar boşluğu), ag [sütun,satır], golge [yoğunluk, aşağı kayma], sigdir (object-fit:contain) */
+function canlandir(pi,o0){const PAY=o0.pay,[NX,NY]=o0.ag;let gl,cv,U={},bufP,bufQ,bufI,NI=0,dead=false;
+function gldemo(){cv=document.createElement('canvas');cv.className=o0.sinif;cv.setAttribute('aria-hidden','true');
  gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});if(!gl)return false;
  const pr=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(pr,h)}
  gl.bindAttribLocation(pr,0,'p');gl.bindAttribLocation(pr,1,'q');gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
- for(const n of ['o','s','e0','e1','k0','k1','us','b','bak','g'])U[n]=gl.getUniformLocation(pr,n);
+ for(const n of ['o','s','e0','e1','k0','k1','us','isik','par','gr','b','bak','g'])U[n]=gl.getUniformLocation(pr,n);
  bufP=gl.createBuffer();bufQ=gl.createBuffer();bufI=gl.createBuffer();const I=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=a+NX+1;I.push(a,a+1,b,b,a+1,b+1)}NI=I.length;
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bufI);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);
  gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -133,30 +135,30 @@ function ciz(t,dt){const a=A,o=a.o,R=a.R;
  if(!a.num&&(a.numT-=dt)<0){const L=Object.keys(o.num).filter(k=>k!==a.son);a.num=a.son=L[M.random()*L.length|0];a.numB=t}
  const h={bas:a.bas,num:{}};if(a.num){const u=(t-a.numB)/o.num[a.num];if(u>=1){a.num=null;a.numT=rnd(2.5,5.5)}else h.num[a.num]=M.max(u,1e-4)}
  const ks=o.agirKirp?.34:.2,ku=(t-a.kirpB)/ks,esne=h.num.esne?tepe(h.num.esne,.3,.7):0,kirp=M.max(ku<1&&ku>=0?tepe(ku,.4,.55):0,esne,h.num.kikir?tepe(h.num.kikir,.12,.75):0);
- R.x.set(R.X);R.y.set(R.Y);a.kare(t,h);
+ R.x.set(R.X);R.y.set(R.Y);a.kare(t,h);const kapak=M.max(kirp,h.kapak||0);
  // geliş: yerinde küçük bir yaylanma
  if((a.gir+=dt)<.7){const q=M.exp(-a.gir*6)*M.cos(a.gir*17)*.09;for(let i=0;i<R.x.length;i++){R.x[i]+=(R.x[i]-R.W/2)*q;R.y[i]-=(R.y[i]-R.H)*q}}
  const P=a.P;for(let i=0;i<R.x.length;i++){P[2*i]=R.x[i]/R.W;P[2*i+1]=R.y[i]/R.H}
  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
  const kx=2/(1+2*PAY),of=-1+PAY*kx,cizgi=(Pp,Qq,dx,dy)=>{gl.uniform4f(U.o,kx,-kx,of+dx*kx,-(of+dy*kx));gl.bindBuffer(gl.ARRAY_BUFFER,bufP);gl.bufferData(gl.ARRAY_BUFFER,Pp,gl.DYNAMIC_DRAW);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,Qq);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0)};
  // yumuşak gölge
- const G=a.G;gl.bindTexture(gl.TEXTURE_2D,a.T[1]);gl.uniform1f(U.g,.3);const Qg=a.Qg||(a.Qg=(()=>{const b=gl.createBuffer(),q=a.Q.map(v=>G+v*(1-2*G));gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,q,gl.STATIC_DRAW);return b})());
- cizgi(P,Qg,0,.045);gl.drawElements(gl.TRIANGLES,NI,gl.UNSIGNED_SHORT,0);
+ const G=a.G;gl.bindTexture(gl.TEXTURE_2D,a.T[1]);const gc=B.classList.contains('gece'),[gy,gk]=o0.golge;gl.uniform1f(U.g,gc?.38:gy);gl.uniform3fv(U.gr,gc?[.35,.5,.8]:[0,0,0]);gl.uniform1f(U.isik,gc?o0.gece:1);gl.uniform1f(U.par,h.par||0);const Qg=a.Qg||(a.Qg=(()=>{const b=gl.createBuffer(),q=a.Q.map(v=>G+v*(1-2*G));gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,q,gl.STATIC_DRAW);return b})());
+ cizgi(P,Qg,0,gc?0:gk);gl.drawElements(gl.TRIANGLES,NI,gl.UNSIGNED_SHORT,0);
  gl.uniform1f(U.g,0);gl.uniform4f(U.e0,0,0,0,0);gl.uniform4f(U.e1,0,0,0,0);
- o.goz.forEach((e,i)=>{gl.uniform4f(U['e'+i],e[0]/R.W,e[1]/R.H,e[2]/R.W,e[3]/R.H);gl.uniform3fv(U['k'+i],e[4])});gl.uniform1f(U.us,o.goz[0][5]||0);gl.uniform2f(U.b,kirp,kirp);gl.uniform2f(U.bak,a.bx,a.by);
+ o.goz.forEach((e,i)=>{gl.uniform4f(U['e'+i],e[0]/R.W,e[1]/R.H,e[2]/R.W,e[3]/R.H);gl.uniform3fv(U['k'+i],e[4])});gl.uniform1f(U.us,o.goz[0][5]||0);gl.uniform2f(U.b,kapak,kapak);gl.uniform2f(U.bak,a.bx,a.by);
  gl.bindTexture(gl.TEXTURE_2D,a.T[0]);cizgi(P,bufQ,0,0);gl.drawElements(gl.TRIANGLES,NI,gl.UNSIGNED_SHORT,0)}
-HC._ciz=ciz;HC._a=()=>A;HC.numara=k=>{if(A&&k in A.o.num){A.num=A.son=k;A.numB=T0}};
+const numara=k=>{if(A&&k in A.o.num){A.num=A.son=k;A.numB=T0}};
 
 /* ---------- menüye bağlama ---------- */
-const pi=document.getElementById('petImg');if(!pi)return;
-const az=matchMedia('(prefers-reduced-motion:reduce)'),B=document.body;let acik=false,raf=0,T0=0,son=0;
-const adi=()=>{const m=/hayvan-(\w+)-menu\.webp$/.exec(pi.src);return m&&TUM[m[1]]?m[1]:null};
+let acik=false,raf=0,T0=0,son=0;
+const adi=()=>{const m=o0.desen.exec(pi.src);return m&&TUM[m[1]]?m[1]:null};
 const olur=()=>!dead&&!az.matches&&!B.classList.contains('gfxlo')&&!pi.classList.contains('lock')&&!pi.classList.contains('kjump')&&!pi.dataset.flap&&!!adi()&&pi.complete&&pi.naturalWidth>0;
 function goster(v){if(!v&&acik){pi.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{pi.style.transition=''}))}acik=v; // resim solmadan, aynı anda yer değiştirsin
  pi.classList.toggle('canli',v);if(cv)cv.classList.toggle('acik',v)}
-function yerlestir(){const w=pi.offsetWidth,h=pi.offsetHeight,s=pi.offsetParent;if(!w||!s)return false;const W=s.offsetWidth,H=s.offsetHeight,c=cv.style;
- c.left=(pi.offsetLeft-w/2-w*PAY)/W*100+'%';c.top=(pi.offsetTop-h*PAY)/H*100+'%';c.width=w*(1+2*PAY)/W*100+'%';c.height=h*(1+2*PAY)/H*100+'%';
- const r=M.min((devicePixelRatio||1)*(HC.yakin||1),HC.yakin>1?5:2.5),cw=M.round(w*(1+2*PAY)*r),ch=M.round(h*(1+2*PAY)*r);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}return h*r}
+function yerlestir(){let w=pi.offsetWidth,h=pi.offsetHeight,x=pi.offsetLeft-w/2,y=pi.offsetTop;const s=pi.offsetParent;if(!w||!s)return 0;const W=s.offsetWidth,H=s.offsetHeight,c=cv.style;
+ if(o0.sigdir){const k=M.min(w/pi.naturalWidth,h/pi.naturalHeight),a=pi.naturalWidth*k,b=pi.naturalHeight*k;x=pi.offsetLeft+(w-a)/2;y+=h-b;w=a;h=b}
+ c.left=(x-w*PAY)/W*100+'%';c.top=(y-h*PAY)/H*100+'%';c.width=w*(1+2*PAY)/W*100+'%';c.height=h*(1+2*PAY)/H*100+'%';
+ const r=M.min((devicePixelRatio||1)*(HC.yakin||1),HC.yakin>1?5:2.5,1500/(h*(1+2*PAY))),cw=M.round(w*(1+2*PAY)*r),ch=M.round(h*(1+2*PAY)*r);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}return h*r}
 function bak(){ // durum değişince: hangi hayvan, görünsün mü
  if(!olur()){if(acik)goster(false);return}
  if(!gl&&!dead){try{if(!gldemo())dead=true}catch(e){dead=true}if(dead)return;pi.after(cv)}
@@ -171,5 +173,10 @@ new MutationObserver(bak).observe(pi,{attributes:true,attributeFilter:['class','
 new MutationObserver(bak).observe(B,{attributes:true,attributeFilter:['class']});
 pi.addEventListener('load',bak);addEventListener('resize',()=>setTimeout(bak,60));document.addEventListener('visibilitychange',bak);
 az.addEventListener&&az.addEventListener('change',bak);setInterval(()=>{if(B.classList.contains('inmenu')&&!document.hidden)bak()},700);
-HC.bak=bak;bak();
+bak();return{bak,numara,ciz,a:()=>A,tuval:()=>cv}}
+const az=matchMedia('(prefers-reduced-motion:reduce)'),B=document.body;
+const pi=document.getElementById('petImg'),ki=document.getElementById('chImg');
+if(pi){const p=HC.hayvan=canlandir(pi,{desen:/hayvan-(\w+)-menu\.webp$/,sinif:'pcanli',pay:.24,ag:[30,36],golge:[.3,.045],gece:.88});HC.bak=()=>{p.bak();HC.kaptan&&HC.kaptan.bak()};HC.numara=p.numara;HC._ciz=p.ciz;HC._a=p.a}
+// kaptan verileri kaptan-canli.js'te; o dosya yüklenince başlar
+HC.kaptanBasla=()=>{if(ki&&!HC.kaptan)HC.kaptan=canlandir(ki,{desen:/kaptan-(\w+)-menu\.webp$/,sinif:'kcanli',pay:.08,ag:[46,62],golge:[.36,.014],gece:1,sigdir:true})};
 })();
