@@ -848,3 +848,52 @@ html body.ingame:not(.battle) .banner.kayar .big{display:inline-flex;width:max-c
 @media (prefers-reduced-motion:reduce){html body.ingame:not(.battle) .banner.kayar .big{display:block;width:auto;white-space:normal;font-size:13px!important;line-height:1.1;animation:none!important}}
 /* oda kodu kutusu gemi listesini kapatmasın: telefonda üst yazının yerine geçer ("rakip henüz girmedi" panelin altında zaten yazıyor) */
 @media (max-height:520px){html body.ingame:not(.battle) .banner:has(#invite:not(.hidden)) .big{display:none}html body.ingame:not(.battle) .banner #invite{padding:0 8px!important}}
+/* === iPad ana ekran uygulaması: saat çubuğu sayfanın üstüne biner ve altındaki düğmeler basılmaz. index.html başındaki betik <html class="ustcubuk"> koyar;
+   --UST kadar düz şerit çizilir, üstteki her şey onun altına iner. Diğer cihazlarda --UST 0'dır, hiçbir şey değişmez. === */
+:root{--UST:0px}
+html.ustcubuk{--UST:max(34px,env(safe-area-inset-top))}
+html.ustcubuk::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--UST);background:#0b3a4a;z-index:2147483000;pointer-events:none}
+html.ustcubuk :is(.mleft,.mright,.mlogo){translate:0 calc(var(--UST) + 2px)}
+html.ustcubuk .mov{padding-top:calc(var(--UST) + 14px)}
+html.ustcubuk .mbox{max-height:calc(100dvh - var(--UST) - 40px)}
+html.ustcubuk .overlay{padding-top:calc(var(--UST) + 8px)}
+html.ustcubuk .overlay .ovbox{max-height:calc(100dvh - var(--UST) - 20px)}
+html.ustcubuk body:not(.ingame) header{padding-top:calc(var(--UST) + 8px)}
+html.ustcubuk body.ingame .toast,html.ustcubuk .frinv{top:calc(var(--UST) + 8px)}
+html.ustcubuk #kvs{padding-top:calc(var(--UST) + 10px)}
+html.ustcubuk :is(.hkchap,.hkpskip,.hkskip){top:max(4vh,calc(var(--UST) + 10px))}
+html.ustcubuk .hkbk{height:min(620px,calc(100dvh - 2*var(--UST) - 16px))}
+@media (min-height:521px){
+html.ustcubuk body.ingame>header,html.ustcubuk body.ingame .endrow{top:calc(var(--UST) + 10px)!important}
+html.ustcubuk body.ingame #kpanel{top:calc(var(--UST) + 10px)}
+html.ustcubuk body.ingame.battle{--BB:min(calc(100dvh - 24px - var(--UST)),calc(100vw - var(--PW) - 260px - var(--SL) - var(--SR) + 24px))}
+html.ustcubuk body.ingame:not(.battle){--BB:min(calc(100dvh - 24px - var(--UST)),calc(100vw - 340px - var(--SL) - var(--SR)))}
+html.ustcubuk body.ingame.battle .side.show,html.ustcubuk body.ingame:not(.battle) #sideMine{top:calc((100dvh + var(--UST) - var(--BB))/2)!important}
+html.ustcubuk body.ingame:not(.battle) .banner{top:calc(var(--UST) + 58px)!important}
+html.ustcubuk body.ingame:not(.battle) .dock{top:calc(var(--UST) + 58px + clamp(17px,1.9vw,28px)*2.6)!important;max-height:calc(100dvh - var(--UST) - 58px - clamp(17px,1.9vw,28px)*2.6 - 10px)}
+}
+/* Tablet (4:3'e yakın ekran): savaşta orta sütun dar. Çıkış düğmesi, bağlantı yazısı, sıra yazısı ve küçük tahta üst üste binmesin, alt alta dursun */
+@media (min-height:521px) and (max-aspect-ratio:17/10) and (orientation:landscape){
+body.ingame.battle{--OT:calc(var(--UST) + 186px);--MM:min(calc(100vw - var(--KX) - var(--PW) - 40px),calc(100dvh * .36))}
+html body.ingame.battle>header{top:calc(var(--UST) + 8px)!important;left:calc(var(--KX) + 4px)!important;right:calc(var(--PW) + var(--SR) + 14px)!important;display:block!important;height:0;min-height:0}
+html body.ingame.battle>header #snd{position:absolute;right:0;top:0;width:44px!important;height:40px!important}
+html body.ingame.battle>header #conn{position:absolute;left:50%;top:44px;transform:translateX(-50%);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+html body.ingame.battle .endrow{top:calc(var(--UST) + 10px)!important;left:calc(var(--KX) + 4px)!important;right:auto!important}
+html body.ingame.battle .banner{top:calc(var(--UST) + 84px)!important;height:58px;align-items:center}
+html body.ingame.battle .banner .big{font-size:clamp(15px,1.9vw,26px)!important;line-height:1.08!important}
+html body.ingame.battle .side:not(.show){top:var(--OT)!important}
+#kmid{top:calc(var(--OT) + var(--MM) + 1.5vh)!important}
+/* menünün üç büyük düğmesi: uzun yazı kesilmesin */
+.mbtns{padding:0 14px!important;gap:12px!important}
+.mb.kb{letter-spacing:.02em!important;font-size:clamp(13px,1.75vw,26px)!important;gap:6px!important;border-left-width:18px!important;border-right-width:18px!important}
+.mb.kb img{height:150%;max-width:22%}
+/* gemi dizme: bağlantı yazısı, ses ve çıkış yan yana sığsın */
+html body.ingame:not(.battle)>header{gap:6px!important}
+html body.ingame:not(.battle)>header #conn{font-size:11px;padding-left:8px;padding-right:8px;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.ingame:not(.battle)>header{max-width:calc(100vw - var(--KX) - var(--SR) - 164px)}
+html body.ingame:not(.battle)>header #snd{flex:none}
+html body.ingame:not(.battle) .dock .dship>span:first-of-type{grid-column:2;grid-row:1;justify-self:start;font-size:14px!important}
+html body.ingame:not(.battle) .dock .dship .pips{grid-column:2;grid-row:2;justify-self:start}
+html body.ingame:not(.battle) .dock .row .mb{font-size:13px!important;line-height:1.1!important;letter-spacing:0!important;min-height:38px!important;height:auto!important}
+html body.ingame:not(.battle) .endrow #bLeave{max-width:142px;padding-left:4px!important;padding-right:4px!important}
+}
