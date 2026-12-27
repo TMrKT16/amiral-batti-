@@ -1,0 +1,30 @@
+/* Efendi seçiliyken menü gecesi: <body class="gece">; .sbg resmi arka-gece.webp olur, #scene sonuna <div id="kgece"> eklenir (gece.js) */
+.gece #ksea .w{background-image:url(img/arka-gece.webp)}
+.gece #ksea .d{filter:brightness(.62) sepia(1) hue-rotate(170deg) saturate(2.2)}
+.gece #ksea .d1{animation:kdl 38s linear infinite,kgdo 3.4s ease-in-out infinite alternate}
+.gece #ksea .d2{animation:kdr 52s linear infinite,kgdo 4.1s ease-in-out -2s infinite alternate}
+@keyframes kgdo{from{opacity:.06}to{opacity:.24}}
+.gece #ksea .g{filter:brightness(.9);opacity:.3}
+.gece #kgull{display:none}
+.gece #kship .g{filter:brightness(.42) saturate(.7) hue-rotate(-8deg)}
+.gece #kship i::after{content:"";position:absolute;left:73%;top:62%;width:5%;aspect-ratio:1;border-radius:50%;background:#ffe9a6;box-shadow:0 0 4px 2px #ffb347,0 0 14px 6px rgba(255,150,50,.55);animation:kgf 2.3s ease-in-out infinite;z-index:2}
+.gece #kship.hit i::after,.gece #kship.down i::after{display:none}
+.gece .mbg .scene .pet{filter:brightness(.86) saturate(.95) drop-shadow(0 6px 6px rgba(0,0,0,.5)) drop-shadow(0 0 7px rgba(150,190,255,.35))}
+.gece #chImg{filter:drop-shadow(2px -1px 5px rgba(150,190,255,.45))}
+#kgece{position:absolute;inset:0;pointer-events:none;z-index:1}
+#kgece i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+/* .mbg .scene img kuralları (animasyon, genişlik) burada geçmesin */
+.mbg .scene #kgece img.fr{position:absolute;inset:auto auto auto auto;top:auto;width:auto;max-width:none;object-fit:contain;transform:translateX(-50%);animation:none;visibility:visible}
+#kgece .fn{width:21%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,170,70,.2),rgba(255,140,40,.13) 38%,transparent 70%);animation:kgf 3.1s ease-in-out infinite}
+#kgece .fn.b{animation-duration:2.6s;animation-delay:-1.2s}
+#kgece .ay{width:30%;aspect-ratio:1;background:radial-gradient(circle,transparent 21%,rgba(190,220,255,.34) 23%,rgba(120,170,255,.12) 45%,transparent 70%);animation:kga 7s ease-in-out infinite}
+#kgece .ys{width:.32%;aspect-ratio:1;background:#fff;box-shadow:0 0 4px 1px rgba(200,225,255,.8);animation:kgy 3s ease-in-out infinite}
+#kgece .ab{width:.42%;aspect-ratio:1;background:#ffe27a;box-shadow:0 0 6px 2px rgba(255,200,70,.75);opacity:0;animation:kgab 9s ease-in-out infinite}
+#kgece .kay{left:36%;top:15%;width:9%;height:.32%;border-radius:9px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(24deg);animation:kgk 13s linear infinite}
+@keyframes kgf{0%,100%{opacity:.8}18%{opacity:1}31%{opacity:.66}47%{opacity:.95}63%{opacity:.72}82%{opacity:1}}
+@keyframes kga{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes kgy{0%,100%{opacity:.12}50%{opacity:1}}
+@keyframes kgab{0%,100%{opacity:0;margin:0}20%{opacity:1;margin:-1% 0 0 1%}35%{opacity:.2}55%{opacity:1;margin:.6% 0 0 2.2%}80%{opacity:0;margin:-.8% 0 0 3%}}
+@keyframes kgk{0%,38%{opacity:0;transform:rotate(24deg) translateX(0)}39%{opacity:1}43%,100%{opacity:0;transform:rotate(24deg) translateX(150%)}}
+.gfxlo #kgece i{animation:none}
+@media (prefers-reduced-motion:reduce){#kgece i,.gece #kship i::after{animation:none!important}#kgece .ab,#kgece .kay{display:none}}

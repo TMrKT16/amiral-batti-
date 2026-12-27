@@ -793,8 +793,8 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
 <link rel="stylesheet" href="korsan.css?v=9c6d0494">
-<link rel="stylesheet" href="hikaye.css?v=a64f5187"><link rel="stylesheet" href="hikaye-resim.css?v=6be19b13">
-</head>
+<link rel="stylesheet" href="hikaye.css?v=a64f5187"><link rel="stylesheet" href="hikaye-resim.css?v=19f7db2d">
+<link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=0875aa94"><link rel="stylesheet" href="efendi.css?v=0fc4ef38"></head>
 <body>
 <header>
  <h1 id="logo">Cannon <span>Clash</span></h1><div class="glogo"><img src="img/logo-zemin.webp" alt=""><b>CANNON CLASH</b><span>PIRATES</span></div>
@@ -999,7 +999,9 @@ window.SB_URL=window.SB_URL||'https://ysymsiycckogniycxcro.supabase.co';
 window.SB_KEY=window.SB_KEY||'sb_publishable_OH6WVdyTGXc_oT7Utv7yLQ_ECvwHNAV';
 window.G_CID=window.G_CID||'829742741227-46clt4pulhjrvvc1t665bbebaj863vfs.apps.googleusercontent.com'; // Google OAuth Web istemci kimliği (herkese açık bilgi, gizli değil)
 </script>
-<script src="hikaye-resim.js?v=20af4c1c"></script>
+<script src="hikaye-resim.js?v=7e4e1bf9"></script>
+<script src="efendi.js?v=6ba3d8eb"></script>
+<script src="gece.js?v=635e2e1f"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1301,7 +1303,7 @@ I18N.de=Object.assign({},I18N.en,{veT:"Erlaubnis eines Erwachsenen",veP:"Für Sp
 {const X={tr:['Arkadaşlarım','Arkadaş ekle'],en:['My friends','Add a friend'],ru:['Мои друзья','Добавить'],de:['Meine Freunde','Hinzufügen']};for(const l in X)Object.assign(I18N[l],{frTabL:X[l][0],frTabA:X[l][1]})}
 let lang='tr';
 function pickLang(l){l=String(l||'').slice(0,2).toLowerCase();if(l==='tr'||l==='az')return'tr';if(['ru','be','kk','uk','uz'].includes(l))return'ru';if(l==='de')return'de';return'en'}
-const t=(k,...a)=>String((I18N[lang]||I18N.tr)[k]??I18N.tr[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const t=(k,...a)=>String(window.krOn&&EF.Y.kr[k]&&krOn()?EF.Y.kr[k]:(I18N[lang]||I18N.tr)[k]??I18N.tr[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 function applyLang(){document.documentElement.lang=lang;document.title=t('title1')+' '+t('title2');
  const lg=$('#logo');lg.textContent=t('title1')+' ';const sp=document.createElement('span');sp.textContent=t('title2');lg.append(sp);
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
@@ -1541,12 +1543,12 @@ const SHIPART={
  h(L){return `<path d="M8 36Q8 30 16 30L58 30Q90 34 96 50Q90 66 58 70L16 70Q8 70 8 64Z" fill="${GR}" stroke="${DK}" stroke-width="2.5"/>
   <rect x="30" y="38" width="28" height="24" rx="5" fill="#d7e0e6" stroke="${DK}" stroke-width="2"/><rect x="52" y="41" width="4" height="18" rx="2" fill="#3b6e8f"/>
   <rect x="68" y="47" width="18" height="6" rx="3" fill="${DK}"/><circle cx="70" cy="50" r="5" fill="#6f7f8a" stroke="${DK}" stroke-width="1.5"/>`}};
-function shipSVG(id,len,v){return `<img src="img/gemi-${/^[uzkdmch]$/.test(id)?id:'k'}${v?'-v':''}.webp" alt="" draggable="false">`}
+function shipSVG(id,len,v,en){const ef=en?mode!=='bot'&&opp&&opp.card&&opp.card.c==='efendi':curCap()==='efendi'&&efBol()!==0;return `<img src="img/${en&&krOn()?'kol':ef?'gemi-efendi':'gemi'}-${/^[uzkdmch]$/.test(id)?id:'k'}${v?'-v':''}.webp" alt="" draggable="false">`}
 const sinkAt={};
 function drawShips(board,ships,cls){const layer=board.querySelector('.ships');const now=Date.now();
  layer.innerHTML=ships.map(s=>{const f=FLEET.find(f=>f.id===s.id);if(!f||!s.c.length)return'';const v=s.c.length>1&&s.c[1]-s.c[0]===10;const x=Math.min(...s.c)%10,y=Math.floor(Math.min(...s.c)/10);
   const sa=sinkAt[board.id+':'+s.id],el=sa?now-sa:1e9,sk=el<2600?' sinking':'';
-  return `<div class="ship${v?' vert':' horz'} ${cls(s)}${sk}" style="${sk?`animation-delay:-${el}ms;`:''}left:${x*10}%;top:${y*10}%;width:${(v?1:s.c.length)*10}%;height:${(v?s.c.length:1)*10}%">${shipSVG(s.id,s.c.length,v)}</div>`}).join('')}
+  return `<div class="ship${v?' vert':' horz'} ${cls(s)}${sk}" style="${sk?`animation-delay:-${el}ms;`:''}left:${x*10}%;top:${y*10}%;width:${(v?1:s.c.length)*10}%;height:${(v?s.c.length:1)*10}%">${shipSVG(s.id,s.c.length,v,board.id==='enemy')}</div>`}).join('')}
 function paintCells(board,hitSet,missSet,sunkCells,can){const cs=board.querySelector('.cells').children;
  for(let i=0;i<100;i++){const c=cs[i];c.classList.toggle('hit',hitSet.has(i));c.classList.toggle('miss',missSet.has(i));c.classList.toggle('sunkc',sunkCells.has(i));c.classList.toggle('can',!!can&&!hitSet.has(i)&&!missSet.has(i));c.classList.remove('prev','bad')}}
 function fleetPills(el,ships,hitSet,known){el.replaceChildren(...FLEET.map(f=>{const s=ships&&ships.find(x=>x.id===f.id);const d=document.createElement('span');
@@ -1711,6 +1713,7 @@ function renderWbar(st,myTurn,over){const bar=$('#wbar');if(!bar)return;const sh
  for(const w of WPN){const b=$('#w_'+w);const left=wLimit('me',w)-(st.used.me[w]||0);b.disabled=!myTurn||left<=0;b.classList.toggle('on',arm===w);b.classList.toggle('used',left<=0);b.querySelector('em').textContent=left>0?'×'+left:'✓'}
  const ad=$('#wAd');ad.classList.toggle('hidden',!(ysdk&&mode==='bot'&&(st.used.me.rad||0)>=1&&!me.brad&&!over));renderDir()}
 function fire(i,auto){if(Date.now()<holdMine||adOn)return;const st=sim();if(!st||outcome(st)||st.turn!=='me'||st.pending||busy)return;
+ if(KR.ink.has(i)){if(!auto){toast(EF.Y.gorme);krP('savas-gecersiz');return}const L=[...Array(100).keys()].filter(c=>!KR.ink.has(c)&&!st.hits.opp.has(c)&&!st.miss.opp.has(c));if(L.length)i=krPick(L)}
  const w=auto?null:arm&&armW(),wb=WB(w);
  if(w){if((st.used.me[wb]||0)>=wLimit('me',wb)){arm=null;render();return}if(w!=='rad'&&!wCells(w,i,new Set([...st.hits.opp,...st.miss.opp])).length){toast(t('already'));return}}
  else if(st.hits.opp.has(i)||st.miss.opp.has(i)){toast(t('already'));return}
@@ -1757,13 +1760,14 @@ function autoFire(){const st=sim();if(!st||st.turn!=='me'||st.pending||busy||out
 function fxEl(cls,x,y,st){const e=document.createElement('div');e.className=cls;e.style.left=x+'px';e.style.top=y+'px';if(st)Object.assign(e.style,st);$('#fxl').append(e);setTimeout(()=>e.remove(),2200);return e}
 function fxOk(b){const r=b.getBoundingClientRect();return r.width>=Math.min(220,innerWidth*.4)&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight}
 function shellFx(board,r,mine,done){if(!fxOk(board))return;const [x,y,w]=cellCenter(board,r.i);const cell=board.querySelector('.cells').children[r.i];
+ if(!mine&&!reduce&&krOn()){krSlam(x,y,w,done,board,cell,r);return}
  if(reduce){done(x,y,w);return}
  cell.classList.add('land');const s=fxEl('fxs',x,y,{'--dx':(mine?-1:1)*w*1.2+'px','--dy':-w*3.2+'px'});
  setTimeout(()=>{s.remove();cell.classList.remove('land');done(x,y,w)},420)}
 function fxA(cls,x,y,st,frames,opt){const e=document.createElement('div');e.className=cls;e.style.left=x+'px';e.style.top=y+'px';if(st)Object.assign(e.style,st);$('#fxl').append(e);
  const a=e.animate(frames,opt);a.onfinish=()=>e.remove();setTimeout(()=>e.remove(),(opt.duration||1000)+(opt.delay||0)+500);return e}
 // 1) batış dumanı
-function smokeFx(board,cells){if(reduce||!fxOk(board))return;cells.forEach((c,k)=>{const [x,y,w]=cellCenter(board,c);for(let q=0;q<(k%2?0:1);q++){const d=w*(1.5+Math.random()*.6),dx=(Math.random()-.5)*w*.8;
+function smokeFx(board,cells){if(board===enemyB&&krOn()||reduce||!fxOk(board))return;cells.forEach((c,k)=>{const [x,y,w]=cellCenter(board,c);for(let q=0;q<(k%2?0:1);q++){const d=w*(1.5+Math.random()*.6),dx=(Math.random()-.5)*w*.8;
  fxA('fxsmoke',x+dx,y,{width:d+'px',height:d+'px'},[{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{opacity:.75,offset:.15},{transform:`translate(calc(-50% + ${w*.6}px),calc(-50% - ${w*3.2}px)) scale(2.2)`,opacity:0}],{duration:2600+q*500,delay:500+k*220+q*380,easing:'ease-out',fill:'both'})}})}
 // 2) özel güç sahneleri: uçak gölgesi, torpido izi
 const PLANE='<svg viewBox="0 0 100 100"><path d="M50 4c4 0 6 6 6 14v18l40 18v8l-40-8v22l12 9v6l-18-4-18 4v-6l12-9V62L4 70v-8l40-18V18c0-8 2-14 6-14z" fill="rgba(0,8,16,.55)"/></svg>';
@@ -1784,7 +1788,7 @@ function rings(x,y,w,n){for(let k=0;k<n;k++)setTimeout(()=>{const s=w*(2.2+k*.6)
  b.addEventListener('pointerdown',e=>{at(e);clearTimeout(t);if(e.pointerType!=='mouse')t=setTimeout(()=>b.classList.remove('aim'),700);
   if(!b.classList.contains('dim'))fxEl('fxr tap',e.clientX,e.clientY,{width:b.clientWidth*.16+'px',height:b.clientWidth*.16+'px'})})}})();
 function missFx(x,y,w){const z=w*2.2;fxEl('spr splash',x,y,{width:z+'px',height:z+'px','--d':'.95s'});rings(x,y,w,1)}
-function hitFx(board,x,y,w,big){const b=w*(big?4.2:3);fxEl('spr boom',x,y,{width:b+'px',height:b+'px','--d':big?'1.15s':'.9s'});
+function hitFx(board,x,y,w,big){if(board===enemyB&&!reduce&&krOn()){krVur(x,y,w,big);shake(board);return}const b=w*(big?4.2:3);fxEl('spr boom',x,y,{width:b+'px',height:b+'px','--d':big?'1.15s':'.9s'});
  setTimeout(()=>fxEl('fxm',x,y,{width:w*2.4+'px',height:w*2.4+'px'}),180);
  burst(x,y,'boom',big);shake(board);if(board===mineB){const g=$('#game');g.classList.remove('gshake');void g.offsetWidth;g.classList.add('gshake')}
  if(big)flash();else if(!reduce){const f=document.createElement('div');f.className='flash soft';document.body.append(f);setTimeout(()=>f.remove(),300)}}
@@ -1800,7 +1804,7 @@ function radarSon(v,mine){
  if(mine){log(t(v.k?'radYesL':'radNoL',cname(v.i)));note(t(v.k?'radYes':'radNo'));try{taskEv('radar',{k:v.k})}catch(e){}if(v.k)achGet('radar')}else{log(t('theyRadar',opp.name,cname(v.i)));note(t('theyRadar',opp.name,cname(v.i)))}}
 function effect(board,r,mine){if(!me||!opp)return;try{window.kShot&&kShot(r,mine)}catch(e){}if(mine)try{chTrack(r);taskEv('shot',{hit:!!r.hit,sunk:r.sunk||null,w:r.w?WB(r.w):null});if(r.sunk==='u')achGet('carrier');if(WB(r.w)==='air'&&r.sunk)achGet('air');if(r.w&&r.sunk)taskEv('wsink',{});if(r.w==='tor'&&r.hit)achGet('torp')}catch(e){}const [x,y,w]=cellCenter(board,r.i);
  if(r.hit){const big=!!r.sunk;shellFx(board,r,mine,(x,y,w)=>{big?SFX.sunk():SFX.boom();hitFx(board,x,y,w,big);if(big)setTimeout(()=>sinkFx(board,r),350)});
-  const nm=r.sunk?shipName(r.sunk):'';
+  const nm=r.sunk?(mine&&krOn()?krName(r.sunk):shipName(r.sunk)):'';
   log(mine?(r.sunk?t('youSunk',cname(r.i),nm):t('youHit',cname(r.i))):(r.sunk?t('theySunk',opp.name,nm):t('theyHit',opp.name,cname(r.i))));
   if(r.sunk)note(mine?t('sunkT',nm):t('mySunkT',nm))}
  else{shellFx(board,r,mine,(x,y,w)=>{SFX.splash();missFx(x,y,w)});log(mine?t('youMiss',cname(r.i)):t('theyMiss',opp.name,cname(r.i)))}}
@@ -1826,9 +1830,9 @@ function onSync(){if(!me)return;let changed=false;
    const theirs=fresh.filter(v=>v.by==='opp');
    theirs.forEach((v,ix)=>{const now=Date.now();const at=Math.max(now+(holdEnemy>now?holdEnemy-now+(reduce?0:450):0),oppFxUntil,now);
     const nx=theirs[ix+1],same=nx&&nx.n===v.n;
-    oppFxUntil=at+(reduce?0:(v.w==='rad'?1900:same?(WB(v.w)==='tor'?170:260):(v.sunk?1900:v.hit?1300:1050)));if(v.w!=='rad')hideMine.add(v.i);
+    oppFxUntil=at+(reduce?0:(v.w==='rad'?1900:same?(WB(v.w)==='tor'?170:260):(v.sunk?1900:v.hit?1300:1050)+(krOn()?1000:0)));if(v.w!=='rad')hideMine.add(v.i);
     if(v.w==='rad'){setTimeout(()=>radarFx(mineB,v,false),at-now);return}
-    setTimeout(()=>{if(!v.j){SFX.fire();if(v.w)wpnFx(mineB,v.w,grp(v))}setTimeout(()=>{hideMine.delete(v.i);render();effect(mineB,v,false)},reduce?0:380)},at-now)});
+    setTimeout(()=>{if(!v.j){if(!krOn())SFX.fire();if(v.w)wpnFx(mineB,v.w,grp(v))}setTimeout(()=>{hideMine.delete(v.i);render();effect(mineB,v,false)},reduce?0:380)},at-now)});
    if(theirs.length){const d=oppFxUntil-Date.now()+(reduce?0:700);holdMine=Date.now()+d;setTimeout(render,d+50);
     if(st.turn==='me'&&!st.winner)setTimeout(()=>SFX.ping(),Math.max(0,d-300))}}
   if(st.winner&&!st.cheat&&mode!=='bot'&&mode!=='sb')checkReveal(st)}
@@ -1910,7 +1914,7 @@ function botMove(){if(botTimer)return;botTimer=setTimeout(()=>{botTimer=0;if(ytP
  if(diff==='a'){// Acemi: çoğunlukla rastgele, isabetten sonra bazen komşuya
   const near=open.length&&Math.random()<.45?cand:[];const pool=near.length?near:[...Array(100).keys()].filter(c=>!shot.has(c));i=pool[Math.floor(Math.random()*pool.length)]}
  else{const U=st.used.opp,free=c=>!shot.has(c)&&!blocked.has(c);
-  if(!open.length){const p=cc!==null?CAREER[cc][2]:diff==='m'?.4:.22;
+  if(!open.length){const p=krOn()?0:cc!==null?CAREER[cc][2]:diff==='m'?.4:.22;
    if(!U.tor&&Math.random()<p){let best=-1;for(let r=0;r<10;r++){const n=[...Array(10).keys()].filter(k=>free(r*10+k)).length+Math.random();if(n>best){best=n;mv={i:r*10,w:'tor'}}}if(mv&&mv.w==='tor'&&Math.random()<.5)mv.w='torr'}
    else if(!U.air&&Math.random()<p){let best=-1;for(let c=0;c<100;c++){const n=wCells('air',c,shot).filter(free).length+Math.random();if(n>best){best=n;mv={i:c,w:'air'}}}}
    else if(diff==='m'&&!U.rad&&Math.random()<p){let best=-1;for(let c=0;c<100;c++){const n=neigh(c).filter(free).length+Math.random();if(n>best){best=n;mv={i:c,w:'rad'}}}}}
@@ -2142,7 +2146,7 @@ const carLvl=()=>Math.min(CAREER.length,Math.max(0,+(lsGet('ab:career')||{}).lvl
 const botCar=()=>{const c=lsGet('ab:botcar');return Number.isInteger(c)&&CAREER[c]?c:null};
 function botDiff(){const c=botCar();return c!==null?CAREER[c][1]:(lsGet('ab:diff')||'s')}
 const CARN={en:['Rookie Sam','Salty Tom','One-Eyed Lola','Hook Bill','Rusty Blade','Black Gull','Gold Tooth Rosa','Thunder','Ghost Captain','Master of the Kraken'],ru:['Салага Сэм','Солёный Том','Одноглазая Лола','Билл Крюк','Ржавый Клинок','Чёрная Чайка','Золотой Зуб Роза','Гром','Капитан-призрак','Повелитель Кракена'],de:["Grünschnabel Sam", "Salziger Tom", "Einäugige Lola", "Haken-Bill", "Rostklinge", "Schwarze Möwe", "Goldzahn-Rosa", "Donner", "Geisterkapitän", "Meister des Kraken"]};
-const carNm=c=>(CARN[lang]||[])[c]||CAREER[c][0];
+const carNm=(c,p)=>(p||curCap())==='efendi'?EF.nm[c]:(CARN[lang]||[])[c]||CAREER[c][0];
 function botName(){const c=botCar();return c!==null?carNm(c):t('botName')}
 function renderCareer(){const L=$('#carList'),lv=carLvl();$('#carN').textContent=lv+' / '+CAREER.length;
  L.replaceChildren(...CAREER.map(([n,d],k)=>{const b=document.createElement('button');b.className='carr'+(k<lv?' won':k===lv?' next':' lock');b.disabled=k>lv;
@@ -2344,13 +2348,13 @@ function chPick(C){const d=chGet();const p=prog0(),floor=RANK_AT[rankOf(p.rp)],b
 function chPillUpd(){const el=$('#chPill');if(!el)return;const d=chGet(),C=d.act&&d.act.k===chKey()?chById(d.act.id):null;el.classList.toggle('hidden',!C||!me);if(C)$('#chPillT').textContent=chL(C[3])}
 // Kart
 function cleanCard(c){if(!c||typeof c!=='object')return null;const I=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:0;
- return{c:CAPS.includes(c.c)?c.c:'kizilsakal',p:PETS.includes(c.p)?c.p:'papagan',r:I(c.r,0,RANK_AT.length-1),g:I(c.g,0,1e6),w:I(c.w,0,1e6),a:I(c.a,0,100),
+ return{c:CAPS.includes(c.c)?c.c:'kizilsakal',p:c.c==='efendi'?'murekkep':PETS.includes(c.p)?c.p:'papagan',r:I(c.r,0,RANK_AT.length-1),g:I(c.g,0,1e6),w:I(c.w,0,1e6),a:I(c.a,0,100),
   t:Array.isArray(c.t)?c.t.filter(x=>x==='leg'||chById(x)).slice(0,3):[]}}
 function myCard(){const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0};return{c:curCap(),p:curPet(),r:rankOf(prog0().rp),g:s.g||0,w:s.w||0,a:s.s?Math.round(s.h/s.s*100):0,t:ttlShown()}}
 function botCard(){let h=0;for(const ch of String(code)+'b')h=(h*31+ch.charCodeAt(0))>>>0;const c=(()=>{try{return botCar()}catch(e){return null}})();
  const df=lsGet('ab:diff')||'s',r=c!=null?Math.min(11,1+c):df==='a'?1:df==='m'?8:4;
  const pool=CH.filter(x=>x[1]===(r>=8?'H':r>=4?'M':'E')).map(x=>x[0]);const tt=[];for(let i=0;i<Math.min(3,Math.floor(r/3));i++)tt.push(pool[(h>>>(i*3))%pool.length]);
- const cs=CAPS.filter(x=>x!==curCap());return{c:cs[h%cs.length],p:PETS[(h>>>5)%PETS.length],r,bot:1,t:[...new Set(tt)]}}
+ const cs=CAPS.filter(x=>x!==curCap()&&x!=='efendi');return{c:cs[h%cs.length],p:PETS[(h>>>5)%PETS.length],r,bot:1,t:[...new Set(tt)]}}
 function cardHTML(c,name){const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
  if(!c)return `<div class="vc-n">${esc(name)}</div><p class="vc-wait">${t('vsWait')}</p>`;
  const pct=c.g?Math.round(c.w/c.g*100)+'%':'–';
@@ -2456,12 +2460,12 @@ function renderProfile(){if(!$('#pName'))return;const p=prog0(),k=rankOf(p.rp);
  $('#pName').textContent=myName();$('#rkName').textContent=rankName(k);$('#ins').innerHTML=insignia(k);
  const lo=RANK_AT[k],hi=RANK_AT[k+1];$('#rkBar').style.width=(hi?(p.rp-lo)/(hi-lo)*100:100)+'%';$('#rkTxt').textContent=hi?p.rp+' / '+hi+' '+t('rpShort'):t('maxRank');}
 /* Korsan kaptanları ve hayvanları */
-const CAPS=['kizilsakal','genc','firtina','yasli'];
-const CAPN={tr:['Kızıl Sakal','Genç Kaşif','Fırtına Kraliçesi','Yaşlı Kurt'],en:['Redbeard','Young Explorer','Storm Queen','Old Wolf'],ru:['Рыжая Борода','Юная Исследовательница','Королева Бурь','Старый Волк'],de:["Rotbart","Junge Entdeckerin","Sturmkönigin","Alter Wolf"]};
+const CAPS=['kizilsakal','genc','firtina','yasli','efendi'];
+const CAPN={tr:['Kızıl Sakal','Genç Kaşif','Fırtına Kraliçesi','Yaşlı Kurt','Efendi'],en:['Redbeard','Young Explorer','Storm Queen','Old Wolf','The Master'],ru:['Рыжая Борода','Юная Исследовательница','Королева Бурь','Старый Волк','Повелитель'],de:["Rotbart","Junge Entdeckerin","Sturmkönigin","Alter Wolf","Der Meister"]};
 const PETS=['papagan','maymun','kedi','iguana'],PET_RANK=[0,2,4,6];
 const PETN={tr:['Papağan','Maymun','Gemi kedisi','İguana'],en:['Parrot','Monkey','Ship\'s cat','Iguana'],ru:['Попугай','Обезьянка','Корабельный кот','Игуана'],de:["Papagei", "Äffchen", "Schiffskatze", "Leguan"]};
 function curCap(){const c=lsGet('ab:char');if(c==='f')return 'firtina';return CAPS.includes(c)?c:'kizilsakal'}
-function curPet(){const p=lsGet('ab:pet');const k=PETS.indexOf(p);return k>=0&&petOpen(k)?p:'papagan'}
+function curPet(){if(curCap()==='efendi')return 'murekkep';const p=lsGet('ab:pet');const k=PETS.indexOf(p);return k>=0&&petOpen(k)?p:'papagan'}
 function petOpen(k){return rankOf(prog0().rp)>=PET_RANK[k]}
 function setChar(dir){const cur=CAPS.indexOf(curCap());const nx=CAPS[(cur+(dir|0)+CAPS.length)%CAPS.length];lsSet('ab:char',nx);const im=$('#chImg');
  const src=`img/kaptan-${nx}-menu.webp`;if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.onload=()=>im.classList.remove('sw');setTimeout(()=>im.classList.remove('sw'),300)},180)}else im.src=src;
@@ -2472,7 +2476,7 @@ const lockImg=(im,on)=>{on=!!on;im.style.filter=on?'grayscale(1) brightness(.5)'
  // iPhone Safari: animasyonlu resimde filtre değişince eski (gri) görüntü kalabiliyor; resmi bir an gizleyip yeniden çizdir
  im.style.animation='none';im.style.display='none';void im.offsetWidth;im.style.display='';im.style.animation=''};
 let petView=null;
-function setPet(dir){let k=petView===null?PETS.indexOf(curPet()):petView;if(dir)k=(k+dir+PETS.length)%PETS.length;petView=k;const open=petOpen(k);if(open)lsSet('ab:pet',PETS[k]);
+function setPet(dir){const ef=curCap()==='efendi';EF.murekkep(ef);if(ef)return;let k=petView===null?PETS.indexOf(curPet()):petView;if(dir)k=(k+dir+PETS.length)%PETS.length;petView=k;const open=petOpen(k);if(open)lsSet('ab:pet',PETS[k]);
  const im=$('#petImg');const src=`img/hayvan-${PETS[k]}-menu.webp`;if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.classList.remove('sw')},160)}else im.src=src;
  lockImg(im,!open);const L=$('#petLbl');if(L)L.textContent=open?(PETN[lang]||PETN.tr)[k]:'🔒 '+t('petLock',rankName(PET_RANK[k]))}
 function renderStats(){try{renderTitles()}catch(e){}const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0,k:0,b:0,x:0};const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
@@ -2809,27 +2813,43 @@ const TR={tr:{carT:'Hikaye',carD:"Deniz Kalbi'nin peşinde: 10 korsan, 10 gizli 
 for(const l in I18N)Object.assign(I18N[l],TR[l]||TR.tr);
 
 /* ---- 1) Kaptan kilitleri: başta Kızıl Sakal ve Genç Kaşif açık ---- */
-const CAP_RANK={kizilsakal:0,genc:0,firtina:3,yasli:5};
+const CAP_RANK={kizilsakal:0,genc:0,firtina:3,yasli:5,efendi:0};
 const HK_TEST=false; // DENEME: bütün kilitler açık. Asıl oyuna koyarken false yap.
-const capOpen=c=>HK_TEST||rankOf(prog0().rp)>=(CAP_RANK[c]||0);
+const capOpen=c=>HK_TEST||(c==='efendi'?efN()===4:rankOf(prog0().rp)>=(CAP_RANK[c]||0));
+/* Efendi'nin kilidi: dört kaptanın hikayesi bitince kendiliğinden açılır, menüde bir kez haber verilir.
+   yap.py bunu index.html'deki ana betiğe koyar (capOpen, setChar, lsGet orada). */
+const efN=()=>{const s=lsGet('ab:story')||{};return CAPS.filter(c=>c!=='efendi'&&(s[c]|0)>=10).length};
+function efHaber(){
+ if(efN()<4||lsGet('ab:efh')||!document.body.classList.contains('inmenu')||document.body.classList.contains('hkstory')||document.querySelector('.mov:not(.hidden)'))return;
+ lsSet('ab:efh',1);const L=EF.Y.kilit,d=document.createElement('div');d.className='mov efh';
+ d.innerHTML='<div class="mbox plate"><h3></h3><div class="efhr"><img src="img/kaptan-efendi-mini.webp" alt=""><p></p></div><button class="mb pri2"></button><button class="mb"></button></div>';
+ d.querySelector('h3').textContent=L.t;d.querySelector('p').textContent=L.p;const [e,h]=d.querySelectorAll('button');e.textContent=L.e;h.textContent=L.h;
+ e.onclick=()=>{d.remove();const k=CAPS.indexOf('efendi');if(curCap()!=='efendi'){chView=k-1;setChar(1)}};h.onclick=()=>d.remove();
+ document.getElementById('mVeli').after(d);try{KS.play('menu-basarim','fx')}catch(x){}}
+/* Efendi açıksa gece resimleri boş anda iner ki geçiş beklemesin; kilitliyken hiç inmez */
+setTimeout(()=>{if(capOpen('efendi'))for(const s of ['arka-gece','kaptan-efendi-menu'])new Image().src=`img/${s}.webp`},4000);
 window.curCap=curCap=function(){let c=lsGet('ab:char');if(c==='f')c='firtina';return CAPS.includes(c)&&capOpen(c)?c:'kizilsakal'};
 let chView=null;
 window.setChar=setChar=function(dir){let k=chView===null?CAPS.indexOf(curCap()):chView;if(dir)k=(k+dir+CAPS.length)%CAPS.length;chView=k;
- const nx=CAPS[k],open=capOpen(nx);if(open)lsSet('ab:char',nx);const im=$('#chImg');const src=`img/kaptan-${nx}-menu.webp`;
- if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.onload=()=>im.classList.remove('sw');setTimeout(()=>im.classList.remove('sw'),300)},180)}else im.src=src;
+ const nx=CAPS[k],open=capOpen(nx);if(open)lsSet('ab:char',nx);
+ const gc=open&&nx==='efendi';if(dir&&gc)EF.karsila();
+ if(dir&&gc!==document.body.classList.contains('gece')&&EF.gecis(()=>setChar(0)))return;
+ kgece(gc);petView=null;setPet(0);const im=$('#chImg');const src=`img/kaptan-${nx}-menu.webp`;
+ if(dir){im.classList.add('sw');setTimeout(()=>{if(chView!==k)return;im.src=src;im.onload=()=>im.classList.remove('sw');setTimeout(()=>im.classList.remove('sw'),300)},180)}else {im.classList.remove('sw');im.src=src}
  lockImg(im,!open);
- const lb=$('#chLbl'),nm=(CAPN[lang]||CAPN.tr)[k];if(lb)lb.textContent=open?nm:'🔒 '+t('capLock',rankName(CAP_RANK[nx]));
+ const lb=$('#chLbl'),nm=(CAPN[lang]||CAPN.tr)[k];if(lb){lb.classList.toggle('efkl',!open&&nx==='efendi');lb.textContent=open?nm:'🔒 '+(nx==='efendi'?EF.Y.kilit.n.replace('{0}',efN()):t('capLock',rankName(CAP_RANK[nx])))};
  const av=$('#pAva');if(av)av.src=`img/kaptan-${curCap()}-mini.webp`;renderProfile()};
 setChar(0);
 // menüden çıkınca kilitli kaptan görünümünde kalmasın
 // güvenlik: açık kaptan/hayvan gri kalmasın (menüdeyken 1,5 sn'de bir kontrol)
-setInterval(()=>{try{if(!document.body.classList.contains('inmenu'))return;const ci=$('#chImg'),pi=$('#petImg');
+setInterval(()=>{try{if(!document.body.classList.contains('inmenu'))return;efHaber();const ci=$('#chImg'),pi=$('#petImg');
  if(ci&&ci.classList.contains('lock')&&(chView===null||capOpen(CAPS[chView]))){chView=null;setChar(0)}
  if(pi&&pi.classList.contains('lock')&&(petView===null||petOpen(petView))){petView=null;setPet(0)}}catch(e){}},1500);
 for(const id of ['#bQuick','#bBot','#bFriend'])$(id)&&$(id).addEventListener('click',()=>{if(chView!==null&&!capOpen(CAPS[chView])){chView=null;setChar(0)}},true);
 
 /* ---- 3) Hikaye verisi ---- */
 // konuşmacı: C=kaptan (yüz: mini/kahkaha/kizgin/uzgun), P=papağan (poz), R=rakip
+const efK=c=>(c||curCap())==='efendi';
 const PLACE=['Tortuga Limanı','Tuz Adası','Mercan Resifi','Sandık Adası','Batık Koyu','Martı Kayalıkları','Yanardağ Adası','Fırtına Denizi','Sis Kayalıkları','Kafatası Adası'];
 const POS=[[15,74],[24,83],[22,55],[36,64],[40,80],[42,41],[58,49],[75.5,63],[73,39],[83,22]];
 // Ortak: yerler, rakip sözleri, papağanın giriş sözleri. Kaptana özel: kaptanın sözü, sandık notu, bölüm sonu tepkisi.
@@ -2873,16 +2893,16 @@ yasli:['Çırağın seninle alay ediyor kaptan.','Sana öğrettiklerini sana kar
 
 const UTR={son_kizilsakal:"Hazinemi çalan da çaldıran da yenildi. Bu hikaye burada biter, Efendi!",son_genc:"Babamı benden alan adamın hikayesi bitti. Bizimki yeni başlıyor.",son_firtina:"Denizler satılık değil, Efendi. Senin hikayen de benim kaçışım da burada bitti.",son_yasli:"Son ders buydu, çırak. Senin hikayen de benim son seferim de burada biter.",winS:"Kraken'in Efendisi yenildi",title:"Deniz Kalbi'nin Peşinde",notes:'📜 Notlar',ch:'Bölüm',go:'⚔ Savaşa başla',again:'⚔ Tekrar savaş',back:'Haritaya dön',keep:'Notu sakla',gemYours:'Deniz Kalbi senin!',gem:'Deniz Kalbi',skip:'Geç ›',jT:'📜 Sandıklardan çıkan notlar',close:'Kapat',jLock:'🔒 Bu sandık henüz açılmadı.',locked:'Önce {0}. bölümdeki korsanı yen!',done:'Hikaye tamamlandı! 🏴‍☠️',finSub:'Bölüm 10 · Son savaş',finT:"Kraken'in İni",winT:'Yedi Denizlerin Efendisi',prev:'Önceki bölümde',next:'Sıradaki durak: {0}!',hooray:'Yaşasın! Yedi denizlerin efendisi sensin kaptan!',open:'📦 Gizli sandığı aç',toMap:'🗺 Haritaya dön',parrot:'Papağan',book:'📖 Hikaye Defteri',chs:'‹ Bölümler',nextCh:'Sonraki bölüm ›',bLock:'Bu bölümü bitirince burada okuyabilirsin.',fight:'Savaş: {0}',capDone:'{0} / 10 bölüm',pgBack:'Önceki sayfa',tWin:'🧪 Savaşı kazan'};
 const TRD={PLACE,PI,RL,SUB,NOTF,CS,PRO,NAR,EXP,U:UTR};
-const G=n=>{const x=(window.HKD||{})[lang];if(!x||!x[n])return TRD[n];if(n==='PI')return TRD.PI.map((p,i)=>[p[0],x.PI[i]||p[1]]);if(n==='CS'){const o={};for(const c in TRD.CS){const T=TRD.CS[c],X=x.CS[c]||{};o[c]={c:T.c.map((v,i)=>[v[0],(X.c||[])[i]||v[1]]),n:T.n.map((v,i)=>(X.n||[])[i]||v),o:Object.fromEntries(Object.entries(T.o).map(([k,v])=>[k,[v[0],(X.o||{})[k]||v[1]]])),fin:[T.fin[0],X.fin||T.fin[1]]}}return o}return x[n]};
+const G=(n,cp)=>{if(n==='PLACE'&&efK(cp))return EF.place;if(n==='SUB'&&efK(cp))return{efendi:EF.Y.sub};const x=(window.HKD||{})[lang];if(!x||!x[n])return TRD[n];if(n==='PI')return TRD.PI.map((p,i)=>[p[0],x.PI[i]||p[1]]);if(n==='CS'){const o={};for(const c in TRD.CS){const T=TRD.CS[c],X=x.CS[c]||{};o[c]={c:T.c.map((v,i)=>[v[0],(X.c||[])[i]||v[1]]),n:T.n.map((v,i)=>(X.n||[])[i]||v),o:Object.fromEntries(Object.entries(T.o).map(([k,v])=>[k,[v[0],(X.o||{})[k]||v[1]]])),fin:[T.fin[0],X.fin||T.fin[1]]}}return o}return x[n]};
 const U=(k,a)=>{const s=(G('U')[k]||UTR[k]);return a===undefined?s:s.replace('{0}',a)};
-const S=k=>{const c=G('CS')[curCap()]||G('CS').kizilsakal,cl=c.c[k];const cap=curCap(),nar=k?(G('NAR')[cap]||G('NAR').kizilsakal)[k]:(G('PRO')[cap]||G('PRO').kizilsakal);const intro=[['N',k?U('prev'):(G('SUB')[cap]||''),nar],['P',G('PI')[k][0],G('PI')[k][1]],['R',G('RL')[k]],['C',cl[0],cl[1]]];
+const S=k=>{if(efK())return{intro:[],note:null,outro:[]};const c=G('CS')[curCap()]||G('CS').kizilsakal,cl=c.c[k];const cap=curCap(),nar=k?(G('NAR')[cap]||G('NAR').kizilsakal)[k]:(G('PRO')[cap]||G('PRO').kizilsakal);const intro=[['N',k?U('prev'):(G('SUB')[cap]||''),nar],['P',G('PI')[k][0],G('PI')[k][1]],['R',G('RL')[k]],['C',cl[0],cl[1]]];
  if(k===9)return{intro,note:null,outro:[['C',c.fin[0],c.fin[1]],['P','sevinc',U('hooray')]]};
  const ex=(G('EXP')[cap]||G('EXP').kizilsakal)[k];const outro=[['P','saskin',ex],['P',k%2?'goster':'sevinc',U('next',G('PLACE')[k+1])]];if(c.o[k])outro.push(['C',c.o[k][0],c.o[k][1]]);return{intro,note:c.n[k],outro}};
 /* Roman gibi hikaye metni: sadece hikaye ekranı açılınca, seçili dilde iner. İnmezse yukarıdaki kısa sözler kullanılır. */
 const HKMV='10120bf9';let hkmP={};
 const hkmLoad=()=>{const l=lang;if((window.HKM||{})[l])return Promise.resolve();return hkmP[l]=hkmP[l]||new Promise(r=>{const e=document.createElement('script');const end=()=>{delete hkmP[l];r()};
  e.onload=e.onerror=end;setTimeout(end,6000);e.src=`hikaye-metin-${l}.js?v=${HKMV}`;document.head.append(e)})};
-const RC=c=>((window.HKM||{})[lang]||{})[c||curCap()]||null;
+const RC=c=>efK(c)?EF.metin:((window.HKM||{})[lang]||{})[c||curCap()]||null;
 const RM=(k,c)=>{const x=RC(c);return x?x.b[k]:null};
 /* Açılış videosu hazır olan kaptanlar. Dosya: video/acilis-<kaptan>.mp4 ; hazır olunca adını buraya ekle. */
 const ACILIS=['kizilsakal','genc','firtina','yasli'];
@@ -2890,9 +2910,10 @@ const ACILIS=['kizilsakal','genc','firtina','yasli'];
 const sLvl=c=>{const s=lsGet('ab:story')||{};return Math.max(0,Math.min(10,s[c||curCap()]|0))};
 const sSet=v=>{const s=lsGet('ab:story')||{};s[curCap()]=v;lsSet('ab:story',s)};
 /* ---- 4) Harita ekranı ---- */
-const rk=k=>`img/rakip-${String(k+1).padStart(2,'0')}.webp`;
+const rk=(k,c)=>efK(c)?EF.rk(k):`img/rakip-${String(k+1).padStart(2,'0')}.webp`;
 let ov=null;
-const pathTo=n=>POS.slice(0,n+1).map(([x,y],i)=>{const Y=y*.5625;if(!i)return`M${x} ${Y}`;const [px,py]=POS[i-1];const mx=(px+x)/2,my=(py*.5625+Y)/2-3;return`Q${mx} ${my} ${x} ${Y}`}).join(' ');
+const PS=()=>efK()?EF.pos:POS;
+const pathTo=n=>PS().slice(0,n+1).map(([x,y],i)=>{const Y=y*.5625;if(!i)return`M${x} ${Y}`;const [px,py]=PS()[i-1];const mx=(px+x)/2,my=(py*.5625+Y)/2-3;return`Q${mx} ${my} ${x} ${Y}`}).join(' ');
 function build(){if(ov)return;ov=document.createElement('div');ov.id='hkOv';ov.className='hidden';
  ov.innerHTML=`<div class="hkmap"><img class="hkbg" src="img/hikaye-harita.webp" alt=""><svg class="hkpath" viewBox="0 0 100 56.25" preserveAspectRatio="none"><path class="hkp0"/><path class="hkp1"/></svg>
   <div class="hknodes"></div><img class="hkship" src="img/kalyon-uzak.webp" alt="">
@@ -2915,14 +2936,14 @@ function build(){if(ov)return;ov=document.createElement('div');ov.id='hkOv';ov.c
  ov.querySelector('.hkp0').setAttribute('d',pathTo(9));
  const N=ov.querySelector('.hknodes');POS.forEach(([x,y],k)=>{const b=document.createElement('button');b.className='hknode';b.style.left=x+'%';b.style.top=y+'%';
   b.innerHTML=`<img src="${rk(k)}" alt=""><i></i><em></em>`;b.onclick=()=>{au();nodeTap(k)};N.append(b)})}
-function render(){const lv=sLvl();resim();ov.querySelector('.hkti').textContent=U('title');ov.querySelector('.hknotes').textContent=U('book');ov.querySelector('.hkback').textContent=U('back');ov.querySelector('.hkskip').textContent=U('skip');ov.querySelector('.hkjt').textContent=U('jT');ov.querySelector('.hkjc').textContent=U('close');
+function render(){const lv=sLvl();ov.classList.toggle('efs',efK());resim();ov.querySelector('.hkp0').setAttribute('d',pathTo(9));ov.querySelectorAll('.hknode').forEach((b,k)=>{const [x,y]=PS()[k];b.style.left=x+'%';b.style.top=y+'%';b.querySelector('img').src=rk(k)});ov.querySelector('.hkti').textContent=efK()?EF.metin.t:U('title');ov.querySelector('.hknotes').textContent=U('book');ov.querySelector('.hkback').textContent=U('back');ov.querySelector('.hkskip').textContent=U('skip');ov.querySelector('.hkjt').textContent=U('jT');ov.querySelector('.hkjc').textContent=U('close');
  ov.querySelectorAll('.hknode em').forEach((e,k)=>e.textContent=(k+1)+'. '+G('PLACE')[k]);ov.querySelector('.hkn').textContent=(G('SUB')[curCap()]||'')+' · '+Math.min(lv,10)+' / 10';
  ov.querySelectorAll('.hknode').forEach((b,k)=>{b.className='hknode'+(k<lv?' won':k===lv?' next':HK_TEST?'':' lock');b.querySelector('i').textContent=k<lv?'✓':k===lv||HK_TEST?'⚔':'🔒'});
  ov.querySelector('.hkp1').setAttribute('d',lv>0?pathTo(Math.min(lv,9)):'');
  shipAt(Math.min(lv,9))}
-function shipAt(k){const s=ov.querySelector('.hkship'),[x,y]=POS[k];s.style.left=x+'%';s.style.top=y+'%'}
+function shipAt(k){const s=ov.querySelector('.hkship'),[x,y]=PS()[k];s.style.left=x+'%';s.style.top=y+'%'}
 function nodeTap(k){const lv=sLvl();if(k>lv&&!HK_TEST){toast(U('locked',lv+1),2600);return}const go=()=>RM(k)?playPages(k,'a',()=>battleBtns(k)):playScene(k,S(k).intro,()=>battleBtns(k));
- hkmLoad().then(()=>{if(k===9)finAnim(false,go);else if(k===0&&ACILIS.includes(curCap()))finVid(`video/acilis-${curCap()}.mp4`,go,false,[U('ch')+' 1',G('SUB')[curCap()]]);else go()})}
+ hkmLoad().then(()=>{if(efK())EF.acilis(k,ov,go);else if(k===9)finAnim(false,go);else if(k===0&&ACILIS.includes(curCap()))finVid(`video/acilis-${curCap()}.mp4`,go,false,[U('ch')+' 1',G('SUB')[curCap()]]);else go()})}
 /* ---- Kitap sayfaları: dokundukça ilerler, ‹ geri döner, Geç hepsini atlar ---- */
 const HF={m:'mini',k:'kahkaha',z:'kizgin',u:'uzgun'};
 function paras(el,txt){for(const l of txt.split('\n')){const p=document.createElement('p'),les=l.startsWith('> ');if(les)p.className='les';
@@ -2930,14 +2951,14 @@ function paras(el,txt){for(const l of txt.split('\n')){const p=document.createEl
 // sayfanın arkasındaki resim (hikaye-resim.js); dosya inmezse sahne eskisi gibi resimsiz görünür
 const resim=(...a)=>{if(window.HKR)HKR.goster(ov,...a)};
 function playPages(k,part,done){const c=curCap(),b=RM(k,c),q=x=>ov.querySelector(x),sc=q('.hkscene'),pg=q('.hkpage'),bx=q('.hkbox'),sk=q('.hkpskip'),P=[];
- const pi='abc'.indexOf(part);b[part].forEach((x,i)=>P.push([x,b.y[pi][i],b.r[pi][i]==='1']));
+ const pi='abc'.indexOf(part);b[part].forEach((x,i)=>P.push([x,b.y[pi][i],efK()?b.r[pi][i]:b.r[pi][i]==='1']));
  const end=()=>{pg.onclick=null;pg.classList.add('hidden');sk.classList.add('hidden');bx.classList.remove('hidden');done&&done()};
  if(!P.length){end();return}
  sc.classList.remove('hidden');q('.hkbtns').classList.add('hidden');bx.classList.add('hidden');pg.classList.remove('hidden');
  q('.hkchap').textContent=`${U('ch')} ${k+1} · ${b.t}`;sk.textContent=U('skip');q('.hkpb').setAttribute('aria-label',U('pgBack'));
  let i=0;const last=()=>i===P.length-1;
  const show=()=>{resim(c,k,part,i);const [x,f,r]=P[i],T=q('.hkpt'),C=q('.hkpc'),V=q('.hkpr');T.replaceChildren();T.scrollTop=0;
-  V.classList.toggle('hidden',!r);C.src=`img/kaptan-${c}-${HF[f]}.webp`;if(r)V.src=rk(k);paras(T,x);
+  V.classList.toggle('hidden',!r);C.src=efK()?k===0&&part==='a'?'img/efendi-yuz-1a.webp':k===7&&part==='c'?'img/efendi-yuz-8c.webp':EF.yuz(k===9&&part==='a'?8:k,HF[f]):`img/kaptan-${c}-${HF[f]}.webp`;if(r)V.src=efK()?r:rk(k);paras(T,x);
   pg.classList.remove('in');void pg.offsetWidth;pg.classList.add('in');
   q('.hkpn').textContent=(i+1)+' / '+P.length;q('.hkpb').style.visibility=i?'visible':'hidden';
   const fin=part==='a'&&last();q('.hkpf').style.visibility=fin?'hidden':'visible';sk.classList.toggle('hidden',fin);
@@ -2951,18 +2972,18 @@ function playPages(k,part,done){const c=curCap(),b=RM(k,c),q=x=>ov.querySelector
 let bkCap=null;
 const bkOpen=(c,k)=>HK_TEST||(k<sLvl(c)&&stPend(lsGet('ab:stPend'))[c]!==k);
 function book(){bkCap=curCap();ov.querySelector('.hkbook').classList.remove('hidden');bookTabs();bookList()}
-function bookTabs(){const T=ov.querySelector('.hkbt');T.replaceChildren(...CAPS.map((c,n)=>{const b=document.createElement('button');b.className=(c===bkCap?'on':'')+(bkOpen(c,0)?'':' dim');
+function bookTabs(){const T=ov.querySelector('.hkbt');const bes=capOpen('efendi');T.classList.toggle('bes',bes);T.replaceChildren(...CAPS.filter(c=>bes||c!=='efendi').map((c,n)=>{const b=document.createElement('button');b.className=(c===bkCap?'on':'')+(bkOpen(c,0)?'':' dim');
   const im=document.createElement('img');im.src=`img/kaptan-${c}-mini.webp`;im.alt='';const s=document.createElement('small');s.textContent=(CAPN[lang]||CAPN.tr)[n];b.append(im,s);
   b.onclick=()=>{au();bkCap=c;bookTabs();bookList()};return b}))}
 function bookList(){const M=ov.querySelector('.hkbm'),R=RC(bkCap);M.replaceChildren();M.scrollTop=0;const h=document.createElement('h3');h.textContent=R.t;
  const n=document.createElement('p');n.className='cnt';n.textContent=U('capDone',HK_TEST?10:sLvl(bkCap));M.append(h,n);
- R.b.forEach((b,k)=>{const o=bkOpen(bkCap,k),e=document.createElement('button');e.className='hkbc'+(o?'':' lock');e.textContent=`${o?'':'🔒 '}${k+1}. ${o?b.t:G('PLACE')[k]}`;
-  e.onclick=()=>{au();if(o)bookRead(k);else toast(U('bLock'),2600)};M.append(e)})}
+ R.b.forEach((b,k)=>{const o=bkOpen(bkCap,k),e=document.createElement('button');e.className='hkbc'+(o?'':' lock');e.textContent=`${o?'':'🔒 '}${k+1}. ${o?b.t:G('PLACE',bkCap)[k]}`;
+  e.onclick=()=>{au();if(o)bookRead(k);else toast(U('bLock'),2600)};M.append(e)});if(HKA.var(bkCap)){const c=bkCap,o=bkOpen(c,9),e=document.createElement('button');e.className='hkbc asl'+(o?'':' lock');e.textContent=(o?'':'🔒 ')+HKA.L().def;e.onclick=()=>{au();if(o)HKA.ac(ov,c,null,true);else toast(HKA.L().kilit,2600)};M.append(e)}}
 function bookRead(k){const M=ov.querySelector('.hkbm'),b=RM(k,bkCap);M.replaceChildren();M.scrollTop=0;
  const nav=()=>{const d=document.createElement('div');d.className='hkbn';const l=document.createElement('button');l.textContent=U('chs');l.onclick=()=>{au();bookList()};d.append(l);
   if(k<9&&bkOpen(bkCap,k+1)){const r=document.createElement('button');r.textContent=U('nextCh');r.onclick=()=>{au();bookRead(k+1)};d.append(r)}return d};
- const h=document.createElement('h3');h.textContent=`${U('ch')} ${k+1}: ${b.t}`;const X=document.createElement('div');X.className='hkbtx';
- paras(X,b.a.join('\n'));const w=document.createElement('div');w.className='hkbw';const im=document.createElement('img');im.src=rk(k);im.alt='';const wt=document.createElement('b');wt.textContent='⚔ '+U('fight',carNm(k));w.append(im,wt);X.append(w);
+ const h=document.createElement('h3');h.textContent=`${U('ch')} ${k+1}: ${b.t}`;const X=document.createElement('div');X.className='hkbtx';if(efK(bkCap)){const i=document.createElement('img');i.className='efkap';i.src=`img/bolum-${k+1}.webp`;i.alt='';X.append(i)}
+ paras(X,b.a.join('\n'));const w=document.createElement('div');w.className='hkbw';const im=document.createElement('img');im.src=rk(k,bkCap);im.alt='';const wt=document.createElement('b');wt.textContent='⚔ '+U('fight',carNm(k,bkCap));w.append(im,wt);X.append(w);
  if(b.b.length)paras(X,b.b.join('\n'));const nt=(G('CS')[bkCap]||{n:[]}).n[k];if(nt){const q=document.createElement('blockquote');q.textContent=nt;X.append(q)}
  if(b.c.length)paras(X,b.c.join('\n'));M.append(nav(),h,X,nav())}
 function capLine(o){const c=curCap();const v=o.C[c]||o.C.kizilsakal;return['C',v[0],v[1]]}
@@ -2981,14 +3002,14 @@ function playScene(k,lines,done){resim();const sc=ov.querySelector('.hkscene');s
 function battleBtns(k){const bb=ov.querySelector('.hkbtns');bb.classList.remove('hidden');
  bb.querySelector('.hkgo').textContent=k<sLvl()?U('again'):U('go');
  bb.querySelector('.hkgo').onclick=()=>{au();ov.classList.add('hidden');document.body.classList.remove('hkstory','hkplay');ov.querySelector('.hkscene').classList.add('hidden');lsSet('ab:botcar',k);lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};
- const tw=bb.querySelector('.hktw');if(tw){tw.textContent=U('tWin');tw.onclick=()=>{au();if(k>=sLvl())sSet(k+1);ov.querySelector('.hkscene').classList.add('hidden');render();playChest(k)}}
+ const tw=bb.querySelector('.hktw');if(tw){tw.textContent=U('tWin');tw.onclick=()=>{au();if(k>=sLvl())sSet(k+1);ov.querySelector('.hkscene').classList.add('hidden');render();if(efK()&&k===9)krFinal(()=>playChest(k));else playChest(k)}}
  bb.querySelector('.hkback').onclick=()=>{au();ov.querySelector('.hkscene').classList.add('hidden')}}
 function journal(){const lv=sLvl(),J=ov.querySelector('.hkjl');J.replaceChildren();
  for(let k=0;k<10;k++){if(!S(k).note)continue;const d=document.createElement('div');d.className='hkjn'+(k<lv||HK_TEST?'':' lock');
   d.innerHTML='<small></small><p></p>';d.querySelector('small').textContent=`${k+1}. ${carNm(k)} · ${G('PLACE')[k]}`;d.querySelector('p').textContent=k<lv||HK_TEST?S(k).note:U('jLock');J.append(d)}
  ov.querySelector('.hkjour').classList.remove('hidden')}
 const pDone=()=>{const q=stPend(lsGet('ab:stPend'));delete q[curCap()];lsSet('ab:stPend',q)};
-function playChest(k){const hide=()=>{ov.querySelector('.hkscene').classList.add('hidden');render()},after=(f)=>RM(k)?playPages(k,'c',f):playScene(k,S(k).outro,f);
+function playChest(k){if(efK()){ov.classList.remove('hidden');playPages(k,'c',()=>{pDone();const s=()=>{ov.querySelector('.hkscene').classList.add('hidden');render();toast(k<9?U('next',EF.place[k+1]):U('done'),4000)};if(k===9)HKA.ac(ov,'efendi',s);else s()});return}const hide=()=>{ov.querySelector('.hkscene').classList.add('hidden');render()},after=(f)=>RM(k)?playPages(k,'c',f):playScene(k,S(k).outro,f);
  if(!S(k).note){finAnim(true,()=>{pDone();after(()=>{hide();setTimeout(()=>toast(U('done'),5000),400)})});return}
  if(RM(k))playPages(k,'b',()=>{ov.querySelector('.hkscene').classList.add('hidden');openChest(k,()=>after(()=>{hide();toast(U('next',G('PLACE')[k+1]),3200)}))});
  else openChest(k,()=>after(hide))}
@@ -3022,10 +3043,11 @@ window.openStory=openStory;
 $('#bCareer').onclick=()=>{au();$('#mDiff').classList.add('hidden');openStory()};
 
 /* ---- 5) Zafer sonrası: sandık düğmesi ---- */
-const ce=careerEnd;window.careerEnd=careerEnd=function(oc){const c=botCar();const win=mode==='bot'&&c!==null&&oc&&oc.res==='win',first=win&&c===sLvl(),glob=c===carLvl();
- ce(oc);if(win){if(first){sSet(c+1);lsSet('ab:stPend',{...stPend(lsGet('ab:stPend')),[curCap()]:c});if(!glob){addRP(20+c*10);setTimeout(()=>toast(t(c+1>=10?'carDone':'carWin',carNm(c)),4500),1200)}}
+const ce=careerEnd;window.careerEnd=careerEnd=function(oc){const c=botCar();const win=mode==='bot'&&c!==null&&oc&&oc.res==='win',first=win&&c===sLvl(),glob=!efK()&&c===carLvl();
+ if(!efK())ce(oc);else if(win)try{taskEv('career',{win:1,k:c})}catch(e){}
+ if(win){if(first){sSet(c+1);lsSet('ab:stPend',{...stPend(lsGet('ab:stPend')),[curCap()]:c});if(!glob){addRP(20+c*10);setTimeout(()=>toast(t(c+1>=10?'carDone':'carWin',carNm(c)),4500),1200)}}
   const box=$('#ovbox');let b=$('#hkOpen');if(!b){b=document.createElement('button');b.id='hkOpen';b.className='pri mb pri2 gb';box.insertBefore(b,$('#bAgain'))}
-  b.classList.remove('hidden');b.textContent=first?U('open'):U('toMap');b.onclick=()=>{au();leave();setTimeout(openStory,150)}}};
+  b.classList.remove('hidden');b.textContent=efK()&&first?'📖 '+EF.Y.devam:first?U('open'):U('toMap');b.onclick=()=>{au();leave();setTimeout(openStory,150)}}};
 // başka maçlarda düğme görünmesin
 const bh=$('#bHome');if(bh)bh.addEventListener('click',()=>{const b=$('#hkOpen');if(b)b.classList.add('hidden')});
 new MutationObserver(()=>{const b=$('#hkOpen');if(b&&(mode!=='bot'||botCar()===null))b.classList.add('hidden')}).observe($('#ov'),{attributes:true,attributeFilter:['class']});
@@ -3033,17 +3055,117 @@ new MutationObserver(()=>{const b=$('#hkOpen');if(b&&(mode!=='bot'||botCar()===n
 /* ---- 6) Her bölümün kendi savaş haritası ve havası ---- */
 (function(){
 const ST=[['tortuga','day',''],['tuz','dusk',''],['mercan','day',''],['sandik','dusk',''],['batik','day','wx-fog'],['marti','dusk',''],['yanardag','night',''],['firtina','dusk','wx-rain'],['sis','night','wx-fog'],['kraken','day','wx-rain']];
-const cur=()=>{try{const c=botCar();return mode==='bot'&&c!==null?ST[c]:null}catch(e){return null}};
+const cur=()=>{try{const c=botCar();return mode==='bot'&&c!==null?(curCap()==='efendi'?EF.st:ST)[c]:null}catch(e){return null}};
 window.kMapForce=()=>{const s=cur();return s?s[0]:null};
 const oa=atmo;window.atmo=atmo=function(){const was=atmoK;oa();if(was===atmoK)return;const s=cur();if(!s)return;
  const b=document.body.classList;b.remove('tod-day','tod-dusk','tod-night','wx-rain','wx-fog');b.add('tod-'+s[1]);if(s[2])b.add(s[2])};
 })();
+/* ===== EFENDİ: KRAKEN SAVAŞI (index.html'in ana bloğunun içine gömülür; sadece Efendi'nin 10. bölümünde çalışır) ===== */
+function efBol(){try{return mode==='bot'&&me&&curCap()==='efendi'?botCar():null}catch(e){return null}}
+function krOn(){return efBol()===9}
+/* bu savaşta gemi değil kol aranır: yazılar efendi-yazi.json'dan (kr, kol, krw, krl) okunur */
+window.efBol=efBol;window.krOn=krOn;
+const KR={ink:new Set(),pend:0,used:0,sunk:0,round:-1,el:null};
+const krName=id=>EF.Y.kol[id]||EF.Y.kol.k;
+const krP=(n,o)=>{try{window.KS&&KS.play(n,'fx',o)}catch(e){}};
+function krSay(x){const b=$('#bubMe');if(!b)return;b.textContent=x;b.classList.remove('hidden','pop');void b.offsetWidth;b.classList.add('pop');try{window.kBub&&kBub(b)}catch(e){}clearTimeout(b._t);b._t=setTimeout(()=>b.classList.add('hidden'),3600)}
+const krPick=L=>L[Math.random()*L.length|0];
+/* kol darbesi: kol ateş edilen karenin içinden yükselir, yılan gibi salınır, geri yaylanır, kıvrılıp kareye dolanır.
+   Kol resmi boyuna dilimlenir, her dilim eğilen bir omurgaya oturtulur. */
+const KRT={im:new Image(),go:null,N:76,T:1850,IMP:1010};
+KRT.im.onload=()=>{const c=document.createElement('canvas');c.width=KRT.im.width;c.height=KRT.im.height;const g=c.getContext('2d');g.drawImage(KRT.im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#04101f';g.fillRect(0,0,c.width,c.height);KRT.go=c};
+
+const krE=(t,a,b)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)};
+function krSlam(x,y,w,done,board,cell,r){
+ const br=board.getBoundingClientRect(),L=$('#fxl'),o=L.getBoundingClientRect(),fx=(x-(br.left-o.left))/br.width,fy=(y-(br.top-o.top))/br.height;
+ const m=fx<.5?1:-1,th0=(fy<.32?98:12)*Math.PI/180,len=w*3.5,W=w*.98,S=w*8.4,dpr=Math.min(2,window.devicePixelRatio||1);
+ const c=document.createElement('canvas');c.className='krcan';c.width=c.height=S*dpr;c.style.cssText=`left:${x-S/2}px;top:${y-S/2}px;width:${S}px;height:${S}px`;L.append(c);
+ const g=c.getContext('2d'),hit=!!(r&&r.hit),T=KRT.T,I=KRT.IMP/T,N=KRT.N;
+ if(cell)cell.dataset.krg=1;krP('kraken-kol');
+ // kök, kolun kapanacağı halkanın ortası karenin ortasına gelecek kadar yana kayık
+ const bx=Math.cos(th0)*w*.36,by=Math.sin(th0)*w*.36+(fy<.32?0:w*.12);
+ const golge=g.createRadialGradient(0,0,0,0,0,w*.95);golge.addColorStop(0,'rgba(12,4,34,.72)');golge.addColorStop(.5,'rgba(12,4,34,.45)');golge.addColorStop(1,'rgba(12,4,34,0)');
+ const damla=[...Array(18)].map((_,i)=>[i/18*6.283+Math.random()*.2,.44+Math.random()*.09,.075+Math.random()*.055]);
+ const kopuk=(on,a,k)=>{g.save();g.translate(bx,by);g.scale(1,.52);g.globalAlpha=a;
+  if(!on){g.fillStyle='#0a3a52';g.beginPath();g.arc(0,0,w*.46*k,0,7);g.fill()}
+  for(const [col,ek] of [['#8fd3e6',.035],['#f4fcff',0]]){g.fillStyle=col;g.beginPath();for(const [q,R,z] of damla)if((Math.sin(q)>-.05)===on){const X=Math.cos(q)*R*w*k,Y=Math.sin(q)*R*w*k+ek*w*2,z2=(z+ek*.6)*w*(1+.2*Math.sin(q*9+k*14));g.moveTo(X+z2,Y);g.arc(X,Y,z2,0,7)}g.fill()}
+  g.restore()};
+ const t0=performance.now();
+ const ciz=now=>{const t=(now-t0)/T;if(t>=1){c.remove();if(cell)delete cell.dataset.krg;return}
+  // yükseliş, geri yaylanma, dolanma, sıkma, batış
+  const up=krE(t,.06,.34),geri=krE(t,.32,.46),vur=Math.pow(Math.max(0,Math.min(1,(t-.46)/(I-.46))),1.7),sik=krE(t,I,I+.1),in_=krE(t,hit?.8:.72,.99),vis=up*(1-in_);
+  const A=(-.75*geri*(1-vur)+7.1*vur+(hit?.9*sik+.16*Math.sin(t*95)*sik*(1-in_):-.5*sik))*(1-.35*in_),sway=(1-vur)*(.95-.35*geri),buyu=1+.2*geri*(1-vur);
+  g.setTransform(dpr,0,0,dpr,S/2*dpr,S/2*dpr);g.clearRect(-S/2,-S/2,S,S);g.scale(m,1);
+  const kk=krE(t,0,.14)*(1-krE(t,.9,1)),gen=.7+.3*kk+.12*sik;
+  g.globalAlpha=krE(t,0,.12)*(1-in_);g.fillStyle=golge;g.fillRect(-w,-w,w*2,w*2);g.globalAlpha=1;
+  kopuk(false,kk,gen);
+  if(vis>.02&&KRT.im.complete&&KRT.im.width){const im=KRT.im,H=im.height*.9,P=[];let px=bx,py=by;const ds=len/N,n=Math.max(2,Math.ceil(N*vis));
+   for(let i=0;i<n;i++){const a=th0-A*Math.pow(i/N/Math.max(.35,vis),1.12)*Math.max(.35,vis)-sway*Math.sin(5.2*i/N-t*15)*(.25+i/N);px+=Math.sin(a)*ds;py-=Math.cos(a)*ds;P.push([px,py,a,i])}
+   const boya=(src,dx,dy,al)=>{for(const [X,Y,a,i] of P){
+     const v=(n-1-i)/N,sy=v*H,hh=H/N;let q=al;if(i<5)q*=(i+1)/6;g.globalAlpha=q;g.save();g.translate(X+dx,Y+dy);g.rotate(a);const e=buyu;g.drawImage(src,0,Math.max(0,sy-hh*.5),im.width,hh*2.1,-W*e/2,-ds*1.05*e,W*e,ds*2.1*e);g.restore()}};
+   const yuk=w*(.10+.22*geri*(1-vur));if(KRT.go)boya(KRT.go,m*yuk*.6,yuk,.055);boya(im,0,0,1);g.globalAlpha=1}
+  kopuk(true,kk,gen);
+  requestAnimationFrame(ciz)};
+ requestAnimationFrame(ciz);
+ setTimeout(()=>{if(cell)delete cell.dataset.krg;done(x,y,w);if(hit)krP('savas-batis',{v:.8});shake(board)},KRT.IMP);
+ setTimeout(()=>{c.remove()},T+400)}
+/* mürekkep: 3x3 kare bir sıra boyunca kararır */
+function krInkOn(st){
+ const shot=new Set([...st.hits.opp,...st.miss.opp]),dead=new Set([...st.sunkOpp.values()].flat());let best=null,bs=-1;
+ for(let y=1;y<9;y++)for(let x=1;x<9;x++){const L=[];for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)L.push((y+j)*10+x+i);
+  const fr=L.filter(c=>!shot.has(c)).length;if(fr<4)continue;const s=fr+L.filter(c=>st.hits.opp.has(c)&&!dead.has(c)).length*4+Math.random()*3;if(s>bs){bs=s;best=L}}
+ if(!best||100-shot.size-9<8)return false;
+ KR.ink=new Set(best);const d=document.createElement('div');d.className='krink';d.style.left=(best[0]%10)*10+'%';d.style.top=Math.floor(best[0]/10)*10+'%';
+ d.innerHTML='<img src="img/murekkep-bulut.webp" alt="">';
+ enemyB.append(d);KR.el=d;krP('kraken-murekkep');note(EF.Y.karar);try{window.kPose&&kPose('miss',2200)}catch(e){}return true}
+function krInkOff(){KR.ink=new Set();const d=KR.el;KR.el=null;if(d){d.classList.add('git');setTimeout(()=>d.remove(),700)}}
+/* kola isabet: kısa parlama, saçılan mürekkep damlaları; iz karenin kendisinde kalır (kraken.css) */
+function krVur(x,y,w,big){const k=big?1.5:1,T='translate(-50%,-50%)',R=(a,b)=>a+Math.random()*(b-a);
+ fxA('krpar',x,y,{width:w*1.7*k+'px',height:w*1.7*k+'px'},[{transform:T+' scale(.3)',opacity:1},{transform:T+' scale(1)',opacity:.9,offset:.4},{transform:T+' scale(1.15)',opacity:0}],{duration:230,easing:'ease-out',fill:'forwards'});
+ /* duman: ortada büyüyen bulut, çevresinde yukarı doğru dağılan küçük bulutlar */
+ const bulut=(z,dx,dy,b0,b1,sure,gec)=>{const r=R(-40,40);fxA('krdum',x,y,{width:z+'px',height:z+'px'},[
+  {transform:`${T} scale(${b0}) rotate(${r}deg)`,opacity:0,easing:'cubic-bezier(.1,.75,.3,1)'},{transform:`translate(calc(-50% + ${dx*.55}px),calc(-50% + ${dy*.55}px)) scale(${b0+(b1-b0)*.8}) rotate(${r+6}deg)`,opacity:1,offset:.14},
+  {transform:`translate(calc(-50% + ${dx*.88}px),calc(-50% + ${dy*.88}px)) scale(${b1}) rotate(${r+20}deg)`,opacity:.95,offset:.5,easing:'ease-in'},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy-w*.25}px)) scale(${b1*1.12}) rotate(${r+34}deg)`,opacity:0}],{duration:sure,delay:gec,easing:'linear',fill:'both'})};
+ bulut(w*1.5*k,0,-w*.12,.2,1,950,0);
+ for(let i=0,n=big?9:6,o=R(0,6);i<n;i++){const a=o+i/n*6.283+R(-.35,.35),r=w*k*R(.7,1.2);bulut(w*k*R(.7,1.25),Math.cos(a)*r,Math.sin(a)*r*.8-w*.3,.2,1,R(950,1350),R(0,70))}
+ for(let i=0,n=big?12:7;i<n;i++){const a=i/n*6.283+R(0,.6),r=w*k*R(.9,1.5),z=w*R(.08,.17);
+  fxA('krdam',x,y,{width:z+'px',height:z+'px'},[{transform:T+' scale(.6)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*r*.8}px),calc(-50% + ${Math.sin(a)*r*.8-w*.35}px)) scale(1.2)`,opacity:1,offset:.5},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r}px)) scale(.3)`,opacity:0}],{duration:R(520,780),easing:'ease-out',fill:'forwards'})}}
+/* resimler savaş açılınca iner */
+function krYukle(){if(KRT.im.src)return;KRT.im.src='img/kol-z-v.webp';for(const f of ['iz-1','iz-2','iz-3','iz-4','bulut','duman'])new Image().src='img/murekkep-'+f+'.webp'}
+/* mürekkep izleri: vurulan kareye iz konur, kol yenilince iz dağılır ve kol su yüzüne çıkar */
+const krIz=new Map();let krIzR='';
+function krIzler(){let L=enemyB.querySelector('.krpl');if(!L){L=document.createElement('div');L.className='krpl';enemyB.append(L)}
+ const r=me.round+code;if(r!==krIzR){krIzR=r;krIz.clear();L.replaceChildren()}
+ const cs=enemyB.querySelector('.cells').children;
+ for(let i=0;i<100;i++){const c=cs[i].classList,iz=krIz.get(i);
+  if(c.contains('hit')&&!c.contains('sunkc')&&!iz){const e=document.createElement('i'),h=(i*7+(i/10|0)*3)%16;e.style.cssText=`left:${i%10*10-1.8}%;top:${(i/10|0)*10-1.8}%;--r:${i*37%50-25}deg`;e.innerHTML=`<b style="background-image:url(img/murekkep-iz-${h%4+1}.webp)"></b>`;L.append(e);krIz.set(i,e)}
+  else if(iz&&c.contains('sunkc')&&!iz.classList.contains('git')){iz.classList.add('git');setTimeout(()=>iz.remove(),2800)}
+  else if(iz&&!c.contains('hit')){iz.remove();krIz.delete(i)}}}
+function krTick(st,over){if(!me)return;krIzler();
+ if(KR.round!==me.round+code){KR.round=me.round+code;KR.pend=KR.used=KR.sunk=0;krInkOff()}
+ if(!st)return;const n=st.sunkOpp.size;
+ if(n>KR.sunk){for(let k=KR.sunk+1;k<=n;k++)if((k===2||k===4)&&KR.used+KR.pend<2)KR.pend++;KR.sunk=n}
+ const lastV=st.valid[st.valid.length-1];
+ if(KR.el&&(over||st.turn==='opp'))krInkOff();
+ if(!over&&KR.pend&&!KR.el&&st.turn==='me'&&!st.pending&&Date.now()>=holdMine&&lastV&&lastV.by==='opp'){KR.pend--;KR.used++;krInkOn(st)}}
+/* sahneler: giriş ve kapanış */
+function krScene(cls,html){let s=$('#krsc');if(!s){s=document.createElement('div');s.id='krsc';document.body.append(s)}s.className=cls;s.innerHTML=html;return s}
+function krFinal(go){const s=krScene('son',`<img class="bg" src="img/bolum-10.webp" alt=""><div class="yz"><p class="a">${EF.Y.son1}</p><p class="b">${EF.Y.son2}</p></div><button class="gec">${EF.Y.gec}</button>`);
+ let d=false;const f=()=>{if(d)return;d=true;s.classList.add('git');setTimeout(()=>s.remove(),700);go()};s.querySelector('.gec').onclick=f;setTimeout(()=>krP('kraken-kukre',{v:.7}),300);setTimeout(f,11000)}
+{const e0=endScreen;endScreen=function(oc){if(krOn()&&oc&&oc.res==='win'&&!oc._kr){oc._kr=1;fxClear();krFinal(()=>krEnd(e0,oc));return}krOn()?krEnd(e0,oc):e0(oc)}}
+window.krFinal=krFinal;
+function krEnd(e0,oc){e0(oc);const w=oc.res==='win';$('#ovP').textContent=w?EF.Y.kazan:EF.Y.kaybet;}
+function krSil(){KR.round=-1;KR.pend=KR.used=KR.sunk=0;if(KR.el)krInkOff();krIz.clear();krIzR='';const L=enemyB.querySelector('.krpl');if(L)L.remove()}
+{const r0=render;render=function(){const on=krOn(),B=document.body.classList;if(on!==B.contains('krk')){B.toggle('krk',on);if(on)krYukle();else krSil()}r0();if(on)try{const st=sim();krTick(st,!!(st&&outcome(st)))}catch(e){console.warn(e)}}}
+// maç içi sözler
+window.krShot=(r,mine)=>{if(r&&r.hit&&r.sunk)setTimeout(()=>krSay(krPick(mine?EF.Y.krw:EF.Y.krl)),mine?1700:2300)};
+
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
 </script>
-<script src="korsan.js?v=72d7078c"></script>
-<script src="hayvan-canli.js?v=fe1a5c25"></script><script src="kaptan-canli.js?v=b84a9c9b"></script>
+<script src="korsan.js?v=f935e0d8"></script>
+<script src="hayvan-canli.js?v=fe1a5c25"></script><script src="kaptan-canli.js?v=b84a9c9b"></script><script src="murekkep-canli.js?v=6b2c5f81"></script><script src="efendi-canli.js?v=66430b9b"></script>
 <script src="hikaye-dil.js?v=6f2a04f0"></script>
-<script src="hikaye.js?v=353a6247"></script>
+<script src="hikaye.js?v=0d642111"></script>
 </body>
 </html>
