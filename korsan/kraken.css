@@ -36,8 +36,7 @@ html body.krk.ingame #mine .cell[data-krg]::before,html body.krk.ingame #mine .c
 #krsc q{display:block;font-size:clamp(14px,3.7vh,26px);color:#ffe3a6;margin-bottom:.8em}
 #krsc p{font-size:clamp(13px,3.2vh,21px);line-height:1.42;margin:0 0 .8em}
 #krsc .ku{color:#cfe8f2}
-#krGo,#krsc .gec{font:inherit;color:#2a1605;background:linear-gradient(#ffd98a,#d99a3a);border:2px solid #5a3410;border-radius:12px;cursor:pointer}
-#krGo{font-size:clamp(15px,4vh,26px);padding:.5em 1.3em;min-height:44px}
+#krsc .gec{font:inherit;color:#2a1605;background:linear-gradient(#ffd98a,#d99a3a);border:2px solid #5a3410;border-radius:12px;cursor:pointer}
 #krsc.son .bg{transform-origin:0 0;animation:krpan 10.5s cubic-bezier(.45,0,.3,1) both}
 @keyframes krpan{0%,22%{transform:scale(2.7) translate(-24.5%,-54%)}62%,100%{transform:scale(1.25) translate(-10%,-12%)}}
 #krsc.son .yz{left:0;right:0;bottom:7vh;text-align:center;text-shadow:0 2px 8px #000,0 0 3px #000}

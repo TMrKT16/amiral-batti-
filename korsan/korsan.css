@@ -2,7 +2,7 @@
 :root{--kgold:#ffd34d;--kgold2:#f0a818;--kbrown:#3b1d08;--kwood:#5a3416;--kcream:#fff3d6;--kred:#d8382c}
 /* Yazı: başlık ve düğmeler Forum, açıklamalar Montserrat */
 body,body :is(div,p,span,b,strong,em,small,i,h1,h2,h3,h4,li,ol,label,button,input,a,section,td,th){font-family:'Balsamiq Sans',system-ui,sans-serif!important}
-body :is(h1,h2,h3,h4,button,.big,.mb,.pname,.prank b,.thead,.ricon,.chlbl,.code,.tcode b,.sgrid b,.dchoice b,.carr b,.ach b,.wb,.fs,.dship,.srow>b,#tmrN,.tmr b),body :is(h1,h2,h3,.mb,.thead,.dchoice b,.carr b,.wb .wn,.ovbox h2) *{font-family:'Balsamiq Sans',sans-serif!important}
+body :is(h1,h2,h3,h4,button,.big,.mb,.pname,.prank b,.thead,.ricon,.chlbl,.code,.tcode b,.sgrid b,.dchoice b,.ach b,.wb,.dship,.srow>b,#tmrN,.tmr b),body :is(h1,h2,h3,.mb,.thead,.dchoice b,.wb .wn,.ovbox h2) *{font-family:'Balsamiq Sans',sans-serif!important}
 body .mbox h3,body .ovbox h2{color:var(--kgold)!important;text-shadow:0 2px 0 #5a2a00,0 0 1px #5a2a00,1px 1px 0 #5a2a00,-1px -1px 0 #5a2a00,1px -1px 0 #5a2a00,-1px 1px 0 #5a2a00,0 4px 8px rgba(0,0,0,.5)!important;letter-spacing:.04em}
 
 /* ---------- ANA MENÜ ---------- */
@@ -25,11 +25,11 @@ body .mbox h3,body .ovbox h2{color:var(--kgold)!important;text-shadow:0 2px 0 #5
 .mbg .scene .pet.lock{filter:grayscale(1) brightness(.55) drop-shadow(0 6px 6px rgba(0,0,0,.35))}
 @keyframes kbreath{50%{transform:translateX(-50%) scaleY(1.018)}}
 /* logo */
-.mlogo,.glogo{position:absolute;left:50%;top:max(4px,calc(var(--s)*.6));transform:translateX(-50%);width:min(36vw,calc(var(--s)*30));aspect-ratio:672/289;z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-.mlogo img,.glogo img{position:absolute;inset:0;width:100%;height:100%}
-.mlogo b,.glogo b{position:absolute;left:14%;right:14%;top:30%;text-align:center;font-weight:400;color:var(--kgold);white-space:nowrap;
+.mlogo{position:absolute;left:50%;top:max(4px,calc(var(--s)*.6));transform:translateX(-50%);width:min(36vw,calc(var(--s)*30));aspect-ratio:672/289;z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.mlogo img{position:absolute;inset:0;width:100%;height:100%}
+.mlogo b{position:absolute;left:14%;right:14%;top:30%;text-align:center;font-weight:400;color:var(--kgold);white-space:nowrap;
  font-size:min(3.3vw,calc(var(--s)*2.75));line-height:1;letter-spacing:.03em;text-shadow:0 2px 0 #6a3300,1px 1px 0 #6a3300,-1px -1px 0 #6a3300,1px -1px 0 #6a3300,-1px 1px 0 #6a3300,0 4px 6px rgba(0,0,0,.6)}
-.mlogo span,.glogo span{position:absolute;left:30%;right:30%;top:73%;text-align:center;font-family:'Balsamiq Sans',sans-serif!important;font-size:min(2.2vw,calc(var(--s)*1.85));line-height:1;color:#fff;letter-spacing:.12em;text-shadow:0 2px 2px rgba(80,0,0,.8)}
+.mlogo span{position:absolute;left:30%;right:30%;top:73%;text-align:center;font-family:'Balsamiq Sans',sans-serif!important;font-size:min(2.2vw,calc(var(--s)*1.85));line-height:1;color:#fff;letter-spacing:.12em;text-shadow:0 2px 2px rgba(80,0,0,.8)}
 /* ahşap paneller */
 .plate,.mnu .plate{background:none!important;clip-path:none!important;box-shadow:none!important;border:solid transparent;border-width:clamp(12px,calc(var(--s)*1.5),26px);
  border-image:url(img/panel.webp) 150 fill / clamp(12px,calc(var(--s)*1.5),26px) stretch;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
@@ -44,7 +44,7 @@ body .mbox h3,body .ovbox h2{color:var(--kgold)!important;text-shadow:0 2px 0 #5
 .ins{width:clamp(26px,calc(var(--s)*3.1),52px)}
 .rbadge{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .bar{height:clamp(8px,calc(var(--s)*.9),14px);background:url(img/cubuk-bos.webp) 0 0/100% 100%;box-shadow:none;border-radius:99px;overflow:hidden;position:relative}
-.bar i{background:url(img/cubuk-dolu.webp) 0 0/var(--bw,100vw) 100% no-repeat!important;border-radius:99px;-webkit-mask:none}
+.bar i{border-radius:99px;-webkit-mask:none}
 .bar i{background:linear-gradient(180deg,#ffe680,#f5b31a 60%,#d98a00)!important;box-shadow:inset 0 -2px 0 rgba(120,60,0,.35)}
 .prank small{color:#f7e2b0!important;text-shadow:0 1px 2px #000}
 /* görevler */
@@ -115,13 +115,10 @@ body .mbox h3,body .ovbox h2{color:var(--kgold)!important;text-shadow:0 2px 0 #5
  border-image:url(img/dugme-mavi.webp) 95 110 fill / 16px 26px stretch!important;color:#fff!important;text-transform:none!important;letter-spacing:.03em!important;padding:0!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
 .mbox .mb.pri2,.ovbox .mb.pri2,body.ingame main .mb.gb.pri2{border-image-source:url(img/dugme-kirmizi.webp)!important}
 .mbox .mb:disabled,body.ingame main .mb.gb:disabled{border-image-source:url(img/dugme-pasif.webp)!important;opacity:.85}
-.mnu .dchoice,.mnu .carr{background:rgba(0,0,0,.28)!important;border:2px solid rgba(255,211,77,.35)!important;border-radius:12px!important;color:var(--kcream)!important}
-.mnu .dchoice b,.mnu .carr b{font-family:'Balsamiq Sans',sans-serif!important;text-transform:none!important;color:var(--kgold)}
+.mnu .dchoice{background:rgba(0,0,0,.28)!important;border:2px solid rgba(255,211,77,.35)!important;border-radius:12px!important;color:var(--kcream)!important}
+.mnu .dchoice b{font-family:'Balsamiq Sans',sans-serif!important;text-transform:none!important;color:var(--kgold)}
 .mnu .dchoice.car{background:linear-gradient(180deg,rgba(216,56,44,.55),rgba(120,20,10,.55))!important;border-color:var(--kgold)!important}
 .mnu .dchoice{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.mnu .dchoice b{align-self:end}.mnu .dchoice small{grid-column:2;align-self:start}.mnu .dchoice .dimg{grid-row:1/3;width:54px;height:auto}
-.mnu .carr{grid-template-columns:48px 1fr auto!important}.mnu .carr .cpor{grid-row:1/3;width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--kgold2)}
-.mnu .carr i{grid-row:1/3;grid-column:3}
-.mnu .carr.next{border-color:var(--kgold)!important;box-shadow:0 0 12px rgba(255,200,60,.5)!important}
 .ach{background:rgba(0,0,0,.25)!important;border:1px solid rgba(255,211,77,.25)!important}.ach i img{width:44px;height:44px;display:block;object-fit:contain}.achg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
 .ach.got{border-color:var(--kgold)!important}
 .rkl .ins{width:44px!important}.rkl .cur{color:var(--kgold)!important}
@@ -147,11 +144,10 @@ body.inmenu .ovbox,body.ingame .ovbox{background:none!important;clip-path:none!i
 /* ---------- SAVAŞ EKRANI ---------- */
 #kmapbg{position:fixed;inset:0;z-index:0;display:none;background:#0aa7c4 left center/cover no-repeat;pointer-events:none}
 body.ingame #kmapbg{display:block}
-body.ingame #ocean{display:none!important}
 body.ingame,body.ingame main{background:none!important}
 body.ingame main::before{display:none!important}
-html body.ingame>header{background:none!important;border:0!important;position:fixed!important;top:4px;left:auto!important;right:auto;z-index:8;padding:0!important;width:auto}
-html body.ingame>header :is(#logo,.glogo){display:none!important}
+html body.ingame>header{background:none!important;border:0!important;position:fixed!important;right:auto;z-index:8;padding:0!important;width:auto}
+html body.ingame>header :is(#logo){display:none!important}
 html body.ingame>header{left:calc(var(--KX) + 6px)!important;top:6px!important}
 body.ingame .pill{background:rgba(40,18,4,.75)!important;border:1px solid #b07a2a!important;border-radius:99px!important;color:var(--kcream)!important}
 body.ingame #snd{background:url(img/dugme-kucuk.webp) center/100% 100% no-repeat!important;box-shadow:none!important;border-radius:0!important;width:40px;height:36px}
@@ -160,7 +156,7 @@ body.ingame #snd svg{color:var(--kgold)}
 body.ingame{--S:min(calc(100dvh - 30px),calc(100vw * .46));--KX:calc(var(--S) + 30px);--PW:min(24vw,360px)}
 body.ingame.kbattle main{padding:15px 0 0 15px!important;max-width:none!important}
 /* durum yazısı: orta sütunun üstünde, çerçevesiz */
-html body.ingame .banner{position:fixed!important;left:var(--KX);right:calc(var(--PW) + 24px);top:50px;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;padding:0!important;justify-content:center;z-index:7;min-height:0}
+html body.ingame .banner{position:fixed!important;top:50px;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;padding:0!important;justify-content:center;z-index:7;min-height:0}
 html body.ingame .banner .big{color:#fff!important;font-family:'Balsamiq Sans',sans-serif!important;text-transform:none!important;letter-spacing:.02em!important;font-size:clamp(16px,2.2vw,34px)!important;
  text-shadow:0 2px 0 #00384a,1px 1px 0 #00384a,-1px -1px 0 #00384a,1px -1px 0 #00384a,-1px 1px 0 #00384a,0 4px 10px rgba(0,0,0,.45)!important;animation:none!important}
 html body.ingame .banner.my .big{color:var(--kgold)!important;text-shadow:0 2px 0 #5a2a00,1px 1px 0 #5a2a00,-1px -1px 0 #5a2a00,1px -1px 0 #5a2a00,-1px 1px 0 #5a2a00,0 4px 10px rgba(0,0,0,.45)!important}
@@ -169,7 +165,7 @@ html body.ingame .code{color:var(--kgold)!important;font-family:'Balsamiq Sans',
 /* tahtalar: düz, ip çerçeveli */
 html body.ingame .side .gw{transform:none!important;margin:0!important;display:block!important;position:relative;width:var(--S);height:var(--S);border:solid transparent;border-width:calc(var(--S)*.093);
  border-image:url(img/tahta-cerceve.webp) 94 / calc(var(--S)*.093) stretch;box-sizing:border-box;filter:drop-shadow(0 8px 12px rgba(0,30,40,.35))}
-html body.ingame .side .gw>span,html body.ingame .side .lbl{display:none!important}
+html body.ingame .side .gw>span{display:none!important}
 html body.ingame .side h3{display:none!important}
 html body.ingame .side .fleet{display:none!important}
 html body.ingame .board{width:100%;height:100%;border-radius:0!important;background:rgba(10,150,190,.12)!important;box-shadow:inset 0 0 18px rgba(0,60,80,.35)!important;animation:none!important;overflow:hidden}
@@ -178,11 +174,10 @@ html body.ingame .cells::before{background:linear-gradient(90deg,rgba(255,255,25
  filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;animation:none!important}
 html body.ingame .board.dim{filter:none!important}
 html body.ingame .cell{box-shadow:none!important}
-html body.ingame .cell.miss{background:none!important;box-shadow:none!important}
-html body.ingame .cell.miss::after{inset:6%!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:url(img/isaret-iska.webp) center/contain no-repeat!important;animation:kpop .4s ease-out!important}
+html body.ingame .cell.miss{box-shadow:none!important}
+html body.ingame .cell.miss::after{border:0!important;border-radius:0!important;box-shadow:none!important;background:url(img/isaret-iska.webp) center/contain no-repeat!important;animation:kpop .4s ease-out!important}
 html body.ingame .cell.hit{background:radial-gradient(circle,rgba(255,120,40,.35),transparent 70%)!important;box-shadow:none!important}
 html body.ingame .cell.sunkc{background:rgba(40,20,10,.25)!important;box-shadow:none!important}
-html body.ingame .cell.sunkc::after{opacity:.7}
 @keyframes kpop{from{transform:scale(.3);opacity:0}}
 html body.ingame .aimx{box-shadow:none!important;background:url(img/isaret-hedef.webp) center/90% no-repeat!important}
 html body.ingame .board.aim.enemy .aimx::before,html body.ingame .board.aim.enemy .aimx::after{display:none!important}
@@ -194,21 +189,15 @@ html body.ingame .cell.wprev{background:rgba(255,200,60,.35)!important;box-shado
 html body.ingame .cell.prev{background:rgba(120,230,120,.35)!important;box-shadow:inset 0 0 0 2px #9be37c!important}
 html body.ingame .cell.bad{background:rgba(220,50,40,.35)!important}
 /* savaşta: büyük tahta solda, mini harita ortada */
-html body.ingame.battle .boards{display:block!important;padding:0!important}
-html body.ingame.battle .side.show{position:relative}
-html body.ingame.battle .side:not(.show){position:fixed!important;left:calc(var(--KX) + (100vw - var(--KX) - var(--PW) - 24px - var(--MW))/2);top:calc(44px + 6vh);width:var(--MW);right:auto!important;bottom:auto!important;
- padding:0!important;background:none!important;border:0!important;clip-path:none!important;box-shadow:none!important;--S:var(--MW)}
+html body.ingame.battle .side:not(.show){bottom:auto!important;
+ padding:0!important;background:none!important;border:0!important;clip-path:none!important;box-shadow:none!important}
 body.ingame{--MW:min(calc(100vw - var(--KX) - var(--PW) - 50px),calc(100dvh * .42))}
-html body.ingame.battle .side:not(.show)::after{display:none!important}
-html body.ingame.battle .side:not(.show) .gw{width:var(--MW)!important;height:var(--MW)!important;border-width:calc(var(--MW)*.093)!important;border-image-width:calc(var(--MW)*.093)!important}
-html body.ingame.battle .side:not(.show) .board{background:#2ab6d0!important}
-html body.ingame.battle .side:not(.show) .cell.miss::after{display:block!important}
-html body.ingame.battle .side:not(.show) .cell.miss{background:none!important}
+html body.ingame.battle .side:not(.show) .gw{border-width:calc(var(--MW)*.093)!important;border-image-width:calc(var(--MW)*.093)!important}
 /* kum saati */
-#kmid{position:fixed;z-index:6;display:none;left:var(--KX);right:calc(var(--PW) + 24px);top:calc(44px + 6vh + var(--MW) + 2vh);justify-content:center}
+#kmid{position:fixed;z-index:6;display:none;justify-content:center}
 body.ingame.kbattle #kmid{display:flex}
 .khour{display:flex;align-items:center;gap:10px}
-.khour>img{height:clamp(44px,11vh,110px);width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:ksand 30s linear infinite}
+.khour>img{width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:ksand 30s linear infinite}
 @keyframes ksand{0%,96%{transform:none}98%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
 html body.ingame .khour .tmr{position:static!important;transform:none!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;animation:none!important}
 html body.ingame .khour .tmr::before{display:none!important}
@@ -216,7 +205,7 @@ html body.ingame .khour .tmr b{font:700 clamp(28px,6vh,60px) 'Balsamiq Sans',san
 html body.ingame .khour .tmr.low b{color:#ff6a5a}
 html body.ingame .khour .tmr.opp b{opacity:.75}
 /* sağ panel */
-#kpanel{position:fixed;z-index:6;right:12px;top:10px;width:var(--PW);display:none;flex-direction:column;gap:8px;align-items:stretch}
+#kpanel{position:fixed;z-index:6;top:10px;width:var(--PW);display:none;flex-direction:column;gap:8px;align-items:stretch}
 body.ingame.kbattle #kpanel{display:flex}
 .kfr{position:relative;aspect-ratio:567/443}
 .kfr .kwin{position:absolute;left:19.6%;right:19.8%;top:5.6%;bottom:23.7%;border-radius:50% 50% 0 0/30% 30% 0 0;overflow:hidden;background:linear-gradient(#7fd3f0,#3fa9d6)}
@@ -231,14 +220,13 @@ body.ingame.kbattle #kpanel{display:flex}
 .kfs img{height:clamp(18px,3.6vh,38px);width:auto;margin-right:4px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 .kfs i{width:clamp(7px,1.3vh,13px);aspect-ratio:1;background:url(img/nokta-krem.webp) center/contain no-repeat}
 .kfs i.x{background-image:url(img/nokta-kirmizi.webp)}
-.kfs.dead img{filter:grayscale(1) brightness(.6)}
 .kfire{align-self:center;width:88%;aspect-ratio:471/202;display:grid;place-items:center;border:solid transparent;border-width:14px 22px;border-image:url(img/dugme-pasif.webp) 95 110 fill / 14px 22px stretch;
  font:700 clamp(18px,2.6vw,40px) 'Balsamiq Sans',sans-serif!important;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45);filter:drop-shadow(0 5px 6px rgba(0,0,0,.4));pointer-events:none}
 .kfire span{font-family:'Balsamiq Sans',sans-serif!important}
 .kfire.on{border-image-source:url(img/dugme-kirmizi.webp);animation:kfp 1.4s ease-in-out infinite}
 @keyframes kfp{50%{transform:scale(1.04)}}
 /* özel silahlar: orta sütun altı */
-html body.ingame .wbar{left:var(--KX)!important;right:calc(var(--PW) + 24px);bottom:10px!important;top:auto!important;transform:none!important;flex-direction:row!important;justify-content:center;gap:10px}
+html body.ingame .wbar{bottom:10px!important;top:auto!important;flex-direction:row!important;justify-content:center;gap:10px}
 html body.ingame .wb{background:none!important;border:0!important;box-shadow:none!important;display:grid;grid-template-columns:1fr!important;grid-template-rows:auto auto!important;justify-items:center;padding:0!important;min-width:0!important;width:auto!important;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000}
 html body.ingame .wb .wi{grid-row:auto!important;font-size:0!important;width:clamp(44px,8vh,80px);aspect-ratio:1;background:center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 #w_air .wi{background-image:url(img/silah-salvo.webp)}#w_rad .wi{background-image:url(img/silah-durbun.webp)}#w_tor .wi{background-image:url(img/silah-atesgemisi.webp)}
@@ -253,10 +241,9 @@ html body.ingame .chatpop{background:rgba(40,18,4,.95)!important;border:2px soli
 html body.ingame .chatpop button{background:rgba(255,243,214,.12)!important;color:var(--kcream)!important;border:1px solid rgba(255,211,77,.3)!important}
 .bub{background:url(img/konusma-balonu.webp) 0 0/100% 100%!important;box-shadow:none!important;padding:14px 22px 26px!important;color:#3b1d08!important;font-family:'Balsamiq Sans',sans-serif!important}
 /* alt düğmeler (menüye dön) */
-html body.ingame .endrow{position:fixed;left:auto;right:calc(var(--PW) + 24px);bottom:auto;top:6px;margin:0!important;z-index:8;display:flex;gap:8px;padding:0!important}
-html body.ingame .endrow .mb.gb{height:36px!important;border-width:10px 16px!important;border-image-width:10px 16px!important;font-size:14px!important}
+html body.ingame .endrow{position:fixed;left:auto;bottom:auto;top:6px;margin:0!important;z-index:8;display:flex;gap:8px;padding:0!important}
 /* yerleştirme: tersane paneli */
-html body.ingame:not(.battle) .boards{display:flex!important;gap:3vw;align-items:flex-start;padding:0!important}
+html body.ingame:not(.battle) .boards{gap:3vw;align-items:flex-start}
 html body.ingame .dock{background:none!important;clip-path:none!important;box-shadow:none!important;border:solid transparent!important;border-width:24px!important;border-image:url(img/panel.webp) 150 fill / 24px stretch!important;color:var(--kcream);width:min(420px,calc(100vw - var(--S) - 80px));margin-top:40px}
 html body.ingame .dock h3{color:var(--kgold)!important;font-family:'Balsamiq Sans',sans-serif!important;text-transform:none!important;font-size:28px!important}
 html body.ingame .dock p{color:#f7e2b0!important}
@@ -272,21 +259,18 @@ html body.ingame .gbar #gOk{background:linear-gradient(#ffe066,#f0a818)!importan
 @media (max-height:520px) and (orientation:landscape){
  body.ingame{--S:calc(100dvh - 16px);--KX:calc(var(--S) + 14px);--PW:min(30vw,190px)}
  body.ingame.kbattle main{padding:8px 0 0 8px!important}
- html body.ingame .banner{top:4px;left:calc(var(--KX) + 46px)}
  html body.ingame .banner .big{font-size:15px!important}
  html body.ingame>header{top:2px!important;left:var(--KX)!important}
  html body.ingame #conn{display:none}
- html body.ingame.battle .side:not(.show){top:34px}
  body.ingame{--MW:min(calc(100vw - var(--KX) - var(--PW) - 30px),calc(100dvh - 140px))}
- #kmid{top:calc(34px + var(--MW) + 4px)}
  .khour>img{height:38px}html body.ingame .khour .tmr b{font-size:28px!important}
- #kpanel{top:4px;right:6px;gap:4px}
+ #kpanel{top:4px;gap:4px}
  .kfl{padding:8% 7% 7%;gap:1px 6px}.kfs img{height:16px}.kfs i{width:6px}
  .kfire{display:none}
  html body.ingame .wbar{bottom:4px!important;gap:4px}
  html body.ingame .wb .wi{width:38px}html body.ingame .wb .wn{font-size:10px!important}
  html body.ingame .chatb{width:40px;height:40px;bottom:4px!important}
- html body.ingame .endrow{top:auto;bottom:4px;left:auto;right:8px;padding:0!important}
+ html body.ingame .endrow{top:auto;bottom:4px;left:auto;padding:0!important}
  html body.ingame .dock{border-width:14px!important;border-image-width:14px!important;margin-top:0;max-height:calc(100dvh - 16px)}
  html body.ingame .dock h3{font-size:18px!important}
 }
@@ -363,11 +347,11 @@ html body #tut .tutbox::before{display:none!important}
 @keyframes kjump{0%{translate:0 0;rotate:0deg}30%{translate:0 -14%;rotate:-6deg}60%{translate:0 0;rotate:4deg}100%{translate:0 0;rotate:0deg}}
 .kball{position:absolute;left:0;top:0;pointer-events:none;z-index:31;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a8f96,#2b2f35 55%,#0d0f12);box-shadow:0 4px 8px rgba(0,0,0,.5)}
 /* logo yazısı: onaylı menü taslağındaki kalın çizgi film yazısı */
-html body :is(.mlogo,.glogo) b{font-family:'Lilita One','Balsamiq Sans',sans-serif!important;left:4%;right:4%;top:36%;font-size:min(3.6vw,calc(var(--s)*3))!important;letter-spacing:.01em;line-height:1;color:#ffd23a!important;background:linear-gradient(180deg,#ffe46b 0%,#ffcf2e 45%,#f2a50c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 0 0 #3b1d06) drop-shadow(2px 0 0 #3b1d06) drop-shadow(-2px 0 0 #3b1d06) drop-shadow(0 2px 0 #3b1d06) drop-shadow(0 -2px 0 #3b1d06) drop-shadow(0 4px 0 #2a1204);text-shadow:none!important}
-html body :is(.mlogo,.glogo) span{font-family:'Lilita One','Balsamiq Sans',sans-serif!important;top:67%;font-size:min(2.5vw,calc(var(--s)*2.1))!important;letter-spacing:.05em;color:#fff6e0!important;text-shadow:2px 2px 0 #5a0d08,-1px -1px 0 #5a0d08,1px -1px 0 #5a0d08,-1px 1px 0 #5a0d08,0 3px 0 #3a0503!important}
-html body :is(.mlogo,.glogo) :is(b,span) i{display:inline-block;font-style:normal;font-family:'Lilita One','Balsamiq Sans',sans-serif!important;font-weight:400!important;transform-origin:50% 100%}
-html body :is(.mlogo,.glogo) b{background:none!important;-webkit-text-fill-color:initial}
-html body :is(.mlogo,.glogo) b i{background:linear-gradient(180deg,#ffe46b 0%,#ffcf2e 45%,#f2a50c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .01em}
+html body :is(.mlogo) b{font-family:'Lilita One','Balsamiq Sans',sans-serif!important;left:4%;right:4%;top:36%;font-size:min(3.6vw,calc(var(--s)*3))!important;letter-spacing:.01em;line-height:1;color:#ffd23a!important;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0;text-shadow:none!important}
+html body :is(.mlogo) span{font-family:'Lilita One','Balsamiq Sans',sans-serif!important;top:67%;font-size:min(2.5vw,calc(var(--s)*2.1))!important;letter-spacing:.05em;color:#fff6e0!important;text-shadow:2px 2px 0 #5a0d08,-1px -1px 0 #5a0d08,1px -1px 0 #5a0d08,-1px 1px 0 #5a0d08,0 3px 0 #3a0503!important}
+html body :is(.mlogo) :is(b,span) i{display:inline-block;font-style:normal;font-family:'Lilita One','Balsamiq Sans',sans-serif!important;font-weight:400!important;transform-origin:50% 100%}
+html body :is(.mlogo) b{background:none!important;-webkit-text-fill-color:initial}
+html body :is(.mlogo) b i{background:linear-gradient(180deg,#ffe46b 0%,#ffcf2e 45%,#f2a50c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .01em}
 /* ateş kayığı: alevli kayık hedefe süzülür */
 html body .fxtorp{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,240,220,.55) 80%,rgba(255,200,120,.7))!important;box-shadow:0 0 10px 2px rgba(255,170,80,.45)!important}
 .kfboat{position:absolute;left:0;top:0;pointer-events:none;z-index:31}
@@ -377,7 +361,7 @@ html body .fxtorp{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,
 @keyframes kfbf{to{background-position:133.33% 0}}
 
 /* yazı tipi: Balsamiq Sans (Melih 2026-12-13); başlık ve düğmeler kalın */
-body :is(h1,h2,h3,h4,button,.mb,.big,.pname,.thead,.chlbl,.dchoice b,.carr b,.ach b,.srow>b,.wb,.dship,.tmr b,#tmrN){font-weight:700!important}
+body :is(h1,h2,h3,h4,button,.mb,.big,.pname,.thead,.chlbl,.dchoice b,.ach b,.srow>b,.wb,.dship,.tmr b,#tmrN){font-weight:700!important}
 html[lang=ru] .mb.kb span,html[lang=de] .mb.kb span{font-size:.78em;letter-spacing:0}
 .kflh{grid-column:1/-1;text-align:center;font:700 clamp(12px,1.5vw,20px) 'Balsamiq Sans',sans-serif!important;color:#ffe9b8;text-shadow:0 2px 0 #3b1d08,1px 1px 0 #3b1d08,-1px -1px 0 #3b1d08;margin-bottom:2px}
 .kflh.e{color:#ffb3a1}
@@ -435,19 +419,16 @@ html body.ingame.battle #bNew{display:none!important}
 @keyframes kcome{0%{opacity:0;transform:translateX(260%)}12%{opacity:1}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#kship .sm,#kship .db{display:none}}
 /* deneme: yeni ateş (256x384 kareler, alta hizalı) */
-html body.ingame .cell.hit::after{inset:-66% -8% 2% -8%!important;background-size:400% 100%!important}
-html body.ingame .cell.sunkc::after{inset:4% 20% 8% 20%!important;background-size:400% 100%!important;opacity:.55!important;filter:drop-shadow(0 0 3px rgba(255,90,30,.5))!important}
-html body.ingame.battle .side:not(.show) .board{background:rgba(10,150,190,.12)!important}
+html body.ingame .cell.hit::after{background-size:400% 100%!important}
+html body.ingame .cell.sunkc::after{background-size:400% 100%!important}
 /* ===== SADE SAVAŞ EKRANI (deneme) ===== */
 body.ingame.battle{--B:min(calc((100vw - var(--PW) - 110px)/2),calc(100dvh - 290px))}
-html body.ingame.battle .boards{display:flex!important;gap:calc(var(--B)*.09);justify-content:center;align-items:flex-start;padding:calc(var(--B)*.16 + 70px) calc(var(--PW) + 24px) 0 0!important;width:100vw;box-sizing:border-box}
+html body.ingame.battle .boards{gap:calc(var(--B)*.09);justify-content:center;align-items:flex-start;box-sizing:border-box}
 html body.ingame.battle .side,html body.ingame.battle .side:not(.show){display:block!important;position:relative!important;left:auto!important;top:auto!important;right:auto!important;width:var(--B)!important;--S:var(--B);--MW:var(--B);cursor:default;opacity:1!important;animation:none!important;filter:none!important;z-index:2}
 html body.ingame.battle .side:not(.show)::after{display:none!important}
-html body.ingame.battle .side .gw,html body.ingame.battle .side:not(.show) .gw{width:var(--B)!important;height:var(--B)!important;border:calc(var(--B)*.06) solid #7a4520!important;border-image:none!important;border-radius:calc(var(--B)*.025);
- background:none!important;box-shadow:inset 0 0 0 2px #b77a43,0 0 0 3px #4a2810,0 10px 18px rgba(0,30,40,.4);filter:none!important}
+html body.ingame.battle .side .gw,html body.ingame.battle .side:not(.show) .gw{width:var(--B)!important;height:var(--B)!important;border-image:none!important;filter:none!important}
 html body.ingame.battle .side .gw::before{content:"";position:absolute;inset:calc(var(--B)*-.06 - 5px);pointer-events:none;z-index:4;--c:calc(var(--B)*.075);
  background:linear-gradient(135deg,#ffe9a0,#d39b2a 60%,#a8701a) 0 0/var(--c) var(--c) no-repeat,linear-gradient(135deg,#ffe9a0,#d39b2a 60%,#a8701a) 100% 0/var(--c) var(--c) no-repeat,linear-gradient(135deg,#ffe9a0,#d39b2a 60%,#a8701a) 0 100%/var(--c) var(--c) no-repeat,linear-gradient(135deg,#ffe9a0,#d39b2a 60%,#a8701a) 100% 100%/var(--c) var(--c) no-repeat}
-html body.ingame.battle .side:not(.show) .board{background:rgba(10,150,190,.12)!important}
 html body.ingame.battle .side.show .board,html body.ingame.battle .side .board{opacity:1!important}
 .kco{position:absolute;display:grid;pointer-events:none;z-index:3;color:#ffe9bf;font:700 calc(var(--B)*.04) 'Balsamiq Sans',sans-serif;text-shadow:0 1px 1px #3b1d08}
 .kco.kc{left:0;right:0;top:calc(var(--B)*-.058);height:calc(var(--B)*.056);grid-template-columns:repeat(10,1fr);place-items:center}
@@ -456,17 +437,14 @@ body:not(.battle) .kco,body:not(.battle) .ktag{display:none}
 .ktag{position:absolute;left:50%;top:calc(var(--B)*-.2);transform:translateX(-50%);z-index:5;white-space:nowrap;padding:.15em 1.1em;font:700 calc(var(--B)*.06) 'Balsamiq Sans',sans-serif;color:#fff3d6;
  background:linear-gradient(#8a5528,#6b3d1a);border:2px solid #d9a43a;border-radius:.45em;box-shadow:0 3px 6px rgba(0,0,0,.45)}
 .side.kturn .ktag{color:#ffd34d;border-color:#ffd34d;box-shadow:0 0 10px rgba(255,211,77,.7),0 3px 6px rgba(0,0,0,.45)}
-html body.ingame.battle .side.kturn .gw{box-shadow:inset 0 0 0 2px #b77a43,0 0 0 3px #4a2810,0 0 0 6px rgba(255,211,77,.55),0 10px 18px rgba(0,30,40,.4)!important}
 /* alt sıra: kum saati + yetenekler */
-#kmid{top:auto!important;bottom:6px;left:0!important;right:calc(var(--PW) + 24px)!important;transform:translateX(calc(var(--B)*.3))}
-html body.ingame .wbar{transform:translateX(calc(var(--B)*.12))!important}
 .khour>img{height:clamp(30px,7vh,64px)!important}
 html body.ingame .khour .tmr b{font-size:clamp(22px,4.5vh,44px)!important}
 /* sağ panel küçük */
 body.ingame.battle{--PW:min(20vw,240px)}
 html body.ingame .endrow .mb.gb{height:30px!important;font-size:12px!important;border-width:8px 12px!important;border-image-width:8px 12px!important}
 @media (max-height:520px) and (orientation:landscape){
- body.ingame.battle{--PW:min(19vw,150px);--B:min(calc((100vw - var(--PW) - 70px)/2),calc(100dvh - 112px))}
+ body.ingame.battle{--B:min(calc((100vw - var(--PW) - 70px)/2),calc(100dvh - 112px))}
  html body.ingame.battle .boards{padding-top:calc(var(--B)*.17)!important}
  html body.ingame .banner{left:0!important;right:calc(var(--PW) + 24px);text-align:center}
  #kmid{bottom:2px}
@@ -508,10 +486,10 @@ html body.ingame .cell.hit::after{inset:-20% 10% 2% 10%!important;z-index:3!impo
 /* bildirimler üst üste binmesin */
 html body.ingame .toast{transition:transform .2s}
 /* ===== TEK BÜYÜK TAHTA (deneme 2026-12-14): sıra bendeyken düşman, rakipteyken filom büyük; diğeri mini ===== */
-body.ingame.battle{--BB:min(calc(100dvh - 24px),calc(100vw - var(--PW) - 260px));--KX:calc(var(--BB) + 26px);--MM:min(calc(100vw - var(--KX) - var(--PW) - 40px),calc(100dvh * .44))}
+body.ingame.battle{--MM:min(calc(100vw - var(--KX) - var(--PW) - 40px),calc(100dvh * .44))}
 html body.ingame.battle .boards{display:block!important;padding:0!important;width:auto}
-html body.ingame.battle .side.show{position:fixed!important;left:12px!important;top:calc((100dvh - var(--BB))/2)!important;--B:var(--BB);--S:var(--BB);width:var(--BB)!important;z-index:2}
-html body.ingame.battle .side:not(.show){position:fixed!important;left:calc(var(--KX) + (100vw - var(--KX) - var(--PW) - 24px - var(--MM))/2)!important;top:calc(44px + 4vh)!important;--B:var(--MM);--MW:var(--MM);--S:var(--MM);width:var(--MM)!important;z-index:2}
+html body.ingame.battle .side.show{position:fixed!important;top:calc((100dvh - var(--BB))/2)!important;--B:var(--BB);--S:var(--BB);width:var(--BB)!important;z-index:2}
+html body.ingame.battle .side:not(.show){position:fixed!important;top:calc(44px + 4vh)!important;--B:var(--MM);--MW:var(--MM);--S:var(--MM);width:var(--MM)!important;z-index:2}
 html body.ingame.battle .side .gw,html body.ingame.battle .side:not(.show) .gw{border:calc(var(--B)*.045) solid #8a5228!important;border-radius:calc(var(--B)*.045)!important;
  box-shadow:inset 0 0 0 2px #c98b52,0 0 0 2px #4a2810,0 8px 16px rgba(0,30,40,.35)!important;background:none!important}
 html body.ingame.battle .side .gw::before{display:none!important}
@@ -524,17 +502,14 @@ html body.ingame.battle .side.show .ktag{display:none}
 html body.ingame.battle .side:not(.show) .ktag{top:auto;bottom:calc(100% + var(--B)*.06);font-size:clamp(11px,calc(var(--B)*.08),18px)}
 html body.ingame.battle .side.kturn .gw{box-shadow:inset 0 0 0 2px #c98b52,0 0 0 2px #4a2810,0 8px 16px rgba(0,30,40,.35)!important}
 /* kum saati + yetenekler mini haritanın altında */
-#kmid{left:var(--KX)!important;right:calc(var(--PW) + 24px)!important;top:calc(44px + 4vh + var(--MM) + 1.5vh)!important;bottom:auto!important;transform:none!important}
-html body.ingame .wbar{left:var(--KX)!important;right:calc(var(--PW) + 24px)!important;transform:none!important}
-html body.ingame .banner{left:var(--KX)!important;right:calc(var(--PW) + 24px)!important;text-align:center}
+#kmid{left:var(--KX)!important;top:calc(44px + 4vh + var(--MM) + 1.5vh)!important;bottom:auto!important;transform:none!important}
+html body.ingame .wbar{left:var(--KX)!important;transform:none!important}
+html body.ingame .banner{left:var(--KX)!important;text-align:center}
 @media (max-height:520px) and (orientation:landscape){
- body.ingame.battle{--PW:min(19vw,150px);--BB:min(calc(100dvh - 14px),calc(100vw - var(--PW) - 230px));--MM:min(calc(100vw - var(--KX) - var(--PW) - 34px),calc(100dvh * .42))}
- html body.ingame.battle .side.show{left:8px!important}
- html body.ingame.battle .side:not(.show){top:44px!important}
- #kmid{top:calc(44px + var(--MM) + 4px)!important}
+ body.ingame.battle{--PW:min(19vw,150px)}
  html body.ingame .banner{top:4px!important}
 }
-html body.ingame.battle .side:not(.show) .board{background:rgba(10,150,190,.12)!important;box-shadow:inset 0 0 18px rgba(0,60,80,.35)!important}
+html body.ingame.battle .side:not(.show) .board{box-shadow:inset 0 0 18px rgba(0,60,80,.35)!important}
 @media (max-height:520px) and (orientation:landscape){
  html body.ingame.battle .side:not(.show){top:62px!important}
  #kmid{top:calc(62px + var(--MM) + 2px)!important}
@@ -548,10 +523,10 @@ html body.ingame .cell.sunkc::before{content:""!important;display:block!importan
 @keyframes ksmk{from{transform:translateY(0) scale(.9);opacity:.6}to{transform:translateY(-12%) scale(1.1);opacity:.9}}
 /* sade sağ panel (deneme): yuvarlak portre + isim şeridi, sade filo kartı */
 body.ingame.battle #kpanel{align-items:center;gap:6px}
-body.ingame.battle .kfr{aspect-ratio:auto;width:60%;height:auto;margin:8px 22% 0 0}
+body.ingame.battle .kfr{aspect-ratio:auto;height:auto}
 body.ingame.battle .kfr .kfrm{display:none}
 body.ingame.battle .kfr .kwin{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:100%;aspect-ratio:1;border-radius:50%;
- box-shadow:0 0 0 3px #f2c14e,0 0 0 6px #8a5228,0 6px 12px rgba(0,30,40,.4);background:linear-gradient(#7fd3f0,#3fa9d6)}
+ box-shadow:0 0 0 3px #f2c14e,0 0 0 6px #8a5228,0 6px 12px rgba(0,30,40,.4)}
 body.ingame.battle .kfr .kpet{right:-14%;bottom:8%;height:52%}
 body.ingame.battle .kfr b{position:relative;left:auto;right:auto;bottom:auto;display:block;margin:-10% auto 0;width:max-content;max-width:130%;padding:.1em .8em;border-radius:.5em;
  background:#8a5228;box-shadow:inset 0 0 0 2px #c98b52,0 0 0 2px #4a2810;font-size:clamp(12px,1.4vw,20px)!important;z-index:3}
@@ -567,7 +542,6 @@ body.ingame.battle .kflw .kfl>*:first-child{text-align:left;padding-right:30%}
 .kfr .kpor{transition:filter .2s}
 .kfr.kf-laugh .kwin{animation:kflaugh .9s ease-in-out 3}
 .kfr.kf-angry .kwin{animation:kfangry .5s linear 4}
-.kfr.kf-angry .kpor{filter:saturate(1.3) sepia(.25) hue-rotate(-15deg)}
 .kfr.kf-sad .kwin{animation:kfsad 1.6s ease-in-out 2}
 @keyframes kflaugh{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-6%) scale(1.04)}40%{transform:translateY(0) scale(.98)}60%{transform:translateY(-4%) scale(1.03)}80%{transform:translateY(0)}}
 @keyframes kfangry{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-3%) rotate(-2deg)}40%{transform:translateX(3%) rotate(2deg)}60%{transform:translateX(-2%) rotate(-1deg)}80%{transform:translateX(2%) rotate(1deg)}}
@@ -575,14 +549,14 @@ body.ingame.battle .kflw .kfl>*:first-child{text-align:left;padding-right:30%}
 body.ingame.battle .kfr .kwin{background:#113b5a!important}
 .kfr.kf-angry .kpor{filter:none!important}
 /* === CANLI DENİZ (ana menü) === */
-#ksea{position:absolute;inset:0;pointer-events:none;z-index:0;-webkit-mask:url(img/deniz-maske.png) 0 0/100% 100% no-repeat;mask:url(img/deniz-maske.png) 0 0/100% 100% no-repeat}
+#ksea{position:absolute;inset:0;pointer-events:none;z-index:0}
 #ksea .w{position:absolute;inset:0;background:url(img/arka.webp) 0 0/100% 100%;will-change:transform}
 #ksea .w1{animation:kseaA 6s ease-in-out infinite alternate}
 #ksea .w2{opacity:.45;animation:kseaB 4.3s ease-in-out infinite alternate}
 @keyframes kseaA{from{transform:translate(-.35%,-.12%)}to{transform:translate(.35%,.12%)}}
 @keyframes kseaB{from{transform:translate(.4%,.18%) scaleY(1.01)}to{transform:translate(-.3%,-.1%)}}
 /* parıltı kayması transform ile (background-position her karede yeniden boyatıyordu); genişlik 190%, desen boyu eskisiyle aynı */
-#ksea .g{position:absolute;top:0;bottom:0;left:-90%;width:190%;background-size:8.421% auto;mix-blend-mode:screen;will-change:opacity,transform}
+#ksea .g{position:absolute;top:0;bottom:0;left:-90%;width:190%;background-size:8.421% auto;will-change:opacity,transform}
 #ksea .g1{background-image:url(img/deniz-parilti-1.png);animation:kglA 2.2s ease-in-out infinite alternate,kgm1 40s linear infinite}
 #ksea .g2{background-image:url(img/deniz-parilti-2.png);background-size:11.579% auto;animation:kglB 2.9s ease-in-out infinite alternate,kgm2 55s linear infinite reverse}
 @keyframes kglA{from{opacity:0}to{opacity:.55}}
@@ -591,22 +565,21 @@ body.ingame.battle .kfr .kwin{background:#113b5a!important}
 @keyframes kgm2{from{transform:translateX(0)}to{transform:translateX(41.05%)}}
 @media (prefers-reduced-motion:reduce){#ksea .w,#ksea .g{animation:none}}
 /* === SADE TERSANE (diziliş ekranı, deneme) === */
-body.ingame:not(.battle){--BB:min(calc(100dvh - 24px),calc(100vw - 360px));--KX:calc(var(--BB) + 30px)}
 html body.ingame:not(.battle) .boards{display:block!important;padding:0!important}
-html body.ingame:not(.battle) #sideMine{position:fixed!important;left:12px!important;top:calc((100dvh - var(--BB))/2)!important;--B:var(--BB);--S:var(--BB);width:var(--BB)!important;margin:0!important;z-index:2}
-html body.ingame:not(.battle) #sideMine .gw{border:calc(var(--B)*.045) solid #8a5228!important;border-radius:calc(var(--B)*.045)!important;box-shadow:inset 0 0 0 2px #c98b52,0 0 0 2px #4a2810,0 8px 16px rgba(0,30,40,.35)!important;background:none!important}
+html body.ingame:not(.battle) #sideMine{position:fixed!important;top:calc((100dvh - var(--BB))/2)!important;--B:var(--BB);--S:var(--BB);width:var(--BB)!important;margin:0!important;z-index:2}
+html body.ingame:not(.battle) #sideMine .gw{border:calc(var(--B)*.045) solid #8a5228!important;border-radius:calc(var(--B)*.045)!important;background:none!important}
 html body.ingame:not(.battle) #sideMine .gw::before{display:none!important}
 html body.ingame:not(.battle) #sideMine .board{border-radius:calc(var(--B)*.012)!important}
 html body.ingame:not(.battle) #sideMine .kco{display:grid!important;font-size:calc(var(--B)*.033)}
 html body.ingame:not(.battle) #sideMine .kco.kc{top:calc(var(--B)*-.045);height:calc(var(--B)*.045)}
 html body.ingame:not(.battle) #sideMine .kco.kr{left:calc(var(--B)*-.045);width:calc(var(--B)*.045)}
-html body.ingame:not(.battle) .dock{position:fixed!important;left:var(--KX)!important;right:14px!important;top:50%!important;transform:translateY(-50%);width:auto!important;max-width:440px;margin:0 auto!important;
+html body.ingame:not(.battle) .dock{position:fixed!important;left:var(--KX)!important;width:auto!important;max-width:440px;margin:0 auto!important;
  border:2px solid #c98b52!important;border-image:none!important;border-radius:14px!important;background:rgba(70,38,16,.9)!important;box-shadow:0 0 0 2px #4a2810,0 8px 18px rgba(0,30,40,.4)!important;padding:12px 14px!important;box-sizing:border-box}
 html body.ingame:not(.battle) .dock h3{font-size:clamp(16px,2.2vw,24px)!important;margin:0 0 6px!important;text-align:center}
 html body.ingame:not(.battle) .dock #dlist{grid-template-columns:1fr 1fr;gap:5px!important}
-html body.ingame:not(.battle) .dock .dship{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;column-gap:6px;padding:4px 8px!important;min-height:0!important;border-radius:9px!important;
+html body.ingame:not(.battle) .dock .dship{display:grid!important;align-items:center;column-gap:6px;padding:4px 8px!important;min-height:0!important;border-radius:9px!important;
  background:rgba(255,235,190,.08)!important;border:1.5px solid rgba(201,139,82,.55)!important;box-shadow:none!important;text-align:left}
-html body.ingame:not(.battle) .dock .dship::before{content:"";grid-row:1/3;width:clamp(22px,3vw,34px);aspect-ratio:1;background:center/contain no-repeat}
+html body.ingame:not(.battle) .dock .dship::before{content:"";aspect-ratio:1;background:center/contain no-repeat}
 html body.ingame:not(.battle) .dock .dship:nth-child(1)::before{background-image:url(img/simge-u.webp)}
 html body.ingame:not(.battle) .dock .dship:nth-child(2)::before{background-image:url(img/simge-z.webp)}
 html body.ingame:not(.battle) .dock .dship:nth-child(3)::before{background-image:url(img/simge-k.webp)}
@@ -618,9 +591,9 @@ html body.ingame:not(.battle) .dock .dship>span:first-of-type{font-size:clamp(11
 html body.ingame:not(.battle) .dock .dship .pips{justify-content:flex-start!important;gap:3px!important}
 html body.ingame:not(.battle) .dock .dship .pips i{width:clamp(6px,.8vw,10px)!important;height:clamp(6px,.8vw,10px)!important}
 html body.ingame:not(.battle) .dock .dship.sel{border-color:#ffd34d!important;box-shadow:0 0 8px rgba(255,211,77,.6)!important}
-html body.ingame:not(.battle) .dock .row{gap:6px!important;margin:8px 0 6px!important}
-html body.ingame:not(.battle) .dock .row .mb{font-size:clamp(12px,1.5vw,17px)!important;padding:.45em .5em!important;min-height:0!important}
-html body.ingame:not(.battle) .dock #bReady{font-size:clamp(15px,2vw,22px)!important;padding:.4em!important;min-height:0!important;width:100%}
+html body.ingame:not(.battle) .dock .row{gap:6px!important}
+html body.ingame:not(.battle) .dock .row .mb{font-size:clamp(12px,1.5vw,17px)!important;min-height:0!important}
+html body.ingame:not(.battle) .dock #bReady{font-size:clamp(15px,2vw,22px)!important;min-height:0!important;width:100%}
 html body.ingame:not(.battle) .dock p{font-size:clamp(10px,1.2vw,14px)!important;margin:4px 0 0!important}
 /* === GÜVENLİ ALAN (çentikli telefon) + tersane düzeltmeleri === */
 :root{--SL:max(12px,calc(env(safe-area-inset-left) + 6px));--SR:max(12px,calc(env(safe-area-inset-right) + 6px))}
@@ -644,13 +617,12 @@ html body.ingame:not(.battle) .banner{left:calc(var(--KX) + 52px)!important;righ
 html body.ingame:not(.battle) .dock h3{display:none}
 html body.ingame:not(.battle) .dock .dship{grid-template-columns:auto 1fr auto!important;grid-template-rows:auto!important}
 html body.ingame:not(.battle) .dock .dship::before{grid-row:auto!important;width:clamp(20px,2.6vw,30px)!important}
-html body.ingame:not(.battle) .dock .row .mb,html body.ingame:not(.battle) .dock #bReady{height:auto!important}
 html body.ingame:not(.battle) .endrow{right:var(--SR)!important}
 html body.ingame:not(.battle) .dock .row .mb{height:34px!important;border-width:9px 14px!important;border-image-width:9px 14px!important;padding:0 .4em!important}
 html body.ingame:not(.battle) .dock #bReady{height:42px!important;border-width:11px 18px!important;border-image-width:11px 18px!important;padding:0!important}
 html body.ingame:not(.battle) .dock .row{margin:8px 0!important}
 /* canlı deniz v2: kayan dalga köpükleri + daha belirgin parıltı */
-#ksea .d{position:absolute;top:0;bottom:0;left:0;width:200%;background-size:50% 100%;background-repeat:repeat-x;will-change:transform,opacity}
+#ksea .d{position:absolute;left:0;width:200%;background-size:50% 100%;background-repeat:repeat-x;will-change:transform,opacity}
 #ksea .d1{background-image:url(img/deniz-dalga-1.png);animation:kdl 38s linear infinite,kdo 3.4s ease-in-out infinite alternate}
 #ksea .d2{background-image:url(img/deniz-dalga-2.png);animation:kdr 52s linear infinite,kdo 4.1s ease-in-out -2s infinite alternate}
 @keyframes kdl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -668,7 +640,7 @@ html body.ingame:not(.battle) .dock .row{margin:8px 0!important}
 .frmy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:15px}
 .frmy b{font-size:24px;letter-spacing:4px;color:var(--kgold);text-shadow:0 2px 0 #5a2a00}
 .frlist{display:grid;gap:6px;max-height:min(46vh,320px);overflow:auto;padding-right:2px}
-.frrow{display:flex;align-items:center;gap:10px;background:rgba(40,18,4,.45);border:1px solid rgba(255,211,77,.25);border-radius:12px;padding:6px 8px 6px 12px}
+.frrow{display:flex;align-items:center;gap:10px;background:rgba(40,18,4,.45);border:1px solid rgba(255,211,77,.25);border-radius:12px}
 .frdot{flex:none;width:13px;height:13px;border-radius:50%;background:#8b8b8b;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 .frdot.on{background:#45d264;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 8px #45d264}
 .frdot.busy{background:#f0a818}
@@ -682,7 +654,7 @@ html body.ingame:not(.battle) .dock .row{margin:8px 0!important}
 .frempty,.frnote{margin:0;font-size:14px;opacity:.85;text-align:center}
 .frnote{font-size:12px;opacity:.7}
 .frinv{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
- max-width:min(560px,94vw);padding:10px 14px;border:solid transparent;border-width:18px;border-image:url(img/panel.webp) 150 fill / 18px stretch;color:var(--kcream);font-family:'Balsamiq Sans',sans-serif;animation:frIn .35s ease-out}
+ max-width:min(560px,94vw);border:solid transparent;border-width:18px;border-image:url(img/panel.webp) 150 fill / 18px stretch;color:var(--kcream);font-family:'Balsamiq Sans',sans-serif;animation:frIn .35s ease-out}
 .frinv b{font-size:17px}.frinv>div{display:flex;gap:8px}
 .frinv .mb{background:none!important;clip-path:none!important;box-shadow:none!important;border:solid transparent!important;border-width:10px 16px!important;border-image:url(img/dugme-mavi.webp) 95 110 fill / 10px 16px stretch!important;color:#fff;font-size:15px!important;padding:0!important;min-height:0!important}
 .frinv .mb.pri2{border-image-source:url(img/dugme-kirmizi.webp)!important}
@@ -696,9 +668,9 @@ html body.ingame:not(.battle) .dock .row{margin:8px 0!important}
 .frinv .mb{text-transform:none!important;letter-spacing:.02em!important}
 .frinv{padding:4px 10px}
 /* Logo yazısı hazır resim (Opera/Chrome harf atlama hatasına karşı) */
-html body :is(.mlogo,.glogo) b{filter:none!important}
-html body :is(.mlogo,.glogo) b i{visibility:hidden!important}
-html body :is(.mlogo,.glogo) b::before{content:'';position:absolute;inset:-.35em;background:url(img/logo-yazi.webp) center/100% 100% no-repeat;pointer-events:none}
+html body :is(.mlogo) b{filter:none!important}
+html body :is(.mlogo) b i{visibility:hidden!important}
+html body :is(.mlogo) b::before{content:'';position:absolute;inset:-.35em;background:url(img/logo-yazi.webp) center/100% 100% no-repeat;pointer-events:none}
 html body #ov .ovbox .mb{border-width:16px 12px!important;border-image-width:16px 12px!important;white-space:nowrap}
 html body #ov #bAddFr span{white-space:nowrap;font-size:.88em}
 /* Hesap */

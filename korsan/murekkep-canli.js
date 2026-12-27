@@ -1,5 +1,5 @@
 /* Mürekkep (yalnız Efendi paketinde): onaylı kol dalgası (murekkep_oynat.py ile aynı bükme, 3 sn döngü) + göz kırpma, bakınma, küçük numaralar */
-(function(){const {ss,tepe,agir,don,kay,olc,D}=HC,M=Math,sin=M.sin;
+(function(){const {ss,tepe,agir,don,kay,D}=HC,M=Math,sin=M.sin;
 HC.ekle('murekkep',{goz:[[214.5,188,28.5,31.5,[.64,.47,.72]],[347.5,188,28.5,31.5,[.64,.47,.72]]],egil:[5,4,1.8,4.4],
  num:{kikir:1.6,sis:1.7},
  kur(R){const n=R.X.length,W=R.H*1.022,H=R.H,K=[];
