@@ -65,6 +65,11 @@ body :is(h1,h2,h3,h4,button,.big,.mb,.pname,.prank b,.thead,.ricon,.chlbl,.code,
 .hero2 img#chImg{filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));animation:kbr2 4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes kbr2{50%{transform:scaleY(1.012)}}
 .hero2::after{display:none}
+/* canlı kaptan (kaptan-canli.js): asıl resim gizlenir, tuval aynı yerde oynar */
+.hero2 img#chImg.canli{opacity:0;transition:none;animation:none}
+.hero2 .kcanli{position:absolute;pointer-events:none;opacity:0}
+.hero2 .kcanli.acik{opacity:1}
+.hero2 .kcanli.acik.sw{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .arr{background:none!important;box-shadow:none!important;width:clamp(38px,calc(var(--s)*4.6),74px)!important;top:40%!important}
 .arr img{width:100%;height:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
 .arr.l{left:-12%!important}.arr.r{right:-12%!important}
