@@ -1,0 +1,43 @@
+/* ===== EFENDİ PAKETİ ===== */
+/* Efendi seçiliyken hayvan hep Mürekkep: hayvan okları gizli */
+.efk .petsel button{visibility:hidden}
+.mbg .scene .pet.mur{height:19%;bottom:33.6%}
+/* hikaye haritası: Efendi'nin gecesi */
+.efs .hkbg{filter:brightness(.66) saturate(.85) hue-rotate(14deg)}
+.efs .hkpath{background:radial-gradient(ellipse at 80% 22%,rgba(90,255,170,.16),transparent 30%),radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(3,8,26,.55))}
+.efs .hkp0{stroke:rgba(255,236,190,.6)}
+.efs .hktop b{color:#ffe3a6;text-shadow:0 2px 4px #000}.efs .hktop .hkn{color:#e8d9b4;text-shadow:0 1px 3px #000}
+/* bölüm açılışı */
+.efac{position:absolute;inset:0;z-index:30;overflow:hidden;background:#04070f;cursor:pointer;color:#fff}
+.efac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;opacity:0;transition:opacity 1s;will-change:transform}
+.efac.on img{opacity:1}
+.efac .gol{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(2,6,18,.45) 68%,rgba(2,6,18,.88))}
+.efac .yz{position:absolute;left:6%;right:6%;bottom:max(6vh,20px);text-align:center;text-shadow:0 2px 6px #000,0 0 18px rgba(0,0,0,.8)}
+.efac .yz>*{display:block;opacity:0}
+.efac small{font-size:clamp(14px,3.2vh,26px);color:#ffd98a;letter-spacing:.04em}
+.efac h2{margin:.05em 0 .15em;font-size:clamp(34px,11vh,104px);line-height:1.05;color:#fff}
+.efac.on small{animation:efy 1s .5s forwards}.efac.on h2{animation:efb 1.2s 1s cubic-bezier(.2,1,.3,1) forwards}
+.efac.git{opacity:0;transition:opacity .6s;pointer-events:none}.efac.git .yz,.efac.git .hkpskip{opacity:0;transition:opacity .2s}
+/* 1. bölüm: kamera dibe inerken yazı çekilir, Kraken'in gözleri görünür */
+.efac.k1.on .yz{animation:efk1 12.5s both}
+@keyframes efk1{0%,36%{opacity:1}42%,80%{opacity:0}87%,100%{opacity:1}}
+@keyframes efy{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes efb{from{opacity:0;transform:scale(1.25);letter-spacing:.12em}to{opacity:1;transform:none;letter-spacing:0}}
+.hkbtx .efkap{display:block;width:100%;border-radius:10px;margin:0 0 .6em}
+/* maç sonu: 1-9. bölümlerde taçlı kaptan yerine o bölümün resmi */
+#kend.efb .kcap,#kend.efb .kani{display:none}
+#kend.efb .kbg{object-fit:cover}
+#kend.efb.lose .kbg{filter:brightness(.55) saturate(.6)}
+.kpor[src*="efendi-yuz"]{object-fit:cover}
+.hkpc[src*="efendi-yuz"]{object-fit:cover}
+#kend.efb .kisik{display:none}
+.hkbt.bes{grid-template-rows:repeat(5,1fr)}.hkbt.bes small{font-size:clamp(9px,2.2vh,12px);line-height:1}
+/* kilit yazısı uzun: telefonda hayvanın adının altına girmesin */
+#chLbl.efkl{letter-spacing:0!important;font-size:clamp(9px,2.5vh,16px)!important;padding-left:8px!important;padding-right:8px!important}
+/* "Efendi'nin yolu açıldı" penceresi */
+.efhr{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.efhr img{width:96px;height:96px;object-fit:cover}
+.efs .hkp1{stroke-width:.35;opacity:.75}
+
+/* menüde gündüzden geceye (Efendi'ye) ve geri yumuşak geçiş: EF.gecis */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.9s;animation-timing-function:ease-in-out}
