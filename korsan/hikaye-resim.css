@@ -1,0 +1,9 @@
+/* ===== Sayfaların arkasındaki resimler ===== */
+.efbg{position:absolute;inset:0;overflow:hidden;background:#04070f}
+.efbg .kat{position:absolute;inset:0;transform-origin:0 0;opacity:0;transition:opacity .7s}
+.efbg .kat.on{opacity:1}
+.efbg img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:efz 40s ease-in-out infinite alternate}
+.efbg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(2,6,18,.55))}
+@keyframes efz{to{transform:scale(1.09)}}
+.gfxlo .efbg img{animation:none}
+@media (prefers-reduced-motion:reduce){.efbg img{animation:none}.efbg .kat{transition:none}}
