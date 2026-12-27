@@ -112,14 +112,17 @@ const doku=c=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pix
  for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t};
 const kucult=(im,w,h,pay)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,w*pay,h*pay,w*(1-2*pay),h*(1-2*pay));return c};
 let A=null; // şu an oynayan hayvan
-function kurHayvan(ad,im,boy){const o=TUM[ad],W=im.naturalWidth,H=im.naturalHeight,n=(NX+1)*(NY+1),R={W,H,X:new Float32Array(n),Y:new Float32Array(n),x:new Float32Array(n),y:new Float32Array(n)},Q=new Float32Array(n*2);
+const S={}; // bir kez hazırlanan saklanır: geri dönünce yeniden hesaplanmaz, geçiş takılmaz
+const dinlen=a=>Object.assign(a,{bas:0,hiz:0,hedef:0,basT:1,kirpT:rnd(1,2.5),kirpB:-9,bx:0,by:0,hx:0,hy:0,bakT:1.5,num:null,numT:rnd(1.5,3),son:'',gir:0});
+const at=ad=>{const a=S[ad];if(a){for(const t of a.T)gl.deleteTexture(t);if(a.Qg)gl.deleteBuffer(a.Qg);delete S[ad]}};
+function kurHayvan(ad,im,boy){const v=S[ad];if(v&&boy<=v.boy*1.3){A=dinlen(v);return}at(ad);A=S[ad]=hazirla(ad,im,boy)}
+function hazirla(ad,im,boy){const o=TUM[ad],W=im.naturalWidth,H=im.naturalHeight,n=(NX+1)*(NY+1),R={W,H,X:new Float32Array(n),Y:new Float32Array(n),x:new Float32Array(n),y:new Float32Array(n)},Q=new Float32Array(n*2);
  // ağ resmin biraz dışına taşar: kenarlar kayarken kesilmesin
  for(let j=0,i=0;j<=NY;j++)for(let k=0;k<=NX;k++,i++){const u=-.05+1.1*k/NX,v=-.05+1.1*j/NY;Q[2*i]=u;Q[2*i+1]=v;R.X[i]=u*W;R.Y[i]=v*H}
- if(A)for(const t of A.T)gl.deleteTexture(t);
  const k=M.min(1,M.max(.35,boy*1.15/H)),ince=k<.8?kucult(im,M.round(W*k),M.round(H*k),0):im,G=.12;
  const T=[doku(kenarsiz(ince)),doku(kucult(im,40,M.round(40*H/W),G))];
  gl.bindBuffer(gl.ARRAY_BUFFER,bufQ);gl.bufferData(gl.ARRAY_BUFFER,Q,gl.STATIC_DRAW);
- A={ad,o,R,Q,T,G,boy,kare:o.kur(R),P:new Float32Array(n*2),bas:0,hiz:0,hedef:0,basT:1,kirpT:rnd(1,2.5),kirpB:-9,bx:0,by:0,hx:0,hy:0,bakT:1.5,num:null,numT:rnd(1.5,3),son:'',gir:0}}
+ return dinlen({ad,o,R,Q,T,G,boy,kare:o.kur(R),P:new Float32Array(n*2)})}
 // kenar pikselleri dışarı uzamasın diye çevresine 1 piksel boşluk
 const kenarsiz=im=>{const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);x.clearRect(0,0,w,1);x.clearRect(0,0,1,h);x.clearRect(w-1,0,1,h);x.clearRect(0,h-1,w,1);return c};
 
@@ -151,6 +154,12 @@ const numara=k=>{if(A&&k in A.o.num){A.num=A.son=k;A.numB=T0}};
 
 /* ---------- menüye bağlama ---------- */
 let acik=false,raf=0,T0=0,son=0;
+/* iPhone bazen resmi hazır sayar ama ağa boş kopyalar: hayvan yok, sadece göz kapakları kalır.
+   Bu yüzden önce resmin çözülmesi beklenir, çizilen karenin dolu olduğuna bakılır; boşsa asıl resim görünür, birkaç kez yeniden denenir. */
+let hazir='',bekle='',bos=0,bosAd='',bakT=0;
+const cozuldu=()=>{const u=pi.src;if(hazir===u||!pi.decode)return true;if(bekle!==u){bekle=u;pi.decode().catch(()=>{}).then(()=>{if(bekle===u)bekle='';if(pi.src===u){hazir=u;bak()}})}return false};
+const dolu=()=>{const w=cv.width,p=new Uint8Array(w*4);gl.readPixels(0,cv.height>>1,w,1,gl.RGBA,gl.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)if(p[i]>200)n++;return n>w*.05};
+const birak=()=>{bosAd=A?A.ad:'';if(A)at(A.ad);A=null;bos++;hazir='';if(acik)goster(false)};
 const adi=()=>{const m=o0.desen.exec(pi.src);return m&&TUM[m[1]]?m[1]:null};
 const olur=()=>!dead&&!az.matches&&!B.classList.contains('gfxlo')&&!pi.classList.contains('lock')&&!pi.classList.contains('kjump')&&!pi.dataset.flap&&!!adi()&&pi.complete&&pi.naturalWidth>0;
 function goster(v){if(!v&&acik){pi.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{pi.style.transition=''}))}acik=v; // resim solmadan, aynı anda yer değiştirsin
@@ -161,19 +170,27 @@ function yerlestir(){let w=pi.offsetWidth,h=pi.offsetHeight,x=pi.offsetLeft-w/2,
  const r=M.min((devicePixelRatio||1)*(HC.yakin||1),HC.yakin>1?5:2.5,1500/(h*(1+2*PAY))),cw=M.round(w*(1+2*PAY)*r),ch=M.round(h*(1+2*PAY)*r);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}return h*r}
 function bak(){ // durum değişince: hangi hayvan, görünsün mü
  if(!olur()){if(acik)goster(false);return}
+ if(bosAd&&bosAd!==adi()){bosAd='';bos=0}if(bos>4)return;
+ if(!S[adi()]&&pi.classList.contains('sw')){if(acik)goster(false);return} // resim değişmek üzere, eskisini boşuna hazırlama
+ if(!(A&&A.ad===adi())&&!cozuldu())return;
  if(!gl&&!dead){try{if(!gldemo())dead=true}catch(e){dead=true}if(dead)return;pi.after(cv)}
  const boy=yerlestir();if(!boy)return;const ad=adi();
  if(!A||A.ad!==ad||boy>A.boy*1.3){try{kurHayvan(ad,pi,boy)}catch(e){dead=true;goster(false);return}}
  cv.classList.toggle('sw',pi.classList.contains('sw'));
- if(!acik){A.gir=0;ciz(T0,0);goster(true)}dongu()}
+ if(!acik){A.gir=0;ciz(T0,0);if(!dolu()){birak();return}bakT=T0+2;goster(true)}dongu()}
 const calis=()=>acik&&!document.hidden&&B.classList.contains('inmenu')&&!document.querySelector('.mov:not(.hidden)');
 function dongu(){if(!raf&&calis())raf=requestAnimationFrame(tik)}
-function tik(n){raf=0;if(!calis())return;const d=n-son;if(d>=30){son=n;const dt=M.min(d/1000,.06);T0+=dt;ciz(T0,dt)}raf=requestAnimationFrame(tik)}
+function tik(n){raf=0;if(!calis())return;const d=n-son;if(d>=30){son=n;const dt=M.min(d/1000,.06);T0+=dt;ciz(T0,dt);if(T0>bakT){bakT=T0+4;if(!dolu()){birak();return}}}raf=requestAnimationFrame(tik)}
 new MutationObserver(bak).observe(pi,{attributes:true,attributeFilter:['class','src','data-flap']});
 new MutationObserver(bak).observe(B,{attributes:true,attributeFilter:['class']});
 pi.addEventListener('load',bak);addEventListener('resize',()=>setTimeout(bak,60));document.addEventListener('visibilitychange',bak);
 az.addEventListener&&az.addEventListener('change',bak);setInterval(()=>{if(B.classList.contains('inmenu')&&!document.hidden)bak()},700);
-bak();return{bak,numara,ciz,a:()=>A,tuval:()=>cv}}
+/* ötekileri menü boştayken sırayla hazırla ki ilk geçişte de takılmasın */
+const bosta=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,250);
+function onden(L){if(!L.length)return;if(!A||!calis()||pi.classList.contains('sw')){setTimeout(()=>onden(L),1500);return}
+ const u=L.shift(),m=o0.desen.exec(u),im=new Image();if(!m||!TUM[m[1]]||S[m[1]]){onden(L);return}
+ im.src=u;(im.decode?im.decode():new Promise((a,b)=>{im.onload=a;im.onerror=b})).then(()=>new Promise(bosta)).then(()=>{if(A&&!dead&&!S[m[1]])S[m[1]]=hazirla(m[1],im,A.boy)}).catch(()=>{}).then(()=>setTimeout(()=>onden(L),350))}
+bak();return{bak,onden,numara,ciz,a:()=>A,tuval:()=>cv}}
 const az=matchMedia('(prefers-reduced-motion:reduce)'),B=document.body;
 const pi=document.getElementById('petImg'),ki=document.getElementById('chImg');
 if(pi){const p=HC.hayvan=canlandir(pi,{desen:/hayvan-(\w+)-menu\.webp$/,sinif:'pcanli',pay:.24,ag:[30,36],golge:[.3,.045],gece:.88});HC.bak=()=>{p.bak();HC.kaptan&&HC.kaptan.bak()};HC.numara=p.numara;HC._ciz=p.ciz;HC._a=p.a}

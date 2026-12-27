@@ -37,4 +37,6 @@ HC.ekle('genc',{goz:[[273.5,216,25.5,14.5,[.90,.60,.43]],[377.5,204,26.5,15.5,[.
 HC.ekle('yasli',{goz:[[361,239,21,9.8,[.66,.38,.28]]],egil:[2.2,2.6,2.4,5.6],agirKirp:1,num:{...NUM,derin:3},
  kur:insan({hiz:.85,boyun:[411,430],bas:[345,470],sakal:[411,410,125,70],yuz:[411,270,110,110],kas:[[355,212],[480,206]],agiz:[411,342],gogus:[415,580],el:[690,655],
   tel:[{p:[[338,385],[336,440],[337,496]],r:[12,24],a:4.5,h:1.9},{p:[[480,385],[477,440],[476,498]],r:[12,24],a:4.5,h:1.9,f:.9},{p:[[411,430],[412,480],[413,530]],r:[24,46],a:3,h:1.6,f:.4},{p:[[290,300],[258,352]],r:[16,34],a:4,h:1.7},{p:[[540,300],[564,356]],r:[16,34],a:4,h:1.7,f:1.6},{p:[[535,312],[536,344]],r:[11,20],a:7,h:2.5,n:2}],sarkac:[{o:[450,470],m:[474,605],r:46,a:1.4}]})});
-HC.insan=insan;HC.kaptanBasla()})();
+HC.insan=insan;HC.kaptanBasla();
+// açık kaptanlar menü durulunca önden hazırlanır
+setTimeout(()=>{try{HC.kaptan&&HC.kaptan.onden(KAPI.CAPS.filter(c=>KAPI.capOpen(c)).map(c=>`img/kaptan-${c}-menu.webp`))}catch(e){}},2500)})();
