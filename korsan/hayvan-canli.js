@@ -150,7 +150,7 @@ function ciz(t,dt){const a=A,o=a.o,R=a.R;
  gl.uniform1f(U.g,0);gl.uniform4f(U.e0,0,0,0,0);gl.uniform4f(U.e1,0,0,0,0);
  o.goz.forEach((e,i)=>{gl.uniform4f(U['e'+i],e[0]/R.W,e[1]/R.H,e[2]/R.W,e[3]/R.H);gl.uniform3fv(U['k'+i],e[4])});gl.uniform1f(U.us,o.goz[0][5]||0);gl.uniform2f(U.b,kapak,kapak);gl.uniform2f(U.bak,a.bx,a.by);
  gl.bindTexture(gl.TEXTURE_2D,a.T[0]);cizgi(P,bufQ,0,0);gl.drawElements(gl.TRIANGLES,NI,gl.UNSIGNED_SHORT,0)}
-const numara=k=>{if(A&&k in A.o.num){A.num=A.son=k;A.numB=T0}};
+const numara=()=>{if(!A)return;const L=Object.keys(A.o.num);A.num=A.son=L[M.random()*L.length|0];A.numB=T0}; // dokununca: rastgele küçük bir hareket
 
 /* ---------- menüye bağlama ---------- */
 let acik=false,raf=0,T0=0,son=0;
@@ -161,7 +161,7 @@ const cozuldu=()=>{const u=pi.src;if(hazir===u||!pi.decode)return true;if(bekle!
 const dolu=()=>{const w=cv.width,p=new Uint8Array(w*4);gl.readPixels(0,cv.height>>1,w,1,gl.RGBA,gl.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)if(p[i]>200)n++;return n>w*.05};
 const birak=()=>{bosAd=A?A.ad:'';if(A)at(A.ad);A=null;bos++;hazir='';if(acik)goster(false)};
 const adi=()=>{const m=o0.desen.exec(pi.src);return m&&TUM[m[1]]?m[1]:null};
-const olur=()=>!dead&&!az.matches&&!B.classList.contains('gfxlo')&&!pi.classList.contains('lock')&&!pi.classList.contains('kjump')&&!pi.dataset.flap&&!!adi()&&pi.complete&&pi.naturalWidth>0;
+const olur=()=>!dead&&!az.matches&&!B.classList.contains('gfxlo')&&!pi.classList.contains('lock')&&!pi.classList.contains('kjump')&&!!adi()&&pi.complete&&pi.naturalWidth>0;
 function goster(v){if(!v&&acik){pi.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{pi.style.transition=''}))}acik=v; // resim solmadan, aynı anda yer değiştirsin
  pi.classList.toggle('canli',v);if(cv)cv.classList.toggle('acik',v)}
 function yerlestir(){let w=pi.offsetWidth,h=pi.offsetHeight,x=pi.offsetLeft-w/2,y=pi.offsetTop;const s=pi.offsetParent;if(!w||!s)return 0;const W=s.offsetWidth,H=s.offsetHeight,c=cv.style;
@@ -181,7 +181,7 @@ function bak(){ // durum değişince: hangi hayvan, görünsün mü
 const calis=()=>acik&&!document.hidden&&B.classList.contains('inmenu')&&!document.querySelector('.mov:not(.hidden)');
 function dongu(){if(!raf&&calis())raf=requestAnimationFrame(tik)}
 function tik(n){raf=0;if(!calis())return;const d=n-son;if(d>=30){son=n;const dt=M.min(d/1000,.06);T0+=dt;ciz(T0,dt);if(T0>bakT){bakT=T0+4;if(!dolu()){birak();return}}}raf=requestAnimationFrame(tik)}
-new MutationObserver(bak).observe(pi,{attributes:true,attributeFilter:['class','src','data-flap']});
+new MutationObserver(bak).observe(pi,{attributes:true,attributeFilter:['class','src']});
 new MutationObserver(bak).observe(B,{attributes:true,attributeFilter:['class']});
 pi.addEventListener('load',bak);addEventListener('resize',()=>setTimeout(bak,60));document.addEventListener('visibilitychange',bak);
 az.addEventListener&&az.addEventListener('change',bak);setInterval(()=>{if(B.classList.contains('inmenu')&&!document.hidden)bak()},700);
@@ -193,7 +193,7 @@ function onden(L){if(!L.length)return;if(!A||!calis()||pi.classList.contains('sw
 bak();return{bak,onden,numara,ciz,a:()=>A,tuval:()=>cv}}
 const az=matchMedia('(prefers-reduced-motion:reduce)'),B=document.body;
 const pi=document.getElementById('petImg'),ki=document.getElementById('chImg');
-if(pi){const p=HC.hayvan=canlandir(pi,{desen:/hayvan-(\w+)-menu\.webp$/,sinif:'pcanli',pay:.24,ag:[30,36],golge:[.3,.045],gece:.88});HC.bak=()=>{p.bak();HC.kaptan&&HC.kaptan.bak()};HC.numara=p.numara;HC._ciz=p.ciz;HC._a=p.a}
+if(pi){const p=HC.hayvan=canlandir(pi,{desen:/hayvan-(\w+)-menu\.webp$/,sinif:'pcanli',pay:.24,ag:[30,36],golge:[.3,.045],gece:.88});HC.bak=()=>{p.bak();HC.kaptan&&HC.kaptan.bak()};HC.numara=p.numara}
 // kaptan verileri kaptan-canli.js'te; o dosya yüklenince başlar
 HC.kaptanBasla=()=>{if(ki&&!HC.kaptan)HC.kaptan=canlandir(ki,{desen:/kaptan-(\w+)-menu\.webp$/,sinif:'kcanli',pay:.08,ag:[46,62],golge:[.36,.014],gece:1,sigdir:true})};
 })();

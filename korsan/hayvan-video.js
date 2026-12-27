@@ -2,7 +2,7 @@
    video/<ad>-dokun.mp4: üst yarısı renk, alt yarısı saydamlık (video_kes.py üretir). WebGL ikisini birleştirir.
    kutu: videonun yeri, hayvanın boyuna oranla [ortadan sol, üstten, en, boy] (video_kes.py yazar). hiz: oynatma hızı.
    yol: hayvan sahnede sağa sola da gidiyorsa [videonun karesi, hayvan boyu cinsinden kayma]; korsanın arkasından geçer.
-   HC.oynat(img, ad, bitince, olmazsa) → video hazır değilse false döner, çağıran eski hareketi yapar. */
+   HC.oynat(img, ad, bitince, olmazsa) → video hazır değilse false döner, çağıran canlı resme küçük bir hareket yaptırır. */
 (function(){
 const V=HC.videolar={papagan:{kutu:[-1.0258,-.5968,2.3516,1.6113],hiz:1.25},
  maymun:{kutu:[-.676,-.6915,1.3534,1.7891],hiz:1.2},
@@ -26,10 +26,10 @@ function kur(){cv=document.createElement('canvas');cv.className='pvideo';cv.setA
 const olur=()=>!olu&&!az.matches&&!B.classList.contains('gfxlo');
 // seçili hayvanın videosunu menü boştayken önceden indir
 HC.videoHazirla=ad=>{if(!V[ad]||D[ad]||!olur())return;const d=D[ad]={v:null},v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';
- const tur=v.canPlayType('video/mp4; codecs="avc1.640028"')?'mp4':'webm';
- const url=`video/${ad}-dokun.${tur}?v=1`,duz=()=>{v.onerror=()=>setTimeout(()=>{delete D[ad]},20000);v.src=url;v.load();d.v=v};
+ const url=`video/${ad}-dokun.mp4?v=1`,duz=()=>{v.onerror=()=>setTimeout(()=>{delete D[ad]},20000);v.src=url;v.load();d.v=v};
  fetch(url).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{v.onerror=duz;v.src=URL.createObjectURL(b);v.load();d.v=v}).catch(duz); // blob açılmazsa dosyanın kendisi
  if(!gl)try{if(!kur())olu=true}catch(e){olu=true}};
+HC.videoGelir=ad=>!!V[ad]&&olur();HC.videoHazir=ad=>!!(D[ad]&&D[ad].v&&D[ad].v.readyState>=3);
 const kay=(Y,n)=>{let i=1;while(i<Y.length-1&&Y[i][0]<n)i++;const a=Y[i-1],b=Y[i],t=Math.max(0,Math.min(1,(n-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*t};
 function ciz(v,k){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);const w=v.videoWidth,h=v.videoHeight/2,n=B.classList.contains('gece');
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.uniform2f(U.px,1/w,.5/h);gl.uniform2f(U.go,0,n?0:.045/k[3]);gl.uniform4f(U.gr,n?.35:0,n?.5:0,n?.8:0,n?.38:.3);gl.uniform1f(U.isik,n?.88:1);
@@ -40,7 +40,7 @@ HC.oynat=(pi,ad,bit,olmaz)=>{const o=V[ad],d=D[ad],ust=pi.offsetParent;if(!o||oy
  const v=d.v,h=pi.offsetHeight,k=o.kutu,src=pi.src,W=ust.offsetWidth,H=ust.offsetHeight,c=cv.style;oynuyor=true;let bitti=false,ilk=true;
  c.left=(pi.offsetLeft+k[0]*h)/W*100+'%';c.top=(pi.offsetTop+k[1]*h)/H*100+'%';c.width=k[2]*h/W*100+'%';c.height=k[3]*h/H*100+'%';c.transform='';{const a=pi.parentNode,q=o.yol?a.querySelector(':scope>.hero2'):null;if(cv.parentNode!==a||cv.nextSibling!==q)a.insertBefore(cv,q)}
  const son=basarili=>{if(bitti)return;bitti=true;oynuyor=false;B.classList.remove('kyerde');clearTimeout(z);v.pause();pi.classList.remove('vid');cv.classList.remove('acik');basarili?bit&&bit():olmaz&&olmaz()};
- let z=setTimeout(()=>son(false),1500); // ilk kare gelmezse eski harekete dön
+ let z=setTimeout(()=>son(false),1500); // ilk kare gelmezse canlı resme dön
  const kare=()=>{if(bitti)return;if(pi.src!==src||pi.classList.contains('sw')||!B.classList.contains('inmenu')||olu){son(true);return}
   if(v.readyState>=2){try{ciz(v,k)}catch(e){son(!ilk);return}if(o.yol){const n=v.currentTime*24,Y=o.yol;c.transform=`translateX(${(kay(Y,n)/k[2]*100).toFixed(2)}%)`;B.classList.toggle('kyerde',n>Y[0][0]&&n<Y[Y.length-1][0])}
    if(ilk&&!v.paused&&dolu()){ilk=false;cv.classList.add('acik');pi.classList.add('vid');clearTimeout(z);z=setTimeout(()=>son(true),(v.duration/o.hiz+1.5)*1000)}}

@@ -194,12 +194,6 @@ body.inmenu>header{display:none}
 .mbg img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:50% 60%;animation:kb 38s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.045) translate(-1%,.6%)}}
 .mbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(4,14,24,.55) 100%),linear-gradient(180deg,rgba(7,27,44,.35),transparent 30%,transparent 70%,rgba(7,27,44,.6))}
-.fog{position:absolute;left:-50%;width:200%;pointer-events:none;opacity:.5;
- background:radial-gradient(ellipse 18% 40% at 15% 50%,rgba(200,220,235,.22),transparent 70%),radial-gradient(ellipse 22% 35% at 45% 60%,rgba(200,220,235,.16),transparent 70%),radial-gradient(ellipse 16% 45% at 75% 45%,rgba(200,220,235,.2),transparent 70%)}
-.fog.f1{top:38%;height:30%;animation:fogm 70s linear infinite}
-.fog.f2{top:52%;height:26%;opacity:.35;animation:fogm 110s linear infinite reverse}
-@keyframes fogm{from{transform:translateX(0)}to{transform:translateX(25%)}}
-.swell{position:absolute;left:0;right:0;bottom:0;height:45%;pointer-events:none;background:repeating-linear-gradient(176deg,transparent 0 14px,rgba(170,205,225,.05) 15px,transparent 17px);mix-blend-mode:screen;animation:sw 7s ease-in-out infinite alternate}
 @keyframes sw{from{transform:translateY(0)}to{transform:translateY(6px)}}
 /* Metal plaka */
 .plate{position:relative;background:linear-gradient(180deg,rgba(22,62,92,.92),rgba(12,38,60,.92));border:1px solid #6f8798;
@@ -373,7 +367,6 @@ body.ingame main button.pri,body.ingame .ovbox button.pri{background:linear-grad
 body.ingame #tabs button.on{background:linear-gradient(180deg,#14a0c0,#087E9C);border-color:#bfe6f0;color:#fff}
 body.ingame #tabs button.alert::after{background:#4FC3DB}
 body.ingame .log{display:none!important}
-body.ingame .logx{background:rgba(7,27,44,.7);border:1px solid #2b4a60;padding:10px 14px;color:#9fb3c2}
 body.ingame .log div:first-child{color:#DCE8EF}
 body.ingame .ovbox,body.inmenu .ovbox{background:linear-gradient(180deg,rgba(22,62,92,.97),rgba(12,38,60,.97));color:#DCE8EF;border:1px solid #6f8798;border-radius:0;
  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
@@ -393,7 +386,7 @@ body.ingame .toast{bottom:auto;top:max(4px,env(safe-area-inset-top));font-size:1
 #bReady.go{animation:rdyp 1.2s ease-in-out infinite}@keyframes rdyp{50%{filter:brightness(1.35);box-shadow:0 0 18px rgba(79,195,219,.8)}}
 #fbTx{width:100%;box-sizing:border-box;background:#0a2235;color:#DCE8EF;border:1px solid #4d6a80;padding:10px;font:500 16px Oswald,sans-serif;resize:vertical;min-height:90px}#mFb small{color:#9fb3c2;text-align:right}
 
-body.gfxlo #wx,body.gfxlo .radar{display:none!important}body.gfxlo .mbg img,body.gfxlo .fog,body.gfxlo .swell{animation:none!important}
+body.gfxlo #wx,body.gfxlo .radar{display:none!important}body.gfxlo .mbg img{animation:none!important}
 body.ingame .toast,body.inmenu .toast{background:rgba(10,34,54,.95);color:#DCE8EF;border:1px solid #4FC3DB;border-radius:0;font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.03em}
 /* Efektler */
 #fxl{position:fixed;inset:0;pointer-events:none;z-index:26;overflow:hidden}
@@ -402,12 +395,6 @@ body.ingame .toast,body.inmenu .toast{background:rgba(10,34,54,.95);color:#DCE8E
 @keyframes fall{from{transform:translate(var(--dx),var(--dy)) scale(2.2);opacity:.2}20%{opacity:1}to{transform:translate(0,0) scale(.7);opacity:1}}
 .fxr{position:absolute;border-radius:50%;border:2px solid rgba(215,238,252,.85);transform:translate(-50%,-50%) scale(.15);animation:ripple 1.1s ease-out forwards;box-shadow:0 0 6px rgba(160,220,255,.5)}
 @keyframes ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0;border-width:1px}}
-.fxsp{position:absolute;transform:translate(-50%,-100%);transform-origin:50% 100%;width:var(--w);height:calc(var(--w)*1.6);
- background:radial-gradient(ellipse 30% 60% at 50% 100%,rgba(235,248,255,.95),rgba(170,215,240,.6) 45%,transparent 70%),radial-gradient(ellipse 14% 70% at 30% 100%,rgba(220,240,255,.8),transparent 70%),radial-gradient(ellipse 14% 70% at 70% 100%,rgba(220,240,255,.8),transparent 70%);
- animation:spl .8s ease-out forwards}
-@keyframes spl{from{transform:translate(-50%,-50%) scaleY(.1);opacity:1}45%{transform:translate(-50%,-80%) scaleY(1);opacity:.95}to{transform:translate(-50%,-75%) scaleY(.6);opacity:0}}
-.fxb{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(.2);background:radial-gradient(circle,#fff6d0 0 12%,#ffc76a 25%,#ff7a2e 45%,#d94a43 62%,rgba(90,20,10,.6) 72%,transparent 76%);
- animation:boom .65s ease-out forwards;mix-blend-mode:screen}
 @keyframes boom{50%{opacity:1}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 .fxm{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(.3);background:radial-gradient(circle,rgba(60,66,72,.75),rgba(30,34,38,.45) 50%,transparent 70%);animation:smk 1.8s ease-out forwards}
 @keyframes smk{to{transform:translate(-40%,-90%) scale(1.3);opacity:0}}
@@ -460,8 +447,6 @@ body.ingame .cells::before{content:"";position:absolute;inset:0;pointer-events:n
  mask-image:radial-gradient(ellipse 60% 45% at 30% 40%,#000 0,rgba(0,0,0,.45) 70%),radial-gradient(ellipse 55% 60% at 75% 70%,#000 0,rgba(0,0,0,.4) 70%);
  -webkit-mask-size:200% 200%,180% 180%;mask-size:200% 200%,180% 180%;
  -webkit-mask-composite:source-over;mask-composite:add;-webkit-mask-position:30% 20%,70% 60%;mask-position:30% 20%,70% 60%}
-@keyframes glint{0%{-webkit-mask-position:0 0,100% 100%;mask-position:0 0,100% 100%}
- 100%{-webkit-mask-position:100% 60%,0 30%;mask-position:100% 60%,0 30%}}
 /* su üstünde yumuşak ışık lekesi + tarama ışığı */
 body.ingame .board::before{display:block;content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:1;animation:none;
  background:radial-gradient(ellipse at 50% 50%,rgba(79,195,219,.10),transparent 70%)}
@@ -574,7 +559,6 @@ body.ingame.battle .boards{grid-template-columns:minmax(0,min(700px,calc(100vh -
 body.ingame.battle .side{display:block}
 body.ingame.battle .side{transition:opacity .26s ease}body.ingame.battle.bswap .side{opacity:0}body.ingame.battle .side.show{animation:sideFade .3s ease-out}
 @keyframes sideFade{from{opacity:0}}
-@keyframes sideIn{from{opacity:0}}
 body.ingame.battle .side:not(.show){position:fixed;right:14px;top:150px;width:clamp(150px,19vw,250px);z-index:6;cursor:pointer;
  background:linear-gradient(180deg,rgba(22,62,92,.94),rgba(10,32,52,.94));border:1px solid #6f8798;padding:8px 10px 10px;
  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
@@ -667,14 +651,9 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .cell.rdy{background:rgba(255,170,40,.2);box-shadow:inset 0 0 0 1px rgba(255,190,80,.7)}
 .cell.rdn{background:rgba(120,200,230,.08);box-shadow:inset 0 0 0 1px rgba(150,210,235,.25)}
 .cell.rdn::after{content:'';position:absolute;inset:42%;border-radius:50%;background:rgba(170,220,240,.35)}
-.fxrad{position:absolute;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:30;
- background:conic-gradient(from 0deg,rgba(90,255,170,.55),rgba(90,255,170,0) 30%,rgba(90,255,170,0));border:2px solid rgba(90,255,170,.8);animation:radsw 2s linear forwards}
-@keyframes radsw{from{rotate:0deg;opacity:1}85%{opacity:1}to{rotate:1080deg;opacity:0}}
-.fxrad::after{content:"";position:absolute;left:50%;top:0;width:2px;height:50%;background:linear-gradient(rgba(150,255,200,1),rgba(150,255,200,.2));box-shadow:0 0 8px rgba(120,255,180,.9)}
 .wbar{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:12px;z-index:6;display:flex;gap:8px;align-items:stretch}
 .wbar.hidden{display:none}
 .fxsmoke{position:absolute;border-radius:50%;pointer-events:none;z-index:30;background:radial-gradient(circle,rgba(150,152,156,.95),rgba(110,112,118,.6) 45%,transparent 70%);will-change:transform,opacity}
-.fxplane{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;z-index:31}.fxplane svg{width:100%;height:100%;display:block}
 .fxtorp{position:absolute;pointer-events:none;z-index:30;transform-origin:0 50%;border-radius:8px;background:linear-gradient(90deg,rgba(235,250,255,.15),rgba(235,250,255,.8) 75%,#fff 96%,rgba(255,255,255,.2));box-shadow:0 0 14px 3px rgba(200,240,255,.75)}
 /* 4) günün saati, 5) hava (sadece görsel) */
 #atmo,#wx{position:fixed;inset:0;pointer-events:none;display:none;z-index:1}
@@ -693,17 +672,6 @@ body.wx-rain #wx i.r{display:block;background:repeating-linear-gradient(103deg,t
 body.wx-fog #wx i.f{display:block;inset:0 -60%;background:radial-gradient(ellipse 40% 30% at 20% 40%,rgba(210,225,235,.22),transparent 70%),radial-gradient(ellipse 35% 25% at 60% 70%,rgba(210,225,235,.18),transparent 70%),radial-gradient(ellipse 45% 30% at 85% 30%,rgba(210,225,235,.2),transparent 70%);animation:fog 40s linear infinite alternate}
 @keyframes fog{to{transform:translateX(30%)}}
 @media (prefers-reduced-motion:reduce){#wx i{animation:none!important}}
-/* 6) zafer: karakter + madalya */
-#vict{position:fixed;left:max(0px,env(safe-area-inset-left));bottom:0;height:min(78vh,560px);aspect-ratio:826/1056;z-index:44;pointer-events:none;display:none}
-#vict.on{display:block;animation:vup .8s cubic-bezier(.2,1.2,.4,1) both}
-#vict img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 24px rgba(0,0,0,.6))}
-#vict .medal{position:absolute;left:24%;top:46%;width:15%;animation:mdrop .7s .7s cubic-bezier(.3,1.5,.5,1) both}
-#vict .medal svg{width:100%;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
-#vict .medal::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);background-size:250% 100%;mix-blend-mode:overlay;animation:mshine 2.2s 1.5s ease-in-out infinite;border-radius:50%}
-@keyframes vup{from{transform:translateY(60%);opacity:0}}
-@keyframes mdrop{from{transform:translateY(-220%) rotate(-25deg);opacity:0}60%{opacity:1}}
-@keyframes mshine{from{background-position:120% 0}to{background-position:-120% 0}}
-@media (max-width:900px) and (min-height:521px){#vict{height:34vh}}
 @media (max-height:520px){body.ingame .endrow{padding-left:max(84px,calc(env(safe-area-inset-left) + 74px))}}
 #note{position:fixed;left:50%;transform:translate(-50%,-8px);z-index:41;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;background:rgba(7,27,44,.92);color:#DCE8EF;border:1px solid #4FC3DB;padding:7px 16px;font:500 16px Oswald,sans-serif;letter-spacing:.04em;max-width:80vw;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #note.on{opacity:1;transform:translate(-50%,0)}
@@ -792,7 +760,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 #mLegal .mbox{grid-template-columns:1fr 1fr}#mLegal .mbox>:not(.lglink){grid-column:1/-1}#mLegal .lglink{font-size:15px;line-height:1.2;padding:8px 10px;min-height:52px;text-align:center}
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
-<link rel="stylesheet" href="korsan.css?v=68621171">
+<link rel="stylesheet" href="korsan.css?v=d8237dcf">
 <link rel="stylesheet" href="hikaye.css?v=a64f5187"><link rel="stylesheet" href="hikaye-resim.css?v=19f7db2d">
 <link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=0875aa94"><link rel="stylesheet" href="efendi.css?v=0fc4ef38"></head>
 <body>
@@ -974,11 +942,6 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 <div class="hidden" id="kvs"><div class="vcard me" id="vsMe"></div><div class="vsmid"><div class="vsx">VS</div><div class="vsch" id="vsCh"><div class="vschh"><img src="img/papagan-goster.webp" alt=""><p id="vsAsk"></p></div><div class="vsopts" id="vsOpts"></div></div><button class="vsskip" id="vsSkip"></button></div><div class="vcard op" id="vsOp"></div></div>
 <div class="chpill hidden" id="chPill"><img src="img/papagan-goster.webp" alt=""><span id="chPillT"></span></div>
 <div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><p class="ovch hidden" id="ovCh"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><div class="ovmod hidden" id="ovMod"><button class="ovlink" id="bRep">🚩 <span data-t="rpBtn"></span></button><button class="ovlink" id="bBlk">⛔ <span id="bBlkT" data-t="blBtn"></span></button></div><div class="ovmod hidden" id="ovRep"><button class="ovlink" data-why="name"><span data-t="rpName"></span></button><button class="ovlink" data-why="cheat"><span data-t="rpCheat"></span></button><button class="ovlink" data-why="other"><span data-t="rpOther"></span></button></div><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9aa5"/><stop offset=".45" stop-color="#66767f"/><stop offset="1" stop-color="#46535b"/></linearGradient>
- <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8b1"/><stop offset="1" stop-color="#7c8b95"/></linearGradient>
- <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5c66"/><stop offset=".5" stop-color="#2f3b43"/><stop offset="1" stop-color="#1c252b"/></linearGradient>
-</defs></svg>
 <div class="frinv hidden" id="frLk" role="alertdialog"><b id="frLkT"></b><div><button class="mb gb sm pri2" id="frLkY"><span data-t="frLkY"></span></button><button class="mb gb sm" id="frLkN"><span data-t="frLkN"></span></button></div></div>
 <div class="frinv hidden" id="frInv" role="alertdialog"><b id="frInvT"></b><div><button class="mb gb sm pri2" id="frInvY"><span data-t="frYes"></span></button><button class="mb gb sm" id="frInvN"><span data-t="frNo"></span></button></div></div>
 <div class="overlay hidden" id="lbov"><div class="ovbox lb"><button class="mclose" id="lbX" aria-label="x">✕</button>
@@ -989,7 +952,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 </div></div>
 <div class="overlay hidden" id="tut"><div class="ovbox tutbox plate"><div class="tutI" id="tutI"></div><h2 id="tutH"></h2><p id="tutP"></p><div class="tutDots" id="tutDots"></div>
  <div class="row"><button class="ghost mb gb" id="tutS" data-t="tutSkip"></button><button class="pri mb pri2 gb" id="tutN"></button></div></div></div>
-<div id="atmo" aria-hidden="true"></div><div id="wx" aria-hidden="true"><i class="r"></i><i class="f"></i></div><div id="vict" aria-hidden="true"><img alt=""><div class="medal"></div></div><div id="gbar" class="gbar hidden"><button id="gRot" aria-label="rotate">↻</button><button id="gNo" aria-label="cancel">✕</button><button id="gOk" aria-label="ok">✓</button></div><canvas id="fx"></canvas><div id="fxl" aria-hidden="true"></div>
+<div id="atmo" aria-hidden="true"></div><div id="wx" aria-hidden="true"><i class="r"></i><i class="f"></i></div><div id="gbar" class="gbar hidden"><button id="gRot" aria-label="rotate">↻</button><button id="gNo" aria-label="cancel">✕</button><button id="gOk" aria-label="ok">✓</button></div><canvas id="fx"></canvas><div id="fxl" aria-hidden="true"></div>
 
 <script>
 /* ===== SUPABASE AYARLARI =====
@@ -1506,43 +1469,6 @@ function buildBoard(id,lx,ly){const b=$('#'+id),cells=b.querySelector('.cells');
 buildBoard('mine','lx1','ly1');buildBoard('enemy','lx2','ly2');
 const mineB=$('#mine'),enemyB=$('#enemy');
 
-/* Gemiler yukarıdan görünüş, burun sağda; dikeyde 90 derece döner */
-const DK='#2a353d',GR='url(#hg)',DE='url(#dg)';
-const hullD=(L,hw,bow,stern=6)=>`M${stern+6} ${50-hw}L${L-bow} ${50-hw}Q${L-bow*.3} ${50-hw*.9} ${L-3} 50Q${L-bow*.3} ${50+hw*.9} ${L-bow} ${50+hw}L${stern+6} ${50+hw}Q${stern} ${50+hw} ${stern} ${50+hw-7}L${stern} ${50-hw+7}Q${stern} ${50-hw} ${stern+6} ${50-hw}Z`;
-const turret=(x,r,n,dir=1,len=r*2.3)=>{let b='';const gap=r*.55;for(let k=0;k<n;k++){const y=50+(k-(n-1)/2)*gap;b+=`<rect x="${dir>0?x:x-len}" y="${y-2.2}" width="${len}" height="4.4" rx="2" fill="${DK}"/>`}
- return b+`<path d="M${x-r} ${50-r*.8}Q${x-r} ${50-r} ${x-r*.6} ${50-r}L${x+r*.5} ${50-r}Q${x+r*1.1} 50 ${x+r*.5} ${50+r}L${x-r*.6} ${50+r}Q${x-r} ${50+r} ${x-r} ${50+r*.8}Z" fill="#6f7f8a" stroke="${DK}" stroke-width="2"/>`.replace(/M(\S+) /,'M$1 ')+(dir<0?'':'')};
-const tur2=(x,r,n,dir)=>dir>0?turret(x,r,n,1):`<g transform="rotate(180 ${x} 50)">${turret(x,r,n,1)}</g>`;
-const bridge=(x,w,h)=>`<rect x="${x}" y="${50-h/2}" width="${w}" height="${h}" rx="5" fill="#d7e0e6" stroke="${DK}" stroke-width="2"/><rect x="${x+w-8}" y="${50-h/2+4}" width="4" height="${h-8}" rx="2" fill="#3b6e8f"/>`;
-const funnel=(x,r)=>`<ellipse cx="${x}" cy="50" rx="${r*1.3}" ry="${r}" fill="#46525b" stroke="${DK}" stroke-width="2"/><ellipse cx="${x}" cy="50" rx="${r*.8}" ry="${r*.55}" fill="#151b20"/>`;
-const radar=(x)=>`<circle cx="${x}" cy="50" r="7" fill="#9fb0bb" stroke="${DK}" stroke-width="2"/><line x1="${x}" y1="40" x2="${x}" y2="60" stroke="${DK}" stroke-width="3"/>`;
-const plane=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})" fill="#cfd8de" stroke="#56636c" stroke-width=".8"><path d="M-12 -1.6L10 -1.6L14 0L10 1.6L-12 1.6Z"/><path d="M-1 -1.5L4 -1.5L-2 -12L-5 -12Z"/><path d="M-1 1.5L4 1.5L-2 12L-5 12Z"/><path d="M-12 -1.5L-9 -1.5L-13 -6L-15 -6Z"/><path d="M-12 1.5L-9 1.5L-13 6L-15 6Z"/></g>`;
-const SHIPART={
- u(L){return `<path d="${hullD(L,40,70,4)}" fill="${GR}" stroke="${DK}" stroke-width="2.5"/>
-  <path d="M14 14L${L-90} 14L${L-30} 26L${L-30} 74L${L-90} 86L14 86Z" fill="#4b555d"/>
-  <path d="M30 70L${L-120} 30" stroke="#f2f5f7" stroke-width="2" stroke-dasharray="10 8" fill="none"/>
-  <line x1="24" y1="50" x2="${L-40}" y2="50" stroke="#e7c64c" stroke-width="1.6" stroke-dasharray="14 10"/>
-  <rect x="${L*.55}" y="8" width="62" height="16" rx="4" fill="#d7e0e6" stroke="${DK}" stroke-width="2"/>${funnel(L*.55+44,5).replace(/cy="50"/g,'cy="16"')}
-  <circle cx="${L*.55+14}" cy="16" r="4" fill="#3b6e8f"/>
-  ${plane(70,38,-12)}${plane(120,62,0)}${plane(190,40,0)}${plane(260,62,0)}${plane(L-130,58,0)}`},
- z(L){return `<path d="${hullD(L,33,80)}" fill="${GR}" stroke="${DK}" stroke-width="2.5"/><path d="${hullD(L,26,72,12)}" fill="${DE}"/>
-  ${tur2(L-95,15,3,1)}${tur2(L-150,15,3,1)}${tur2(60,15,3,-1)}
-  ${bridge(L*.42,64,30)}${funnel(L*.42-18,9)}${radar(L*.42+80)}`},
- k(L){return `<path d="${hullD(L,27,70)}" fill="${GR}" stroke="${DK}" stroke-width="2.5"/><path d="${hullD(L,21,62,12)}" fill="${DE}"/>
-  ${tur2(L-80,12,2,1)}${tur2(50,12,2,-1)}${bridge(L*.45,48,24)}${funnel(L*.45-16,7)}${radar(L*.45+62)}`},
- d(L){return `<path d="M14 50Q14 30 40 30L${L-70} 30Q${L-6} 32 ${L-6} 50Q${L-6} 68 ${L-70} 70L40 70Q14 70 14 50Z" fill="url(#sg)" stroke="#121a20" stroke-width="2.5"/>
-  <path d="M16 50L4 36L4 64Z" fill="#26323a" stroke="#121a20" stroke-width="2"/>
-  <path d="M${L*.55} 50Q${L*.55} 42 ${L*.55+14} 42L${L*.55+44} 42Q${L*.55+56} 50 ${L*.55+44} 58L${L*.55+14} 58Q${L*.55} 58 ${L*.55} 50Z" fill="#3a4852" stroke="#121a20" stroke-width="2"/>
-  <line x1="${L*.55+22}" y1="34" x2="${L*.55+22}" y2="66" stroke="#3a4852" stroke-width="4"/><circle cx="${L*.55+40}" cy="50" r="2.5" fill="#9fd5ff"/>
-  <line x1="40" y1="50" x2="${L*.5}" y2="50" stroke="#ffffff22" stroke-width="2"/>`},
- m(L){return `<path d="${hullD(L,22,55)}" fill="${GR}" stroke="${DK}" stroke-width="2.5"/><path d="${hullD(L,17,48,12)}" fill="${DE}"/>
-  ${tur2(L-52,9,1,1)}<rect x="${L-86}" y="40" width="20" height="20" rx="2" fill="#56636c" stroke="${DK}" stroke-width="1.5"/>
-  <path d="M${L-84} 45h16M${L-84} 50h16M${L-84} 55h16" stroke="${DK}" stroke-width="1"/>${bridge(64,40,22)}${funnel(52,6)}${radar(116)}`},
- c(L){return `<path d="${hullD(L,20,50)}" fill="${GR}" stroke="${DK}" stroke-width="2.5"/><path d="${hullD(L,15,44,12)}" fill="${DE}"/>
-  ${tur2(L-46,8,1,1)}${bridge(L-110,38,20)}${radar(L-120)}<circle cx="42" cy="50" r="15" fill="#4b555d" stroke="#e7c64c" stroke-width="1.6"/>
-  <path d="M36 43v14M48 43v14M36 50h12" stroke="#f2f5f7" stroke-width="2.4"/>`},
- h(L){return `<path d="M8 36Q8 30 16 30L58 30Q90 34 96 50Q90 66 58 70L16 70Q8 70 8 64Z" fill="${GR}" stroke="${DK}" stroke-width="2.5"/>
-  <rect x="30" y="38" width="28" height="24" rx="5" fill="#d7e0e6" stroke="${DK}" stroke-width="2"/><rect x="52" y="41" width="4" height="18" rx="2" fill="#3b6e8f"/>
-  <rect x="68" y="47" width="18" height="6" rx="3" fill="${DK}"/><circle cx="70" cy="50" r="5" fill="#6f7f8a" stroke="${DK}" stroke-width="1.5"/>`}};
 function shipSVG(id,len,v,en){const ef=en?mode!=='bot'&&opp&&opp.card&&opp.card.c==='efendi':curCap()==='efendi'&&efBol()!==0;return `<img src="img/${en&&krOn()?'kol':ef?'gemi-efendi':'gemi'}-${/^[uzkdmch]$/.test(id)?id:'k'}${v?'-v':''}.webp" alt="" draggable="false">`}
 const sinkAt={};
 function drawShips(board,ships,cls){const layer=board.querySelector('.ships');const now=Date.now();
@@ -1556,7 +1482,7 @@ function fleetPills(el,ships,hitSet,known){el.replaceChildren(...FLEET.map(f=>{c
   for(let k=0;k<f.len;k++){const i=document.createElement('i');if(known?k<hitN:dead)i.className='x';d.append(i)}return d}))}
 
 /* ---------- Ekran ---------- */
-function show(id){if(id!=='game')try{victShow(false)}catch(e){}document.body.classList.toggle('inmenu',id==='lobby');document.body.classList.toggle('ingame',id==='game');try{id==='lobby'?MSEA.start():MSEA.stop()}catch(e){}try{id==='game'&&!document.body.classList.contains('sea3d')?OCEAN.start():OCEAN.stop()}catch(e){}if(id==='game'&&!window.__fxp){window.__fxp=['patlama','sicrama','ates'].map(n=>{const i=new Image();i.src='img/fx-'+n+'.webp';return i})}if(id==='lobby'&&!document.body.dataset.m){document.body.dataset.m=1;renderMenu()}$('#lobby').classList.toggle('hidden',id!=='lobby');$('#game').classList.toggle('hidden',id!=='game')}
+function show(id){document.body.classList.toggle('inmenu',id==='lobby');document.body.classList.toggle('ingame',id==='game');try{id==='lobby'?MSEA.start():MSEA.stop()}catch(e){}try{id==='game'&&!document.body.classList.contains('sea3d')?OCEAN.start():OCEAN.stop()}catch(e){}if(id==='game'&&!window.__fxp){window.__fxp=['patlama','sicrama','ates'].map(n=>{const i=new Image();i.src='img/fx-'+n+'.webp';return i})}if(id==='lobby'&&!document.body.dataset.m){document.body.dataset.m=1;renderMenu()}$('#lobby').classList.toggle('hidden',id!=='lobby');$('#game').classList.toggle('hidden',id!=='game')}
 // Diziliş ekranındaki üst yazı: sığmazsa kayan yazı olur (aynı yazıda baştan başlamaz)
 let banTx='',banK='';
 function banSay(x){const ban=$('#banner'),b=$('#btxt');banTx=x;const k=x+'|'+ban.clientWidth;if(k===banK&&b.textContent.startsWith(x))return;banK=k;
@@ -1582,7 +1508,7 @@ function render(){
   renderDock();
   drawShips(mineB,me.ships,()=>'');paintCells(mineB,new Set(),new Set(),new Set(),false);
   mineB.classList.remove('dim');
-  $('#ov').classList.add('hidden');victShow(false);
+  $('#ov').classList.add('hidden');
   if(opp&&opp.round>me.round)askRematch();
   return}
  // Savaş
@@ -1620,23 +1546,18 @@ function render(){
 }
   setTimeout(()=>endScreen(oc),900)}
  if(oc&&oc.res==='win'&&!oc.why&&mode!=='bot'&&verdict[me.round]==='ok'){const k='ab:lb:'+code+':'+me.round+':'+me.joined;if(!lsGet(k)){lsSet(k,1);onlineWin()}}
- if(!over){$('#ov').classList.add('hidden');victShow(false)}
+ if(!over){$('#ov').classList.add('hidden')}
  if(mode==='bot'&&st.turn==='opp'&&!over&&!st.pending)botMove();try{window.kAfter&&window.kAfter()}catch(e){console.warn(e)}}
 
 let atmoK='';
 function atmo(){const k=(code||'')+':'+(me?me.round:0);if(k===atmoK)return;atmoK=k;let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;
  const tod=['day','dusk','night'][h%3],wx=(h>>>4)%10;document.body.classList.remove('tod-day','tod-dusk','tod-night','wx-rain','wx-fog');
  document.body.classList.add('tod-'+tod);if(wx<2)document.body.classList.add('wx-rain');else if(wx<4)document.body.classList.add('wx-fog')}
-const MEDAL='<svg viewBox="0 0 60 100"><path d="M14 0h14l8 40H22z" fill="#b3262e"/><path d="M32 0h14l-8 40h-14z" fill="#1f4e8c"/><path d="M28 0h4l2 40h-8z" fill="#f0f0f0"/><circle cx="30" cy="66" r="26" fill="#c9a64f" stroke="#7d6632" stroke-width="3"/><circle cx="30" cy="66" r="19" fill="none" stroke="#f3dc8a" stroke-width="2"/><path d="M30 50l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L30 74l-9.4 5.1 1.8-10.5-7.7-7.5 10.6-1.5z" fill="#f3dc8a" stroke="#7d6632" stroke-width="1.2"/></svg>';
-function victShow(on){const v=$('#vict');if(!v)return;if(!on){v.classList.remove('on');return}if(v.classList.contains('on'))return;
- const f=lsGet('ab:char')==='f'?'kadin':'erkek',im=v.querySelector('img');im.onerror=()=>{im.onerror=null;im.src='img/subay-'+f+'.webp'};im.src='img/subay-'+f+'-selam.webp';
- v.querySelector('.medal').innerHTML=MEDAL;v.classList.remove('on');void v.offsetWidth;v.classList.add('on')}
-function endScreen(oc){if(!me||!opp)return;fxClear();if(ysdk&&!oc._ad&&!YT){oc._ad=1;let done=false;const go=()=>{if(done)return;done=true;muteAll(false);endScreen(oc)};muteAll(true);try{ysdk.adv.showFullscreenAdv({callbacks:{onClose:go,onError:go,onOffline:go}})}catch(e){go()}setTimeout(go,60000);return}const won=oc.res==='win';victShow(won&&!['move','answer','reveal'].includes(oc.why));$('#ov').classList.remove('hidden');$('#bAgain').classList.toggle('hidden',!!tourCtx);$('#bTourBack').classList.toggle('hidden',!tourCtx);$('#ovbox').className='ovbox'+(won?' win':'');
+function endScreen(oc){if(!me||!opp)return;fxClear();if(ysdk&&!oc._ad&&!YT){oc._ad=1;let done=false;const go=()=>{if(done)return;done=true;muteAll(false);endScreen(oc)};muteAll(true);try{ysdk.adv.showFullscreenAdv({callbacks:{onClose:go,onError:go,onOffline:go}})}catch(e){go()}setTimeout(go,60000);return}const won=oc.res==='win';$('#ov').classList.remove('hidden');$('#bAgain').classList.toggle('hidden',!!tourCtx);$('#bTourBack').classList.toggle('hidden',!tourCtx);$('#ovbox').className='ovbox'+(won?' win':'');
  $('#ovT').textContent=won?(oc.why&&oc.why!=='left'?t('cheatT'):t('won')):oc.res==='lose'?t('lost'):t('noResultT');
  $('#ovP').textContent=won?(oc.why==='move'?t('cheatMove'):oc.why==='answer'?t('cheatAnswer'):oc.why==='reveal'?t('cheatReveal'):oc.why==='left'?t('leftWin'):t('winMsg')):oc.res==='lose'?(oc.why==='afk'?t('afkLose'):t('loseMsg',opp.name)+(mode==='peer'||mode==='db'?' '+t('verifiedNote'):'')):t('unverified');
  $('#bAgain').textContent=t('rematch');(won?SFX.win:SFX.lose)();adRPShow(oc);frEndBtn();chEndShow(oc);
-try{window.kEnd&&kEnd(oc.res,$('#ovT').textContent)}catch(e){console.warn(e)}
- if(false&&won&&!reduce){for(let k=0;k<6;k++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,'boom',false),k*250)}}
+try{window.kEnd&&kEnd(oc.res,$('#ovT').textContent)}catch(e){console.warn(e)}}
 function askRematch(){if(tourCtx)return;try{window.kEnd&&kEnd('ask')}catch(e){}$('#ov').classList.remove('hidden');$('#ovbox').className='ovbox';$('#ovT').textContent=t('rematchQ');$('#ovP').textContent=t('wantsRematch',opp.name);$('#bAgain').textContent=t('accept')}
 
 function renderDock(){const placed=new Set(me.ships.map(s=>s.id));
@@ -1770,7 +1691,6 @@ function fxA(cls,x,y,st,frames,opt){const e=document.createElement('div');e.clas
 function smokeFx(board,cells){if(board===enemyB&&krOn()||reduce||!fxOk(board))return;cells.forEach((c,k)=>{const [x,y,w]=cellCenter(board,c);for(let q=0;q<(k%2?0:1);q++){const d=w*(1.5+Math.random()*.6),dx=(Math.random()-.5)*w*.8;
  fxA('fxsmoke',x+dx,y,{width:d+'px',height:d+'px'},[{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{opacity:.75,offset:.15},{transform:`translate(calc(-50% + ${w*.6}px),calc(-50% - ${w*3.2}px)) scale(2.2)`,opacity:0}],{duration:2600+q*500,delay:500+k*220+q*380,easing:'ease-out',fill:'both'})}})}
 // 2) özel güç sahneleri: uçak gölgesi, torpido izi
-const PLANE='<svg viewBox="0 0 100 100"><path d="M50 4c4 0 6 6 6 14v18l40 18v8l-40-8v22l12 9v6l-18-4-18 4v-6l12-9V62L4 70v-8l40-18V18c0-8 2-14 6-14z" fill="rgba(0,8,16,.55)"/></svg>';
 function wpnFx(board,w,cells){if(reduce||!fxOk(board)||!cells.length)return;const b=WB(w),bw=board.getBoundingClientRect().width;
  const P=cells.map(c=>cellCenter(board,c)),cw=P[0][2];
  const dir={air:[1,0],airv:[0,1],tor:[1,0],torr:[-1,0],tord:[0,1],toru:[0,-1]}[w]||[1,0];
@@ -2161,10 +2081,10 @@ function renderDiff(){const d=lsGet('ab:diff')||'s';for(const b of document.quer
 for(const b of document.querySelectorAll('#mDiff [data-d]'))b.onclick=()=>{au();lsSet('ab:diff',b.dataset.d);lsSet('ab:botcar',null);$('#mDiff').classList.add('hidden');lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot')};
 $('#bCopy').onclick=async()=>{const codeOnly=isArtifact()||!!ysdk;const txt=codeOnly?code:location.href.split('#')[0]+'#'+code;
  try{await navigator.clipboard.writeText(txt);toast(codeOnly?t('codeCopied',code):t('linkCopied'))}catch(e){toast(t('codeIs',code))}};
-function leave(){try{vsClose(1)}catch(e){}qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle','kbattle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');victShow(false);setConn(t('offline'));gpSet(false);showStats();render()}
+function leave(){try{vsClose(1)}catch(e){}qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle','kbattle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');setConn(t('offline'));gpSet(false);showStats();render()}
 $('#bLeave').onclick=leave;$('#bHome').onclick=leave;
 $('#bAgain').onclick=()=>{const r=Math.max(me.round,opp?opp.round:0)+(opp&&opp.round>me.round?0:1);
- me={...me,round:r,ships:[],ready:false,shots:[],res:[],commit:null,reveal:null,salt:null};lastWinner=null;$('#ov').classList.add('hidden');victShow(false);
+ me={...me,round:r,ships:[],ready:false,shots:[],res:[],commit:null,reveal:null,salt:null};lastWinner=null;$('#ov').classList.add('hidden');
  if(mode==='bot'){opp={...opp,round:r,ships:randomFleet(),shots:[],res:[]}}
  log(t('newMatch'));publish();render()};
 
@@ -2445,10 +2365,6 @@ function taskEv(kind,e){const d=today();let changed=false;
  if(kind!=='streak')lsSet('ab:st2',s);
  if(kind==='shot'&&streakN)taskEv('streak',{n:streakN});
  if(!me)renderTasks()}
-const ICO={weapon:'<path d="M3 12h13l5-4v8l-5-4"/><path d="M7 8l2 4-2 4"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/>',
- wsink:'<path d="M2 16c3 2 6 2 10 0s7-2 10 0"/><path d="M6 13l3-7h6l3 7"/>',career:'<path d="M12 2l3 6 6 1-4.5 4 1 6.5L12 16l-5.5 3.5 1-6.5L3 9l6-1z"/>',tour:'<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v5M8 21h8M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',end:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>',
- shot:'<circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M7.5 10.5h9M4 14c.5 4 4 7 8 7s7.5-3 8-7"/>',
- streak:'<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/>'};
 function renderTasks(){const d=today();const L=$('#tList');if(!L)return;
  L.replaceChildren(...d.ids.map(id=>{const T=TASKS.find(x=>x[0]===id);const p=Math.min(d.p[id]||0,T[2]);const done=!!d.done[id];
   const r=document.createElement('div');r.className='trow'+(done?' done':'');
@@ -3031,7 +2947,7 @@ function finVid(src,done,win,ttl){const soz=win&&FINV.includes(curCap());const f
  f.querySelector('.hkskip').onclick=e=>{e.stopPropagation();au();end()};
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{if(!ended){ended=true;f.className='hkfin hidden';document.body.classList.remove('hkplay');ttl?done():finAnim(!!win,done,true)}})});
  tt=setTimeout(end,25000)}
-function finAnim(win,done,noVid){if(!noVid){finVid(win?(FINV.includes(curCap())?`video/final-zafer-${curCap()}.mp4?v=2`:'video/final-zafer.mp4?v=2'):'video/final-giris.mp4',done,win);return}const f=ov.querySelector('.hkfin');f.className='hkfin '+(win?'win':'intro');void f.offsetWidth;f.classList.add('run');
+function finAnim(win,done,noVid){if(!noVid){finVid(win?`video/final-zafer-${curCap()}.mp4?v=3`:'video/final-giris.mp4',done,win);return}const f=ov.querySelector('.hkfin');f.className='hkfin '+(win?'win':'intro');void f.offsetWidth;f.classList.add('run');
  f.querySelector('small').textContent=win?U('winS'):U('finSub');f.querySelector('b').textContent=win?U('winT'):U('finT');
  const sp=f.querySelector('.hksp');sp.replaceChildren();if(win)for(let i=0;i<26;i++){const s=document.createElement('i');s.textContent=i%3?'✦':'✨';s.style.left=(50+(Math.random()-.5)*70)+'%';s.style.top=(45+(Math.random()-.5)*50)+'%';s.style.animationDelay=(1.6+Math.random()*2.4)+'s';sp.append(s)}
  const T=[];if(!win){T.push(setTimeout(()=>{try{(SFX.fire||SFX.click)()}catch(e){}},900),setTimeout(()=>{try{(SFX.fire||SFX.click)()}catch(e){}},2300))}else T.push(setTimeout(()=>{try{(SFX.rank||SFX.click)()}catch(e){}},1600));
@@ -3163,8 +3079,8 @@ window.krShot=(r,mine)=>{if(r&&r.hit&&r.sunk)setTimeout(()=>krSay(krPick(mine?EF
 let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
 }
 </script>
-<script src="korsan.js?v=054a8bd2"></script>
-<script src="hayvan-canli.js?v=1c98780a"></script><script src="kaptan-canli.js?v=d081f978"></script><script src="murekkep-canli.js?v=6b2c5f81"></script><script src="efendi-canli.js?v=66430b9b"></script><script src="hayvan-video.js?v=3be06e40"></script>
+<script src="korsan.js?v=dbfc66f4"></script>
+<script src="hayvan-canli.js?v=32909aa9"></script><script src="kaptan-canli.js?v=d081f978"></script><script src="murekkep-canli.js?v=9cfdf740"></script><script src="efendi-canli.js?v=66430b9b"></script><script src="hayvan-video.js?v=b3ec1535"></script>
 <script src="hikaye-dil.js?v=6f2a04f0"></script>
 <script src="hikaye.js?v=0d642111"></script>
 </body>
