@@ -175,9 +175,9 @@ function bak(){ // durum değişince: hangi hayvan, görünsün mü
  if(!(A&&A.ad===adi())&&!cozuldu())return;
  if(!gl&&!dead){try{if(!gldemo())dead=true}catch(e){dead=true}if(dead)return;pi.after(cv)}
  const boy=yerlestir();if(!boy)return;const ad=adi();
- if(!A||A.ad!==ad||boy>A.boy*1.3){try{kurHayvan(ad,pi,boy)}catch(e){dead=true;goster(false);return}}
+ const yeni=!A||A.ad!==ad||boy>A.boy*1.3;if(yeni){try{kurHayvan(ad,pi,boy)}catch(e){dead=true;goster(false);return}}
  cv.classList.toggle('sw',pi.classList.contains('sw'));
- if(!acik){A.gir=0;ciz(T0,0);if(!dolu()){birak();return}bakT=T0+2;goster(true)}dongu()}
+ if(!acik||yeni){A.gir=0;ciz(T0,0);if(!dolu()){birak();return}bakT=T0+2;if(!acik)goster(true)}dongu()}
 const calis=()=>acik&&!document.hidden&&B.classList.contains('inmenu')&&!document.querySelector('.mov:not(.hidden)');
 function dongu(){if(!raf&&calis())raf=requestAnimationFrame(tik)}
 function tik(n){raf=0;if(!calis())return;const d=n-son;if(d>=30){son=n;const dt=M.min(d/1000,.06);T0+=dt;ciz(T0,dt);if(T0>bakT){bakT=T0+4;if(!dolu()){birak();return}}}raf=requestAnimationFrame(tik)}
@@ -189,7 +189,7 @@ az.addEventListener&&az.addEventListener('change',bak);setInterval(()=>{if(B.cla
 const bosta=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,250);
 function onden(L){if(!L.length)return;if(!A||!calis()||pi.classList.contains('sw')){setTimeout(()=>onden(L),1500);return}
  const u=L.shift(),m=o0.desen.exec(u),im=new Image();if(!m||!TUM[m[1]]||S[m[1]]){onden(L);return}
- im.src=u;(im.decode?im.decode():new Promise((a,b)=>{im.onload=a;im.onerror=b})).then(()=>new Promise(bosta)).then(()=>{if(A&&!dead&&!S[m[1]])S[m[1]]=hazirla(m[1],im,A.boy)}).catch(()=>{}).then(()=>setTimeout(()=>onden(L),350))}
+ im.src=u;(im.decode?im.decode():new Promise((a,b)=>{im.onload=a;im.onerror=b})).then(()=>new Promise(bosta)).then(()=>{if(A&&!dead&&!S[m[1]])(S[m[1]]=hazirla(m[1],im,A.boy)).im=im}).catch(()=>{}).then(()=>setTimeout(()=>onden(L),350))}
 bak();return{bak,onden,numara,ciz,a:()=>A,tuval:()=>cv}}
 const az=matchMedia('(prefers-reduced-motion:reduce)'),B=document.body;
 const pi=document.getElementById('petImg'),ki=document.getElementById('chImg');

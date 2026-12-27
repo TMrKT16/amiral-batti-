@@ -2477,7 +2477,7 @@ const lockImg=(im,on)=>{on=!!on;im.style.filter=on?'grayscale(1) brightness(.5)'
  im.style.animation='none';im.style.display='none';void im.offsetWidth;im.style.display='';im.style.animation=''};
 let petView=null;
 function setPet(dir){const ef=curCap()==='efendi';EF.murekkep(ef);if(ef)return;let k=petView===null?PETS.indexOf(curPet()):petView;if(dir)k=(k+dir+PETS.length)%PETS.length;petView=k;const open=petOpen(k);if(open)lsSet('ab:pet',PETS[k]);
- const im=$('#petImg');const src=`img/hayvan-${PETS[k]}-menu.webp`;if(dir){im.classList.add('sw');setTimeout(()=>{im.src=src;im.classList.remove('sw')},160)}else if(im.getAttribute('src')!==src)im.src=src;
+ const im=$('#petImg');const src=`img/hayvan-${PETS[k]}-menu.webp`;if(dir){im.classList.add('sw');setTimeout(()=>{if(petView!==k)return;const b=()=>{if(petView===k)im.classList.remove('sw')};im.onload=b;im.src=src;setTimeout(b,400)},160)}else if(im.getAttribute('src')!==src)im.src=src;
  lockImg(im,!open);const L=$('#petLbl');if(L)L.textContent=open?(PETN[lang]||PETN.tr)[k]:'🔒 '+t('petLock',rankName(PET_RANK[k]))}
 function renderStats(){try{renderTitles()}catch(e){}const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0,k:0,b:0,x:0};const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
  $('#sgrid').replaceChildren(...[[s.g,'st_g'],[s.w,'st_w'],[pct(s.w,s.g),'st_r'],[s.s,'st_s'],[pct(s.h,s.s),'st_a'],[s.k,'st_k'],[s.b||'–','st_b'],[s.x,'st_x'],[prog0().rp,'rpShort']].map(([v,k])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=v;const sp=document.createElement('span');sp.textContent=t(k);d.append(b,sp);return d}));
@@ -2815,7 +2815,7 @@ for(const l in I18N)Object.assign(I18N[l],TR[l]||TR.tr);
 /* ---- 1) Kaptan kilitleri: başta Kızıl Sakal ve Genç Kaşif açık ---- */
 const CAP_RANK={kizilsakal:0,genc:0,firtina:3,yasli:5,efendi:0};
 const HK_TEST=false; // DENEME: bütün kilitler açık. Asıl oyuna koyarken false yap.
-const capOpen=c=>HK_TEST||(c==='efendi'?efN()===4:rankOf(prog0().rp)>=(CAP_RANK[c]||0));KAPI.capOpen=capOpen;
+const capOpen=c=>HK_TEST||(c==='efendi'?efN()===4:rankOf(prog0().rp)>=(CAP_RANK[c]||0));Object.assign(KAPI,{capOpen,PETS,petOpen});
 /* Efendi'nin kilidi: dört kaptanın hikayesi bitince kendiliğinden açılır, menüde bir kez haber verilir.
    yap.py bunu index.html'deki ana betiğe koyar (capOpen, setChar, lsGet orada). */
 const efN=()=>{const s=lsGet('ab:story')||{};return CAPS.filter(c=>c!=='efendi'&&(s[c]|0)>=10).length};
@@ -3164,7 +3164,7 @@ let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)sta
 }
 </script>
 <script src="korsan.js?v=f935e0d8"></script>
-<script src="hayvan-canli.js?v=905c5a39"></script><script src="kaptan-canli.js?v=72071632"></script><script src="murekkep-canli.js?v=6b2c5f81"></script><script src="efendi-canli.js?v=66430b9b"></script>
+<script src="hayvan-canli.js?v=1c98780a"></script><script src="kaptan-canli.js?v=d081f978"></script><script src="murekkep-canli.js?v=6b2c5f81"></script><script src="efendi-canli.js?v=66430b9b"></script>
 <script src="hikaye-dil.js?v=6f2a04f0"></script>
 <script src="hikaye.js?v=0d642111"></script>
 </body>
