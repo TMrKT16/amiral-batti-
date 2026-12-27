@@ -15,6 +15,11 @@ body :is(h1,h2,h3,h4,button,.big,.mb,.pname,.prank b,.thead,.ricon,.chlbl,.code,
 .mbg .scene .pet.canli{opacity:0;transition:none;animation:none}
 .scene .pcanli{position:absolute;pointer-events:none;opacity:0;transform-origin:50% 84%}
 .scene .pcanli.acik{opacity:1}
+/* dokununca oynayan hayvan videosu (hayvan-video.js); kedi güvertedeyken hayvan seçme düğmesi solar */
+.mbg .scene .pet.vid,.scene .pet.vid~.pcanli.acik{opacity:0;transition:none}
+.scene .pvideo{position:absolute;pointer-events:none;opacity:0}
+.scene .pvideo.acik{opacity:1}
+.petsel{transition:opacity .25s}.kyerde .petsel{opacity:.12}
 .scene .pcanli.acik.sw{opacity:0;transform:scale(.9);transition:opacity .16s,transform .16s}
 .mbg .scene .pet.kters{scale:-1 1;transform:translateX(50%);animation:none;transition:none}
 .mbg .scene .pet.sw{opacity:0;transform:translateX(-50%) scale(.9)}

@@ -166,7 +166,10 @@ function voice(k,d,force){const now=performance.now();if(KS.voiceBusy()&&k!=='za
 // isabet = sevinç (ben vurunca / batırınca), battı = kızgın (benim gemim batınca)
 let oppShotT=0;window.kShot=(r,mine)=>{if(window.krOn&&krOn()){try{krShot(r,mine)}catch(e){}}else if(!mine&&performance.now()-oppShotT>600){oppShotT=performance.now();try{A().SFX.fire(r.w)}catch(e){}}if(!r.hit)return;if(mine){if(r.sunk)voice('isabet',2.1,true)}else if(r.sunk)voice('batti',2.1,true)};
 // menüde hayvana dokun → ses + zıplama
-{const pi=$('#petImg');if(pi){pi.style.pointerEvents='auto';pi.style.cursor='pointer';pi.addEventListener('click',()=>{if(pi.classList.contains('lock'))return;if(mkBusy||pi.dataset.flap)return;KS.play('hayvan-'+petName(),'vo');if(petName()==='papagan'&&!pi.dataset.flap){pi.dataset.flap=1;const a=pi.src,b='img/papagan-kanat.webp';let k=0;const t=setInterval(()=>{pi.src=(k%2===0)?b:a;k++;if(k>=9){clearInterval(t);pi.src=a;delete pi.dataset.flap}},110);return}if(window.MK_DIVE&&petName()==='maymun'){monkeyDive(pi);return}if(petName()==='murekkep'&&HC.puskur(pi,()=>{mkBusy=false})){mkBusy=true;return}petJoy(pi)})}}
+{const pi=$('#petImg');if(pi){pi.style.pointerEvents='auto';pi.style.cursor='pointer';pi.addEventListener('click',()=>{if(pi.classList.contains('lock'))return;if(mkBusy||pi.dataset.flap)return;KS.play('hayvan-'+petName(),'vo');
+ // hazırsa gerçek animasyon (hayvan-video.js), değilse eski hareket
+ const n=petName();if(HC.oynat&&HC.oynat(pi,n,()=>{mkBusy=false},()=>{mkBusy=false;petEski(pi)})){mkBusy=true;if(n==='murekkep')setTimeout(()=>{if(mkBusy&&pi.classList.contains('vid'))KS.play('kraken-murekkep','fx',{v:.6})},1150);return}petEski(pi)})}}
+function petEski(pi){if(petName()==='papagan'&&!pi.dataset.flap){pi.dataset.flap=1;const a=pi.src,b='img/papagan-kanat.webp';let k=0;const t=setInterval(()=>{pi.src=(k%2===0)?b:a;k++;if(k>=9){clearInterval(t);pi.src=a;delete pi.dataset.flap}},110);return}if(window.MK_DIVE&&petName()==='maymun'){monkeyDive(pi);return}if(petName()==='murekkep'&&HC.puskur(pi,()=>{mkBusy=false})){mkBusy=true;return}petJoy(pi)}
 
 // Maymun: dokununca yukarıdan ip sarkar, maymun ipe tutunup sallanır, denize düşer, güverteye tırmanır, ıslak/üzgün durur, sonra normale döner
 let mkBusy=false;
