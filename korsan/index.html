@@ -659,7 +659,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 #mLegal .mbox{grid-template-columns:1fr 1fr}#mLegal .mbox>:not(.lglink){grid-column:1/-1}#mLegal .lglink{font-size:15px;line-height:1.2;padding:8px 10px;min-height:52px;text-align:center}
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
-<link rel="stylesheet" href="korsan.css?v=b41472f4">
+<link rel="stylesheet" href="korsan.css?v=64bf67fb">
 <link rel="stylesheet" href="hikaye.css?v=21e058c1"><link rel="stylesheet" href="hikaye-resim.css?v=19f7db2d">
 <link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"></head>
 <body>
@@ -805,7 +805,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <button class="wb dir hidden" id="wDir" aria-label="dir"><span class="wi">→</span><span class="wn" data-t="wDir"></span><em data-t="wDirS"></em></button>
    <button class="wb ad hidden" id="wAd"><span class="wi">📺</span><span class="wn" data-t="wAd"></span></button>
   </div>
-  <button class="chatb hidden" id="bChat" aria-label="chat">💬</button><div class="chatpop hidden" id="chatPop"></div>
+  <div class="chatpop hidden" id="chatPop"></div>
   <div class="bub opp hidden" id="bubOpp"></div><div class="bub me hidden" id="bubMe"></div>
   <div class="boards">
    <div class="side" id="sideMine">
@@ -822,7 +822,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
     <p id="oppState"></p>
    </div>
   </div>
-  <p class="endrow" style="margin-top:20px"><button class="sec mb gb hidden" id="bNew" data-t="newOpp"></button> <button class="ghost mb gb" id="bLeave" data-t="leave">Odadan çık</button></p>
+  <p class="endrow" style="margin-top:20px"><button class="chatb hidden" id="bChat" aria-label="chat">💬</button> <button class="sec mb gb hidden" id="bNew" data-t="newOpp"></button> <button class="ghost mb gb" id="bLeave" data-t="leave">Odadan çık</button></p>
  </section>
 </main>
 <div class="hidden" id="kvs"><div class="vcard me" id="vsMe"></div><div class="vsmid"><img class="vsx" src="img/vs-dumen.webp" alt="VS"><div class="vsch" id="vsCh"><div class="vsopts" id="vsOpts"></div><p id="vsAsk" aria-live="polite"></p></div><button class="vsgo" id="vsGo"></button></div><div class="vcard op" id="vsOp"></div></div>
@@ -1426,7 +1426,7 @@ function renderDock(){const placed=new Set(me.ships.map(s=>s.id));
  $('#dlist').replaceChildren(...FLEET.map(f=>{const b=document.createElement('button');b.className='dship'+(selShip===f.id?' sel':'')+(placed.has(f.id)?' done':'');
   const n=document.createElement('span');n.textContent=shipName(f.id)+(placed.has(f.id)?t('placed'):'');const p=document.createElement('span');p.className='pips';p.innerHTML='<i></i>'.repeat(f.len);b.append(n,p);
   b.disabled=me.ready;b.onclick=()=>{SFX.click();if(ghost){const o=ghost.orig;ghost=null;if(o&&canPlace(me.ships,o.c))me.ships.push(o)}const ex=me.ships.find(s=>s.id===f.id);if(ex){me.ships=me.ships.filter(s=>s!==ex);gAt(f.id,Math.min(...ex.c),ex.c.length>1&&ex.c[1]-ex.c[0]===10,ex)}else selShip=f.id;render()};return b}));
- $('#bRot').textContent=t('rotate',t(vert?'vertical':'horizontal'));
+ dockHedef();$('#bRot').textContent=t('rotate',t(vert?'vertical':'horizontal'));
  $('#bReady').disabled=me.ready||me.ships.length!==FLEET.length;$('#bReady').classList.toggle('go',!me.ready&&me.ships.length===FLEET.length);$('#bReady').textContent=me.ready?t('waitingReady'):t('ready');
  $('#bRot').disabled=$('#bRand').disabled=me.ready;drawGhost()}
 
@@ -2046,14 +2046,17 @@ function chOffer(){const d=chGet();const out=[];for(const tier of ['E','M','H'])
  d.last=out.map(x=>x[0]);lsSet('ab:ch',d);return out}
 function chPick(C){const d=chGet();const p=prog0(),floor=RANK_AT[rankOf(p.rp)],bet=CH_BET[C[1]],paid=Math.max(0,Math.min(bet,p.rp-floor));
  d.act={k:chKey(),id:C[0],paid};lsSet('ab:ch',d);if(paid){p.rp-=paid;lsSet('ab:rank',p);renderProfile()}toast(t('chPicked',bet),3000);try{SFX.coin&&SFX.coin()}catch(e){}vsClose()}
-function chPillUpd(){const el=$('#chPill');if(!el)return;const d=chGet(),C=d.act&&d.act.k===chKey()?chById(d.act.id):null;el.classList.toggle('hidden',!C||!me);if(C)$('#chPillT').textContent=chL(C[3])}
+const chSecili=()=>{const d=chGet();return me&&d.act&&d.act.k===chKey()?chById(d.act.id):null};
+function chPillUpd(){const C=chSecili();$('#chPill').classList.toggle('hidden',!C);if(C)$('#chPillT').textContent=chL(CH_KISA[C[0]]);dockHedef()}
+function dockHedef(){const C=chSecili(),L=$('#dlist');let d=L.querySelector('.dhedef');if(!C){d&&d.remove();return}
+ if(!d){d=document.createElement('div');d.className='dhedef';d.innerHTML='<img src="img/papagan-goster.webp" alt=""><span></span>';L.append(d)}d.lastChild.textContent=chL(CH_KISA[C[0]])}
 // Kart
 function cleanCard(c){if(!c||typeof c!=='object')return null;const I=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:0;
  return{c:CAPS.includes(c.c)?c.c:'kizilsakal',p:c.c==='efendi'?'murekkep':PETS.includes(c.p)?c.p:'papagan',r:I(c.r,0,RANK_AT.length-1),g:I(c.g,0,1e6),w:I(c.w,0,1e6),a:I(c.a,0,100),
   t:Array.isArray(c.t)?c.t.filter(x=>x==='leg'||chById(x)).slice(0,3):[]}}
 function myCard(){const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0};return{c:curCap(),p:curPet(),r:rankOf(prog0().rp),g:s.g||0,w:s.w||0,a:s.s?Math.round(s.h/s.s*100):0,t:ttlShown()}}
 function kartYaz(el,c,name){const $$=q=>el.querySelector(q);
- if(!el.firstChild)el.innerHTML='<div class="vc-art"><img class="vc-cap" alt=""><img class="vc-pet" alt=""><p class="vc-wait"></p></div><div class="vc-pl"><div class="vc-n"></div><div class="vc-r"></div><div class="vc-t"></div></div>';
+ if(!el.firstChild)el.innerHTML='<img class="vc-zemin" src="img/vs-kart.webp" alt=""><div class="vc-art"><img class="vc-cap" alt=""><img class="vc-pet" alt=""><p class="vc-wait"></p></div><div class="vc-pl"><div class="vc-n"></div><div class="vc-r"></div><div class="vc-t"></div></div>';
  el.classList.toggle('bek',!c);$$('.vc-n').textContent=name;$$('.vc-wait').textContent=c?'':t('vsWait');if(!c)return;
  const cap=$$('.vc-cap'),pet=$$('.vc-pet');cap.src=`img/kaptan-${c.c}-menu.webp`;pet.src=`img/hayvan-${c.p}-menu.webp`;
  $$('.vc-r').innerHTML=insignia(c.r)+`<span>${rankName(c.r)}</span>`;$$('.vc-t').textContent=c.t.length?ttlName(c.t[0]):'';
