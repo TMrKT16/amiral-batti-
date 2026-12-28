@@ -1756,7 +1756,8 @@ let sbReady=null;const sbWait=()=>{if(!sbReady)sbReady=sbProbe();return Promise.
 function sbSleepNote(){if(sbDown&&!sbWarned&&window.SB_URL&&!isArtifact()){sbWarned=true;toast(t('srvSleep'),6000)}}
 let sbc=null;
 function loadSB(){return new Promise((ok,no)=>{if(window.supabase&&window.supabase.createClient)return ok();const s=document.createElement('script');s.src=window.SB_SRC||'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';s.onload=()=>ok();s.onerror=()=>no(new Error('net'));document.head.append(s)})}
-async function sbClient(){if(sbc)return sbc;if(!xferOk())throw new Error('noxfer');await loadSB();
+let sbcP=null;function sbClient(){return sbc?Promise.resolve(sbc):sbcP||(sbcP=sbKur().finally(()=>{sbcP=null}))} // aynı anda iki kez kurulmasın
+async function sbKur(){if(!xferOk())throw new Error('noxfer');await loadSB();
  const c=window.supabase.createClient(window.SB_URL,window.SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ab:sb',flowType:'pkce'}});
  const {data}=await c.auth.getSession();if(!data||!data.session){const r=await c.auth.signInAnonymously();if(r.error)throw new Error('net')}
  sbc=c;return c}
@@ -2171,10 +2172,19 @@ function petOpen(k){return rankOf(prog0().rp)>=PET_RANK[k]}
 const lockImg=(im,on)=>{on=!!on;im.style.filter=on?'grayscale(1) brightness(.5)':'none';if(!on)requestAnimationFrame(()=>{im.style.filter=''});if(im.classList.contains('lock')===on)return;im.classList.toggle('lock',on);
  // iPhone Safari: animasyonlu resimde filtre değişince eski (gri) görüntü kalabiliyor; resmi bir an gizleyip yeniden çizdir
  im.style.animation='none';im.style.display='none';void im.offsetWidth;im.style.display='';im.style.animation=''};
+/* ok tuşuyla geçiş: yeni resim hazır olana kadar eskisi durur; sonra resim, ad ve kilit AYNI anda değişir (uygula). Hızlı basışta sonuncusu geçerlidir */
+const RES={},resHazir=u=>{let r=RES[u];if(!r){const im=new Image();im.src=u;r=RES[u]={im,p:(im.decode?im.decode():new Promise((a,b)=>{im.onload=a;im.onerror=b})).catch(()=>{delete RES[u]})}}return r.p};
+const enCok=(p,ms)=>Promise.race([p,new Promise(ok=>setTimeout(ok,ms))]);
+function gecir(im,src,uygula){const no=im._gec=(im._gec|0)+1,son=()=>im._gec===no;
+ enCok(resHazir(src),2500).then(()=>{if(!son())return;im.classList.add('sw');setTimeout(()=>{if(!son())return;uygula();enCok(im.decode?im.decode().catch(()=>{}):Promise.resolve(),400).then(()=>{if(son())im.classList.remove('sw')})},170)})}
+const gecme=im=>{im._gec=(im._gec|0)+1;im.classList.remove('sw')};
+// menü açıldıktan sonra bütün menü resimleri sırayla iner ki ilk geçiş de beklemesin
+setTimeout(async()=>{for(const u of [...CAPS.filter(c=>c!=='efendi').map(c=>`img/kaptan-${c}-menu.webp`),...PETS.map(p=>`img/hayvan-${p}-menu.webp`)])await resHazir(u)},1200);
 let petView=null;
-function setPet(dir){const ef=curCap()==='efendi';EF.murekkep(ef);if(ef)return;let k=petView===null?PETS.indexOf(curPet()):petView;if(dir)k=(k+dir+PETS.length)%PETS.length;petView=k;const open=petOpen(k);if(open)lsSet('ab:pet',PETS[k]);
- const im=$('#petImg');const src=`img/hayvan-${PETS[k]}-menu.webp`;if(dir){im.classList.add('sw');setTimeout(()=>{if(petView!==k)return;const b=()=>{if(petView===k)im.classList.remove('sw')};im.onload=b;im.src=src;setTimeout(b,400)},160)}else if(im.getAttribute('src')!==src)im.src=src;
- lockImg(im,!open);const L=$('#petLbl');if(L)L.textContent=open?(PETN[lang]||PETN.tr)[k]:'🔒 '+t('petLock',rankName(PET_RANK[k]))}
+function setPet(dir){const ef=curCap()==='efendi';if(ef)gecme($('#petImg'));EF.murekkep(ef);if(ef)return;let k=petView===null?PETS.indexOf(curPet()):petView;if(dir)k=(k+dir+PETS.length)%PETS.length;petView=k;const open=petOpen(k);if(open)lsSet('ab:pet',PETS[k]);
+ const im=$('#petImg');const src=`img/hayvan-${PETS[k]}-menu.webp`;const uygula=()=>{if(im.getAttribute('src')!==src)im.src=src;lockImg(im,!open);
+  const L=$('#petLbl');if(L)L.textContent=open?(PETN[lang]||PETN.tr)[k]:'🔒 '+t('petLock',rankName(PET_RANK[k]))};
+ if(dir)gecir(im,src,uygula);else{gecme(im);uygula()}}
 function renderStats(){try{renderTitles()}catch(e){}const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0,k:0,b:0,x:0};const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
  $('#sgrid').replaceChildren(...[[s.g,'st_g'],[s.w,'st_w'],[pct(s.w,s.g),'st_r'],[s.s,'st_s'],[pct(s.h,s.s),'st_a'],[s.k,'st_k'],[s.b||'–','st_b'],[s.x,'st_x'],[prog0().rp,'rpShort']].map(([v,k])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=v;const sp=document.createElement('span');sp.textContent=t(k);d.append(b,sp);return d}));
  const cur=rankOf(prog0().rp);$('#rkl').replaceChildren(...RANK_AT.flatMap((v,k)=>{const i=document.createElement('span');i.className='ins';i.innerHTML=insignia(k);const n=document.createElement('span');n.textContent=rankName(k);if(k===cur)n.className='cur';const e=document.createElement('em');e.textContent=v+' '+t('rpShort');return[i,n,e]}))}
@@ -2201,7 +2211,7 @@ $('#tClose').onclick=()=>{lsSet('ab:tclosed',1);$('#tasks').classList.add('hidde
 $('#tOpen').onclick=()=>{lsSet('ab:tclosed',0);$('#tasks').classList.remove('hidden');$('#tOpen').classList.add('hidden')};
 if(lsGet('ab:tclosed')){$('#tasks').classList.add('hidden');$('#tOpen').classList.remove('hidden')}
 setInterval(()=>{if(!me)renderTasks()},30000);
-function renderMenu(){renderProfile();renderTasks();setChar(0);petView=null;setPet(0);if(!window.__sc){window.__sc=1;setTimeout(seasonCheck,3000)}if(termsNeed())setTimeout(()=>{if(!me&&termsNeed())termsOpen()},500);else if(!lsGet('ab:tut'))setTimeout(()=>{if(!me&&!lsGet('ab:tut'))tutOpen()},700)}
+function renderMenu(){renderProfile();renderTasks();setChar(0);petView=null;setPet(0);if(!window.__sc){window.__sc=1;setTimeout(()=>Promise.resolve(window.__hesap).then(seasonCheck),3000)}if(termsNeed())setTimeout(()=>{if(!me&&termsNeed())termsOpen()},500);else if(!lsGet('ab:tut'))setTimeout(()=>{if(!me&&!lsGet('ab:tut'))tutOpen()},700)}
 const TUT=[['selam','tut0'],['goster','tut1'],['gulle','tut2'],['durbun','tut3'],['sevinc','tut4']];let tutK=0;
 function tutOpen(){tutK=0;$('#mSet').classList.add('hidden');$('#tut').classList.remove('hidden');tutShow()}
 function tutShow(){const [ic,k]=TUT[tutK];const [h,p]=t(k).split('|');$('#tutI').innerHTML=`<img src="img/papagan-${ic}.webp" alt="">`;$('#tutH').textContent=h;$('#tutP').textContent=p;
@@ -2225,7 +2235,9 @@ function boot(){const h=(location.hash||'').slice(1).toUpperCase();const last=ls
  render()}
 /* ---------- Bulut kaydı: platform hesabı varsa ilerleme hesaba yazılır (Yandex oyuncu verisi; ileride YouTube) ---------- */
 const SYNC_K=['ab:name','ab:pet','ab:rank','ab:ch','ab:st2','ab:stats','ab:tasks','ab:ach','ab:char','ab:diff','ab:career','ab:story','ab:stPend','ab:season','ab:tut','ab:lang','ab:snd','ab:shake','ab:nsuf','ab:gfx'];
-let cloud=null,cloudT=0;const LOC0=lsGet('ab:locT');
+let cloud=null,cloudT=0;const LOC0=lsGet('ab:locT'),ILK={};for(const k of SYNC_K)ILK[k]=JSON.stringify(lsGet(k));
+// hesap gelmeden menü açılır: o arada oyuncunun değiştirdiği ayarlar hesaptaki eskisiyle ezilmez
+const AYAR_K=['ab:name','ab:pet','ab:char','ab:diff','ab:tut','ab:lang','ab:snd','ab:shake','ab:gfx'];
 window.__cd=k=>{if(!SYNC_K.includes(k))return;try{store.setItem('ab:locT',JSON.stringify(Date.now()))}catch(e){}if(!cloud)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,1500)};
 function cloudPack(){const o={v:1,t:Date.now()};for(const k of SYNC_K){const v=lsGet(k);if(v!==null&&v!==undefined)o[k]=v}return o}
 // Kayıt sunucuya: aynı anda tek istek, en sık 4 sn'de bir; ağ koparsa (iPhone arka plan, zayıf bağlantı) sessizce sonra tekrar dener
@@ -2234,7 +2246,7 @@ async function cloudPush(){if(!cloud||!cloud.ready)return;cpDirty=true;if(cpBusy
  const wait=4000-(Date.now()-cpLast);if(wait>0){clearTimeout(cpRetryT);cpRetryT=setTimeout(cloudPush,wait);return}
  if(document.hidden&&cpFail>0)return;
  cpBusy=true;cpDirty=false;cpLast=Date.now();clearTimeout(cpRetryT);
- try{const o=cloudPack();o.t=Math.max(o.t,lsGet('ab:locT')||0);await cloud.save(o);cpFail=0}
+ try{const o=cloudPack();o.t=Math.max(o.t,lsGet('ab:locT')||0);await cloud.save(o);cpFail=0;store.setItem('ab:senk',JSON.stringify(o.t))}
  catch(e){cpDirty=true;cpFail++;if(cpFail===4&&typeof sbNote==='function')sbNote('acc_save',String(e&&e.message||'net').slice(0,40))}
  finally{cpBusy=false}
  if(cpDirty){clearTimeout(cpRetryT);cpRetryT=setTimeout(cloudPush,cpFail?Math.min(60000,5000*Math.pow(2,cpFail-1)):4000)}}
@@ -2247,14 +2259,19 @@ function storyMerge(st,pend,lvl){const cl=v=>Math.max(0,Math.min(10,v|0)),s={...
  for(const c in (st&&typeof st==='object'?st:{}))if(cl(st[c])>cl(s[c])){s[c]=cl(st[c]);delete q[c];if(c in p)q[c]=p[c]|0;ch=true}
  if(ch){lsSet('ab:story',s);lsSet('ab:stPend',q)}
  const l=(lsGet('ab:career')||{}).lvl|0;if(cl(lvl)>l)lsSet('ab:career',{...(lsGet('ab:career')||{}),lvl:cl(lvl)})}
+/* ab:senk: bu cihazın hesapla en son eşitlendiği kaydın saati. Hesaptaki kayıt hâlâ oysa başka cihazda oynanmamıştır, buradaki geçerlidir.
+   Başka cihazda oynanmışsa sayfa açılırkenki saat (LOC0) kıyaslanır: menüyü açmak bu cihazı "daha yeni" göstermesin */
 async function cloudPull(){if(!cloud)return;try{const o=await cloud.load();
- const lt=(cloud.art&&LOC0==null)?-1:(lsGet('ab:locT')||0),remote=o&&o.v===1;
+ const lt=(cloud.art&&LOC0==null)?-1:(LOC0||0),remote=o&&o.v===1,rt=remote?+o.t||0:0,ayni=remote&&rt>0&&lsGet('ab:senk')===rt;let gonder=!remote||ayni||rt<lt;
  const L=[lsGet('ab:story'),lsGet('ab:stPend'),(lsGet('ab:career')||{}).lvl];
- if(remote&&(+o.t||0)<lt)storyMerge(o['ab:story'],o['ab:stPend'],(o['ab:career']||{}).lvl);
- if(remote&&(+o.t||0)>=lt){for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(+o.t||0));storyMerge(...L);
+ if(remote&&!ayni&&rt<lt)storyMerge(o['ab:story'],o['ab:stPend'],(o['ab:career']||{}).lvl);
+ if(remote&&!ayni&&rt>=lt){const yerel=k=>{const v=lsGet(k);return JSON.stringify(v)===ILK[k]||ILK[k]==='null'&&k==='ab:pet'&&v==='papagan'?null:v},A=AYAR_K.map(k=>[k,yerel(k)]).filter(x=>x[1]!=null),rp0=(JSON.parse(ILK['ab:rank']||'null')||{}).rp|0,rp=((lsGet('ab:rank')||{}).rp|0)-rp0;
+  for(const k of SYNC_K)if(k in o)store.setItem(k,JSON.stringify(o[k]));store.setItem('ab:locT',JSON.stringify(rt));store.setItem('ab:senk',JSON.stringify(rt));storyMerge(...L);
+  for(const [k,v] of A){lsSet(k,v);gonder=true}
+  if(rp>0){const r=lsGet('ab:rank')||{};lsSet('ab:rank',{...r,rp:(r.rp|0)+rp});gonder=true}
   try{$('#nm').value=lsGet('ab:name')||'';NSUF=lsGet('ab:nsuf')||NSUF}catch(e){}
-  try{setChar(0);petView=null;setPet(0);renderProfile()}catch(e){}}
- cloud.ready=true;if(!remote||(+o.t||0)<lt)cloudPush()}catch(e){if(cloud&&!cloud.art)cloud.ready=true}}
+  try{setChar(0);petView=null;setPet(0);renderProfile();if(!me)renderTasks()}catch(e){}}
+ cloud.ready=true;if(gonder)cloudPush()}catch(e){if(cloud&&!cloud.art)cloud.ready=true}}
 // Claude içinde: kayıt kişinin kendi özel db belgesinde (yerel depolama her açılışta silinebiliyor)
 async function aCloud(){if(!isArtifact())return;const db=await claude.use('db');if(!db)return;const u=await claude.use('user');const id=u?await u.id():null;if(!id)return;
  const ref=db.doc('data/users/'+id+'/kayit');
@@ -2282,8 +2299,10 @@ async function start(){
  if(ysdk){try{ysdk.on('game_api_pause',()=>{hiddenNow=true;muteAll(true);gpSet(false)});ysdk.on('game_api_resume',()=>{hiddenNow=false;muteAll(false);if(me)render()})}catch(e){}}
  if(ysdk){try{yPlayer=await ysdk.getPlayer({scopes:false})}catch(e){}try{await Promise.race([yCloud(),new Promise(ok=>setTimeout(ok,4000))])}catch(e){}}
  if(isArtifact()){try{await Promise.race([aCloud(),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}}
- if(!ysdk&&!isArtifact()&&xferOk()){try{await Promise.race([accInit(),new Promise(ok=>setTimeout(ok,5000))])}catch(e){}}
- boot();frFromLink();
+ // Hesap sunucudan 3-4 saniyede gelir. Menü onu beklemez; yalnız yarım kalan çevrim içi maça ya da Google girişine dönülüyorsa beklenir
+ const hesap=!ysdk&&!isArtifact()&&xferOk()?Promise.race([accInit().catch(()=>{}),new Promise(ok=>setTimeout(ok,5000))]):Promise.resolve();window.__hesap=hesap;
+ {const l=lsGet('ab:last');if(l&&l.room&&l.m!=='bot'||/access_token|code=|error/.test(location.hash+location.search))await hesap}
+ boot();hesap.then(frFromLink);
  // kayıt tutulamıyorsa (gizli sekme, uygulama içi tarayıcı, çerez engeli) oyuncuyu uyar
  if(!isArtifact()&&!ysdk){let ok=false;try{const L=window.localStorage;L.setItem('abk:__t','1');ok=L.getItem('abk:__t')==='1';L.removeItem('abk:__t')}catch(e){}
   if(!ok)setTimeout(()=>toast({tr:'Bu tarayıcı kayıt tutmuyor (gizli sekme ya da uygulama içi tarayıcı). Adın ve skorların için oyunu Safari veya Chrome\'da aç.',en:'This browser does not keep saves (private tab or in-app browser). Open the game in Safari or Chrome to keep your name and scores.',ru:'Этот браузер не сохраняет прогресс (приватная вкладка или встроенный браузер). Откройте игру в Safari или Chrome.',de:"Dieser Browser speichert nichts (privater Tab oder In-App-Browser). Öffne das Spiel in Safari oder Chrome, damit Name und Punkte erhalten bleiben."}[lang]||'',9000),2500)}
@@ -2398,7 +2417,7 @@ async function accSignOut(del){for(const id of ['outKeep','outDel','outDelGo'])$
  try{window.google&&google.accounts&&google.accounts.id&&google.accounts.id.disableAutoSelect()}catch(e){}
  try{const c=await sbClient();await c.auth.signOut({scope:'local'})}catch(e){}
  const keep=['ab:lang','ab:snd','ab:shake','ab:gfx','ab:tut','ab:fshint'];for(const k of SYNC_K)if(!keep.includes(k))store.removeItem(k);
- for(const k of ['ab:locT','ab:last','ab:frlink'])store.removeItem(k);
+ for(const k of ['ab:locT','ab:senk','ab:last','ab:frlink'])store.removeItem(k);
  try{for(const k of Object.keys(localStorage))if(/^sb-|^ab:sb|^abk:sb/.test(k))localStorage.removeItem(k)}catch(e){}
  toast(t(del?'outDelOk':'accOutOk'),3000);setTimeout(()=>location.reload(),1600)}
 $('#accOut').onclick=()=>{au();$('#outA').classList.remove('hidden');$('#outB').classList.add('hidden');$('#mProf').classList.add('hidden');openM('mOut')};
@@ -2530,10 +2549,10 @@ window.setChar=setChar=function(dir){let k=chView===null?CAPS.indexOf(curCap()):
  const gc=open&&nx==='efendi';if(dir&&gc)EF.karsila();
  if(dir&&gc!==document.body.classList.contains('gece')&&EF.gecis(()=>setChar(0)))return;
  kgece(gc);petView=null;setPet(0);const im=$('#chImg');const src=`img/kaptan-${nx}-menu.webp`;
- if(dir){im.classList.add('sw');setTimeout(()=>{if(chView!==k)return;im.src=src;im.onload=()=>im.classList.remove('sw');setTimeout(()=>im.classList.remove('sw'),300)},180)}else {im.classList.remove('sw');im.src=src}
- lockImg(im,!open);
- const lb=$('#chLbl'),nm=(CAPN[lang]||CAPN.tr)[k];if(lb){lb.classList.toggle('efkl',!open&&nx==='efendi');lb.textContent=open?nm:'🔒 '+(nx==='efendi'?EF.Y.kilit.n.replace('{0}',efN()):t('capLock',rankName(CAP_RANK[nx])))};
- const av=$('#pAva');if(av)av.src=`img/kaptan-${curCap()}-mini.webp`;renderProfile()};
+ const uygula=()=>{if(im.getAttribute('src')!==src)im.src=src;lockImg(im,!open);
+  const lb=$('#chLbl'),nm=(CAPN[lang]||CAPN.tr)[k];if(lb){lb.classList.toggle('efkl',!open&&nx==='efendi');lb.textContent=open?nm:'🔒 '+(nx==='efendi'?EF.Y.kilit.n.replace('{0}',efN()):t('capLock',rankName(CAP_RANK[nx])))}
+  const av=$('#pAva');if(av)av.src=`img/kaptan-${curCap()}-mini.webp`};
+ if(dir)gecir(im,src,uygula);else{gecme(im);uygula()}renderProfile()};
 setChar(0);
 // menüden çıkınca kilitli kaptan görünümünde kalmasın
 // güvenlik: açık kaptan/hayvan gri kalmasın (menüdeyken 1,5 sn'de bir kontrol)
@@ -2855,11 +2874,14 @@ function krSil(){KR.round=-1;KR.pend=KR.used=KR.sunk=0;if(KR.el)krInkOff();krIz.
 // maç içi sözler
 window.krShot=(r,mine)=>{if(r&&r.hit&&r.sunk)setTimeout(()=>krSay(krPick(mine?EF.Y.krw:EF.Y.krl)),mine?1700:2300)};
 
-let tries=0;(function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)start();else setTimeout(wait,120)})();
+// Yandex'te sdk.js'in hazır olması beklenir; başka yerde bekleyecek bir şey yok, sayfanın betikleri yüklenince başlar
+let tries=0,basladi=false;const basla=()=>{if(!basladi){basladi=true;start()}};
+if(!isArtifact()&&!YT&&!document.querySelector('script[src*="sdk.js"]')){document.addEventListener('DOMContentLoaded',basla);setTimeout(basla,1600)}
+else (function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)basla();else setTimeout(wait,120)})();
 }
 </script>
 <script src="korsan.js?v=97ebe0bb"></script>
-<script src="hayvan-canli.js?v=81f2d9d3"></script><script src="kaptan-canli.js?v=42c13282"></script><script src="murekkep-canli.js?v=3879c33a"></script><script src="efendi-canli.js?v=66430b9b"></script><script src="hayvan-video.js?v=1cfb6294"></script><script src="mac-sonu-video.js?v=c6be0110"></script><script src="mac-sonu-hayvan.js?v=301d95d9"></script>
+<script src="hayvan-canli.js?v=e691b56c"></script><script src="kaptan-canli.js?v=c176673e"></script><script src="murekkep-canli.js?v=3879c33a"></script><script src="efendi-canli.js?v=66430b9b"></script><script src="hayvan-video.js?v=1cfb6294"></script><script src="mac-sonu-video.js?v=c6be0110"></script><script src="mac-sonu-hayvan.js?v=301d95d9"></script>
 <script src="hikaye-dil.js?v=6f2a04f0"></script>
 <script src="hikaye.js?v=0d642111"></script>
 </body>
