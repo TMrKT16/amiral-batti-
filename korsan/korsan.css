@@ -377,9 +377,9 @@ html[lang=ru] .mb.kb span,html[lang=de] .mb.kb span{font-size:.78em;letter-spaci
 @media (max-height:520px){.kflh{font-size:11px;margin:0}}
 /* küçük telefonda görev penceresi */
 html body .tasks.pop{position:fixed!important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(440px,86vw)!important;max-height:92dvh;overflow:auto;display:block!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
-/* yerleştirmede mesaj düğmesi sol altta (sağ alt düğmelerin arkasında kalmasın) */
-html body.ingame:not(.battle) .chatb{right:auto!important;left:max(12px,env(safe-area-inset-left))!important}
-html body.ingame:not(.battle) .chatpop{right:auto!important;left:max(12px,env(safe-area-inset-left))!important}
+/* yerleştirmede mesaj düğmesi: telefonda alt düğme satırının başında, tablette sağ altta (tahtanın harflerini kapatmasın) */
+html body.ingame:not(.battle) :is(.chatb,.chatpop){right:var(--SR)!important}
+@media (max-height:520px){html body.ingame:not(.battle) .chatb{position:static;flex:none;width:40px;height:40px;min-height:0;align-self:center}html body.ingame:not(.battle) .endrow{align-items:center}html body.ingame:not(.battle) .chatpop{bottom:56px}}
 /* savaş sırasında "Yeni rakip bul" yok (Melih); diziliş ve maç sonunda var */
 html body.ingame.battle #bNew{display:none!important}
 /* ana menü ufuk gemisi */
@@ -542,7 +542,7 @@ body.ingame.battle .kfl>*:first-child{grid-column:1/-1}
 /* === PAPAĞAN FİLO KARTININ ÜSTÜNDE + KAPTAN İFADELERİ (deneme) === */
 body.ingame.battle .kfr{width:66%!important;margin:4px auto 0!important}
 .kflw{position:relative;width:100%;margin-top:clamp(30px,5.5vw,70px)}
-.kflw .kpet{position:absolute!important;right:-2%!important;left:auto!important;bottom:calc(100% - 10px)!important;top:auto!important;height:clamp(64px,8.5vw,120px)!important;width:auto;z-index:4;transform-origin:50% 100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:kpidle 2.6s ease-in-out infinite}
+.kflw .kpet{position:absolute!important;right:-2%!important;left:auto!important;bottom:calc(100% - 17px)!important;top:auto!important;height:clamp(54px,7.3vw,112px)!important;width:auto;z-index:4;transform-origin:50% 100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:kpidle 2.6s ease-in-out infinite}
 .kflw .kpet.pop{animation:kpet .35s cubic-bezier(.3,1.6,.5,1),kpidle 2.6s ease-in-out .35s infinite}
 @keyframes kpidle{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-2deg)}60%{transform:translateY(0) rotate(1.5deg)}}
 body.ingame.battle .kflw .kfl>*:first-child{text-align:left;padding-right:30%}
@@ -727,8 +727,9 @@ html body.ingame:not(.battle) #sideMine .gw{box-shadow:inset 0 0 0 2px #c98b52,0
 #kvs::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 60% at 50% 36%,rgba(255,240,170,.75),rgba(255,240,170,0)),linear-gradient(rgba(0,30,50,.05),rgba(20,10,0,.35))}
 #kvs>*{position:relative}
 #kvs.hidden{display:none}
-.vcard{width:100%;max-width:calc(56*var(--b));height:calc(80*var(--b));margin-top:calc(9*var(--b));display:flex;flex-direction:column;align-items:center;border:solid transparent;border-width:calc(4*var(--b));border-image:url(img/panel.webp) 150 fill / calc(4*var(--b)) stretch}
-.vcard::before{content:"";position:absolute;inset:calc(-3.6*var(--b));z-index:-1;border-radius:calc(3*var(--b));box-shadow:0 6px 14px rgba(0,0,0,.55)}
+.vcard{width:100%;max-width:calc(56*var(--b));height:calc(80*var(--b));margin-top:calc(9*var(--b));display:flex;flex-direction:column;align-items:center;padding:calc(4*var(--b))}
+/* çerçeve resmi ayrı katmanda; iPhone resmi çizmezse bile ahşap rengi görünür */
+.vc-zemin{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(90deg,#6d2407,#8a3410 50%,#6d2407);will-change:transform;border-radius:calc(1.6*var(--b));box-shadow:0 6px 14px rgba(0,0,0,.55)}
 #kvs.on .vcard.me{animation:vsL .55s cubic-bezier(.2,1.4,.4,1) both}
 #kvs.on .vcard.op{animation:vsR .55s .15s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes vsL{from{transform:translateX(-120%) rotate(-8deg)}}@keyframes vsR{from{transform:translateX(120%) rotate(8deg)}}
@@ -768,8 +769,9 @@ html body.ingame:not(.battle) #sideMine .gw{box-shadow:inset 0 0 0 2px #c98b52,0
 @media (orientation:portrait){#kvs{--b:.62vw;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center}.vsmid{grid-column:1/3;grid-row:2}}
 @media (prefers-reduced-motion:reduce){#kvs *{animation:none!important}}
 /* savaşta seçili meydan okuma */
-.chpill{position:fixed;z-index:30;right:var(--SR);bottom:calc(max(6px,env(safe-area-inset-bottom)) + 46px);display:flex;align-items:center;gap:6px;max-width:min(260px,26vw);line-height:1.2;padding:3px 12px 3px 4px;border-radius:16px;background:rgba(40,20,5,.82);box-shadow:inset 0 0 0 1.5px #c9a64f;color:var(--kcream);font:12px 'Balsamiq Sans',sans-serif;pointer-events:none}
-.chpill img{width:26px}.chpill.hidden,body:not(.ingame) .chpill{display:none}
+.chpill{position:fixed;z-index:30;right:var(--SR);bottom:calc(max(6px,env(safe-area-inset-bottom)) + 44px);display:flex;align-items:center;gap:6px;max-width:min(300px,34vw);line-height:1.15;padding:3px 12px 3px 4px;border-radius:16px;background:rgba(40,20,5,.82);box-shadow:inset 0 0 0 1.5px #c9a64f;color:var(--kcream);font:12px 'Balsamiq Sans',sans-serif;pointer-events:none}
+.chpill img{width:22px}.chpill.hidden,body:not(.battle) .chpill{display:none}
+.dhedef{display:flex;align-items:center;gap:6px;padding:3px 8px;border-radius:9px;background:rgba(255,211,77,.14);box-shadow:inset 0 0 0 1.5px #c9a64f;color:var(--kgold);font:700 clamp(11px,1.4vw,16px)/1.12 'Balsamiq Sans',sans-serif}.dhedef img{width:clamp(20px,2.6vw,30px)}
 /* maç sonu sonucu */
 .ovch{margin:2px 0;padding:6px 8px;border-radius:10px;font-size:13px;line-height:1.3}.ovch.ok{background:rgba(60,140,50,.45);box-shadow:inset 0 0 0 1.5px #8ff08f}.ovch.bad{background:rgba(150,40,30,.45);box-shadow:inset 0 0 0 1.5px #ff9a8a}
 /* unvanlarım */
@@ -873,6 +875,9 @@ html body.ingame.battle .banner{top:calc(var(--UST) + 84px)!important;height:58p
 html body.ingame.battle .banner .big{font-size:clamp(15px,1.9vw,26px)!important;line-height:1.08!important}
 html body.ingame.battle .side:not(.show){top:var(--OT)!important}
 #kmid{top:calc(var(--OT) + var(--MM) + 1.5vh)!important}
+/* savaşta sohbet düğmesi silahların üstüne binmesin: sağ alt köşede, seçilen hedef onun üstünde */
+html body.ingame.battle :is(.chatb,.chatpop){right:var(--SR)!important}
+body.ingame.battle .chpill{bottom:76px}
 /* menünün üç büyük düğmesi: uzun yazı kesilmesin */
 .mbtns{padding:0 14px!important;gap:12px!important}
 .mb.kb{letter-spacing:.02em!important;font-size:clamp(13px,1.75vw,26px)!important;gap:6px!important;border-left-width:18px!important;border-right-width:18px!important}
