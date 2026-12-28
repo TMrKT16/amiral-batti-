@@ -15,6 +15,8 @@ body .mbox h3,body .ovbox h2{color:var(--kgold)!important;text-shadow:0 2px 0 #5
 .mbg .scene .pet.canli{opacity:0;transition:none;animation:none}
 .scene .pcanli{position:absolute;pointer-events:none;opacity:0;transform-origin:50% 84%}
 .scene .pcanli.acik{opacity:1}
+/* hayvan ufuktaki geminin (#kship), dumanının ve martıların önünde, topun (#kcan) arkasında durur */
+.mbg .scene .pet,.scene .pcanli,.scene .pvideo{z-index:2}
 /* dokununca oynayan hayvan videosu (hayvan-video.js); kedi güvertedeyken hayvan seçme düğmesi solar */
 .mbg .scene .pet.vid,.scene .pet.vid~.pcanli.acik{opacity:0;transition:none}
 .scene .pvideo{position:absolute;pointer-events:none;opacity:0}
@@ -458,7 +460,7 @@ html body.ingame .endrow .mb.gb{height:30px!important;font-size:12px!important;b
 html body.ingame .cell.miss{background:radial-gradient(circle,rgba(150,235,255,.35) 0 35%,rgba(60,190,240,.18) 60%,transparent 72%)!important}
 html body.ingame .cell.miss::after{inset:4%!important;filter:drop-shadow(0 0 2px #0b7fb8) drop-shadow(0 0 4px rgba(40,200,255,.9))!important}
 /* ana menü: sağ güverte topu ateş eder (deneme) */
-#kcan{position:absolute;left:75.2%;top:51.4%;width:17.2%;height:35.6%;z-index:2;pointer-events:none}
+#kcan{position:absolute;left:75.2%;top:51.4%;width:17.2%;height:35.6%;z-index:3;pointer-events:none}
 #kcan .mz{position:absolute;left:24%;top:-15%;width:36%;aspect-ratio:1;background:url(img/fx-top.webp) 0 0/400% 100% no-repeat;opacity:0}
 #kcan.shoot .mz{animation:kmz .7s steps(1) forwards}
 @keyframes kmz{0%{opacity:1;background-position:33.33% 0}18%{background-position:33.33% 0}40%{background-position:66.67% 0}65%{background-position:100% 0;opacity:.9}100%{opacity:0;background-position:100% 0}}
