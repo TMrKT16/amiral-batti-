@@ -174,7 +174,7 @@ function bak(){ // durum değişince: hangi hayvan, görünsün mü
  if(!olur()){if(acik)goster(false);return}
  if(bosAd&&bosAd!==adi()){bosAd='';bos=0}if(bos>4)return;
  if(!S[adi()]&&pi.classList.contains('sw')){if(acik)goster(false);return} // resim değişmek üzere, eskisini boşuna hazırlama
- if(!(A&&A.ad===adi())&&!cozuldu())return;
+ if(!(A&&A.ad===adi())&&!cozuldu()){if(acik&&A)goster(false);return} // resim değişti: hazırlanana kadar eski karakter değil, yeni resim görünsün
  if(!gl&&!dead){try{if(!gldemo())dead=true}catch(e){dead=true}if(dead)return;pi.after(cv)}
  const boy=yerlestir();if(!boy)return;const ad=adi();
  const yeni=!A||A.ad!==ad||boy>A.boy*1.3;if(yeni){try{kurHayvan(ad,pi,boy)}catch(e){dead=true;goster(false);return}}

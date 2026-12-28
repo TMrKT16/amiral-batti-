@@ -41,5 +41,5 @@ HC.insan=insan;setTimeout(HC.kaptanBasla,350); // hayvanla aynı anda değil, he
 // ok tuşuyla gelecek öteki kaptan ve hayvan, menü açılıp durulduktan sonra önden hazırlanır
 const yan=L=>ad=>{const l=L(),i=l.indexOf(ad),n=l.length;return i<0||n<2?[]:[l[(i+1)%n],l[(i+n-1)%n]]};
 setTimeout(()=>{HC.kaptan&&HC.kaptan.onden(yan(()=>KAPI.CAPS.filter(c=>KAPI.capOpen(c))),c=>`img/kaptan-${c}-menu.webp`);
- HC.hayvan&&HC.hayvan.onden(yan(()=>KAPI.PETS.filter((p,k)=>KAPI.petOpen(k))),p=>`img/hayvan-${p}-menu.webp`)},6000);
+ HC.hayvan&&HC.hayvan.onden(yan(()=>KAPI.PETS.filter((p,k)=>KAPI.petOpen(k))),p=>`img/hayvan-${p}-menu.webp`)},3000);
 })();
