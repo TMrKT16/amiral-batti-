@@ -31,7 +31,7 @@ Object.assign(HC,{don,kay,olc,agir,zincir,tepe,kis,rnd,D});
 /* ---------- hayvanlar ---------- 
    goz: [merkez x,y, yarıçap x,y, kapak rengi, 1=yuvarlak pörtlek kapak]; egil: başın bakındığı açı [derece, yumuşaklık, en az/en çok bekleme sn]
    kur(R): payları bir kez hesaplar, her karede çağrılacak işlevi döndürür. t=saniye, h={bas,num:{...}} */
-const TUM={};HC.ekle=(ad,o)=>{TUM[ad]=o};
+const TUM=HC.tum={};HC.ekle=(ad,o)=>{TUM[ad]=o};
 HC.ekle('papagan',{goz:[[116.5,63.5,16.5,14.5,[.93,.86,.82]]],egil:[9.5,9,1.1,3.2],
  num:{kabar:1.5,kanat:1.3,evet:1.1},
  kur(R){const bas=agir(R,(x,y)=>ss(205,135,y)),yuz=agir(R,(x,y)=>M.exp(-((x-85)**2/3200+(y-80)**2/3600))),bag=agir(R,(x,y)=>ss(168,222,x)*(1-ss(110,135,y))),gov=agir(R,(x,y)=>ss(385,300,y)),gogus=agir(R,(x,y)=>M.exp(-((x-85)**2/6500+(y-250)**2/7000))),
@@ -97,8 +97,8 @@ vec2 bakis(vec2 u,vec4 e){if(e.z<=0.)return vec2(0.);vec2 n=(u-e.xy)/e.zw;return
 void main(){if(g>0.){float a=texture2D(s,v).a*g;gl_FragColor=vec4(gr*a,a);return;}
  vec4 c=texture2D(s,v-bakis(v,e0)-bakis(v,e1));c=goz(c,v,e0,k0,b.x);c=goz(c,v,e1,k1,b.y);c.rgb*=isik;
  if(par>0.){vec2 m=(v-e0.xy)/e0.zw,n=(v-e1.xy)/e1.zw;float p=exp(-dot(m,m)*.55)*(1.-b.x)+exp(-dot(n,n)*.55)*(1.-b.y);c.rgb=min(c.rgb+vec3(.55,.34,.05)*p*par*c.a,vec3(c.a));}gl_FragColor=c;}`;
-/* bir <img>'i canlandırır. o: desen (hangi dosyalar), sinif (tuvalin css sınıfı), pay (kenar boşluğu), ag [sütun,satır], golge [yoğunluk, aşağı kayma], sigdir (object-fit:contain) */
-function canlandir(pi,o0){const PAY=o0.pay,[NX,NY]=o0.ag;let gl,cv,U={},bufP,bufQ,bufI,NI=0,dead=false;
+/* bir <img>'i canlandırır. o: desen (hangi dosyalar), sinif (tuvalin css sınıfı), pay (kenar boşluğu), ag [sütun,satır], golge [yoğunluk, aşağı kayma], sigdir (object-fit:contain), yer: ne zaman oynasın (verilmezse ana menüde), sus: doğruysa gizlenir */
+function canlandir(pi,o0){const PAY=o0.pay,[NX,NY]=o0.ag,yer=o0.yer||(()=>B.classList.contains('inmenu'));let gl,cv,U={},bufP,bufQ,bufI,NI=0,dead=false;
 function gldemo(){cv=document.createElement('canvas');cv.className=o0.sinif;cv.setAttribute('aria-hidden','true');
  gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});if(!gl)return false;
  const pr=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(pr,h)}
@@ -161,7 +161,7 @@ const cozuldu=()=>{const u=pi.src;if(hazir===u||!pi.decode)return true;if(bekle!
 const dolu=()=>{const w=cv.width,p=new Uint8Array(w*4);gl.readPixels(0,cv.height>>1,w,1,gl.RGBA,gl.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)if(p[i]>200)n++;return n>w*.05};
 const birak=()=>{bosAd=A?A.ad:'';if(A)at(A.ad);A=null;bos++;hazir='';if(acik)goster(false)};
 const adi=()=>{const m=o0.desen.exec(pi.src);return m&&TUM[m[1]]?m[1]:null};
-const olur=()=>!dead&&!az.matches&&!B.classList.contains('gfxlo')&&!pi.classList.contains('lock')&&!pi.classList.contains('kjump')&&!!adi()&&pi.complete&&pi.naturalWidth>0;
+const olur=()=>!dead&&!(o0.sus&&o0.sus())&&!az.matches&&!B.classList.contains('gfxlo')&&!pi.classList.contains('lock')&&!pi.classList.contains('kjump')&&!!adi()&&pi.complete&&pi.naturalWidth>0;
 function goster(v){if(!v&&acik){pi.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{pi.style.transition=''}))}acik=v; // resim solmadan, aynı anda yer değiştirsin
  pi.classList.toggle('canli',v);if(cv)cv.classList.toggle('acik',v)}
 function yerlestir(){let w=pi.offsetWidth,h=pi.offsetHeight,x=pi.offsetLeft-w/2,y=pi.offsetTop;const s=pi.offsetParent;if(!w||!s)return 0;const W=s.offsetWidth,H=s.offsetHeight,c=cv.style;
@@ -178,19 +178,20 @@ function bak(){ // durum değişince: hangi hayvan, görünsün mü
  const yeni=!A||A.ad!==ad||boy>A.boy*1.3;if(yeni){try{kurHayvan(ad,pi,boy)}catch(e){dead=true;goster(false);return}}
  cv.classList.toggle('sw',pi.classList.contains('sw'));
  if(!acik||yeni){A.gir=0;ciz(T0,0);if(!dolu()){birak();return}bakT=T0+2;if(!acik)goster(true)}dongu()}
-const calis=()=>acik&&!document.hidden&&B.classList.contains('inmenu')&&!document.querySelector('.mov:not(.hidden)');
+const calis=()=>acik&&!document.hidden&&yer()&&!document.querySelector('.mov:not(.hidden)');
 function dongu(){if(!raf&&calis())raf=requestAnimationFrame(tik)}
 function tik(n){raf=0;if(!calis())return;const d=n-son;if(d>=30){son=n;const dt=M.min(d/1000,.06);T0+=dt;ciz(T0,dt);if(T0>bakT){bakT=T0+4;if(!dolu()){birak();return}}}raf=requestAnimationFrame(tik)}
 new MutationObserver(bak).observe(pi,{attributes:true,attributeFilter:['class','src']});
 new MutationObserver(bak).observe(B,{attributes:true,attributeFilter:['class']});
 pi.addEventListener('load',bak);addEventListener('resize',()=>setTimeout(bak,60));document.addEventListener('visibilitychange',bak);
-az.addEventListener&&az.addEventListener('change',bak);setInterval(()=>{if(B.classList.contains('inmenu')&&!document.hidden)bak()},700);
+az.addEventListener&&az.addEventListener('change',bak);setInterval(()=>{if(yer()&&!document.hidden)bak()},700);
 /* ötekileri menü boştayken sırayla hazırla ki ilk geçişte de takılmasın */
 const bosta=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,250);
 function onden(L){if(!L.length)return;if(!A||!calis()||pi.classList.contains('sw')){setTimeout(()=>onden(L),1500);return}
  const u=L.shift(),m=o0.desen.exec(u),im=new Image();if(!m||!TUM[m[1]]||S[m[1]]){onden(L);return}
  im.src=u;(im.decode?im.decode():new Promise((a,b)=>{im.onload=a;im.onerror=b})).then(()=>new Promise(bosta)).then(()=>{if(A&&!dead&&!S[m[1]])(S[m[1]]=hazirla(m[1],im,A.boy)).im=im}).catch(()=>{}).then(()=>setTimeout(()=>onden(L),350))}
 bak();return{bak,onden,numara,ciz,a:()=>A,tuval:()=>cv}}
+HC.canlandir=canlandir;
 const az=matchMedia('(prefers-reduced-motion:reduce)'),B=document.body;
 const pi=document.getElementById('petImg'),ki=document.getElementById('chImg');
 if(pi){const p=HC.hayvan=canlandir(pi,{desen:/hayvan-(\w+)-menu\.webp$/,sinif:'pcanli',pay:.24,ag:[30,36],golge:[.3,.045],gece:.88});HC.bak=()=>{p.bak();HC.kaptan&&HC.kaptan.bak()};HC.numara=p.numara}
