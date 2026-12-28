@@ -87,7 +87,11 @@ window.kEnd=(res,title)=>{const b=document.body;if(res!=='win'&&res!=='lose'){b.
  ke.className=w?'win':'lose';const eb=window.EF?EF.bol():null,ef=eb!==null&&eb<9;ke.classList.toggle('efb',ef);ke.querySelector('.kbg').src=ef?`img/bolum-${eb+1}.webp`:c==='efendi'?'img/arka-gece.webp':'img/arka.webp';ke.querySelector('.kcap').src=`img/kaptan-${c}-${m}.webp`;ke.querySelector('.kani').src=`img/hayvan-${p}-${m}.webp`;
  ke.querySelector('.kband img').src=w?'img/serit-zafer.webp':'img/bayrak-yenilgi.webp';ke.querySelector('.kband b').textContent=title;
  const co=ke.querySelector('.kcoins');co.replaceChildren();if(w)for(let k=0;k<14;k++){const i=document.createElement('i');i.style.left=(4+Math.random()*92)+'%';i.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';i.style.setProperty('--s',(0.6+Math.random()*.7).toFixed(2));co.append(i)}
- b.classList.remove('kendon');void ke.offsetWidth;b.classList.add('kendon');banner(true)};
+ b.classList.remove('kendon');void ke.offsetWidth;b.classList.add('kendon');banner(true);
+ SV.dur();SP.dur();if(!ef){SV.oynat(c+'-'+m);SP.oynat(p+'-'+m);SH.bagla()}}; // videosu hazır değilse resim / kodla oynayan hayvan görünür
+// maç sonu videoları savaş başladıktan biraz sonra iner, menüye dönünce bellekten atılır
+{let t0=0;setInterval(()=>{const b=document.body.classList;if(b.contains('kendon'))return;if(!b.contains('ingame')){t0=0;SV.bosalt();SP.bosalt();return}
+ t0=t0||Date.now();const eb=window.EF?EF.bol():null;if(Date.now()-t0>6000&&(eb===null||eb===9)){SV.hazirla(capName());SP.hazirla(petName())}},1500)}
 if(ov)new MutationObserver(()=>{const vis=!ov.classList.contains('hidden');
  if(!vis){document.body.classList.remove('kendon');banner(false)}}).observe(ov,{attributes:true,attributeFilter:['class']});
 // nasıl oynanır: papağan anlatıcı + konuşma balonu
