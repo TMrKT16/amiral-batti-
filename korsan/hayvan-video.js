@@ -28,7 +28,7 @@ const olur=()=>!olu&&!az.matches&&!B.classList.contains('gfxlo');
 HC.videoHazirla=ad=>{if(!V[ad]||D[ad]||!olur())return;const d=D[ad]={v:null},v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';
  const url=`video/${ad}-dokun.mp4?v=1`,duz=()=>{v.onerror=()=>setTimeout(()=>{delete D[ad]},20000);v.src=url;v.load();d.v=v};
  fetch(url).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{v.onerror=duz;v.src=URL.createObjectURL(b);v.load();d.v=v}).catch(duz); // blob açılmazsa dosyanın kendisi
- if(!gl)try{if(!kur())olu=true}catch(e){olu=true}};
+ if(!gl)setTimeout(()=>{if(!gl&&!olu)try{if(!kur())olu=true}catch(e){olu=true}},700)};
 HC.videoGelir=ad=>!!V[ad]&&olur();HC.videoHazir=ad=>!!(D[ad]&&D[ad].v&&D[ad].v.readyState>=3);
 const kay=(Y,n)=>{let i=1;while(i<Y.length-1&&Y[i][0]<n)i++;const a=Y[i-1],b=Y[i],t=Math.max(0,Math.min(1,(n-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*t};
 function ciz(v,k){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);const w=v.videoWidth,h=v.videoHeight/2,n=B.classList.contains('gece');
@@ -49,6 +49,7 @@ HC.oynat=(pi,ad,bit,olmaz)=>{const o=V[ad],d=D[ad],ust=pi.offsetParent;if(!o||oy
  v.currentTime=0;v.playbackRate=v.defaultPlaybackRate=o.hiz;const p=v.play();if(p&&p.catch)p.catch(()=>son(false));sira();return true};
 const pi=document.getElementById('petImg');if(!pi)return;
 const bak=()=>{const m=/hayvan-(\w+)-menu\.webp$/.exec(pi.src);if(m&&V[m[1]]&&B.classList.contains('inmenu')&&!pi.classList.contains('lock'))HC.videoHazirla(m[1])};
-new MutationObserver(()=>setTimeout(bak,400)).observe(pi,{attributes:true,attributeFilter:['src','class']});
-if(document.readyState==='complete')setTimeout(bak,1500);else addEventListener('load',()=>setTimeout(bak,1500));
+new MutationObserver(()=>{if(performance.now()>4000)setTimeout(bak,400)}).observe(pi,{attributes:true,attributeFilter:['src','class']});
+// açılışı yormasın diye menü geldikten biraz sonra
+if(document.readyState==='complete')setTimeout(bak,3500);else addEventListener('load',()=>setTimeout(bak,3500));
 })();
