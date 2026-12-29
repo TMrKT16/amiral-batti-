@@ -1,0 +1,102 @@
+/* ===== PARŞÖMEN PENCERELER (2026-12-29, Melih'in seçtiği tarz) =====
+   En son yüklenir ve eski ahşap pencere görünümünü ezer. Ana menü sahnesi, savaş tahtası, hikaye ve karşılaşma ekranı dışarıda.
+   #p_#p_ diye bir öğe yok: seçicinin önceliğini korsan.css'teki !important kurallarının üstüne çıkarır.
+   Resimler: img/pencere, img/sade-kirmizi|mavi|pasif (kesme betiği: proje dosyaları korsan/pencereler/kaynak/kes.py) */
+:root{--pyazi:#4a2a12;--psoluk:#765333;--pbaslik:#5a3018;--pvurgu:#a3281a;--pkutu:rgba(134,84,34,.11);--pcizgi:rgba(134,84,34,.38)}
+/* zemin: 28px'lik resim kenarı, içerik 18px içeride başlar. Krem zemin rengi resim parçalarının ek yerindeki ince çizgiyi gizler.
+   text-size-adjust: iPhone düğme yazılarını kendiliğinden büyütüp pencereyi taşırıyordu */
+html body :is(#p_#p_,.mbox.plate,.overlay .ovbox:not(.tutbox),.frinv,.plate:is(.tasks,.prof,.tmini),.dock){background:#f3e5c3 padding-box!important;border:18px solid transparent!important;border-image:url(img/pencere.webp) 58 fill / 28px stretch!important;-webkit-text-size-adjust:100%;text-size-adjust:100%;color:var(--pyazi)!important;text-shadow:none!important;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+html body :is(#p_#p_,.mbox.plate){padding:4px 8px 6px!important}
+html body :is(#p_#p_,.mbox,.ovbox:not(.tutbox)) :is(h2,h3){color:var(--pbaslik)!important;text-shadow:0 1px 0 rgba(255,250,232,.8)!important;text-align:center;letter-spacing:.01em!important;text-transform:none!important}
+html body :is(#p_#p_,.mbox)>h3{margin:0 24px 2px!important}
+html body :is(#p_#p_,.mbox) .frhd h3{text-align:left}
+html body :is(#p_#p_,.mbox,.ovbox:not(.tutbox),.dock,.frinv) :is(p,.note,label b,.srow>b,.lgsmall,.frtx small){color:var(--pyazi)!important;text-shadow:none!important}
+html body :is(#p_#p_,.mbox,.ovbox:not(.tutbox)) :is(.or2,.ttlp,.pfrank small,.rkl em,.frnote,.frempty,.outex,.a2note,#fbN,.sblog,#ttlN,#achN){color:var(--psoluk)!important;opacity:1}
+html body :is(#p_#p_,.mbox) .outwarn{color:var(--pvurgu)!important}
+html body :is(#p_#p_,.mbox) .or2{letter-spacing:.04em}
+/* çarpı düğmesi çizimdeki gibi köşenin üstünde */
+.kcerc>.mclose{top:-11px;right:max(-13px,calc(50% - 50vw + 4px))}
+/* iç kutular */
+html body :is(#p_#p_,.mbox,.ovbox:not(.tutbox)) :is(.note,.sgrid div,.ach,.accbox,.frrow,.a2st li,#lbList li){background:var(--pkutu)!important;border:1px solid var(--pcizgi)!important;border-radius:10px!important;color:var(--pyazi)!important}
+html body :is(#p_#p_,.mbox) .tourbox{border-top-color:var(--pcizgi)}
+html body :is(#p_#p_,.mbox,.ovbox:not(.tutbox)) :is(.sgrid b,.rkl .cur,.frmy b,.tcode b,.a2st b,.a2note b,#lbList li b){color:var(--pvurgu)!important;text-shadow:none!important}
+html body :is(#p_#p_,.mbox) .sgrid span{color:var(--psoluk)!important}
+html body :is(#p_#p_,.mbox) .ach.got{background:rgba(240,168,24,.2)!important;border-color:#c98a1c!important;box-shadow:none}
+html body :is(#p_#p_,.mbox) .ach:not(.got){opacity:.65}
+html body :is(#p_#p_,.ovbox) #lbList li.me{outline:2px solid var(--pvurgu)}
+html body :is(#p_#p_,.ovbox) #lbMine{color:var(--pyazi)!important}
+html body :is(#p_#p_,.mbox) :is(.a2st .i,.a2st .a2ok){background:#2b7fc4;color:#fff!important}
+html body :is(#p_#p_,.mbox) .tpl span{background:var(--pkutu);border:1px solid var(--pcizgi)}
+html body :is(#p_#p_,.mbox) .tpl span.me{background:#2b7fc4;color:#fff}
+html body :is(#p_#p_,.mbox) .ttl:not(.lock){color:#fff3d6!important}
+html body :is(#p_#p_,.mbox) .ttl.leg{color:#3b1d08!important}
+html body :is(#p_#p_,.mbox) .ttl.lock{background:var(--pkutu)!important;box-shadow:inset 0 0 0 1px var(--pcizgi)!important;color:var(--pyazi)!important;filter:none;opacity:.8}
+html body :is(#p_#p_,.ovbox) .ovch.ok{background:rgba(70,140,50,.18);box-shadow:inset 0 0 0 1.5px #5c9a45;color:#2f5f1d!important}
+html body :is(#p_#p_,.ovbox) .ovch.bad{background:rgba(180,50,35,.13);box-shadow:inset 0 0 0 1.5px #c0604f;color:#8b1c12!important}
+/* yazı kutuları */
+html body :is(#p_#p_,.mbox) :is(input:not([type=range]):not([type=checkbox]),textarea,select){background:#fdf5e0!important;color:var(--pyazi)!important;border:2px solid #c9a775!important;border-radius:10px!important;box-shadow:inset 0 2px 4px rgba(110,65,20,.18)}
+html body :is(#p_#p_,.mbox) :is(input,textarea)::placeholder{color:#8f6f4c;opacity:1}
+html body :is(#p_#p_,.mbox) :is(input:not([type=range]):not([type=checkbox]),textarea,select):focus{outline:none;border-color:#2b7fc4!important}
+html body :is(#p_#p_,.mbox) :is(input[type=range],input[type=checkbox]){accent-color:#c8352a}
+html body :is(#p_#p_,.mbox) .srow.kvol i{color:var(--pyazi)}
+/* ikili seçiciler */
+html body :is(#p_#p_,.mbox) .seg2{background:var(--pkutu)!important;border:2px solid #b98a52!important}
+html body :is(#p_#p_,.mbox) .seg2 button,html body :is(#p_#p_,.ovbox) .seg button{color:var(--pyazi)!important;background:none!important;text-shadow:none!important}
+html body :is(#p_#p_,.ovbox) .seg{background:var(--pkutu);border:2px solid #b98a52;border-radius:99px;gap:0}
+html body :is(#p_#p_,.mbox) .seg2 button.on,html body :is(#p_#p_,.ovbox) .seg button.on{background:linear-gradient(#a5622e,#834618)!important;color:#fff3d6!important}
+/* zorluk seçimi */
+html body :is(#p_#p_,.mbox) .dchoice{background:var(--pkutu)!important;border:2px solid var(--pcizgi)!important;color:var(--pyazi)!important}
+html body :is(#p_#p_,.mbox) .dchoice b{color:var(--pbaslik)!important}
+html body :is(#p_#p_,.mbox) .dchoice small{opacity:1}
+html body :is(#p_#p_,.mbox) .dchoice.sel{border-color:#a5622e!important;box-shadow:none;background:rgba(134,84,34,.2)!important}
+html body :is(#p_#p_,.mbox) .dchoice.car{background:linear-gradient(#e2503c,#c02e22)!important;border-color:#7d1a12!important;color:#fff3d6!important}
+html body :is(#p_#p_,.mbox) .dchoice.car b{color:#fff!important}
+html body :is(#p_#p_,.mbox) #hzSec{background:var(--pkutu);box-shadow:inset 0 0 0 1px var(--pcizgi)}
+html body :is(#p_#p_,.mbox) #hzSec button{color:var(--pyazi);opacity:1}
+html body :is(#p_#p_,.mbox) #hzSec small{color:inherit}
+html body :is(#p_#p_,.mbox) #hzSec button.sel{background:linear-gradient(#a5622e,#834618);border-color:#6b3712;color:#fff3d6}
+/* düğmeler: altın kenarsız, sade (düz renk katman ek yeri çizgisini gizler) */
+html body :is(#p_#p_,.mbox,.ovbox,.frinv,.dock) .mb:not(.ovlink){background:linear-gradient(#2a8fd8,#2a8fd8) center/calc(100% - 10px) calc(100% - 10px) no-repeat border-box!important;border-image:url(img/sade-mavi.webp) 30 fill / 14px stretch!important;filter:drop-shadow(0 2px 3px rgba(70,35,5,.35))!important;color:#fff!important;text-shadow:0 2px 0 rgba(10,40,90,.55)!important}
+html body :is(#p_#p_,.mbox,.ovbox,.frinv,.dock) .mb.pri2{background:linear-gradient(#dc3b2b,#dc3b2b) center/calc(100% - 10px) calc(100% - 10px) no-repeat border-box!important;border-image:url(img/sade-kirmizi.webp) 36 fill / 16px stretch!important;text-shadow:0 2px 0 rgba(100,10,5,.6)!important}
+html body :is(#p_#p_,.mbox,.ovbox,.frinv,.dock) .mb:disabled{background:linear-gradient(#a79c86,#a79c86) center/calc(100% - 10px) calc(100% - 10px) no-repeat border-box!important;border-image:url(img/sade-pasif.webp) 36 fill / 14px stretch!important;opacity:.8;text-shadow:0 1px 0 rgba(60,40,20,.5)!important}
+html body :is(#p_#p_,.mbox,.ovbox,.frinv,.dock) .mb span{text-shadow:inherit!important}
+/* ilerleme çubuğu */
+html body :is(#p_#p_,.mbox,.tasks,.prof) .bar{background:#dcc193;box-shadow:inset 0 1px 3px rgba(90,50,10,.45)}
+/* görev penceresi */
+html body :is(#p_#p_,.tasks) :is(.thead,.tn,.tc,.tleft){color:var(--pyazi)!important;text-shadow:none!important}
+html body :is(#p_#p_,.tasks) .thead{color:var(--pbaslik)!important;border-bottom-color:var(--pcizgi)!important}
+html body :is(#p_#p_,.tasks) .trow{border-bottom-color:rgba(134,84,34,.2)!important}
+html body :is(#p_#p_,.tasks) .tn em{color:var(--pvurgu)!important}
+/* menüdeki profil ve görev düğmesi */
+html body :is(#p_#p_,.prof,.tmini),html body :is(#p_#p_,.prof) :is(.pname,small){color:var(--pyazi)!important;text-shadow:none!important}
+html body :is(#p_#p_,.prof) .prank b,html body :is(#p_#p_,.tmini) em{color:var(--pvurgu)!important;text-shadow:none!important}
+html body :is(#p_#p_,.lb) h2{font-size:clamp(22px,3vw,30px)!important;white-space:nowrap}
+/* hazır mesajlar */
+html body.ingame :is(#p_#p_,.chatpop){background:#f3e5c3!important;border:3px solid #8a5426!important;border-radius:12px!important;clip-path:none!important}
+html body.ingame :is(#p_#p_,.chatpop) button{background:#fdf5e0!important;color:var(--pyazi)!important;border:1.5px solid #c9a775!important}
+/* gemi dizme paneli */
+/* hız: panel her dokunuşta yeniden çizildiği için filtre yerine kutu gölgesi */
+html body :is(#p_#p_,.dock){filter:none!important;border-radius:14px!important;box-shadow:0 6px 14px rgba(0,30,40,.4)!important}
+html body :is(#p_#p_,.dock) .dship{background:var(--pkutu)!important;border-color:var(--pcizgi)!important;color:var(--pyazi)!important;text-shadow:none!important}
+html body :is(#p_#p_,.dock) .dship.sel{border-color:#a5622e!important;background:rgba(134,84,34,.24)!important;box-shadow:none!important}
+html body :is(#p_#p_,.dock) .dship::before{filter:brightness(.36) sepia(.5)}
+html body :is(#p_#p_,.dock) .dship:not(.done) .pips i{filter:brightness(.42) sepia(.5)}
+html body :is(#p_#p_,.mbox) .frbt .frx.arm{border-image-source:url(img/sade-kirmizi.webp)!important;border-image-slice:36 fill!important;background:linear-gradient(#dc3b2b,#dc3b2b) center/calc(100% - 10px) calc(100% - 10px) no-repeat border-box!important}
+html body :is(#p_#p_,.mbox) .frbt .frx.arm span{color:#fff!important}
+.mbox .frdot.req{box-shadow:0 0 0 2px #a5622e}
+html body :is(#p_#p_,.mbox) .ttl{padding:5px 9px!important;border-radius:9px!important}
+html body :is(#p_#p_,.mbox) :is(#p_#p_,.a2st) b.a2ok{color:#fff!important}
+/* yatık telefon: kenar incelir, içerik eskisi kadar sığar */
+@media (max-height:520px){
+html body :is(#p_#p_,.mbox.plate,.overlay .ovbox:not(.tutbox),.frinv,.plate:is(.tasks,.prof,.tmini),.dock){border-width:15px!important;border-image-width:24px!important}
+html body :is(#p_#p_,.mbox.plate){padding:2px 8px 4px!important}
+html body :is(#p_#p_,.mbox)>h3{line-height:1.1;margin-bottom:0!important}
+html body :is(#p_#p_,.dock){border-width:11px 13px!important;border-image-width:18px!important;padding:3px 4px!important}
+html body :is(#p_#p_,.dock) .row{margin:5px 0!important}
+html body :is(#p_#p_,.dock) #dlist{gap:4px 5px!important}
+}
+@media (max-height:430px){html body :is(#p_#p_,#mDiff) .dchoice{padding:1px 14px!important}html body :is(#p_#p_,#mDiff) #hzSec button{min-height:42px;padding:3px 10px}}
+/* tablet görev paneli: başlık ve süre tek satır */
+html body :is(#p_#p_,.tasks) .tleft{white-space:nowrap;letter-spacing:0}
+html body :is(#p_#p_,.tasks) .thead{gap:5px;letter-spacing:0;font-size:clamp(13px,calc(var(--s)*1.25),20px)!important}
+html body :is(#p_#p_,.tasks:not(.pop)){padding:0 0 2px!important}
