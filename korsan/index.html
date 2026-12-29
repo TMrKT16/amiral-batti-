@@ -747,6 +747,10 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <button class="dchoice" data-d="m"><img class="dimg" src="img/zorluk-3.webp" alt=""><b data-t="dM"></b><small data-t="dMd"></small></button>
    <button class="dchoice car" id="bCareer"><img class="dimg" src="img/zorluk-kariyer.webp" alt=""><b data-t="carT"></b><small data-t="carD"></small></button>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
+  <div class="mov hidden" id="mMod"><div class="mbox plate"><h3 data-t="hzT"></h3>
+   <button class="dchoice" data-hz="0"><img class="dimg" src="img/dugme-ikon-online.webp" alt=""><b data-t="hzN"></b><small data-t="hzNd"></small></button>
+   <button class="dchoice" data-hz="1"><img class="dimg" src="img/kum-saati.webp" alt=""><b data-t="hzF"></b><small data-t="hzD"></small></button>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mTour"><div class="mbox plate"><h3 data-t="tourT"></h3>
    <div class="tcode"><span data-t="tourCode"></span><b id="tCode">-----</b><button class="mb gb sm" id="tCopy"><span data-t="copy"></span></button></div>
    <p id="tStat"></p><div class="tpl" id="tPl"></div><div class="tbr" id="tBr"></div>
@@ -1165,8 +1169,8 @@ I18N.de=Object.assign({},I18N.en,{veT:"Erlaubnis eines Erwachsenen",veP:"Für Sp
 {const X={tr:['Arkadaşlarım','Arkadaş ekle'],en:['My friends','Add a friend'],ru:['Мои друзья','Добавить'],de:['Meine Freunde','Hinzufügen']};for(const l in X)Object.assign(I18N[l],{frTabL:X[l][0],frTabA:X[l][1]})}
 let lang='tr';
 function pickLang(l){l=String(l||'').slice(0,2).toLowerCase();if(l==='tr'||l==='az')return'tr';if(['ru','be','kk','uk','uz'].includes(l))return'ru';if(l==='de')return'de';return'en'}
-{const Z={tr:['Normal savaş','⚡ Hızlı savaş','8x8 deniz, 5 gemi, atış başı 10 sn','10x10 deniz, 7 gemi, atış başı 30 sn'],en:['Classic battle','⚡ Quick battle','8x8 sea, 5 ships, 10 s per shot','10x10 sea, 7 ships, 30 s per shot'],ru:['Обычный бой','⚡ Быстрый бой','Море 8x8, 5 кораблей, 10 с на выстрел','Море 10x10, 7 кораблей, 30 с на выстрел'],de:['Normale Schlacht','⚡ Schnelle Schlacht','8x8-Meer, 5 Schiffe, 10 s pro Schuss','10x10-Meer, 7 Schiffe, 30 s pro Schuss']};
- for(const l in Z)[I18N[l].hzN,I18N[l].hzF,I18N[l].hzD,I18N[l].hzNd]=Z[l]}
+{const Z={tr:['Normal savaş','⚡ Hızlı savaş','8x8 deniz, 5 gemi, atış başı 10 sn','10x10 deniz, 7 gemi, atış başı 30 sn','Savaş türünü seç','Hızlı savaş: 8x8 deniz, 5 gemi, atış başı 10 saniye!','Hızlı savaş şu an online oynanamıyor. Normal savaşı deneyebilirsin.'],en:['Classic battle','⚡ Quick battle','8x8 sea, 5 ships, 10 s per shot','10x10 sea, 7 ships, 30 s per shot','Choose your battle','Quick battle: 8x8 sea, 5 ships, 10 seconds per shot!','Quick battle is not available online right now. Try a classic battle.'],ru:['Обычный бой','⚡ Быстрый бой','Море 8x8, 5 кораблей, 10 с на выстрел','Море 10x10, 7 кораблей, 30 с на выстрел','Выбери вид боя','Быстрый бой: море 8x8, 5 кораблей, 10 секунд на выстрел!','Быстрый бой онлайн сейчас недоступен. Попробуй обычный бой.'],de:['Normale Schlacht','⚡ Schnelle Schlacht','8x8-Meer, 5 Schiffe, 10 s pro Schuss','10x10-Meer, 7 Schiffe, 30 s pro Schuss','Wähle deine Schlacht','Schnelle Schlacht: 8x8-Meer, 5 Schiffe, 10 Sekunden pro Schuss!','Die schnelle Schlacht ist online gerade nicht verfügbar. Versuch die normale Schlacht.']};
+ for(const l in Z)[I18N[l].hzN,I18N[l].hzF,I18N[l].hzD,I18N[l].hzNd,I18N[l].hzT,I18N[l].hzIn,I18N[l].hzNo]=Z[l]}
 const t=(k,...a)=>String(window.krOn&&EF.Y.kr[k]&&krOn()?EF.Y.kr[k]:(I18N[lang]||I18N.tr)[k]??I18N.tr[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 function applyLang(){document.documentElement.lang=lang;document.title=t('title1')+' '+t('title2');
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
@@ -1783,7 +1787,7 @@ const sbLog=[];function sbNote(fn,m){sbLog.push(new Date().toTimeString().slice(
 const SB_FATAL=new Set(['nofn','used','w','n','dup','turn','over','round','notready','noopp','nomatch','cell','fleet','touch','taken','notfound','full','code']);
 // korsan: eşleşme/sıralama Amiral Battı'dan ayrı (sunucuda p_game); eski SQL'de parametresiz çağrıya düşer
 const GAME_FN=new Set(['quick_match','enter_room','season','leaderboard']);let noGame=false;
-async function rpc(fn,args,tries){if(GAME_FN.has(fn)&&!noGame){try{return await rpc0(fn,{...args,p_game:'korsan'},tries)}catch(e){if(String(e&&e.message)==='nofn')noGame=true;else throw e}}return rpc0(fn,args,tries)}
+async function rpc(fn,args,tries){const hz=args&&args.p_hz;if(GAME_FN.has(fn)&&(!noGame||hz)){try{return await rpc0(fn,{...args,p_game:'korsan'},tries)}catch(e){if(String(e&&e.message)!=='nofn')throw e;if(hz)throw new Error('nohz');noGame=true}}return rpc0(fn,args,tries)}
 async function rpc0(fn,args,tries){const c=await sbClient();let last='err';
  for(let k=0;k<(tries||1);k++){let ctl=null;try{ctl=new AbortController()}catch(e){}const tm=setTimeout(()=>{try{ctl&&ctl.abort()}catch(e){}},10000);
   let r;try{let q=c.rpc(fn,args);if(ctl&&q.abortSignal)q=q.abortSignal(ctl.signal);r=await Promise.race([q,new Promise(ok=>setTimeout(()=>ok({error:{message:'timeout'}}),11000))])}
@@ -1795,12 +1799,13 @@ async function rpc0(fn,args,tries){const c=await sbClient();let last='err';
   if(/jwt|auth|token|401|expired/i.test(last)){try{const x=await c.auth.refreshSession();if(x.error)await c.auth.signInAnonymously()}catch(e){}}
   if(k<(tries||1)-1)await new Promise(ok=>setTimeout(ok,800*(k+1)))}
  throw new Error(last)}
-async function sbNet(room,role,pre){
+async function sbNet(room,role,pre,hz){
  let info=pre&&pre.id?pre:null;
- for(let k=0;!info&&k<5;k++){try{info=await rpc('enter_room',{p_code:room,p_name:myName(),p_host:role==='host'});if(info&&info.err)throw new Error(info.err)}
+ for(let k=0;!info&&k<5;k++){try{info=await rpc('enter_room',{p_code:room,p_name:myName(),p_host:role==='host',...(hz&&role==='host'?{p_hz:true}:{})});if(info&&info.err)throw new Error(info.err)}
   catch(e){if(e.message==='taken'&&role==='host'){room=newCode();code=room;if(me)lsSet('ab:last',{room,role,m:'sb'});try{if(!ysdk&&!quick)location.hash=room}catch(x){}continue}
-   if(e.message==='notfound'||e.message==='full'){toast(t(e.message==='full'?'roomFull':'notFound'),5000);setTimeout(leave,50);return{send(){},close(){}}}throw e}}
+   if(['notfound','full','nohz'].includes(e.message)){toast(t(e.message==='full'?'roomFull':e.message==='nohz'?'hzNo':'notFound'),5000);setTimeout(leave,50);return{send(){},close(){}}}throw e}}
  if(!info)throw new Error('net');
+ if(me&&mode==='sb'&&code===room){setHz(info.hz);if(HZ&&role==='guest'&&!quick)toast(t('hzIn'),5000)} // savaşın türünü odayı kuran seçer, sunucu bildirir
  const id=info.id;window.sbMid=id;rpc('set_card',{p_card:myCard()}).catch(()=>{});let sbCard=null,sbCardT=0,sbCardN=0;let retryT=0,closed=false,chain=Promise.resolve(),sentReady=-1,inflight=null,pollT=0,beatT=0,refT=0,ch=null,gone=false,claimAt=0,srvRound=null;
  const refresh=()=>{clearTimeout(refT);refT=setTimeout(pull,60)};
  let pseq=0,pdone=0;
@@ -1849,7 +1854,7 @@ async function sbNet(room,role,pre){
  setTimeout(pull,0);
  return{send(){q(push)},say(k){rpc('say',{p_match:id,p_k:k}).catch(()=>{})},ff(){rpc('leave_room',{p_match:id}).then(refresh).catch(()=>{})},claim(){rpc('claim_timeout',{p_match:id}).then(r=>{if(r)refresh()}).catch(()=>{})},
   close(){if(closed)return;closed=true;clearInterval(pollT);clearInterval(beatT);clearTimeout(refT);clearTimeout(retryT);document.removeEventListener('visibilitychange',wake);try{sbc&&ch&&sbc.removeChannel(ch)}catch(e){}rpc('leave_room',{p_match:id}).catch(()=>{})}}}
-async function quickSb(){const x=await rpc('quick_match',{p_name:myName()});return{room:x.code,role:x.role,pre:{id:x.id}}}
+async function quickSb(hz){const x=await rpc('quick_match',{p_name:myName(),...(hz?{p_hz:true}:{})});return{room:x.code,role:x.role,pre:{id:x.id,hz:!!x.hz}}}
 
 // Claude dışında: PeerJS ile doğrudan bağlantı
 function loadPeer(){return new Promise((ok,no)=>{if(!xferOk())return no(new Error('noxfer'));if(window.Peer)return ok();const s=document.createElement('script');s.src=window.PEER_SRC||'https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js';s.onload=()=>ok();s.onerror=()=>no(new Error('peerjs'));document.head.append(s)})}
@@ -1902,37 +1907,40 @@ async function quickDb(){const db=await claude.use('db');const user=await claude
  throw new Error('busy')}
 function qStop(){if(qTimer){clearInterval(qTimer);qTimer=0}
  if(dbq&&mode==='db'&&me&&me.role==='host'){const {ref,uid}=dbq;ref.get().then(sn=>{const d=sn.exists?sn.data():null;if(d&&d.uid===uid)return ref.set({code:'',uid:'',t:0})}).catch(()=>{})}}
-async function findOpponent(retry){au();if(net)leave();$('#bQuick').disabled=true;setConn(t('searching'));await sbWait();sbSleepNote();toast(t('searching'),2500);
- try{const art=isArtifact();const sb=!art&&sbOn();const r=art?await quickDb():sb?await quickSb():await quickPeer();
-  await enter(r.room,r.role,art?'db':sb?'sb':'peer',{quick:true,pre:r.pre});
+async function findOpponent(retry,hz){au();if(net)leave();$('#bQuick').disabled=true;setConn(t('searching'));await sbWait();sbSleepNote();toast(t('searching'),2500);
+ try{const art=isArtifact();const sb=!art&&sbOn();if(hz&&!sb)throw new Error('nohz');const r=art?await quickDb():sb?await quickSb(hz):await quickPeer();
+  await enter(r.room,r.role,art?'db':sb?'sb':'peer',{quick:true,pre:r.pre,hz});
   if(r.role==='host'){const t0=Date.now();qWarn=0;qTimer=setInterval(()=>{if(!quick||opp){qStop();return}
    if(!qWarn&&Date.now()-t0>40000){qWarn=1;toast(t('nobodyYet'),6000)}
    if(r.beat&&dbq){const {ref,uid}=dbq;ref.get().then(sn=>{const d=sn.exists?sn.data():null;if(!d||!d.code||d.uid===uid)return ref.set({code:r.room,uid,t:Date.now()})}).catch(()=>{})}},15000)}}
- catch(e){if(!retry&&sbOn()&&!isArtifact()&&e&&e.message!=='busy'){sbDown=true;$('#bQuick').disabled=false;return findOpponent(true)}toast(t(e&&e.message==='net'?'noConn':'tooBusy'),5000);setConn(t('offline'))}
+ catch(e){if(e&&e.message==='nohz'){toast(t('hzNo'),5000);setConn(t('offline'));$('#bQuick').disabled=false;return}
+  if(!retry&&sbOn()&&!isArtifact()&&e&&e.message!=='busy'){sbDown=true;$('#bQuick').disabled=false;return findOpponent(true,hz)}toast(t(e&&e.message==='net'?'noConn':'tooBusy'),5000);setConn(t('offline'))}
  $('#bQuick').disabled=false}
 
 /* ---------- Oda kurma / katılma ---------- */
 async function enter(room,role,m,opts={}){quick=!!opts.quick;
  lsSet('ab:name',myName());
  if(room!==tmr.room){tmr.room=room;tmr.key='';tmr.afk=0;for(const k in ffd)delete ffd[k]}
- {const b0=m==='bot'?lsGet('ab:bot'):null;setHz(m==='bot'&&botCar()===null&&(b0&&b0.code===room?b0.hz:opts.hz))}
+ {const b0=m==='bot'?lsGet('ab:bot'):null;setHz(m==='bot'?botCar()===null&&(b0&&b0.code===room?b0.hz:opts.hz):m==='sb'&&opts.hz)}
  mode=m;code=room;sbRes={};chatSeen=undefined;arm=null;streakN=0;firstSync=true;seen=new Set();opp=null;lastWinner=null;busy=false;
  const saved=lsGet('ab:doc:'+m+':'+room);me=saved&&saved.role===role&&(!saved.ready||saved.commit||m==='bot')&&(saved.ships||[]).every(x=>FLEET0.some(f=>f.id===x.id))?{...cleanDoc(saved),ships:cleanShips(saved.ships)||[],salt:typeof saved.salt==='string'?saved.salt:null,name:myName()}:newDoc(role);
  const bs=m==='bot'?lsGet('ab:bot'):null;
  if(m==='bot'){if(bs&&bs.v===3&&bs.code===room&&bs.me&&bs.opp){me={...cleanDoc(bs.me),ships:cleanShips(bs.me.ships)||[]};opp={...cleanDoc(bs.opp),ships:cleanShips(bs.opp.ships)||randomFleet(),name:botName()}}else{opp={name:botName(),role:'guest',round:me.round,ships:randomFleet(),ready:true,shots:[],res:[],commit:null,reveal:null,joined:0};}
   net=null;firstSync=false;setConn(t('practice'),true);lsSet('ab:last',{room,role,m});publish()}
  else{lsSet('ab:last',quick?null:{room,role,m});setConn(t('connecting'));
-  try{net=m==='db'?await dbNet(room,role):m==='sb'?await sbNet(room,role,opts.pre):await peerNet(room,role,opts.pre)}catch(e){toast(t('noConn'));setConn(t('offline'));}
+  try{net=m==='db'?await dbNet(room,role):m==='sb'?await sbNet(room,role,opts.pre,opts.hz):await peerNet(room,role,opts.pre)}catch(e){toast(t('noConn'));setConn(t('offline'));}
   if(!ysdk&&!quick&&code)try{location.hash=code}catch(e){}
   if(net&&net.canWrite){const w=await net.canWrite();if(w===false)showDenied()}
   publish()}
  {const st0=sim();if(st0)st0.valid.forEach(v=>seen.add(me.round+':'+v.n+':'+(v.j||0)))}
  render()}
-$('#bQuick').onclick=()=>findOpponent();
+// Online savaş türü: normal ya da hızlı (sunucu yoksa sorulmaz, normal oynanır)
+function modSor(f){au();if(!sbOn()||isArtifact()){f(false);return}for(const b of document.querySelectorAll('#mMod [data-hz]'))b.onclick=()=>{au();SFX.click();$('#mMod').classList.add('hidden');f(b.dataset.hz==='1')};openM('mMod')}
+$('#bQuick').onclick=()=>modSor(z=>findOpponent(false,z));
 $('#sideMine').addEventListener('click',e=>{if(document.body.classList.contains('battle')&&!$('#sideMine').classList.contains('show')){e.stopPropagation();viewPick='mine';render()}},true);
 $('#sideEnemy').addEventListener('click',e=>{if(document.body.classList.contains('battle')&&!$('#sideEnemy').classList.contains('show')){e.stopPropagation();e.preventDefault();viewPick='enemy';render()}},true);
-$('#bNew').onclick=$('#bNewOv').onclick=()=>{leave();findOpponent()};
-$('#bCreate').onclick=async()=>{au();$('#mFriend').classList.add('hidden');await sbWait();sbSleepNote();enter(newCode(),'host',isArtifact()?'db':sbOn()?'sb':'peer')};
+$('#bNew').onclick=$('#bNewOv').onclick=()=>{const z=HZ;leave();findOpponent(false,z)};
+$('#bCreate').onclick=async()=>{au();$('#mFriend').classList.add('hidden');await sbWait();sbSleepNote();modSor(z=>enter(newCode(),'host',isArtifact()?'db':sbOn()?'sb':'peer',{hz:z}))};
 $('#bJoin').onclick=async()=>{au();const c=$('#cin').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(c)){toast(t('code4'));$('#cin').focus();return}$('#mFriend').classList.add('hidden');await sbWait();sbSleepNote();enter(c,'guest',isArtifact()?'db':sbOn()?'sb':'peer')};
 $('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bJoin').click()});
 $('#bBot').onclick=()=>{au();renderDiff();openM('mDiff')};
@@ -2038,6 +2046,8 @@ const CH=[
  ['h_acc','H',e=>e.acc>60,{tr:'%60\'tan yüksek isabet oranıyla kazan',en:'Win with over 60% accuracy',ru:'Победи с точностью выше 60%',de:"Gewinne mit über 60 % Trefferquote"},{tr:'Ölümcül Göz',en:'Deadly Eye',ru:'Смертельный глаз',de:"Tödliches Auge"}]];
 const CH_LEG={tr:'Efsane Korsan',en:'Legendary Pirate',ru:'Легендарный пират',de:"Legendärer Pirat"};
 const CH_BET={E:10,M:20,H:40};
+// hızlı savaşta sorulmayanlar: küçük denizde çok kolay ya da imkânsız olurlar (kalyon yok)
+const CH_NOHZ=new Set(['e_60','e_l4','e_f20','m_45','m_big','m_f10','h_38','h_p45']);
 // karşılaşma ekranındaki kısa hedefler
 const CH_KISA={e_pure:{"tr":"Özel silah kullanma","en":"No special weapons","ru":"Без особого оружия","de":"Ohne Spezialwaffen"},e_60:{"tr":"60 atıştan az","en":"Under 60 shots","ru":"Меньше 60 выстрелов","de":"Unter 60 Schüsse"},e_s3:{"tr":"Art arda 3 isabet","en":"3 hits in a row","ru":"3 попадания подряд","de":"3 Treffer in Folge"},e_l4:{"tr":"En çok 4 gemi kaybet","en":"Lose 4 ships at most","ru":"Потеряй до 4 кораблей","de":"Verliere max. 4 Schiffe"},e_f20:{"tr":"İlk 20 atışta gemi batır","en":"Sink a ship in 20 shots","ru":"Потопи корабль за 20 выстрелов","de":"Schiff in 20 Schüssen versenken"},m_45:{"tr":"45 atıştan az","en":"Under 45 shots","ru":"Меньше 45 выстрелов","de":"Unter 45 Schüsse"},m_s5:{"tr":"Art arda 5 isabet","en":"5 hits in a row","ru":"5 попаданий подряд","de":"5 Treffer in Folge"},m_l2:{"tr":"En çok 2 gemi kaybet","en":"Lose 2 ships at most","ru":"Потеряй до 2 кораблей","de":"Verliere max. 2 Schiffe"},m_big:{"tr":"Önce en büyük gemiyi batır","en":"Sink the biggest ship first","ru":"Сначала потопи самый большой","de":"Größtes Schiff zuerst versenken"},m_f10:{"tr":"İlk 10 atışta gemi batır","en":"Sink a ship in 10 shots","ru":"Потопи корабль за 10 выстрелов","de":"Schiff in 10 Schüssen versenken"},h_38:{"tr":"38 atıştan az","en":"Under 38 shots","ru":"Меньше 38 выстрелов","de":"Unter 38 Schüsse"},h_s7:{"tr":"Art arda 7 isabet","en":"7 hits in a row","ru":"7 попаданий подряд","de":"7 Treffer in Folge"},h_l1:{"tr":"En çok 1 gemi kaybet","en":"Lose 1 ship at most","ru":"Потеряй не больше 1 корабля","de":"Verliere max. 1 Schiff"},h_p45:{"tr":"45 atıştan az, özel silahsız","en":"Under 45 shots, no specials","ru":"До 45 выстрелов, без особого оружия","de":"Unter 45 Schüsse, ohne Spezialwaffen"},h_acc:{"tr":"%60 üstü isabet","en":"Over 60% accuracy","ru":"Точность выше 60%","de":"Über 60 % Treffer"}};
 for(const [l,[a,b,p]] of Object.entries({"tr":["İstersen bir hedef seç ve maçı öyle kazan.","{0} puan ortaya koyarsın. Hedefle kazanırsan +{1} puan ve “{2}” unvanı senin.","+{0} puan"],"en":["Pick a goal if you like and win that way.","You stake {0} points. Win with the goal for +{1} points and the title “{2}”.","+{0} points"],"ru":["Можешь выбрать цель и победить с ней.","Ты ставишь {0} очков. Победи с целью: +{1} и титул «{2}».","+{0} очков"],"de":["Wähle ein Ziel, wenn du magst, und gewinne so.","Du setzt {0} Punkte. Gewinne mit dem Ziel: +{1} und der Titel „{2}“.","+{0} Punkte"]}))Object.assign(I18N[l],{vsAsk:a,vsSel:b,vsPt:p});
@@ -2061,7 +2071,7 @@ function chEnd(oc,st){const d=chGet(),k=chKey();chRes=null;if(!d.act||d.act.k!==
  else{lsSet('ab:ch',d);chRes={ok:0,lost:a.paid,id:C[0]}}}
 function chEndShow(){const el=$('#ovCh');if(!el)return;if(!chRes||!me){el.classList.add('hidden');return}
  el.className='ovch '+(chRes.ok?'ok':'bad');el.textContent=chRes.ok?t('chOk',chRes.g,ttlName(chRes.id)):t('chFail',chRes.lost)}
-function chOffer(){const d=chGet();const out=[];for(const tier of ['E','M','H']){let L=CH.filter(x=>x[1]===tier&&!d.done[x[0]]);if(!L.length)continue;
+function chOffer(){const d=chGet();const out=[];for(const tier of ['E','M','H']){let L=CH.filter(x=>x[1]===tier&&!d.done[x[0]]&&!(HZ&&CH_NOHZ.has(x[0])));if(!L.length)continue;
   const fresh=L.filter(x=>!(d.last||[]).includes(x[0]));if(fresh.length)L=fresh;out.push(L[Math.floor(Math.random()*L.length)])}
  d.last=out.map(x=>x[0]);lsSet('ab:ch',d);return out}
 function chPick(C){const d=chGet();const p=prog0(),floor=RANK_AT[rankOf(p.rp)],bet=CH_BET[C[1]],paid=Math.max(0,Math.min(bet,p.rp-floor));
@@ -2390,8 +2400,8 @@ async function frFromLink(){let c=null,n='';try{const q=new URLSearchParams(loca
  $('#frLkN').onclick=()=>{au();done()};
  $('#frLkY').onclick=async()=>{au();done();try{const r=await rpc0('friend_add',{p_code:c},2);if(r!=='self')toast(t('frFromLink'),5000);setTimeout(()=>{try{onlTick&&onlTick()}catch(e){}},500)}catch(e){toast(t('frInvErr'))}}}
 $('#frCopy').onclick=async()=>{const c=frD&&frD.code;if(!c)return;try{await navigator.clipboard.writeText(t('frShare',c));toast(t('copied'))}catch(e){toast(c)}};
-async function frPlay(f){au();$('#mFr').classList.add('hidden');$('#mFriend').classList.add('hidden');await sbWait();if(!sbOn()){toast(t('frNeedNet'));return}
- await enter(newCode(),'host','sb');let ok=false;
+async function frPlay(f){au();$('#mFr').classList.add('hidden');$('#mFriend').classList.add('hidden');await sbWait();if(!sbOn()){toast(t('frNeedNet'));return}modSor(z=>frPlay2(f,z))}
+async function frPlay2(f,hz){await enter(newCode(),'host','sb',{hz});if(!me||hz&&!HZ)return;let ok=false;
  for(let k=0;k<6&&!ok&&mode==='sb';k++){try{await rpc0('friend_invite',{p_code:f.c},1);ok=true}catch(e){const m=String(e&&e.message);if(m!=='noroom')break;await new Promise(r=>setTimeout(r,1500))}}
  toast(ok?t('frInvSent',f.n):t('frInvErr'),ok?5000:3500)}
 function frShowInv(iv){frCur=iv;frShown.add(iv.id);$('#frInvT').textContent=t('frInv',iv.n);$('#frInv').classList.remove('hidden');try{(SFX.ping||SFX.ready)()}catch(e){}
