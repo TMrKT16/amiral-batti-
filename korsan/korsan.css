@@ -906,3 +906,15 @@ body.hz .kco.kc{grid-template-columns:repeat(8,1fr)}body.hz .kco.kr{grid-templat
 .mnu #hzSec button.sel,#hzSec button.sel{background:rgba(255,211,77,.2);border-color:var(--kgold);color:var(--kgold);opacity:1}
 #hzSec b,#hzSec small{display:block;line-height:1.2}#hzSec small{font-size:12.5px;font-weight:400;color:var(--kcream)}
 @media (max-height:430px){#hzSec{padding:3px}#mDiff .mbox .dimg{width:48px;height:40px}#mDiff .dchoice{padding:3px 14px!important}#mDiff .mbox{gap:5px}}
+
+/* 2026-12-30: hazır mesajlar kum saati, filo paneli ve hedef rozetinin üstünde açılır (maç sonu penceresinin altında) */
+.chatpop{z-index:19}body:not(.ingame) .chatpop{display:none}
+/* hedef rozeti: tutturuldu / kaçtı */
+.chpill{z-index:18}
+.chpill.ok{background:rgba(38,92,30,.92);box-shadow:inset 0 0 0 1.5px #9fd67f;color:#f2ffe6}
+.chpill.no{opacity:.75;box-shadow:inset 0 0 0 1.5px #b98a80;color:#f0cfc4}
+/* maç sonu: şikayet et ve engelle düğmeleri */
+.ovmod{gap:8px!important;align-self:stretch;width:100%}
+.ovmod .ovbtn:is(#p_#p_,.ovbtn){flex:1 1 auto;width:auto!important;min-width:0!important;min-height:36px!important;height:auto!important;margin:0!important;padding:5px 9px!important;border:1.5px solid #6b3712!important;border-image:none!important;border-radius:9px!important;clip-path:none!important;background:linear-gradient(#a5622e,#834618)!important;color:#fff3d6!important;font:700 13px/1.15 'Balsamiq Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-shadow:0 1px 0 rgba(60,25,5,.6)!important;box-shadow:0 2px 3px rgba(70,35,5,.35)!important;cursor:pointer}.ovmod .ovbtn i{font-style:normal}
+.ovmod .ovbtn:is(#p_#p_,.ovbtn):active{filter:brightness(.9)}.ovmod .ovbtn:is(#p_#p_,.ovbtn):disabled{background:#a79c86!important;border-color:#857a66!important;opacity:.8;cursor:default}
+@media (max-height:520px){body.kendon #ov .ovbox :is(#ovP,#ovCh){margin:0!important}.ovmod{gap:6px!important}.ovmod .ovbtn i{display:none}.ovmod .ovbtn:is(#p_#p_,.ovbtn){min-height:34px!important;font-size:12px!important;padding:4px 7px!important}}
