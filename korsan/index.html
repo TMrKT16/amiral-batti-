@@ -655,7 +655,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 .lgsmall{font-size:14px;line-height:1.45;margin:0;text-align:left}.lgsmall a{color:inherit}
 .tmchk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;text-align:left;cursor:pointer}.tmchk a{color:inherit;text-decoration:underline}.tmchk input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0}
 .tmsel{font:inherit;font-size:17px;padding:6px 10px;border-radius:8px;min-width:110px}
-.ovmod{display:flex!important;flex-direction:row;gap:4px 10px;justify-content:center;flex-wrap:wrap;align-items:center}.ovmod.hidden{display:none!important}.ovmod .ovlink{width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;flex:0 0 auto;margin:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;clip-path:none!important;line-height:1.3!important}
+.ovmod{display:flex!important;flex-direction:row;gap:4px 10px;justify-content:center;flex-wrap:wrap;align-items:center}.ovmod.hidden{display:none!important}
 .ovlink{background:none;border:0;color:inherit;opacity:.85;font:inherit;font-size:13px;text-decoration:underline;padding:4px 6px;cursor:pointer}.ovlink:disabled{opacity:.45;text-decoration:none}
 #mLegal .mbox{grid-template-columns:1fr 1fr}#mLegal .mbox>:not(.lglink){grid-column:1/-1}#mLegal .lglink{font-size:15px;line-height:1.2;padding:8px 10px;min-height:52px;text-align:center}
 /* yasal metinler oyunun içinde açılır: üstte Geri + başlık sabit, metin altında kayar */
@@ -665,7 +665,7 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 .docbd h1{font-size:19px;line-height:1.25;margin:14px 0 6px}.docbd h2{font-size:17px!important;text-align:left!important;margin:16px 0 4px}.docbd p{margin:6px 0}.docbd ul,.docbd ol{margin:6px 0;padding-left:20px}.docbd a{color:var(--pvurgu)}.docbd nav{display:flex;flex-wrap:wrap}.docbd nav a{padding:6px 14px 6px 0}.docbd pre{white-space:pre-wrap;font-size:12px}
 .nmrow{display:flex;gap:8px;align-items:center}.nmrow input{flex:1;min-width:0}
 </style>
-<link rel="stylesheet" href="korsan.css?v=68f022f0">
+<link rel="stylesheet" href="korsan.css?v=77a7a8cc">
 <link rel="stylesheet" href="hikaye.css?v=21e058c1"><link rel="stylesheet" href="hikaye-resim.css?v=19f7db2d">
 <link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=a19ea6f5"></head>
 <body>
@@ -818,7 +818,6 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
    <button class="wb dir hidden" id="wDir" aria-label="dir"><span class="wi">→</span><span class="wn" data-t="wDir"></span><em data-t="wDirS"></em></button>
    <button class="wb ad hidden" id="wAd"><span class="wi">📺</span><span class="wn" data-t="wAd"></span></button>
   </div>
-  <div class="chatpop hidden" id="chatPop"></div>
   <div class="bub opp hidden" id="bubOpp"></div><div class="bub me hidden" id="bubMe"></div>
   <div class="boards">
    <div class="side" id="sideMine">
@@ -840,7 +839,8 @@ body :is(p,li,small,.toast,#log div,.srow,.sblog){font-weight:500;letter-spacing
 </main>
 <div class="hidden" id="kvs"><div class="vcard me" id="vsMe"></div><div class="vsmid"><img class="vsx" src="img/vs-dumen.webp" alt="VS"><div class="vsch" id="vsCh"><div class="vsopts" id="vsOpts"></div><p id="vsAsk" aria-live="polite"></p></div><button class="vsgo" id="vsGo"></button></div><div class="vcard op" id="vsOp"></div></div>
 <div class="chpill hidden" id="chPill"><img src="img/papagan-goster.webp" alt=""><span id="chPillT"></span></div>
-<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><p class="ovch hidden" id="ovCh"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><div class="ovmod hidden" id="ovMod"><button class="ovlink" id="bRep">🚩 <span data-t="rpBtn"></span></button><button class="ovlink" id="bBlk">⛔ <span id="bBlkT" data-t="blBtn"></span></button></div><div class="ovmod hidden" id="ovRep"><button class="ovlink" data-why="name"><span data-t="rpName"></span></button><button class="ovlink" data-why="cheat"><span data-t="rpCheat"></span></button><button class="ovlink" data-why="other"><span data-t="rpOther"></span></button></div><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
+<div class="chatpop hidden" id="chatPop"></div>
+<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><p class="ovch hidden" id="ovCh"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><div class="ovmod hidden" id="ovMod"><button class="ovbtn" id="bRep"><i>🚩 </i><span data-t="rpBtn"></span></button><button class="ovbtn" id="bBlk"><i>⛔ </i><span id="bBlkT" data-t="blBtn"></span></button></div><div class="ovmod hidden" id="ovRep"><button class="ovbtn" data-why="name"><span data-t="rpName"></span></button><button class="ovbtn" data-why="cheat"><span data-t="rpCheat"></span></button><button class="ovbtn" data-why="other"><span data-t="rpOther"></span></button></div><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
 <div class="frinv hidden" id="frLk" role="alertdialog"><b id="frLkT"></b><div><button class="mb gb sm pri2" id="frLkY"><span data-t="frLkY"></span></button><button class="mb gb sm" id="frLkN"><span data-t="frLkN"></span></button></div></div>
 <div class="frinv hidden" id="frInv" role="alertdialog"><b id="frInvT"></b><div><button class="mb gb sm pri2" id="frInvY"><span data-t="frYes"></span></button><button class="mb gb sm" id="frInvN"><span data-t="frNo"></span></button></div></div>
 <div class="overlay hidden" id="lbov"><div class="ovbox lb"><button class="mclose" id="lbX" aria-label="x">✕</button>
@@ -1602,7 +1602,7 @@ function radarFx(board,v,mine){if(!me||!opp)return;const [x,y,w]=cellCenter(boar
  if(mine&&kd){const g=me;holdRad.add(v.n);setTimeout(()=>{holdRad.delete(v.n);if(me!==g||!opp)return;render();radarSon(v,true)},kd-150)}else radarSon(v,mine)}
 function radarSon(v,mine){
  if(mine){note(t(v.k?'radYes':'radNo'));try{taskEv('radar',{k:v.k})}catch(e){}if(v.k)achGet('radar')}else{note(t('theyRadar',opp.name,cname(v.i)))}}
-function effect(board,r,mine){if(!me||!opp)return;try{window.kShot&&kShot(r,mine)}catch(e){}if(mine)try{chTrack(r);taskEv('shot',{hit:!!r.hit,sunk:r.sunk||null,w:r.w?WB(r.w):null});if(r.sunk==='u')achGet('carrier');if(WB(r.w)==='air'&&r.sunk)achGet('air');if(r.w&&r.sunk)taskEv('wsink',{});if(r.w==='tor'&&r.hit)achGet('torp')}catch(e){}
+function effect(board,r,mine){if(!me||!opp)return;try{window.kShot&&kShot(r,mine)}catch(e){}if(mine)try{taskEv('shot',{hit:!!r.hit,sunk:r.sunk||null,w:r.w?WB(r.w):null});if(r.sunk==='u')achGet('carrier');if(WB(r.w)==='air'&&r.sunk)achGet('air');if(r.w&&r.sunk)taskEv('wsink',{});if(r.w==='tor'&&r.hit)achGet('torp')}catch(e){}
  if(r.hit){const big=!!r.sunk;shellFx(board,r,mine,(x,y,w)=>{big?SFX.sunk():SFX.boom();hitFx(board,x,y,w,big);if(big)setTimeout(()=>sinkFx(board,r),350)});
   const nm=r.sunk?(mine&&krOn()?krName(r.sunk):shipName(r.sunk)):'';
   if(r.sunk)note(mine?t('sunkT',nm):t('mySunkT',nm))}
@@ -2051,6 +2051,7 @@ const CH_NOHZ=new Set(['e_60','e_l4','e_f20','m_45','m_big','m_f10','h_38','h_p4
 // karşılaşma ekranındaki kısa hedefler
 const CH_KISA={e_pure:{"tr":"Özel silah kullanma","en":"No special weapons","ru":"Без особого оружия","de":"Ohne Spezialwaffen"},e_60:{"tr":"60 atıştan az","en":"Under 60 shots","ru":"Меньше 60 выстрелов","de":"Unter 60 Schüsse"},e_s3:{"tr":"Art arda 3 isabet","en":"3 hits in a row","ru":"3 попадания подряд","de":"3 Treffer in Folge"},e_l4:{"tr":"En çok 4 gemi kaybet","en":"Lose 4 ships at most","ru":"Потеряй до 4 кораблей","de":"Verliere max. 4 Schiffe"},e_f20:{"tr":"İlk 20 atışta gemi batır","en":"Sink a ship in 20 shots","ru":"Потопи корабль за 20 выстрелов","de":"Schiff in 20 Schüssen versenken"},m_45:{"tr":"45 atıştan az","en":"Under 45 shots","ru":"Меньше 45 выстрелов","de":"Unter 45 Schüsse"},m_s5:{"tr":"Art arda 5 isabet","en":"5 hits in a row","ru":"5 попаданий подряд","de":"5 Treffer in Folge"},m_l2:{"tr":"En çok 2 gemi kaybet","en":"Lose 2 ships at most","ru":"Потеряй до 2 кораблей","de":"Verliere max. 2 Schiffe"},m_big:{"tr":"Önce en büyük gemiyi batır","en":"Sink the biggest ship first","ru":"Сначала потопи самый большой","de":"Größtes Schiff zuerst versenken"},m_f10:{"tr":"İlk 10 atışta gemi batır","en":"Sink a ship in 10 shots","ru":"Потопи корабль за 10 выстрелов","de":"Schiff in 10 Schüssen versenken"},h_38:{"tr":"38 atıştan az","en":"Under 38 shots","ru":"Меньше 38 выстрелов","de":"Unter 38 Schüsse"},h_s7:{"tr":"Art arda 7 isabet","en":"7 hits in a row","ru":"7 попаданий подряд","de":"7 Treffer in Folge"},h_l1:{"tr":"En çok 1 gemi kaybet","en":"Lose 1 ship at most","ru":"Потеряй не больше 1 корабля","de":"Verliere max. 1 Schiff"},h_p45:{"tr":"45 atıştan az, özel silahsız","en":"Under 45 shots, no specials","ru":"До 45 выстрелов, без особого оружия","de":"Unter 45 Schüsse, ohne Spezialwaffen"},h_acc:{"tr":"%60 üstü isabet","en":"Over 60% accuracy","ru":"Точность выше 60%","de":"Über 60 % Treffer"}};
 for(const [l,[a,b,p]] of Object.entries({"tr":["İstersen bir hedef seç ve maçı öyle kazan.","{0} puan ortaya koyarsın. Hedefle kazanırsan +{1} puan ve “{2}” unvanı senin.","+{0} puan"],"en":["Pick a goal if you like and win that way.","You stake {0} points. Win with the goal for +{1} points and the title “{2}”.","+{0} points"],"ru":["Можешь выбрать цель и победить с ней.","Ты ставишь {0} очков. Победи с целью: +{1} и титул «{2}».","+{0} очков"],"de":["Wähle ein Ziel, wenn du magst, und gewinne so.","Du setzt {0} Punkte. Gewinne mit dem Ziel: +{1} und der Titel „{2}“.","+{0} Punkte"]}))Object.assign(I18N[l],{vsAsk:a,vsSel:b,vsPt:p});
+for(const [l,[a,b,c,d]] of Object.entries({tr:['Hedef tamam! Şimdi maçı kazan','Hedef kaçtı','Hedefi tutturdun ama maçı kaybettin. Unvan için kazanman da gerekiyordu.','Ortaya konan {0} ün puanı gitti.'],en:['Goal done! Now win the battle','Goal missed','You reached the goal but lost the battle. You also had to win for the title.','The {0} renown you bet is gone.'],ru:['Цель выполнена! Теперь победи','Цель упущена','Цель выполнена, но бой проигран. Для титула нужна и победа.','Поставленные {0} славы потеряны.'],de:['Ziel geschafft! Jetzt gewinne','Ziel verpasst','Du hast das Ziel erreicht, aber verloren. Für den Titel musst du auch gewinnen.','Die gesetzten {0} Ruhmpunkte sind weg.']}))Object.assign(I18N[l],{chNow:a,chGone:b,chMet:c,chBet:d});
 const chL=o=>o[lang]||o.tr;
 const chGet=()=>({done:{},show:[],last:[],act:null,...(lsGet('ab:ch')||{})});
 const chById=id=>CH.find(x=>x[0]===id);
@@ -2058,26 +2059,33 @@ const ttlName=id=>id==='leg'?chL(CH_LEG):chById(id)?chL(chById(id)[4]):'';
 const ttlEarned=()=>{const d=chGet();const L=CH.filter(x=>d.done[x[0]]).map(x=>x[0]);if(L.length===CH.length)L.unshift('leg');return L};
 function ttlShown(){const d=chGet(),e=ttlEarned();let L=(d.show||[]).filter(x=>e.includes(x)).slice(0,3);if(!L.length&&!(d.show||[]).length)L=e.slice(-3).reverse();return L}
 const chKey=()=>me?mode+':'+code+':'+me.round:'';
-let chT={k:'',cur:0,max:0,first:null,firstId:null},chRes=null;
-function chTrack(r){const k=chKey();if(chT.k!==k)chT={k,cur:0,max:0,first:null,firstId:null};
- if(r.w==='rad')return;if(r.hit){chT.cur++;chT.max=Math.max(chT.max,chT.cur)}else chT.cur=0;
- if(r.sunk&&chT.first==null){chT.first=me.shots.length;chT.firstId=r.sunk}}
+let chRes=null;
+// sayım her seferinde kayıtlı atışlardan yapılır: sayfa yenilense de, atışlar üst üste gelse de şaşmaz
+function chOzet(st){const shots=me.shots.filter(x=>x.n<st.next),hs=st.hits.opp.size,ms=st.miss.opp.size;let cur=0,max=0,first=null,firstId=null;
+ for(const v of st.valid){if(v.by!=='me'||v.w==='rad')continue;if(v.hit)max=Math.max(max,++cur);else cur=0;
+  if(v.sunk&&first==null){first=shots.filter(x=>x.n<=v.n).length;firstId=v.sunk}}
+ return{shots:shots.length,wpn:shots.some(x=>x.w),max,first,firstId,lost:st.sunkMe.size,acc:hs+ms?hs/(hs+ms)*100:0}}
+// maç içinde tamamlanabilen hedefler; ötekiler ancak maç bitince belli olur
+const CH_AN=new Set(['e_s3','m_s5','h_s7','e_f20','m_f10','m_big']),CH_ILK={e_f20:20,m_f10:10};
+// ok: hedef tutturuldu, no: artık tutmaz, '': sürüyor
+function chDurum(C,e){const id=C[0];if(CH_AN.has(id)){if(C[2](e))return'ok';return id==='m_big'?(e.first!=null?'no':''):CH_ILK[id]&&e.shots>=CH_ILK[id]?'no':''}
+ return id==='h_acc'||C[2](e)?'':'no'}
 function chEnd(oc,st){const d=chGet(),k=chKey();chRes=null;if(!d.act||d.act.k!==k)return;const C=chById(d.act.id);const a=d.act;d.act=null;
  if(!C){lsSet('ab:ch',d);return}
- const shots=me.shots.filter(x=>x.n<st.next),hs=st.hits.opp.size,ms=st.miss.opp.size,T=chT.k===k?chT:{max:0,first:null,firstId:null};
- const e={shots:shots.length,wpn:shots.some(x=>x.w),max:T.max,first:T.first,firstId:T.firstId,lost:st.sunkMe.size,acc:hs+ms?hs/(hs+ms)*100:0};
+ const e=chOzet(st);
  const ok=oc.res==='win'&&!oc.why&&C[2](e);
  if(ok){d.done[C[0]]=1;const g=a.paid+CH_BET[C[1]]*2;lsSet('ab:ch',d);addRP(g);chRes={ok:1,g,id:C[0]}}
- else{lsSet('ab:ch',d);chRes={ok:0,lost:a.paid,id:C[0]}}}
+ else{lsSet('ab:ch',d);chRes={ok:0,lost:a.paid,id:C[0],tuttu:CH_AN.has(C[0])&&C[2](e)}}}
 function chEndShow(){const el=$('#ovCh');if(!el)return;if(!chRes||!me){el.classList.add('hidden');return}
- el.className='ovch '+(chRes.ok?'ok':'bad');el.textContent=chRes.ok?t('chOk',chRes.g,ttlName(chRes.id)):t('chFail',chRes.lost)}
+ el.className='ovch '+(chRes.ok?'ok':'bad');el.textContent=chRes.ok?t('chOk',chRes.g,ttlName(chRes.id)):chRes.tuttu?t('chMet')+(chRes.lost?' '+t('chBet',chRes.lost):''):t('chFail',chRes.lost)}
 function chOffer(){const d=chGet();const out=[];for(const tier of ['E','M','H']){let L=CH.filter(x=>x[1]===tier&&!d.done[x[0]]&&!(HZ&&CH_NOHZ.has(x[0])));if(!L.length)continue;
   const fresh=L.filter(x=>!(d.last||[]).includes(x[0]));if(fresh.length)L=fresh;out.push(L[Math.floor(Math.random()*L.length)])}
  d.last=out.map(x=>x[0]);lsSet('ab:ch',d);return out}
 function chPick(C){const d=chGet();const p=prog0(),floor=RANK_AT[rankOf(p.rp)],bet=CH_BET[C[1]],paid=Math.max(0,Math.min(bet,p.rp-floor));
  d.act={k:chKey(),id:C[0],paid};lsSet('ab:ch',d);if(paid){p.rp-=paid;lsSet('ab:rank',p);renderProfile()}toast(t('chPicked',bet),3000);try{SFX.coin&&SFX.coin()}catch(e){}vsClose()}
 const chSecili=()=>{const d=chGet();return me&&d.act&&d.act.k===chKey()?chById(d.act.id):null};
-function chPillUpd(){const C=chSecili();$('#chPill').classList.toggle('hidden',!C);if(C)$('#chPillT').textContent=chL(CH_KISA[C[0]]);dockHedef()}
+function chPillUpd(){const C=chSecili(),P=$('#chPill');P.classList.toggle('hidden',!C);if(C){const st=sim(),e=st&&chOzet(st),d=e?chDurum(C,e):'',L=CH_ILK[C[0]];P.classList.toggle('ok',d==='ok');P.classList.toggle('no',d==='no');
+  $('#chPillT').textContent=d==='ok'?t('chNow'):d==='no'?t('chGone'):chL(CH_KISA[C[0]])+(L&&e?` (${e.shots}/${L})`:'')}dockHedef()}
 function dockHedef(){const C=chSecili(),L=$('#dlist');let d=L.querySelector('.dhedef');if(!C){d&&d.remove();return}
  if(!d){d=document.createElement('div');d.className='dhedef';d.innerHTML='<img src="img/papagan-goster.webp" alt=""><span></span>';L.append(d)}d.lastChild.textContent=chL(CH_KISA[C[0]])}
 // Kart
