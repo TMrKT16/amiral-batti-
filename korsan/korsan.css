@@ -864,8 +864,8 @@ html.ustcubuk body.ingame.battle .side.show,html.ustcubuk body.ingame:not(.battl
 html.ustcubuk body.ingame:not(.battle) .banner{top:calc(var(--UST) + 58px)!important}
 html.ustcubuk body.ingame:not(.battle) .dock{top:calc(var(--UST) + 58px + clamp(17px,1.9vw,28px)*2.6)!important;max-height:calc(100dvh - var(--UST) - 58px - clamp(17px,1.9vw,28px)*2.6 - 10px)}
 }
-/* Tablet (4:3'e yakın ekran): savaşta orta sütun dar. Çıkış düğmesi, bağlantı yazısı, sıra yazısı ve küçük tahta üst üste binmesin, alt alta dursun */
-@media (min-height:521px) and (max-aspect-ratio:17/10) and (orientation:landscape){
+/* Bilgisayar ve tablet: savaşta orta sütunda çıkış düğmesi, bağlantı yazısı, sıra yazısı ve küçük tahta üst üste binmesin, alt alta dursun */
+@media (min-height:521px) and (orientation:landscape){
 body.ingame.battle{--OT:calc(var(--UST) + 186px);--MM:min(calc(100vw - var(--KX) - var(--PW) - 40px),calc(100dvh * .36))}
 html body.ingame.battle>header{top:calc(var(--UST) + 8px)!important;left:calc(var(--KX) + 4px)!important;right:calc(var(--PW) + var(--SR) + 14px)!important;display:block!important;height:0;min-height:0}
 html body.ingame.battle>header #snd{position:absolute;right:0;top:0;width:44px!important;height:40px!important}
@@ -875,6 +875,9 @@ html body.ingame.battle .banner{top:calc(var(--UST) + 84px)!important;height:58p
 html body.ingame.battle .banner .big{font-size:clamp(15px,1.9vw,26px)!important;line-height:1.08!important}
 html body.ingame.battle .side:not(.show){top:var(--OT)!important}
 #kmid{top:calc(var(--OT) + var(--MM) + 1.5vh)!important}
+}
+/* Tablet (4:3'e yakın ekran): orta sütun dar */
+@media (min-height:521px) and (max-aspect-ratio:17/10) and (orientation:landscape){
 /* savaşta sohbet düğmesi silahların üstüne binmesin: sağ alt köşede, seçilen hedef onun üstünde */
 html body.ingame.battle :is(.chatb,.chatpop){right:var(--SR)!important}
 body.ingame.battle .chpill{bottom:76px}
