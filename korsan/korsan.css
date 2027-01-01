@@ -276,9 +276,6 @@ html body.ingame .gbar #gOk{background:linear-gradient(#ffe066,#f0a818)!importan
  html body.ingame .dock{border-width:14px!important;border-image-width:14px!important;margin-top:0;max-height:calc(100dvh - 16px)}
  html body.ingame .dock h3{font-size:18px!important}
 }
-/* korsan efekt şeritleri 4 kare */
-html body .spr{background-size:400% 100%!important;animation:sprk var(--d,.9s) steps(4,jump-none) forwards!important}
-html body .spr.boom{mix-blend-mode:normal!important}
 /* hava: çizgi yağmur YOK; fırtına = kararan gök + su halkaları + şimşek */
 body.wx-rain #wx i.r{display:none!important}
 body.ingame.wx-rain #kmapbg{filter:brightness(.62) saturate(.8) contrast(1.05)}
