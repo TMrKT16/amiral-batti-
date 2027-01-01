@@ -1771,9 +1771,9 @@ function showDenied(){toast(t('denied'),7000);setConn(t('viewOnly'))}
 // Supabase: sunucu doğrulamalı çevrimiçi oyun (gemiler sunucuda gizli, her atışı sunucu karara bağlar)
 let sbDown=false,sbWarned=false;
 const sbOn=()=>!!(window.SB_URL&&window.SB_KEY)&&!isArtifact()&&!sbDown&&xferOk();
-let onlT=0,noSocial=false;async function onlTick(){clearTimeout(onlT);onlT=setTimeout(onlTick,mode||noSocial?30000:15000);const el=$('#onl');if(!el)return;
- if(!sbOn()||document.hidden||window.YT_BUILD){el.classList.add('hidden');return}
- if(!noSocial){try{const r=await rpc0('social_ping',{p_name:myName(),p_busy:!!mode},1);frData(r);const n=r&&r.n;if(Number.isInteger(n)&&n>0){$('#onlN').textContent=t('online',n);el.classList.remove('hidden')}else el.classList.add('hidden');return}
+let onlT=0,noSocial=false;const onlKur=()=>{clearTimeout(onlT);onlT=setTimeout(onlTick,frSik()&&!(mode&&opp)?5000:mode||noSocial?30000:15000)};async function onlTick(){onlKur();const el=$('#onl');if(!el)return;
+ if(!sbOn()||document.hidden||window.YT_BUILD){el.classList.add('hidden');frDinle();return}
+ if(!noSocial){try{const r=await rpc0('social_ping',{p_name:myName(),p_busy:!!mode},1);frData(r);frDinle();onlKur();const n=r&&r.n;if(Number.isInteger(n)&&n>0){$('#onlN').textContent=t('online',n);el.classList.remove('hidden')}else el.classList.add('hidden');return}
   catch(e){if(String(e&&e.message)==='nofn')noSocial=true;else{el.classList.add('hidden');return}}}
  try{const n=await rpc('ping_online',{},1);if(Number.isInteger(n)&&n>0){$('#onlN').textContent=t('online',n);el.classList.remove('hidden')}else el.classList.add('hidden')}catch(e){el.classList.add('hidden')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)onlTick()});setTimeout(onlTick,2500);
@@ -1974,7 +1974,7 @@ for(const b of document.querySelectorAll('#mDiff [data-d]'))b.onclick=()=>{au();
 for(const b of document.querySelectorAll('#hzSec button'))b.onclick=()=>{au();SFX.click();lsSet('ab:hz',+b.dataset.hz);renderDiff()};
 $('#bCopy').onclick=async()=>{const codeOnly=isArtifact()||!!ysdk;const txt=codeOnly?code:location.href.split('#')[0]+'#'+code;
  try{await navigator.clipboard.writeText(txt);toast(codeOnly?t('codeCopied',code):t('linkCopied'))}catch(e){toast(t('codeIs',code))}};
-function leave(){try{vsClose()}catch(e){}qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle','kbattle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;setHz(false);clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');setConn(t('offline'));gpSet(false);showStats();render()}
+function leave(){try{vsClose()}catch(e){}qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle','kbattle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;setHz(false);clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');setConn(t('offline'));gpSet(false);showStats();render();clearTimeout(onlT);onlT=setTimeout(onlTick,800)}
 $('#bLeave').onclick=leave;$('#bHome').onclick=leave;
 $('#bAgain').onclick=()=>{const r=Math.max(me.round,opp?opp.round:0)+(opp&&opp.round>me.round?0:1);
  me={...me,round:r,ships:[],ready:false,shots:[],res:[],commit:null,reveal:null,salt:null};lastWinner=null;$('#ov').classList.add('hidden');
@@ -2358,6 +2358,15 @@ async function start(){
 
 // ===== Arkadaşlar: kod ile ekleme, çevrim içi durumu, maça davet =====
 let frD=null,frShown=new Set(),frCur=null,frInvT=0,frDelArm=null;
+// Davet zili: her oyuncu kendi koduna açılmış kanalı dinler. Davet ya da ret olunca karşı tarafın zili çalınır, o da sunucuya hemen sorar.
+// Zil bilgi taşımaz (daveti yine sunucu doğrular). Yalnız arkadaşı olan dinler; zil kurulamazsa 5 sn'de bir sorulur.
+let frCh=null,frChK='',frZil=false,frZilT=0,frZilS=0;
+const frSik=()=>!frZil&&sbOn()&&!!frD&&(frD.fr||[]).some(f=>f.st==='ok'&&f.ago<75);
+async function frDinle(){const k=sbOn()&&frD&&/^[A-Z0-9]{6}$/.test(frD.code||'')&&(frD.fr||[]).some(f=>f.st==='ok')?frD.code:'';if(k===frChK)return;frChK=k;frZil=false;
+ const eski=frCh;frCh=null;try{if(eski&&sbc)sbc.removeChannel(eski)}catch(e){}if(!k)return;
+ try{const c=await sbClient();if(frChK!==k)return;const ch=frCh=c.channel('fr-'+k);ch.on('broadcast',{event:'zil'},frCaldi).subscribe(s=>{if(frCh===ch)frZil=s==='SUBSCRIBED'})}catch(e){if(frChK===k)frChK=''}}
+function frCaldi(){if(frZilT)return;frZilT=setTimeout(()=>{frZilT=0;frZilS=Date.now();onlTick()},Math.max(0,1500-(Date.now()-frZilS)))} // art arda çalınırsa en çok 1,5 sn'de bir sorulur
+function frCal(k){if(!/^[A-Z0-9]{6}$/.test(k||'')||!sbOn())return;try{fetch(SBU()+'/realtime/v1/api/broadcast',{method:'POST',keepalive:true,headers:{apikey:window.SB_KEY,Authorization:'Bearer '+window.SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({messages:[{topic:'fr-'+k,event:'zil',payload:{},private:false}]})}).catch(()=>{})}catch(e){}}
 function frAgo(s){if(s<120)return t('frNow');const m=Math.round(s/60);if(m<60)return t('frM',m);const h=Math.round(m/60);if(h<48)return t('frH',h);return t('frD',Math.round(h/24))}
 function frData(r){if(!r||typeof r!=='object')return;frD=r;$('#iFr').classList.remove('hidden');$('#frCode').textContent=r.code||'------';
  const fr=r.fr||[];const nIn=fr.filter(f=>f.st==='in').length+(r.inv||[]).length;const b=$('#frBadge');b.textContent=nIn>9?'9+':nIn;b.classList.toggle('hidden',!nIn);
@@ -2422,14 +2431,14 @@ async function frFromLink(){let c=null,n='';try{const q=new URLSearchParams(loca
 $('#frCopy').onclick=async()=>{const c=frD&&frD.code;if(!c)return;try{await navigator.clipboard.writeText(t('frShare',c));toast(t('copied'))}catch(e){toast(c)}};
 async function frPlay(f){au();$('#mFr').classList.add('hidden');$('#mFriend').classList.add('hidden');await sbWait();if(!sbOn()){toast(t('frNeedNet'));return}modSor(z=>frPlay2(f,z))}
 async function frPlay2(f,hz){await enter(newCode(),'host','sb',{hz});if(!me||hz&&!HZ)return;let ok=false;
- for(let k=0;k<6&&!ok&&mode==='sb';k++){try{await rpc0('friend_invite',{p_code:f.c},1);ok=true}catch(e){const m=String(e&&e.message);if(m!=='noroom')break;await new Promise(r=>setTimeout(r,1500))}}
+ for(let k=0;k<6&&!ok&&mode==='sb';k++){try{await rpc0('friend_invite',{p_code:f.c},1);ok=true;frCal(f.c)}catch(e){const m=String(e&&e.message);if(m!=='noroom')break;await new Promise(r=>setTimeout(r,1500))}}
  toast(ok?t('frInvSent',f.n):t('frInvErr'),ok?5000:3500)}
 function frShowInv(iv){frCur=iv;frShown.add(iv.id);$('#frInvT').textContent=t('frInv',iv.n);$('#frInv').classList.remove('hidden');try{(SFX.ping||SFX.ready)()}catch(e){}
  clearTimeout(frInvT);frInvT=setTimeout(()=>frHideInv(),60000)}
 function frHideInv(){clearTimeout(frInvT);$('#frInv').classList.add('hidden');frCur=null}
 $('#frInvY').onclick=async()=>{const iv=frCur;frHideInv();if(!iv)return;au();try{await rpc0('invite_reply',{p_id:iv.id,p_ok:true},1)}catch(e){}
  if(mode)leave();for(const m of document.querySelectorAll('.mov'))m.classList.add('hidden');await sbWait();enter(iv.room,'guest','sb')};
-$('#frInvN').onclick=async()=>{const iv=frCur;frHideInv();if(iv)try{await rpc0('invite_reply',{p_id:iv.id,p_ok:false},1)}catch(e){}};
+$('#frInvN').onclick=async()=>{const iv=frCur;frHideInv();if(iv)try{await rpc0('invite_reply',{p_id:iv.id,p_ok:false},1);frCal(iv.c)}catch(e){}};
 function frEndBtn(){const b=$('#bAddFr');b.disabled=false;b.classList.toggle('hidden',!(mode==='sb'&&window.sbMid&&frD&&!tourCtx));const sp=b.querySelector('span');if(sp)sp.textContent=t('frAddOpp');modEndBtn()}
 $('#bAddFr').onclick=async()=>{const b=$('#bAddFr');if(b.disabled||!window.sbMid)return;b.disabled=true;au();
  try{const r=await rpc0('friend_add_opp',{p_match:window.sbMid},1);toast(r==='ok'?t('frNowFr'):t('frSentT'));b.querySelector('span').textContent=(r==='ok'?t('frFr'):t('frSentS'))+' ✓';onlTick()}
