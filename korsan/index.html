@@ -695,6 +695,7 @@ body.aciliyor{background:#0b3a53!important}
 #acl .acb div{height:100%;border-radius:99px;overflow:hidden}
 #acl .acb i{display:block;height:100%;border-radius:99px;background:linear-gradient(#ffe98a,#ffc928 45%,#ee9a0c);box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -2px 2px rgba(140,60,0,.35);transform:translateX(-100%);will-change:transform}
 #acl p{position:relative;margin:clamp(10px,3.4vh,22px) 0 0;min-height:1.3em;text-align:center;font:400 clamp(19px,5.8vh,34px)/1.3 sans-serif;font-family:'Lilita One','Balsamiq Sans',sans-serif!important;letter-spacing:.03em;color:#ffdf6b;text-shadow:0 2px 0 #4a1e02,1px 1px 0 #4a1e02,-1px -1px 0 #4a1e02,1px -1px 0 #4a1e02,-1px 1px 0 #4a1e02,0 4px 10px rgba(0,0,0,.55)}
+#acl.sor{cursor:pointer}#acl.sor p{animation:acd 1.1s ease-in-out infinite alternate}@keyframes acd{from{transform:scale(1)}to{transform:scale(1.07)}}
 #acl.ru p{font-weight:700;font-family:'Balsamiq Sans',sans-serif!important}
 @media(prefers-reduced-motion:reduce){#acl .acg{transition:none;transform:none}}
 </style>
@@ -703,9 +704,15 @@ body.aciliyor{background:#0b3a53!important}
 <div id="acl" role="progressbar" aria-label="Cannon Clash: Pirates"><div class="acz"></div><div class="acg"><img alt=""><img alt=""><b>PIRATES</b></div><div class="acb"><div><i></i></div></div><p></p></div>
 <script>
 /* ===== GİRİŞ EKRANI: menünün resimleri, yazı tipleri ve kodu hazır olana kadar durur; çubuk gerçekten inen dosyalara göre dolar.
-   Ağır işler (müzik, deniz videosu, martı, öteki kaptanlar) __acl.sonra(...) ile menü görününce başlar. */
+   Menü hazır olunca deniz videosu ve menü müziği de burada iner (__acl.hazirla) ve menü onlarla açılır; bağlantı yavaşsa beklenmez.
+   iPhone dokunmadan ses çaldırmaz: müzik hazırsa son adımda "dokun" yazar. Öteki ağır işler (martı, öteki kaptanlar) __acl.sonra(...) ile menü görününce başlar. */
 window.__acl=(()=>{const D=document,B=D.body,E=D.getElementById('acl'),T0=performance.now(),W=[],ls=k=>{try{return JSON.parse(localStorage.getItem('abk:'+k))}catch(e){return null}};
-const o={acik:true,sonra(f){o.acik?W.push(f):f()}};
+const H=[],o={acik:true,sonra(f){o.acik?W.push(f):f()},hazirla(f){agT||!o.acik?f():H.push(f)}};let agT=0;
+// menüden sonra inen iki büyük dosya: w çubuktaki payı, f inen oran, ok hazır (oynuyor / çözüldü)
+const A={deniz:{w:420,f:0,ok:matchMedia('(prefers-reduced-motion:reduce)').matches||ls('gfx')==='lo'||!!(navigator.connection&&navigator.connection.saveData)},muzik:{w:260,f:0,ok:ls('snd')===false}},AL=Object.values(A).filter(a=>!a.ok);
+o.oldu=k=>{A[k].ok=true;A[k].f=1};
+// dosyayı indirirken çubuğu ilerletir
+o.indir=(u,k)=>fetch(u).then(async r=>{if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0;if(!n||!r.body||!r.body.getReader)return r.blob();const q=r.body.getReader(),P=[];let b=0;for(;;){const{done,value}=await q.read();if(done)break;P.push(value);b+=value.length;A[k].f=Math.max(A[k].f,Math.min(.95,b/n))}return new Blob(P,{type:r.headers.get('content-type')||''})});
 const l0=String(ls('lang')||navigator.language||'tr').slice(0,2).toLowerCase(),dil=l0==='tr'||l0==='az'?'tr':['ru','be','kk','uk','uz'].includes(l0)?'ru':l0==='de'?'de':'en';
 const Y={tr:['Tayfa toplanıyor…','Toplar dolduruluyor…','Yelkenler açılıyor…','Demir alınıyor!'],en:['Gathering the crew…','Loading the cannons…','Raising the sails…','Anchors aweigh!'],
  de:['Die Crew kommt an Bord…','Kanonen werden geladen…','Segel werden gesetzt…','Anker lichten!'],ru:['Собираем команду…','Заряжаем пушки…','Поднимаем паруса…','Снимаемся с якоря!']}[dil];
@@ -728,22 +735,33 @@ const dcl=new Promise(r=>D.readyState==='loading'?D.addEventListener('DOMContent
 yazi().catch(()=>{});is(110,dcl);is(70,dcl.then(yazi));
 // menü çizildi mi (boot) ve ekrandaki resimler tamam mı
 const acildi=()=>(B.dataset.m||B.classList.contains('ingame'))&&[...D.querySelectorAll('#scene>img,#chImg,.prof img,.mright img,.mbtns img')].every(i=>i.complete||!i.offsetWidth);
-const bar=E.querySelector('.acb i'),yaz=E.querySelector('p');let g=0,son=T0,n=-1,bitti=false;
+for(const a of AL)top+=a.w;
+const bar=E.querySelector('.acb i'),yaz=E.querySelector('p');let g=0,son=T0,n=-1,bitti=false,soruldu=false;
+const fare=matchMedia('(hover:hover) and (pointer:fine)').matches,DOKUN={tr:'Oyuna girmek için '+(fare?'tıkla':'dokun'),en:(fare?'Click':'Tap')+' to play',de:'Zum Spielen '+(fare?'klicken':'tippen'),ru:'Нажми, чтобы играть'}[dil];
+// müzik inmiş ama tarayıcı dokunmadan çaldırmıyorsa (iPhone) bir dokunuş istenir; yükleme sürerken dokunulduysa sorulmaz
+const sor=()=>{if(!AL.includes(A.muzik)||!A.muzik.ok||B.classList.contains('ingame')||!window.KS||!KS.sessiz())return false;if(!soruldu){soruldu=true;n=99;yaz.textContent=DOKUN;E.classList.add('sor')}return true};
+// "click" beklenir: parmak kalkarken kapanırsa dokunuş alttaki menü düğmesine geçer
+const dokun=()=>{if(window.KS&&KS.uyan)KS.uyan();if(soruldu)setTimeout(kapat,A.deniz.bekliyor?450:60)};
+o.engel=()=>{A.deniz.bekliyor=true;o.oldu('deniz')};E.addEventListener('click',dokun);addEventListener('keydown',()=>{if(o.acik)dokun()});
 let yT=0;
 // her yazı en az yarım saniye durur
 const metin=t=>{const k=Math.min(Y.length-1,g*Y.length|0);if(k===n||n>=0&&t-yT<550)return;n=k;yT=t;yaz.textContent=Y[k];if(k&&yaz.animate)try{yaz.animate([{opacity:.2},{opacity:1}],220)}catch(e){}};
-function kapat(){if(!o.acik)return;o.acik=false;B.classList.remove('aciliyor');E.classList.add('git');setTimeout(()=>E.remove(),500);for(const f of W.splice(0))try{f()}catch(e){console.error(e)}
+function agir(){if(agT)return;agT=performance.now();for(const f of H.splice(0))try{f()}catch(e){console.error(e)}}
+function kapat(){if(!o.acik)return;agir();o.acik=false;B.classList.remove('aciliyor');E.classList.add('git');setTimeout(()=>E.remove(),500);for(const f of W.splice(0))try{f()}catch(e){console.error(e)}
  // kapalı pencerelerin resimleri menü durulunca teker teker iner ki açılınca beklemesin
  setTimeout(function isit(){const i=D.querySelector('img[loading=lazy]');if(i){i.loading='eager';setTimeout(isit,120)}},5000)}
-function kare(t){if(!o.acik)return;const dt=Math.max(0,Math.min(100,t-son));son=t;const gec=t-T0;if(!bitti&&gec>1000&&(!kalan&&acildi()||gec>15000))bitti=true;
- const h=bitti?1:Math.min(.97,Math.max(var_/top*.97,gec/1000*.06/(1+gec/4000)));g+=Math.max(0,h-g)*(1-Math.exp(-dt/(bitti?90:200)));bar.style.transform=`translateX(${(g*100-100).toFixed(2)}%)`;metin(t);
- if(bitti&&g>.992)kapat()}
+function kare(t){if(!o.acik)return;const dt=Math.max(0,Math.min(100,t-son));son=t;const gec=t-T0;const menu=!kalan&&acildi(),mac=B.classList.contains('ingame');if(menu&&!mac)agir();
+ if(!bitti&&gec>1000){const el=performance.now()-agT,f=AL.reduce((x,a)=>x+a.f*a.w,0)/(AL.reduce((x,a)=>x+a.w,0)||1);
+  // 9 sn'de inmeyecekse beklenmez: menü resimle açılır, video ve müzik gelince başlar
+  bitti=menu?mac||AL.every(a=>a.ok)||el>8000||el>2000&&f<el/9000:gec>15000}
+ const h=bitti?1:Math.min(.97,Math.max((var_+AL.reduce((x,a)=>x+a.f*a.w,0))/top*.97,gec/1000*.06/(1+gec/4000)));g+=Math.max(0,h-g)*(1-Math.exp(-dt/(bitti?90:200)));bar.style.transform=`translateX(${(g*100-100).toFixed(2)}%)`;if(!soruldu)metin(t);
+ if(bitti&&g>.992&&!sor())kapat()}
 requestAnimationFrame(function r(t){kare(t);if(o.acik)requestAnimationFrame(r)});
 const yd=setInterval(()=>{if(!o.acik)clearInterval(yd);else if(performance.now()-son>400)kare(performance.now())},250); // sekme arkadaysa ya da çizim takılırsa da menü açılır
 return o})();
 </script>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="korsan.css?v=e17c4beb">
+<link rel="stylesheet" href="korsan.css?v=04218e65">
 <link rel="stylesheet" href="hikaye.css?v=21e058c1"><link rel="stylesheet" href="hikaye-resim.css?v=19f7db2d">
 <link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=a19ea6f5">
 <header>
@@ -3032,9 +3050,9 @@ if(!isArtifact()&&!YT&&!document.querySelector('script[src*="sdk.js"]')){documen
 else (function wait(){if(isArtifact()||window.YaGames||YT||tries++>12)basla();else setTimeout(wait,120)})();
 }
 </script>
-<script src="korsan.js?v=c97f68f1"></script>
+<script src="korsan.js?v=261d68d1"></script>
 <script src="hayvan-canli.js?v=e691b56c"></script><script src="kaptan-canli.js?v=7aeb402e"></script><script src="murekkep-canli.js?v=3879c33a"></script><script src="efendi-canli.js?v=66430b9b"></script><script src="hayvan-video.js?v=3867c397"></script><script src="mac-sonu-video.js?v=c6be0110"></script><script src="mac-sonu-hayvan.js?v=301d95d9"></script>
-<script src="menu-deniz.js?v=7cbb8f57"></script><script src="menu-marti.js?v=a88ba59b"></script>
+<script src="menu-deniz.js?v=30853147"></script><script src="menu-marti.js?v=a88ba59b"></script>
 <script src="hikaye-dil.js?v=6f2a04f0"></script>
 <script src="hikaye.js?v=0d642111"></script>
 </body>

@@ -107,7 +107,7 @@ const KS=(()=>{
   for(const k of ['mus','amb','fx','vo']){const g=ctx.createGain();g.gain.value=vol(k);g.connect(m);bus[k]=g}
   bus.duck=ctx.createGain();bus.duck.connect(bus.mus);bus.duckA=ctx.createGain();bus.duckA.connect(bus.amb);return ctx}
  function load(n){if(buf[n])return Promise.resolve(buf[n]);if(loading[n])return loading[n];if(!init())return Promise.reject();
-  return loading[n]=(raw[n]?Promise.resolve(raw[n]):fetch('ses/'+n+'.mp3').then(r=>r.arrayBuffer()).then(a=>{if(/^(muzik|ortam)-/.test(n))raw[n]=a;return a})).then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a.slice(0),res,rej))).then(b=>{
+  return loading[n]=(raw[n]?Promise.resolve(raw[n]):(__acl.acik&&/^muzik-/.test(n)?__acl.indir('ses/'+n+'.mp3','muzik').then(b=>new Response(b).arrayBuffer()):fetch('ses/'+n+'.mp3').then(r=>r.arrayBuffer())).then(a=>{if(/^(muzik|ortam)-/.test(n))raw[n]=a;return a})).then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a.slice(0),res,rej))).then(b=>{
    // mp3 baş/son boşluğunu bul (döngü kesintisiz olsun)
    const d=b.getChannelData(0);let s=0,e=d.length-1;while(s<d.length&&Math.abs(d[s])<2e-4)s++;while(e>s&&Math.abs(d[e])<2e-4)e--;b._s=s/b.sampleRate;b._e=(e+1)/b.sampleRate;return buf[n]=b})}
  function resume(){if(ctx&&ctx.state!=='running'&&ctx.state!=='closed'&&!muted&&ok()&&!document.hidden)ctx.resume().catch(()=>{})}
@@ -134,7 +134,7 @@ const KS=(()=>{
   (function nx(){const n=L.shift();if(n)load(n).catch(()=>{}).then(()=>setTimeout(nx,150))})()}
  // zafer/yenilgi müziği: maç sonu ekranı kapanınca söner, yeni müziğin üstüne binmez
  let jin=null;function endJ(){const o=jin;jin=null;if(!o)return;o.dead=1;if(o.src){const t=ctx.currentTime;o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+.5);try{o.src.stop(t+.55)}catch(e){}}}
- function tick(hiz){if(!ctx||muted||window.__acl.acik)return;resume();if(!ok()){if(mus){kill(mus);mus=null}if(amb){kill(amb);amb=null}return}
+ function tick(hiz){if(!ctx||muted||__acl.acik&&!hazirM)return;resume();if(!ok()){if(mus){kill(mus);mus=null}if(amb){kill(amb);amb=null}return}
   const b=document.body.classList;let m='',a='';if(jin){if(b.contains('kendon'))jin.seen=1;else if(jin.seen)endJ()}
   if(b.contains('kendon')){m='';a=''}
   else if(b.contains('ingame')){preFx();let fin=false;try{const o=A().opp;fin=A().mode==='bot'&&o&&/Kraken|Кракен/.test(o.name||'')}catch(e){}m=capName()==='efendi'?(window.krOn&&krOn()?'muzik-efendi-kraken':'muzik-efendi-savas'):fin?'muzik-final':'muzik-savas';a=b.contains('wx-rain')?'ortam-firtina':b.contains('tod-night')?'ortam-gece':'ortam-dalga'}
@@ -146,10 +146,12 @@ const KS=(()=>{
   if(!amb||amb.n!==a){const old=amb;amb=a?loopTo(old,a,'amb',1.5):(old&&loopTo(old,'','amb',.6),null)}
   // ara sıra martı / gıcırtı
   if(a&&!b.contains('wx-rain')&&Math.random()<(b.contains('tod-night')||b.contains('gece')||b.contains('gosteri')?0:.012))play(Math.random()<.6?'ortam-marti':'ortam-gicirti','amb',{v:.7})}
+ // giriş ekranında menü müziği önden iner; hazır olunca döngü kurulur ve ses izni (dokunuş) gelir gelmez baştan başlar
+ let hazirM=false;__acl.hazirla(()=>{const bit=()=>{hazirM=true;__acl.oldu('muzik');tick()};if(!ok()||document.body.classList.contains('ingame')||!init())return bit();load(document.body.classList.contains('gece')?'muzik-efendi-menu':'muzik-menu').then(bit,bit)});
  setInterval(()=>tick(),700);
- const first=()=>{init();resume();tick()};addEventListener('pointerdown',first,{capture:true});addEventListener('keydown',first,{capture:true});
+ const first=()=>{init();resume();tick()};addEventListener('pointerdown',first,{capture:true});addEventListener('click',()=>{if(ctx&&ctx.state!=='running')first()},{capture:true});addEventListener('keydown',first,{capture:true});
  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else{resume();tick()}});addEventListener('pageshow',()=>{resume();tick()});
- return {tick:h=>tick(h),load,play,setVol(k,v){try{localStorage.setItem('abk:v_'+k,Math.round(v*100))}catch(e){}if(bus[k])bus[k].gain.setTargetAtTime(v,ctx.currentTime,.05)},vol,
+ return {tick:h=>tick(h),sessiz:()=>!!ctx&&ctx.state!=='running'&&ok()&&!muted,uyan:first,load,play,setVol(k,v){try{localStorage.setItem('abk:v_'+k,Math.round(v*100))}catch(e){}if(bus[k])bus[k].gain.setTargetAtTime(v,ctx.currentTime,.05)},vol,
   mute(m){muted=m;if(!ctx)return;m?ctx.suspend():(ok()&&ctx.resume());if(!m)tick()},
   jingle(n){if(!ok()||muted||!init())return;if(mus){loopTo(mus,'','mus',.4);mus=null}endJ();const o=jin={seen:0};play(n,'mus',{on:(src,g)=>{if(o.dead){try{src.stop()}catch(e){}return}o.src=src;o.g=g}})},voiceBusy:()=>voiceOn>0,init}
 })();

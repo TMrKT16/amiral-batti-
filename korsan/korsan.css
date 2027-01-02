@@ -918,3 +918,4 @@ body.hz .kco.kc{grid-template-columns:repeat(8,1fr)}body.hz .kco.kr{grid-templat
 .gece.denizvar #kgece .fr,.gece.denizvar #kgece .fn,.gece.denizvar #kgece .ay{display:none}
 /* giriş ekranı açıkken menünün süs resimleri (ufuk gemisi patlaması, dalga) inmez; sıra menünün kendisinde */
 .aciliyor :is(#ksea i,#kship b,#kship .f,#kcan .mz){background-image:none!important;animation-play-state:paused!important}
+.aciliyor .mdeniz{transition:none!important}
