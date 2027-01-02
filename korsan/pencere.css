@@ -51,31 +51,54 @@ html body :is(#p_#p_,.mbox) .dchoice small{opacity:1}
 html body :is(#p_#p_,.mbox) .dchoice.sel{border-color:#a5622e!important;box-shadow:none;background:rgba(134,84,34,.2)!important}
 html body :is(#p_#p_,.mbox) .dchoice.car{background:linear-gradient(#e2503c,#c02e22)!important;border-color:#7d1a12!important;color:#fff3d6!important}
 html body :is(#p_#p_,.mbox) .dchoice.car b{color:#fff!important}
-/* bilgisayara karşı: hikaye, normal ve hızlı savaş yan yana üç kart */
-html body :is(#p_#p_,#mDiff) .mbox{width:min(860px,94vw)!important}
+/* bilgisayara karşı: hikaye, normal ve hızlı savaş yan yana üç kart (#mMod: online, iki kart) */
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .mbox{width:min(860px,94vw)!important}
 .svs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-html body :is(#p_#p_,#mDiff) .svk{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px;border:2px solid var(--pcizgi);border-radius:14px;background:var(--pkutu);color:var(--pyazi);text-align:center;font-size:16px}
-html body :is(#p_#p_,#mDiff) .svb{display:grid;justify-items:center;gap:2px;margin-bottom:2px}
-html body :is(#p_#p_,#mDiff) .svb img{height:64px;width:auto}
-html body :is(#p_#p_,#mDiff) .svb b{font:700 21px/1.15 'Balsamiq Sans',sans-serif;color:var(--pbaslik)}
-html body :is(#p_#p_,#mDiff) .svb small{font-size:13.5px;line-height:1.25;font-weight:400}
-html body :is(#p_#p_,#mDiff) .svk .dchoice{display:grid;grid-template-columns:54px 1fr;align-items:center;column-gap:10px;padding:5px 10px!important;min-height:48px;background:#fbf1d8!important}
-html body :is(#p_#p_,#mDiff) .svk .dchoice:active{background:#ecd5a5!important}
-html body :is(#p_#p_,#mDiff) .dchoice .dimg{grid-row:1;width:54px;height:40px;object-fit:contain}
-html body :is(#p_#p_,#mDiff) .dchoice b{align-self:center;font-size:18px;letter-spacing:0}
-html body :is(#p_#p_,#mDiff) .svk.car{background:linear-gradient(#e2503c,#c02e22);border-color:#7d1a12;color:#fff3d6;cursor:pointer}
-html body :is(#p_#p_,#mDiff) .svk.car b{color:#fff}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svk{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px;border:2px solid var(--pcizgi);border-radius:14px;background:var(--pkutu);color:var(--pyazi);text-align:center;font-size:16px}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb{display:grid;justify-items:center;gap:2px;margin-bottom:2px}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb img{height:64px;width:auto}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb b{font:700 21px/1.15 'Balsamiq Sans',sans-serif;color:var(--pbaslik)}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb small{font-size:13.5px;line-height:1.25;font-weight:400}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svk .dchoice{display:grid;grid-template-columns:54px 1fr;align-items:center;column-gap:10px;padding:5px 10px!important;min-height:48px;background:#fbf1d8!important}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svk .dchoice:active{background:#ecd5a5!important}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .dchoice .dimg{grid-row:1;width:54px;height:40px;object-fit:contain}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .dchoice b{align-self:center;font-size:18px;letter-spacing:0}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svk.car{background:linear-gradient(#e2503c,#c02e22);border-color:#7d1a12;color:#fff3d6;cursor:pointer}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svk.car b{color:#fff}
 .svy{position:relative;display:block;height:22px;margin-top:auto;border-radius:99px;overflow:hidden;background:rgba(70,10,5,.55)}
 .svy i{position:absolute;inset:0 auto 0 0;background:#e8a21c}
 .svy em{position:relative;font:700 13.5px/22px 'Balsamiq Sans',sans-serif;color:#fff;text-shadow:0 1px 2px #5a0d08}
 .svg{display:grid;place-items:center;min-height:48px;border-radius:12px;background:#fff3d6;color:#a3281a;font:700 18px/1.1 'Balsamiq Sans',sans-serif}
 /* yatık telefon */
-@media (max-height:520px){.svs{gap:8px}html body :is(#p_#p_,#mDiff) .svk{padding:7px 8px;gap:5px}html body :is(#p_#p_,#mDiff) .svb img{height:44px}html body :is(#p_#p_,#mDiff) .svb b{font-size:18px}html body :is(#p_#p_,#mDiff) .svb small{font-size:12.5px}
-html body :is(#p_#p_,#mDiff) .svk .dchoice{min-height:44px;padding:2px 10px!important}html body :is(#p_#p_,#mDiff) .dchoice .dimg{height:36px}.svg{min-height:44px}}
+@media (max-height:520px){.svs{gap:8px}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svk{padding:7px 8px;gap:5px}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb img{height:44px}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb b{font-size:18px}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb small{font-size:12.5px}
+html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svk .dchoice{min-height:44px;padding:2px 10px!important}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .dchoice .dimg{height:36px}.svg{min-height:44px}}
 /* küçük telefon: simgeler daralır, gerekirse kart başındaki resim kalkar */
-@media (max-height:520px) and (max-width:740px){html body :is(#p_#p_,#mDiff) .svk .dchoice{grid-template-columns:38px 1fr;column-gap:7px;padding:2px 6px!important}html body :is(#p_#p_,#mDiff) .dchoice .dimg{width:38px;height:32px}html body :is(#p_#p_,#mDiff) .dchoice b{font-size:16px}html body :is(#p_#p_,#mDiff) .svb b{font-size:16.5px}html body :is(#p_#p_,#mDiff) .svb small{font-size:12px;line-height:1.15}html body :is(#p_#p_,#mDiff) .svb img{height:32px}.svg{font-size:16px}}
-@media (max-height:345px){html body :is(#p_#p_,#mDiff) .svb img{display:none}}
-@media (max-width:560px){.svs{grid-template-columns:1fr}}
+@media (max-height:520px) and (max-width:740px){html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svk .dchoice{grid-template-columns:38px 1fr;column-gap:7px;padding:2px 6px!important}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .dchoice .dimg{width:38px;height:32px}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .dchoice b{font-size:16px}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb b{font-size:16.5px}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb small{font-size:12px;line-height:1.15}html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb img{height:32px}.svg{font-size:16px}}
+@media (max-height:345px){html body :is(#p_#p_,#mDiff,#mMod,#mFriend) .svb img{display:none}}
+/* online savaş türü: aynı kartlardan iki tane, kartın tamamı düğme */
+.svs.iki{grid-template-columns:1fr 1fr}
+html body :is(#p_#p_,#mMod) .mbox{width:min(600px,94vw)!important}
+html body :is(#p_#p_,#mMod) .svk{gap:12px;cursor:pointer}
+html body :is(#p_#p_,#mMod) .svb img{height:72px;margin-bottom:4px}
+#mMod .svg{width:100%;margin-top:auto;background:linear-gradient(#e2503c,#c02e22);color:#fff}
+html body :is(#p_#p_,#mMod) .svk:active{background:#ecd5a5}
+/* tayfanla oyna: koy kur, koda katıl, turnuva */
+#mFriend .svs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#mFriend #tourBox.hidden{display:none!important}
+#mFriend .svk>.svg,#mFriend .svk>.svi{width:100%}
+#mFriend #bCreate .svg,#mFriend #cin,#mFriend .svk>.svi:first-of-type{margin-top:auto}
+.svi{display:grid;grid-template-columns:1fr 1fr;gap:6px}.svi.kod{grid-template-columns:1fr auto}
+html body button.svg{border:0;border-radius:12px!important;min-height:48px;padding:0 12px;cursor:pointer;min-width:0;white-space:nowrap}
+html body button.svg.kir{background:linear-gradient(#e2503c,#c02e22);color:#fff}
+html body button.svg.ack{background:#fbf1d8;border:2px solid var(--pcizgi);color:var(--pbaslik);padding:0 4px;font-size:16px}
+html body :is(#p_#p_,#mFriend) .svk input{width:100%;min-width:0;height:48px;padding:0 8px!important;text-align:center;text-transform:uppercase;letter-spacing:4px;font-size:18px}
+html body :is(#p_#p_,#mFriend) .svk input::placeholder{text-transform:none;letter-spacing:0;font-size:15px}
+#mFriend .fronl{display:flex;align-items:center;gap:10px}#mFriend .fronl>b{flex:none;max-width:110px;font-size:14px;line-height:1.15}
+#mFriend .fronl .frlist{flex:1;min-width:0;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));max-height:112px}
+@media (max-height:520px){html body :is(#p_#p_,#mFriend) .svk input{height:44px}html body button.svg{min-height:44px}#mFriend .fronl .frlist{max-height:58px}}
+@media (max-height:400px){#mFriend .fronl:not(.hidden)~.svs .svb img{display:none}}
+@media (max-height:520px) and (max-width:740px){html body button.svg{padding:0 8px;font-size:14.5px}html body button.svg.ack{font-size:13.5px}}
+@media (max-width:560px){.svs{grid-template-columns:1fr}#mFriend .svs{grid-auto-flow:row}}
 /* düğmeler: altın kenarsız, sade (düz renk katman ek yeri çizgisini gizler) */
 html body :is(#p_#p_,.mbox,.ovbox,.frinv,.dock) .mb:not(.ovlink){background:linear-gradient(#2a8fd8,#2a8fd8) center/calc(100% - 10px) calc(100% - 10px) no-repeat border-box!important;border-image:url(img/sade-mavi.webp) 30 fill / 14px stretch!important;filter:drop-shadow(0 2px 3px rgba(70,35,5,.35))!important;color:#fff!important;text-shadow:0 2px 0 rgba(10,40,90,.55)!important}
 html body :is(#p_#p_,.mbox,.ovbox,.frinv,.dock) .mb.pri2{background:linear-gradient(#dc3b2b,#dc3b2b) center/calc(100% - 10px) calc(100% - 10px) no-repeat border-box!important;border-image:url(img/sade-kirmizi.webp) 36 fill / 16px stretch!important;text-shadow:0 2px 0 rgba(100,10,5,.6)!important}
