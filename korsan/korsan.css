@@ -557,8 +557,8 @@ body.ingame.battle .kfr .kwin{background:#113b5a!important}
 @keyframes kseaB{from{transform:translate(.4%,.18%) scaleY(1.01)}to{transform:translate(-.3%,-.1%)}}
 /* parıltı kayması transform ile (background-position her karede yeniden boyatıyordu); genişlik 190%, desen boyu eskisiyle aynı */
 #ksea .g{position:absolute;top:0;bottom:0;left:-90%;width:190%;background-size:8.421% auto;will-change:opacity,transform}
-#ksea .g1{background-image:url(img/deniz-parilti-1.png);animation:kglA 2.2s ease-in-out infinite alternate,kgm1 40s linear infinite}
-#ksea .g2{background-image:url(img/deniz-parilti-2.png);background-size:11.579% auto;animation:kglB 2.9s ease-in-out infinite alternate,kgm2 55s linear infinite reverse}
+#ksea .g1{background-image:url(img/deniz-parilti-1.webp);animation:kglA 2.2s ease-in-out infinite alternate,kgm1 40s linear infinite}
+#ksea .g2{background-image:url(img/deniz-parilti-2.webp);background-size:11.579% auto;animation:kglB 2.9s ease-in-out infinite alternate,kgm2 55s linear infinite reverse}
 @keyframes kglA{from{opacity:0}to{opacity:.55}}
 @keyframes kglB{from{opacity:.5}to{opacity:0}}
 @keyframes kgm1{from{transform:translateX(0)}to{transform:translateX(44.21%)}}
@@ -623,8 +623,8 @@ html body.ingame:not(.battle) .dock #bReady{height:42px!important;border-width:1
 html body.ingame:not(.battle) .dock .row{margin:8px 0!important}
 /* canlı deniz v2: kayan dalga köpükleri + daha belirgin parıltı */
 #ksea .d{position:absolute;left:0;width:200%;background-size:50% 100%;background-repeat:repeat-x;will-change:transform,opacity}
-#ksea .d1{background-image:url(img/deniz-dalga-1.png);animation:kdl 38s linear infinite,kdo 3.4s ease-in-out infinite alternate}
-#ksea .d2{background-image:url(img/deniz-dalga-2.png);animation:kdr 52s linear infinite,kdo 4.1s ease-in-out -2s infinite alternate}
+#ksea .d1{background-image:url(img/deniz-dalga-1.webp);animation:kdl 38s linear infinite,kdo 3.4s ease-in-out infinite alternate}
+#ksea .d2{background-image:url(img/deniz-dalga-2.webp);animation:kdr 52s linear infinite,kdo 4.1s ease-in-out -2s infinite alternate}
 @keyframes kdl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes kdr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes kdo{from{opacity:.25}to{opacity:.85}}
@@ -775,7 +775,7 @@ html body.ingame:not(.battle) #sideMine .gw{box-shadow:inset 0 0 0 2px #c98b52,0
 .ttl.lock{filter:grayscale(1);opacity:.55;cursor:default}
 .mbox .ttl.on{box-shadow:inset 0 0 0 2.5px var(--kgold),0 0 8px rgba(255,210,80,.7)}
 /* hız: canlı deniz katmanları sadece deniz şeridinde çizilsin (maskenin dolu kısmı %40.7–%76.1); görünüm aynı */
-#ksea{top:40.678%;bottom:auto;height:35.381%;overflow:hidden;-webkit-mask:url(img/deniz-maske-k.png) 0 0/100% 100% no-repeat;mask:url(img/deniz-maske-k.png) 0 0/100% 100% no-repeat}
+#ksea{top:40.678%;bottom:auto;height:35.381%;overflow:hidden;-webkit-mask:url(img/deniz-maske-k.webp) 0 0/100% 100% no-repeat;mask:url(img/deniz-maske-k.webp) 0 0/100% 100% no-repeat}
 #ksea .w,#ksea .d{top:-114.970%;bottom:auto;height:282.635%}
 /* parıltılar saf beyaz + saydam: "screen" karışımı normal karışımla aynı sonucu verir, pahalı karışım katmanı gereksiz */
 #ksea .g{mix-blend-mode:normal}
@@ -916,3 +916,5 @@ body.hz .kco.kc{grid-template-columns:repeat(8,1fr)}body.hz .kco.kr{grid-templat
 .scene .mdeniz.acik{opacity:1}
 .denizvar #ksea{display:none}
 .gece.denizvar #kgece .fr,.gece.denizvar #kgece .fn,.gece.denizvar #kgece .ay{display:none}
+/* giriş ekranı açıkken menünün süs resimleri (ufuk gemisi patlaması, dalga) inmez; sıra menünün kendisinde */
+.aciliyor :is(#ksea i,#kship b,#kship .f,#kcan .mz){background-image:none!important;animation-play-state:paused!important}

@@ -40,6 +40,6 @@ HC.ekle('yasli',{goz:[[361,239,21,9.8,[.66,.38,.28]]],egil:[2.2,2.6,2.4,5.6],agi
 HC.insan=insan;setTimeout(HC.kaptanBasla,350); // hayvanla aynı anda değil, hemen ardından
 // ok tuşuyla gelecek öteki kaptan ve hayvan, menü açılıp durulduktan sonra önden hazırlanır
 const yan=L=>ad=>{const l=L(),i=l.indexOf(ad),n=l.length;return i<0||n<2?[]:[l[(i+1)%n],l[(i+n-1)%n]]};
-setTimeout(()=>{HC.kaptan&&HC.kaptan.onden(yan(()=>KAPI.CAPS.filter(c=>KAPI.capOpen(c))),c=>`img/kaptan-${c}-menu.webp`);
- HC.hayvan&&HC.hayvan.onden(yan(()=>KAPI.PETS.filter((p,k)=>KAPI.petOpen(k))),p=>`img/hayvan-${p}-menu.webp`)},3000);
+__acl.sonra(()=>setTimeout(()=>{HC.kaptan&&HC.kaptan.onden(yan(()=>KAPI.CAPS.filter(c=>KAPI.capOpen(c))),c=>`img/kaptan-${c}-menu.webp`);
+ HC.hayvan&&HC.hayvan.onden(yan(()=>KAPI.PETS.filter((p,k)=>KAPI.petOpen(k))),p=>`img/hayvan-${p}-menu.webp`)},3000));
 })();
