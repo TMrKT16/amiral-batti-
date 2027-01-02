@@ -1281,6 +1281,12 @@ for(const [l,...x] of [
  ['ru','Чёрный список','Ты никого не блокировал(а).','В списке с сегодняшнего дня','В списке {0} дн.','Разблокировать','Точно?','{0} больше не в чёрном списке. Вы снова можете встретиться.','Не удалось разблокировать, попробуй позже.','Не удалось открыть список, попробуй позже.','После разблокировки вы снова можете встретиться. Дружба не вернётся, нужно отправить новый запрос.','{0} в чёрном списке. Вы больше не встретитесь. Убрать из списка можно в разделе «Друзья».'],
  ['de','Blockiert','Du hast niemanden blockiert.','Heute blockiert','Vor {0} T blockiert','Freigeben','Sicher?','{0} ist nicht mehr blockiert. Ihr könnt euch wieder begegnen.','Freigeben hat nicht geklappt, versuch es später noch einmal.','Die Liste ließ sich nicht öffnen, versuch es später noch einmal.','Nach dem Freigeben könnt ihr euch wieder begegnen. Die Freundschaft kommt nicht zurück, du musst neu anfragen.','{0} ist blockiert. Ihr trefft euch nicht mehr. Freigeben kannst du unter Freunde.']])
  {const k=['blTab','blEmpty','blToday','blAgo','blUn','blUnQ','blUnOk','blUnErr','blLErr','blNote','blOk'];k.forEach((n,i)=>I18N[l][n]=x[i])}
+// Yasaklama (kbans, SQL v17): {0} bitiş tarihi, {1} itiraz e-postası (2027-01-02)
+for(const [l,a,b] of [
+ ['tr','Kurallara uymadığın için online oyunun {0} tarihine kadar kapalı. Bilgisayara karşı oynayabilirsin. İtiraz: {1}','Kurallara uymadığın için online oyunun kapatıldı. Bilgisayara karşı oynayabilirsin. İtiraz: {1}'],
+ ['en','Online play is closed for you until {0} for breaking the rules. You can still play against the computer. Appeal: {1}','Online play is closed for you for breaking the rules. You can still play against the computer. Appeal: {1}'],
+ ['ru','Онлайн-игра закрыта для тебя до {0} за нарушение правил. Играть с компьютером можно. Обжаловать: {1}','Онлайн-игра закрыта для тебя за нарушение правил. Играть с компьютером можно. Обжаловать: {1}'],
+ ['de','Wegen Regelverstoß ist das Online-Spiel für dich bis {0} gesperrt. Gegen den Computer kannst du weiter spielen. Einspruch: {1}','Wegen Regelverstoß ist das Online-Spiel für dich gesperrt. Gegen den Computer kannst du weiter spielen. Einspruch: {1}']])Object.assign(I18N[l],{banU:a,banS:b});
 let lang='tr';
 function pickLang(l){l=String(l||'').slice(0,2).toLowerCase();if(l==='tr'||l==='az')return'tr';if(['ru','be','kk','uk','uz'].includes(l))return'ru';if(l==='de')return'de';return'en'}
 {const Z={tr:['Normal savaş','⚡ Hızlı savaş','8x8 deniz, 5 gemi, atış başı 10 sn','10x10 deniz, 7 gemi, atış başı 30 sn','Savaş türünü seç','Hızlı savaş: 8x8 deniz, 5 gemi, atış başı 10 saniye!','Hızlı savaş şu an online oynanamıyor. Normal savaşı deneyebilirsin.'],en:['Classic battle','⚡ Quick battle','8x8 sea, 5 ships, 10 s per shot','10x10 sea, 7 ships, 30 s per shot','Choose your battle','Quick battle: 8x8 sea, 5 ships, 10 seconds per shot!','Quick battle is not available online right now. Try a classic battle.'],ru:['Обычный бой','⚡ Быстрый бой','Море 8x8, 5 кораблей, 10 с на выстрел','Море 10x10, 7 кораблей, 30 с на выстрел','Выбери вид боя','Быстрый бой: море 8x8, 5 кораблей, 10 секунд на выстрел!','Быстрый бой онлайн сейчас недоступен. Попробуй обычный бой.'],de:['Normale Schlacht','⚡ Schnelle Schlacht','8x8-Meer, 5 Schiffe, 10 s pro Schuss','10x10-Meer, 7 Schiffe, 30 s pro Schuss','Wähle deine Schlacht','Schnelle Schlacht: 8x8-Meer, 5 Schiffe, 10 Sekunden pro Schuss!','Die schnelle Schlacht ist online gerade nicht verfügbar. Versuch die normale Schlacht.']};
@@ -1812,10 +1818,10 @@ function tourShow(st){if(!st)return;tourLast=st;if(st.status==='done'&&tourCode=
  // görev ve başarım: ulaşılan aşama
  if(st.in){const mine=st.games.filter(g=>g.mine);let stg=st.status!=='open'?tourStage(st,0):-1;for(const g of mine){stg=Math.max(stg,tourStage(st,g.r));if(g.w&&g.r===R-1&&st.champ_me)stg=3}
   if(st.champ_me)stg=3;const key='ab:tourst:'+st.code;const was=lsGet(key);if(stg>=0&&(was===null||stg>was)){lsSet(key,stg);try{taskEv('tour',{stage:stg})}catch(e){}if(stg===3){achGet('champ');toast('🏆 '+t('tourChamp'),5000)}}}}
-async function tourCreate(n){au();if(!sbOn()){toast(t('tourNeedNet'));return}try{const st=await rpc('tour_create',{p_size:n,p_name:myName()});tourOpen(st.code);tourShow(st)}catch(e){toast(t('noConn'))}}
+async function tourCreate(n){au();if(!sbOn()){toast(t('tourNeedNet'));return}try{const st=await rpc('tour_create',{p_size:n,p_name:myName()});tourOpen(st.code);tourShow(st)}catch(e){if(!banMsg(e))toast(t('noConn'))}}
 $('#bT4').onclick=()=>tourCreate(4);$('#bT8').onclick=()=>tourCreate(8);
 $('#bTJ').onclick=async()=>{au();const c=$('#tin').value.trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(c)){toast(t('tourPh'));return}
- try{const st=await rpc('tour_join',{p_code:c,p_name:myName()});tourOpen(st.code);tourShow(st)}catch(e){toast(t(e.message==='started'?'tourStarted':e.message==='notfound'?'tourNF':'noConn'))}};
+ try{const st=await rpc('tour_join',{p_code:c,p_name:myName()});tourOpen(st.code);tourShow(st)}catch(e){if(!banMsg(e))toast(t(e.message==='started'?'tourStarted':e.message==='notfound'?'tourNF':'noConn'))}};
 $('#tCopy').onclick=()=>{try{navigator.clipboard.writeText(tourLast?tourLast.code:'')}catch(e){}toast(t('copied'))};
 $('#tLeave').onclick=async()=>{try{await rpc('tour_leave',{p_code:tourCode})}catch(e){}lsSet('ab:tour',null);tourCode=null;$('#mTour').classList.add('hidden')};
 $('#tPlay').onclick=()=>{const st=tourLast;if(!st||!st.my)return;au();$('#mTour').classList.add('hidden');tourCtx=st.code;enter(st.my.code,st.my.role,'sb')};
@@ -1928,6 +1934,9 @@ async function sbKur(){if(!xferOk())throw new Error('noxfer');await loadSB();
 let dbgN=0,dbgT=0;document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#mSet h3'))return;if(Date.now()-dbgT>2000)dbgN=0;dbgT=Date.now();if(++dbgN>=5){dbgN=0;window.__dbgLog=!window.__dbgLog;const L=$('#sbLog'),a=lsGet('ab:sblog');if(L){const ok=Array.isArray(a)&&a.length;L.classList.toggle('hidden',!ok||!window.__dbgLog);if(ok)L.textContent=t('netLog')+'\n'+a.slice(-6).join('\n')}}},true);
 // Çift dokunma yakınlaştırması kapalı; iki parmakla yakınlaştırma açık (Melih isteği)
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+// Yasaklı oyuncu: sunucu 'banned:<saniye>' der; tarih gösterilir, başka yoldan bağlanma denenmez
+const banMsg=e=>{const m=/^banned:(\d+)/.exec(String(e&&e.message||''));if(!m)return false;const d=new Date(m[1]*1000),far=d-Date.now()>5*365*864e5;
+ toast(t(far?'banS':'banU',d.toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'}),LEGAL_MAIL),9000);return true};
 const sbLog=[];function sbNote(fn,m){sbLog.push(new Date().toTimeString().slice(0,8)+' '+fn+': '+m);if(sbLog.length>12)sbLog.shift();try{lsSet('ab:sblog',sbLog)}catch(e){}}
 const SB_FATAL=new Set(['nofn','used','w','n','dup','turn','over','round','notready','noopp','nomatch','cell','fleet','touch','taken','notfound','full','code']);
 // korsan: eşleşme/sıralama Amiral Battı'dan ayrı (sunucuda p_game); eski SQL'de parametresiz çağrıya düşer
@@ -1939,7 +1948,7 @@ async function rpc0(fn,args,tries){const c=await sbClient();let last='err';
   catch(e){r={error:{message:String(e&&e.message||'net')}}}finally{clearTimeout(tm)}
   if(!r.error)return r.data;
   last=String(r.error.message||'err').slice(0,40);if(/could not find the function|PGRST202/i.test(String(r.error.message)+(r.error.code||'')))last='nofn';
-  if(SB_FATAL.has(last))break;
+  if(SB_FATAL.has(last)||/^banned:/.test(last))break;
   if(fn!=='heartbeat'&&fn!=='get_state'&&fn!=='acc_save')sbNote(fn,last);
   if(/jwt|auth|token|401|expired/i.test(last)){try{const x=await c.auth.refreshSession();if(x.error)await c.auth.signInAnonymously()}catch(e){}}
   if(k<(tries||1)-1)await new Promise(ok=>setTimeout(ok,800*(k+1)))}
@@ -1948,7 +1957,7 @@ async function sbNet(room,role,pre,hz){
  let info=pre&&pre.id?pre:null;
  for(let k=0;!info&&k<5;k++){try{info=await rpc('enter_room',{p_code:room,p_name:myName(),p_host:role==='host',...(hz&&role==='host'?{p_hz:true}:{})});if(info&&info.err)throw new Error(info.err)}
   catch(e){if(e.message==='taken'&&role==='host'){room=newCode();code=room;if(me)lsSet('ab:last',{room,role,m:'sb'});try{if(!ysdk&&!quick)location.hash=room}catch(x){}continue}
-   if(['notfound','full','nohz'].includes(e.message)){toast(t(e.message==='full'?'roomFull':e.message==='nohz'?'hzNo':'notFound'),5000);setTimeout(leave,50);return{send(){},close(){}}}throw e}}
+   const bn=banMsg(e);if(bn||['notfound','full','nohz'].includes(e.message)){if(!bn)toast(t(e.message==='full'?'roomFull':e.message==='nohz'?'hzNo':'notFound'),5000);setTimeout(leave,50);return{send(){},close(){}}}throw e}}
  if(!info)throw new Error('net');
  if(me&&mode==='sb'&&code===room){setHz(info.hz);if(HZ&&role==='guest'&&!quick)toast(t('hzIn'),5000)} // savaşın türünü odayı kuran seçer, sunucu bildirir
  const id=info.id;window.sbMid=id;rpc('set_card',{p_card:myCard()}).catch(()=>{});let sbCard=null,sbCardT=0,sbCardN=0;let retryT=0,closed=false,chain=Promise.resolve(),sentReady=-1,inflight=null,pollT=0,beatT=0,refT=0,ch=null,gone=false,claimAt=0,srvRound=null;
@@ -2058,7 +2067,7 @@ async function findOpponent(retry,hz){au();if(net)leave();$('#bQuick').disabled=
   if(r.role==='host'){const t0=Date.now();qWarn=0;qTimer=setInterval(()=>{if(!quick||opp){qStop();return}
    if(!qWarn&&Date.now()-t0>40000){qWarn=1;toast(t('nobodyYet'),6000)}
    if(r.beat&&dbq){const {ref,uid}=dbq;ref.get().then(sn=>{const d=sn.exists?sn.data():null;if(!d||!d.code||d.uid===uid)return ref.set({code:r.room,uid,t:Date.now()})}).catch(()=>{})}},15000)}}
- catch(e){if(e&&e.message==='nohz'){toast(t('hzNo'),5000);setConn(t('offline'));$('#bQuick').disabled=false;return}
+ catch(e){const bn=banMsg(e);if(bn||e&&e.message==='nohz'){if(!bn)toast(t('hzNo'),5000);setConn(t('offline'));$('#bQuick').disabled=false;return}
   if(!retry&&sbOn()&&!isArtifact()&&e&&e.message!=='busy'){sbDown=true;$('#bQuick').disabled=false;return findOpponent(true,hz)}toast(t(e&&e.message==='net'?'noConn':'tooBusy'),5000);setConn(t('offline'))}
  $('#bQuick').disabled=false}
 
