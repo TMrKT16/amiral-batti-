@@ -763,7 +763,7 @@ return o})();
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="korsan.css?v=fbbcddc9">
 <link rel="stylesheet" href="hikaye.css?v=21e058c1"><link rel="stylesheet" href="hikaye-resim.css?v=19f7db2d">
-<link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=641d9a40">
+<link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=ed089699">
 <header>
  <span class="pill" id="conn" data-t="offline">Çevrim dışı</span>
  <button id="snd">Ses: açık</button>
@@ -805,16 +805,14 @@ return o})();
   </div>
   <div class="rot" id="rot"><img loading="lazy" src="img/telefon-cevir.webp" alt=""><b data-t="rotT"></b><span data-t="rotP"></span></div>
   <div class="mov hidden" id="mFriend"><div class="mbox plate"><h3 data-t="withFriend2"></h3>
-   <div class="fronl hidden" id="frOnl"><b data-t="frOnT"></b><div class="frlist" id="frOnList"></div></div>
-   <div class="svs">
-    <button class="svk car" id="bCreate"><span class="svb"><img loading="lazy" src="img/dugme-ikon-arkadas.webp" alt=""><b data-t="create"></b><small data-t="tyKur"></small></span><span class="svg" data-t="tyKurB"></span></button>
-    <div class="svk"><div class="svb"><img loading="lazy" src="img/menu-gemi.webp" alt=""><b data-t="tyKod"></b><small data-t="tyKodP"></small></div>
-     <input id="cin" maxlength="4" data-tp="codePh" placeholder="" autocomplete="off"><button class="svg kir" id="bJoin"><span data-t="join"></span></button></div>
-    <div class="svk" id="tourBox"><div class="svb"><img loading="lazy" src="img/ikon-kupa.webp" alt=""><b data-t="tourT"></b><small data-t="tyTurP"></small></div>
-     <div class="svi"><button class="svg ack" id="bT4"><span data-t="tyT4"></span></button><button class="svg ack" id="bT8"><span data-t="tyT8"></span></button></div>
-     <div class="svi kod"><input id="tin" maxlength="5" data-tp="codeK" placeholder="" autocomplete="off"><button class="svg kir" id="bTJ"><span data-t="join"></span></button></div></div>
-   </div>
+   <div class="fronl hidden" id="frOnl"><b data-t="frOnT"></b><div class="frlist" id="frOnList"></div></div><p data-t="friendP"></p>
+   <button class="mb pri2" id="bCreate"><span data-t="create"></span></button><div class="or2" data-t="orCode"></div>
+   <div class="row"><input id="cin" maxlength="4" data-tp="codePh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:6px"><button class="mb" id="bJoin"><span data-t="join"></span></button></div>
+   <div class="note hidden" id="lnote"></div>
    <p class="hidden" id="tourSleep" data-t="tourSleep" style="font-size:14px;opacity:.85;margin:0"></p>
+   <div class="tourbox" id="tourBox"><h3 style="font-size:19px;margin:4px 0 0" data-t="tourT"></h3><p data-t="tourP"></p>
+    <div class="row esit"><button class="mb" id="bT4"><span data-t="tour4"></span></button><button class="mb" id="bT8"><span data-t="tour8"></span></button></div>
+    <div class="row"><input id="tin" maxlength="5" data-tp="tourPh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:5px"><button class="mb" id="bTJ"><span data-t="join"></span></button></div></div>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mFr"><div class="mbox plate frbox"><div class="frhd"><h3 data-t="frT"></h3><div class="seg2" id="frTab"><button data-v="l"><span data-t="frTabL"></span><em class="frtn hidden" id="frTabN"></em></button><button data-v="a" data-t="frTabA"></button></div></div>
    <div class="frpane" id="frPL"><div class="frlist" id="frList"></div></div>
@@ -1274,11 +1272,6 @@ let lang='tr';
 function pickLang(l){l=String(l||'').slice(0,2).toLowerCase();if(l==='tr'||l==='az')return'tr';if(['ru','be','kk','uk','uz'].includes(l))return'ru';if(l==='de')return'de';return'en'}
 {const Z={tr:['Normal savaş','⚡ Hızlı savaş','8x8 deniz, 5 gemi, atış başı 10 sn','10x10 deniz, 7 gemi, atış başı 30 sn','Savaş türünü seç','Hızlı savaş: 8x8 deniz, 5 gemi, atış başı 10 saniye!','Hızlı savaş şu an online oynanamıyor. Normal savaşı deneyebilirsin.'],en:['Classic battle','⚡ Quick battle','8x8 sea, 5 ships, 10 s per shot','10x10 sea, 7 ships, 30 s per shot','Choose your battle','Quick battle: 8x8 sea, 5 ships, 10 seconds per shot!','Quick battle is not available online right now. Try a classic battle.'],ru:['Обычный бой','⚡ Быстрый бой','Море 8x8, 5 кораблей, 10 с на выстрел','Море 10x10, 7 кораблей, 30 с на выстрел','Выбери вид боя','Быстрый бой: море 8x8, 5 кораблей, 10 секунд на выстрел!','Быстрый бой онлайн сейчас недоступен. Попробуй обычный бой.'],de:['Normale Schlacht','⚡ Schnelle Schlacht','8x8-Meer, 5 Schiffe, 10 s pro Schuss','10x10-Meer, 7 Schiffe, 30 s pro Schuss','Wähle deine Schlacht','Schnelle Schlacht: 8x8-Meer, 5 Schiffe, 10 Sekunden pro Schuss!','Die schnelle Schlacht ist online gerade nicht verfügbar. Versuch die normale Schlacht.']};
  for(const l in Z)[I18N[l].hzN,I18N[l].hzF,I18N[l].hzD,I18N[l].hzNd,I18N[l].hzT,I18N[l].hzIn,I18N[l].hzNo]=Z[l];for(const [l,x] of [['tr','Oyna'],['en','Play'],['ru','Играть'],['de','Spielen']])I18N[l].hzGo=x}
-// "Tayfanla oyna" kartları
-{const K=['tyKur','tyKurB','tyKod','tyKodP','tyTurP','tyT4','tyT8','codeK'],Z={tr:['Kodu tayfana gönder, birlikte savaşın.','Kur','Koda katıl','Tayfanın gönderdiği 4 harfli kodu yaz.','Kur ya da kodunu yazıp katıl.','4 kişilik','8 kişilik','Kod'],
- en:['Send the code to your crew and battle together.','Create','Join by code','Type the 4-letter code your crew sent.','Create one or type its code.','4 players','8 players','Code'],
- ru:['Отправь код команде и сражайтесь вместе.','Создать','Войти по коду','Введи код из 4 знаков от своей команды.','Создай или введи код.','4 игрока','8 игроков','Код'],
- de:['Schick den Code an deine Crew und kämpft zusammen.','Erstellen','Mit Code beitreten','Gib den 4-stelligen Code deiner Crew ein.','Erstelle eins oder gib den Code ein.','4 Spieler','8 Spieler','Code']};for(const l in Z)K.forEach((k,i)=>I18N[l][k]=Z[l][i])}
 const t=(k,...a)=>String(window.krOn&&EF.Y.kr[k]&&krOn()?EF.Y.kr[k]:(I18N[lang]||I18N.tr)[k]??I18N.tr[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 function applyLang(){document.documentElement.lang=lang;document.title=t('title1')+' '+t('title2');
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
@@ -2384,6 +2377,7 @@ $('#tutN').onclick=()=>{au();SFX.click();if(tutK<TUT.length-1){tutK++;tutShow()}
 /* ---------- Başlangıç ---------- */
 $('#nm').value=lsGet('ab:name')||'';
 function boot(){const h=(location.hash||'').slice(1).toUpperCase();const last=lsGet('ab:last');
+ if(!isArtifact()&&!ysdk){const n=$('#lnote');n.classList.remove('hidden');n.textContent=t('directNote')}
  if(/^[A-Z0-9]{4}$/.test(h)){$('#cin').value=h;
   if(last&&last.room===h&&$('#nm').value)enter(h,last.role,last.m);else if(!last||last.room!==h){toast(t('friendRoom',h),5000)}}
  else if(last&&last.room&&(last.m==='bot'||$('#nm').value)){enter(last.room,last.role,last.m)}
