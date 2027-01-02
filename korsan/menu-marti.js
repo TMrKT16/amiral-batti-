@@ -35,5 +35,5 @@ function kare(ts){raf=0;if(!gorunur())return;const dt=Math.min(.06,(ts-son)/1000
  raf=requestAnimationFrame(kare)}
 function bak(){if(!im||raf||!gorunur())return;if(ilk){ilk=false;const[a,b]=gok();kus(.6,1,.72,.3);kus(.42,1,.9,.32);sira=rnd(2,5)}son=performance.now();raf=requestAnimationFrame(kare)}
 new MutationObserver(bak).observe(B,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',bak);az.addEventListener&&az.addEventListener('change',()=>{g.style.display=az.matches?'none':'';bak()});
-const bas=()=>setTimeout(()=>{const i=new Image();i.src='img/marti.webp';i.decode().then(()=>{im=i;bak()}).catch(()=>{})},900);if(document.readyState==='complete')bas();else addEventListener('load',bas);
+__acl.sonra(()=>setTimeout(()=>{const i=new Image();i.src='img/marti.webp';i.decode().then(()=>{im=i;bak()}).catch(()=>{})},500));
 })();

@@ -49,7 +49,7 @@ HC.oynat=(pi,ad,bit,olmaz)=>{const o=V[ad],d=D[ad],ust=pi.offsetParent;if(!o||oy
  v.currentTime=0;v.playbackRate=v.defaultPlaybackRate=o.hiz;const p=v.play();if(p&&p.catch)p.catch(()=>son(false));sira();return true};
 const pi=document.getElementById('petImg');if(!pi)return;
 const bak=()=>{const m=/hayvan-(\w+)-menu\.webp$/.exec(pi.src);if(m&&V[m[1]]&&B.classList.contains('inmenu')&&!pi.classList.contains('lock'))HC.videoHazirla(m[1])};
-new MutationObserver(()=>{if(performance.now()>4000)setTimeout(bak,400)}).observe(pi,{attributes:true,attributeFilter:['src','class']});
+new MutationObserver(()=>{if(!__acl.acik&&performance.now()>4000)setTimeout(bak,400)}).observe(pi,{attributes:true,attributeFilter:['src','class']});
 // açılışı yormasın diye menü geldikten biraz sonra
-if(document.readyState==='complete')setTimeout(bak,3500);else addEventListener('load',()=>setTimeout(bak,3500));
+__acl.sonra(()=>setTimeout(bak,3500));
 })();

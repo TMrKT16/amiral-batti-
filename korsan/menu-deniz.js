@@ -21,4 +21,4 @@ new MutationObserver(bak).observe(B,{attributes:true,attributeFilter:['class']})
 document.addEventListener('visibilitychange',bak);az.addEventListener&&az.addEventListener('change',bak);
 // düşük pil modunda kendiliğinden başlamaz: ilk dokunuşta yine dene
 document.addEventListener('pointerup',()=>{const v=D[acik||'gun'];if(v&&v.paused)bak()},{passive:true});
-const bas=()=>setTimeout(()=>{hazir=true;bak()},1500);if(document.readyState==='complete')bas();else addEventListener('load',bas)})();
+__acl.sonra(()=>setTimeout(()=>{hazir=true;bak()},1200))})();

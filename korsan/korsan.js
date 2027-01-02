@@ -9,7 +9,7 @@ for(const p of ['maymun','kedi','iguana','murekkep'])POSE[p]={aim:p+'-nisan',hit
 const SIMGE={u:'u',z:'z',k:'k',d:'d',m:'m',c:'c',h:'h'};
 // panel
 const kp=document.createElement('div');kp.id='kpanel';kp.innerHTML=`
-<div class="kfr"><div class="kwin"><img class="kpor" id="kPor" alt=""></div><img class="kpet" id="kPet" alt=""><img class="kfrm" src="img/kaptan-cerceve.webp" alt=""><b id="kName"></b></div>
+<div class="kfr"><div class="kwin"><img class="kpor" id="kPor" alt=""></div><img class="kpet" id="kPet" alt=""><img class="kfrm" loading="lazy" src="img/kaptan-cerceve.webp" alt=""><b id="kName"></b></div>
 <div class="kfl" id="kFleet"></div>
 <div class="kfire" id="kFire"><span></span></div>`;
 const km=document.createElement('div');km.id='kmid';km.innerHTML='<div class="khour" id="kHour"><img src="img/kum-saati.webp" alt=""></div><div class="kmap" id="kMap"></div>';
@@ -78,7 +78,7 @@ function wxLoop(t){const b=document.body.classList,on=b.contains('ingame')&&b.co
 requestAnimationFrame(wxLoop);
 
 // ===== maç sonu sahnesi: güverte + kaptan + hayvan + kurdele/bayrak =====
-const ov=$('#ov');const ke=document.createElement('div');ke.id='kend';ke.innerHTML=`<div class="kst"><img class="kbg" src="img/arka.webp" alt=""><img class="kisik" src="img/isik.webp" alt=""><img class="kcap" alt=""><img class="kani" alt=""><div class="kband"><img alt=""><b></b></div><div class="kcoins"></div></div>`;
+const ov=$('#ov');const ke=document.createElement('div');ke.id='kend';ke.innerHTML=`<div class="kst"><img class="kbg" loading="lazy" src="img/arka.webp" alt=""><img class="kisik" loading="lazy" src="img/isik.webp" alt=""><img class="kcap" alt=""><img class="kani" alt=""><div class="kband"><img alt=""><b></b></div><div class="kcoins"></div></div>`;
 if(ov)ov.prepend(ke);
 let bannerOn=false;
 function banner(on){const y=A().ysdk;if(!y||on===bannerOn)return;bannerOn=on;try{on?y.adv.showBannerAdv():y.adv.hideBannerAdv()}catch(e){}document.body.classList.toggle('kad',on)}
@@ -134,7 +134,7 @@ const KS=(()=>{
   (function nx(){const n=L.shift();if(n)load(n).catch(()=>{}).then(()=>setTimeout(nx,150))})()}
  // zafer/yenilgi müziği: maç sonu ekranı kapanınca söner, yeni müziğin üstüne binmez
  let jin=null;function endJ(){const o=jin;jin=null;if(!o)return;o.dead=1;if(o.src){const t=ctx.currentTime;o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+.5);try{o.src.stop(t+.55)}catch(e){}}}
- function tick(hiz){if(!ctx||muted)return;resume();if(!ok()){if(mus){kill(mus);mus=null}if(amb){kill(amb);amb=null}return}
+ function tick(hiz){if(!ctx||muted||window.__acl.acik)return;resume();if(!ok()){if(mus){kill(mus);mus=null}if(amb){kill(amb);amb=null}return}
   const b=document.body.classList;let m='',a='';if(jin){if(b.contains('kendon'))jin.seen=1;else if(jin.seen)endJ()}
   if(b.contains('kendon')){m='';a=''}
   else if(b.contains('ingame')){preFx();let fin=false;try{const o=A().opp;fin=A().mode==='bot'&&o&&/Kraken|Кракен/.test(o.name||'')}catch(e){}m=capName()==='efendi'?(window.krOn&&krOn()?'muzik-efendi-kraken':'muzik-efendi-savas'):fin?'muzik-final':'muzik-savas';a=b.contains('wx-rain')?'ortam-firtina':b.contains('tod-night')?'ortam-gece':'ortam-dalga'}
