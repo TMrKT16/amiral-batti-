@@ -1,7 +1,8 @@
 /* ===== MENÜ DENİZİ: ana menünün arkasında kesintisiz dönen gerçek deniz videosu =====
    Video hazır olana kadar (ya da açılmazsa) eski resim ve #ksea kalır. Ufuktaki gemi (#kship), martılar ve hayvan videonun üstündedir.
-   Üretim: korsan/menu-video/gunduz_yap.py. Gece videosu gelince V.gece'ye adresi yazmak yeter. */
-(()=>{const sc=document.getElementById('scene'),B=document.body,V={gun:'video/menu-gunduz.mp4?v=1',gece:''};if(!sc)return;
+   Üretim: korsan/menu-video/gunduz_yap.py.
+   Gece (Efendi): gece_yap.py. Fenerler ve ay ışığı videonun içinde, o yüzden video açıkken gece.js'in fenerleri gizlenir (korsan.css sonu). */
+(()=>{const sc=document.getElementById('scene'),B=document.body,V={gun:'video/menu-gunduz.mp4?v=1',gece:'video/menu-gece.mp4?v=1'};if(!sc)return;
 const az=matchMedia('(prefers-reduced-motion:reduce)'),D={};let hazir=false,acik='';
 const olur=()=>!az.matches&&!B.classList.contains('gfxlo')&&!(navigator.connection&&navigator.connection.saveData);
 const gorunur=()=>B.classList.contains('inmenu')&&!B.classList.contains('hkstory')&&!B.classList.contains('hkplay')&&!document.hidden;
