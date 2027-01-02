@@ -763,7 +763,7 @@ return o})();
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="korsan.css?v=fbbcddc9">
 <link rel="stylesheet" href="hikaye.css?v=21e058c1"><link rel="stylesheet" href="hikaye-resim.css?v=19f7db2d">
-<link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=641d9a40">
+<link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=89a45a29">
 <header>
  <span class="pill" id="conn" data-t="offline">Çevrim dışı</span>
  <button id="snd">Ses: açık</button>
@@ -805,16 +805,16 @@ return o})();
   </div>
   <div class="rot" id="rot"><img loading="lazy" src="img/telefon-cevir.webp" alt=""><b data-t="rotT"></b><span data-t="rotP"></span></div>
   <div class="mov hidden" id="mFriend"><div class="mbox plate"><h3 data-t="withFriend2"></h3>
-   <div class="fronl hidden" id="frOnl"><b data-t="frOnT"></b><div class="frlist" id="frOnList"></div></div>
-   <div class="svs">
-    <button class="svk car" id="bCreate"><span class="svb"><img loading="lazy" src="img/dugme-ikon-arkadas.webp" alt=""><b data-t="create"></b><small data-t="tyKur"></small></span><span class="svg" data-t="tyKurB"></span></button>
-    <div class="svk"><div class="svb"><img loading="lazy" src="img/menu-gemi.webp" alt=""><b data-t="tyKod"></b><small data-t="tyKodP"></small></div>
-     <input id="cin" maxlength="4" data-tp="codePh" placeholder="" autocomplete="off"><button class="svg kir" id="bJoin"><span data-t="join"></span></button></div>
-    <div class="svk" id="tourBox"><div class="svb"><img loading="lazy" src="img/ikon-kupa.webp" alt=""><b data-t="tourT"></b><small data-t="tyTurP"></small></div>
-     <div class="svi"><button class="svg ack" id="bT4"><span data-t="tyT4"></span></button><button class="svg ack" id="bT8"><span data-t="tyT8"></span></button></div>
-     <div class="svi kod"><input id="tin" maxlength="5" data-tp="codeK" placeholder="" autocomplete="off"><button class="svg kir" id="bTJ"><span data-t="join"></span></button></div></div>
-   </div>
+   <div class="tyg"><div class="fronl hidden" id="frOnl"><div class="frob"><b><span data-t="frOnT"></span> <em id="frOnN"></em></b><input class="hidden" id="frAra" maxlength="16" data-tp="frAraP" placeholder="" autocomplete="off"></div><div class="frlist" id="frOnList"></div></div>
+   <div class="tys"><p data-t="friendP"></p>
+   <button class="mb pri2" id="bCreate"><span data-t="create"></span></button><div class="or2" data-t="orCode"></div>
+   <div class="row"><input id="cin" maxlength="4" data-tp="codePh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:6px"><button class="mb" id="bJoin"><span data-t="join"></span></button></div>
+   <div class="note hidden" id="lnote"></div>
    <p class="hidden" id="tourSleep" data-t="tourSleep" style="font-size:14px;opacity:.85;margin:0"></p>
+   <div class="tourbox" id="tourBox"><h3 style="font-size:19px;margin:4px 0 0" data-t="tourT"></h3><p data-t="tourP"></p>
+    <div class="row esit"><button class="mb" id="bT4"><span data-t="tour4"></span></button><button class="mb" id="bT8"><span data-t="tour8"></span></button></div>
+    <div class="row"><input id="tin" maxlength="5" data-tp="tourPh" placeholder="" autocomplete="off" style="text-transform:uppercase;letter-spacing:5px"><button class="mb" id="bTJ"><span data-t="join"></span></button></div></div>
+   </div></div>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mFr"><div class="mbox plate frbox"><div class="frhd"><h3 data-t="frT"></h3><div class="seg2" id="frTab"><button data-v="l"><span data-t="frTabL"></span><em class="frtn hidden" id="frTabN"></em></button><button data-v="a" data-t="frTabA"></button></div></div>
    <div class="frpane" id="frPL"><div class="frlist" id="frList"></div></div>
@@ -841,7 +841,7 @@ return o})();
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mDiff"><div class="mbox plate"><h3 data-t="hzT"></h3>
    <div class="svs">
-    <button class="svk car" id="bCareer"><span class="svb"><img loading="lazy" src="img/zorluk-kariyer.webp" alt=""><b data-t="carT"></b><small data-t="carD"></small></span><span class="svy"><i id="svBar"></i><em id="svBol"></em></span><span class="svg" id="svGit"></span></button>
+    <button class="svk car" id="bCareer"><span class="svb"><img loading="lazy" src="img/zorluk-kariyer.webp" alt=""><b data-t="carT"></b><small data-t="carD"></small></span><span class="svc"><img id="svYuz" alt=""><strong id="svAd"></strong></span><span class="svy"><i id="svBar"></i><em id="svBol"></em></span><span class="svg" id="svGit"></span></button>
     <div class="svk" data-hz="0" role="group"><div class="svb"><img loading="lazy" src="img/dugme-ikon-bilgisayar.webp" alt=""><b data-t="hzN"></b><small data-t="hzNd"></small></div>
      <button class="dchoice" data-d="a"><img class="dimg" loading="lazy" src="img/zorluk-1.webp" alt=""><b data-t="dA"></b></button><button class="dchoice" data-d="s"><img class="dimg" loading="lazy" src="img/zorluk-2.webp" alt=""><b data-t="dS"></b></button><button class="dchoice" data-d="m"><img class="dimg" loading="lazy" src="img/zorluk-3.webp" alt=""><b data-t="dM"></b></button></div>
     <div class="svk" data-hz="1" role="group"><div class="svb"><img loading="lazy" src="img/kum-saati.webp" alt=""><b data-t="hzF"></b><small data-t="hzD"></small></div>
@@ -1274,11 +1274,7 @@ let lang='tr';
 function pickLang(l){l=String(l||'').slice(0,2).toLowerCase();if(l==='tr'||l==='az')return'tr';if(['ru','be','kk','uk','uz'].includes(l))return'ru';if(l==='de')return'de';return'en'}
 {const Z={tr:['Normal savaş','⚡ Hızlı savaş','8x8 deniz, 5 gemi, atış başı 10 sn','10x10 deniz, 7 gemi, atış başı 30 sn','Savaş türünü seç','Hızlı savaş: 8x8 deniz, 5 gemi, atış başı 10 saniye!','Hızlı savaş şu an online oynanamıyor. Normal savaşı deneyebilirsin.'],en:['Classic battle','⚡ Quick battle','8x8 sea, 5 ships, 10 s per shot','10x10 sea, 7 ships, 30 s per shot','Choose your battle','Quick battle: 8x8 sea, 5 ships, 10 seconds per shot!','Quick battle is not available online right now. Try a classic battle.'],ru:['Обычный бой','⚡ Быстрый бой','Море 8x8, 5 кораблей, 10 с на выстрел','Море 10x10, 7 кораблей, 30 с на выстрел','Выбери вид боя','Быстрый бой: море 8x8, 5 кораблей, 10 секунд на выстрел!','Быстрый бой онлайн сейчас недоступен. Попробуй обычный бой.'],de:['Normale Schlacht','⚡ Schnelle Schlacht','8x8-Meer, 5 Schiffe, 10 s pro Schuss','10x10-Meer, 7 Schiffe, 30 s pro Schuss','Wähle deine Schlacht','Schnelle Schlacht: 8x8-Meer, 5 Schiffe, 10 Sekunden pro Schuss!','Die schnelle Schlacht ist online gerade nicht verfügbar. Versuch die normale Schlacht.']};
  for(const l in Z)[I18N[l].hzN,I18N[l].hzF,I18N[l].hzD,I18N[l].hzNd,I18N[l].hzT,I18N[l].hzIn,I18N[l].hzNo]=Z[l];for(const [l,x] of [['tr','Oyna'],['en','Play'],['ru','Играть'],['de','Spielen']])I18N[l].hzGo=x}
-// "Tayfanla oyna" kartları
-{const K=['tyKur','tyKurB','tyKod','tyKodP','tyTurP','tyT4','tyT8','codeK'],Z={tr:['Kodu tayfana gönder, birlikte savaşın.','Kur','Koda katıl','Tayfanın gönderdiği 4 harfli kodu yaz.','Kur ya da kodunu yazıp katıl.','4 kişilik','8 kişilik','Kod'],
- en:['Send the code to your crew and battle together.','Create','Join by code','Type the 4-letter code your crew sent.','Create one or type its code.','4 players','8 players','Code'],
- ru:['Отправь код команде и сражайтесь вместе.','Создать','Войти по коду','Введи код из 4 знаков от своей команды.','Создай или введи код.','4 игрока','8 игроков','Код'],
- de:['Schick den Code an deine Crew und kämpft zusammen.','Erstellen','Mit Code beitreten','Gib den 4-stelligen Code deiner Crew ein.','Erstelle eins oder gib den Code ein.','4 Spieler','8 Spieler','Code']};for(const l in Z)K.forEach((k,i)=>I18N[l][k]=Z[l][i])}
+{const Z={tr:['İsim ara','Bu isimde çevrim içi arkadaş yok.'],en:['Search by name','No online friend with that name.'],ru:['Найти по имени','Нет друга в сети с таким именем.'],de:['Nach Namen suchen','Kein Freund mit diesem Namen online.']};for(const l in Z)[I18N[l].frAraP,I18N[l].frAraN]=Z[l]}
 const t=(k,...a)=>String(window.krOn&&EF.Y.kr[k]&&krOn()?EF.Y.kr[k]:(I18N[lang]||I18N.tr)[k]??I18N.tr[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 function applyLang(){document.documentElement.lang=lang;document.title=t('title1')+' '+t('title2');
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
@@ -2078,6 +2074,7 @@ function careerEnd(oc){const c=botCar();if(mode!=='bot'||c===null||oc.res!=='win
 // Bilgisayara karşı: üç savaş türü hep yan yana durur, son oynanan tür hatırlanmaz (Melih 2027-01-02). Zorluğa dokununca savaş başlar.
 const SVT={tr:['Bölüm {0}/10','Başla','Devam et','Tamamlandı','Haritayı aç'],en:['Chapter {0}/10','Start','Continue','Completed','Open the map'],ru:['Глава {0}/10','Начать','Продолжить','Пройдено','Открыть карту'],de:['Kapitel {0}/10','Starten','Weiter','Geschafft','Karte öffnen']};
 function renderDiff(){const n=Math.max(0,Math.min(10,(lsGet('ab:story')||{})[curCap()]|0)),L=SVT[lang]||SVT.tr;
+ {const c=curCap();$('#svYuz').src=`img/kaptan-${c}-mini.webp`;$('#svAd').textContent=(CAPN[lang]||CAPN.tr)[CAPS.indexOf(c)]} // ilerleme menüde seçili korsanındır
  $('#svBar').style.width=n*10+'%';$('#svBol').textContent=n>9?L[3]:L[0].replace('{0}',n+1);$('#svGit').textContent=n>9?L[4]:n?L[2]:L[1]}
 for(const b of document.querySelectorAll('#mDiff [data-d]'))b.onclick=()=>{au();lsSet('ab:diff',b.dataset.d);lsSet('ab:botcar',null);$('#mDiff').classList.add('hidden');lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot',{hz:b.closest('[data-hz]').dataset.hz==='1'})};
 $('#bCopy').onclick=async()=>{const codeOnly=isArtifact()||!!ysdk;const txt=codeOnly?code:location.href.split('#')[0]+'#'+code;
@@ -2346,7 +2343,7 @@ function renderStats(){try{renderTitles()}catch(e){}const s=lsGet('ab:st2')||{g:
  const cur=rankOf(prog0().rp);$('#rkl').replaceChildren(...RANK_AT.flatMap((v,k)=>{const i=document.createElement('span');i.className='ins';i.innerHTML=insignia(k);const n=document.createElement('span');n.textContent=rankName(k);if(k===cur)n.className='cur';const e=document.createElement('em');e.textContent=v+' '+t('rpShort');return[i,n,e]}))}
 function openM(id){$('#'+id).classList.remove('hidden')}
 for(const m of document.querySelectorAll('.mov'))m.addEventListener('click',e=>{if((e.target===m&&m.id!=='mTerms')||e.target.closest('[data-close]')){m.classList.add('hidden');lsSet('ab:name',myName());renderProfile()}});
-$('#bFriend').onclick=()=>{au();$('#tourBox').classList.toggle('hidden',!sbOn());$('#tourSleep').classList.toggle('hidden',!sbDown);if(tourCode&&sbOn()){tourOpen();return}frOnRender();openM('mFriend');setTimeout(()=>{if($('#frOnl').classList.contains('hidden')&&matchMedia('(hover:hover) and (pointer:fine)').matches)$('#cin').focus()},50)};
+$('#bFriend').onclick=()=>{au();$('#tourBox').classList.toggle('hidden',!sbOn());$('#tourSleep').classList.toggle('hidden',!sbDown);if(tourCode&&sbOn()){tourOpen();return}$('#frAra').value='';frOnRender();openM('mFriend');setTimeout(()=>{if($('#frOnl').classList.contains('hidden')&&matchMedia('(hover:hover) and (pointer:fine)').matches)$('#cin').focus()},50)};
 $('#iStats').onclick=()=>{renderStats();renderAch();showStats();openM('mStats')};
 $('#pName').onclick=()=>{profSeen=true;renderProf();accRender();openM('mProf')};
 $('#iSet').onclick=()=>{renderSet();openM('mSet')};
@@ -2384,6 +2381,7 @@ $('#tutN').onclick=()=>{au();SFX.click();if(tutK<TUT.length-1){tutK++;tutShow()}
 /* ---------- Başlangıç ---------- */
 $('#nm').value=lsGet('ab:name')||'';
 function boot(){const h=(location.hash||'').slice(1).toUpperCase();const last=lsGet('ab:last');
+ if(!isArtifact()&&!ysdk){const n=$('#lnote');n.classList.remove('hidden');n.textContent=t('directNote')}
  if(/^[A-Z0-9]{4}$/.test(h)){$('#cin').value=h;
   if(last&&last.room===h&&$('#nm').value)enter(h,last.role,last.m);else if(!last||last.room!==h){toast(t('friendRoom',h),5000)}}
  else if(last&&last.room&&(last.m==='bot'||$('#nm').value)){enter(last.room,last.role,last.m)}
@@ -2500,7 +2498,14 @@ function frData(r){if(!r||typeof r!=='object')return;frD=r;$('#iFr').classList.r
  if(!mode&&!frCur){const iv=(r.inv||[]).find(x=>!frShown.has(x.id));if(iv)frShowInv(iv)}}
 function frTab(v){for(const b of document.querySelectorAll('#frTab button'))b.classList.toggle('on',b.dataset.v===v);$('#frPL').classList.toggle('hidden',v!=='l');$('#frPA').classList.toggle('hidden',v!=='a')}
 $('#frTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;au();frTab(b.dataset.v)};
-function frOnRender(){const fr=((frD&&frD.fr)||[]).filter(f=>f.st==='ok'&&f.ago<75);$('#frOnl').classList.toggle('hidden',!fr.length);frRender($('#frOnList'),fr,true)}
+// Çevrim içi arkadaşlar: en son birlikte oynananlar başta, ötekiler alfabetik; maçta olanlar sonda. Kalabalıksa isimle arama çıkar.
+const frSade=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function frOnRender(){const son=lsGet('ab:frson')||{},hep=((frD&&frD.fr)||[]).filter(f=>f.st==='ok'&&f.ago<75),I=$('#frAra'),q=frSade(I.value.trim());
+ $('#frOnl').classList.toggle('hidden',!hep.length);$('#mFriend .mbox').classList.toggle('gen',!!hep.length);$('#frOnN').textContent=hep.length;I.classList.toggle('hidden',hep.length<9&&!q);if(!hep.length)return;
+ const fr=hep.filter(f=>!q||frSade(f.n).includes(q)).sort((a,b)=>!!a.busy-!!b.busy||(son[b.c]||0)-(son[a.c]||0)||String(a.n).localeCompare(String(b.n),lang));
+ frRender($('#frOnList'),fr,true);if(!fr.length)$('#frOnList .frempty').textContent=t('frAraN')}
+$('#frAra').addEventListener('input',()=>{$('#frOnList').scrollTop=0;frOnRender()});
+function frSonYaz(c){const s=lsGet('ab:frson')||{};s[c]=Date.now();lsSet('ab:frson',Object.fromEntries(Object.entries(s).sort((a,b)=>b[1]-a[1]).slice(0,20)))}
 function frRender(L,fr,short){L=L||$('#frList');fr=fr||(frD&&frD.fr)||[];
  if(!short){const n=fr.filter(f=>f.st==='in').length;$('#frTabN').textContent=n;$('#frTabN').classList.toggle('hidden',!n)}
  const top=L.scrollTop;L.innerHTML='';   // liste birkaç saniyede bir yenilenir: kaydırılan yer korunsun
@@ -2556,7 +2561,7 @@ async function frFromLink(){let c=null,n='';try{const q=new URLSearchParams(loca
 $('#frCopy').onclick=async()=>{const c=frD&&frD.code;if(!c)return;try{await navigator.clipboard.writeText(t('frShare',c));toast(t('copied'))}catch(e){toast(c)}};
 async function frPlay(f){au();$('#mFr').classList.add('hidden');$('#mFriend').classList.add('hidden');await sbWait();if(!sbOn()){toast(t('frNeedNet'));return}modSor(z=>frPlay2(f,z))}
 async function frPlay2(f,hz){await enter(newCode(),'host','sb',{hz});if(!me||hz&&!HZ)return;let ok=false;
- for(let k=0;k<6&&!ok&&mode==='sb';k++){try{await rpc0('friend_invite',{p_code:f.c},1);ok=true;frCal(f.c)}catch(e){const m=String(e&&e.message);if(m!=='noroom')break;await new Promise(r=>setTimeout(r,1500))}}
+ for(let k=0;k<6&&!ok&&mode==='sb';k++){try{await rpc0('friend_invite',{p_code:f.c},1);ok=true;frSonYaz(f.c);frCal(f.c)}catch(e){const m=String(e&&e.message);if(m!=='noroom')break;await new Promise(r=>setTimeout(r,1500))}}
  toast(ok?t('frInvSent',f.n):t('frInvErr'),ok?5000:3500)}
 function frShowInv(iv){frCur=iv;frShown.add(iv.id);$('#frInvT').textContent=t('frInv',iv.n);$('#frInv').classList.remove('hidden');try{(SFX.ping||SFX.ready)()}catch(e){}
  clearTimeout(frInvT);frInvT=setTimeout(()=>frHideInv(),60000)}
