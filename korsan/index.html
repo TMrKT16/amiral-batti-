@@ -763,7 +763,7 @@ return o})();
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="korsan.css?v=fbbcddc9">
 <link rel="stylesheet" href="hikaye.css?v=21e058c1"><link rel="stylesheet" href="hikaye-resim.css?v=19f7db2d">
-<link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=89a45a29">
+<link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=778f91c6">
 <header>
  <span class="pill" id="conn" data-t="offline">Çevrim dışı</span>
  <button id="snd">Ses: açık</button>
@@ -864,11 +864,14 @@ return o})();
    <h3 style="font-size:19px;margin-top:6px"><span data-t="achT"></span> <small id="achN"></small></h3><div class="achg" id="achg"></div>
    <h3 style="font-size:19px;margin-top:6px" data-t="ranksT"></h3><div class="rkl" id="rkl"></div><p data-t="rules"></p><button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mProf"><div class="mbox plate"><h3 data-t="profT"></h3>
+   <div class="pfg"><div class="pfs">
    <label for="nm"><b data-t="nameLbl"></b></label><div class="nmrow"><input id="nm" maxlength="16" data-tp="namePh" placeholder="" autocomplete="off"><button class="mb gb sm hidden" id="nmDice" aria-label="🎲">🎲</button></div><button class="ovlink hidden" id="nmOwn" data-t="veBtn"></button>
    <div class="pfrank"><span class="ins" id="pfIns"></span><div><b id="pfRank"></b><div class="bar"><i id="pfBar"></i></div><small id="pfTxt"></small></div></div>
    <div class="sgrid" id="pfStats"></div>
    <div class="accbox hidden" id="accBox"><p id="accTx"></p><div class="row2" id="accBtns"><button class="mb gb sm" id="accReg"><span data-t="accReg"></span></button><button class="mb gb sm" id="accLog"><span data-t="accLog"></span></button><button class="mb gb sm hidden" id="accG"><span data-t="accG"></span></button></div><div id="accGg" class="hidden"></div><button class="mb gb sm hidden" id="accOut"><span data-t="accOut"></span></button></div>
-   <button class="mb pri2" data-close><span data-t="saveClose"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
+   <button class="mb pri2" data-close><span data-t="saveClose"></span></button></div>
+   <div class="pfr"><h3 data-t="ranksT"></h3><div id="pfRkl"></div></div></div>
+   <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mFb"><div class="mbox plate"><h3 data-t="fbT"></h3><p data-t="fbP"></p>
    <textarea id="fbTx" maxlength="1000" rows="5"></textarea><small id="fbN"></small>
    <button class="mb pri2" id="fbSend"><span data-t="fbSend"></span></button><button class="mclose" data-close aria-label="x">✕</button></div></div>
@@ -943,7 +946,7 @@ return o})();
 <div class="hidden" id="kvs"><div class="vcard me" id="vsMe"></div><div class="vsmid"><img class="vsx" loading="lazy" src="img/vs-dumen.webp" alt="VS"><div class="vsch" id="vsCh"><div class="vsopts" id="vsOpts"></div><p id="vsAsk" aria-live="polite"></p></div><button class="vsgo" id="vsGo"></button></div><div class="vcard op" id="vsOp"></div></div>
 <div class="chpill hidden" id="chPill"><img loading="lazy" src="img/papagan-goster.webp" alt=""><span id="chPillT"></span></div>
 <div class="chatpop hidden" id="chatPop"></div>
-<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><p class="ovch hidden" id="ovCh"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><div class="ovmod hidden" id="ovMod"><button class="ovbtn" id="bRep"><i>🚩 </i><span data-t="rpBtn"></span></button><button class="ovbtn" id="bBlk"><i>⛔ </i><span id="bBlkT" data-t="blBtn"></span></button></div><div class="ovmod hidden" id="ovRep"><button class="ovbtn" data-why="name"><span data-t="rpName"></span></button><button class="ovbtn" data-why="cheat"><span data-t="rpCheat"></span></button><button class="ovbtn" data-why="other"><span data-t="rpOther"></span></button></div><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
+<div class="overlay hidden" id="ov"><div class="ovbox" id="ovbox"><h2 id="ovT"></h2><p id="ovP"></p><p class="ovch hidden" id="ovCh"></p><p class="ovch bad hidden" id="ovGit"></p><button class="pri mb pri2 gb" id="bAgain">Rövanş</button><button class="pri mb pri2 gb hidden" id="bTourBack" data-t="tourBack"></button><button class="sec mb gb hidden" id="bNewOv" data-t="newOpp"></button><button class="sec mb gb hidden" id="bAddFr"><span data-t="frAddOpp"></span></button><div class="ovmod hidden" id="ovMod"><button class="ovbtn" id="bRep"><i>🚩 </i><span data-t="rpBtn"></span></button><button class="ovbtn" id="bBlk"><i>⛔ </i><span id="bBlkT" data-t="blBtn"></span></button></div><div class="ovmod hidden" id="ovRep"><button class="ovbtn" data-why="name"><span data-t="rpName"></span></button><button class="ovbtn" data-why="cheat"><span data-t="rpCheat"></span></button><button class="ovbtn" data-why="other"><span data-t="rpOther"></span></button></div><button class="sec mb gb hidden" id="bAdRP">📺 <span id="adRPt"></span></button><button class="ghost mb gb" id="bHome" data-t="menu">Ana menü</button></div></div>
 <div class="frinv hidden" id="frLk" role="alertdialog"><b id="frLkT"></b><div><button class="mb gb sm pri2" id="frLkY"><span data-t="frLkY"></span></button><button class="mb gb sm" id="frLkN"><span data-t="frLkN"></span></button></div></div>
 <div class="frinv hidden" id="frInv" role="alertdialog"><b id="frInvT"></b><div><button class="mb gb sm pri2" id="frInvY"><span data-t="frYes"></span></button><button class="mb gb sm" id="frInvN"><span data-t="frNo"></span></button></div></div>
 <div class="overlay hidden" id="lbov"><div class="ovbox lb"><button class="mclose" id="lbX" aria-label="x">✕</button>
@@ -1274,6 +1277,13 @@ let lang='tr';
 function pickLang(l){l=String(l||'').slice(0,2).toLowerCase();if(l==='tr'||l==='az')return'tr';if(['ru','be','kk','uk','uz'].includes(l))return'ru';if(l==='de')return'de';return'en'}
 {const Z={tr:['Normal savaş','⚡ Hızlı savaş','8x8 deniz, 5 gemi, atış başı 10 sn','10x10 deniz, 7 gemi, atış başı 30 sn','Savaş türünü seç','Hızlı savaş: 8x8 deniz, 5 gemi, atış başı 10 saniye!','Hızlı savaş şu an online oynanamıyor. Normal savaşı deneyebilirsin.'],en:['Classic battle','⚡ Quick battle','8x8 sea, 5 ships, 10 s per shot','10x10 sea, 7 ships, 30 s per shot','Choose your battle','Quick battle: 8x8 sea, 5 ships, 10 seconds per shot!','Quick battle is not available online right now. Try a classic battle.'],ru:['Обычный бой','⚡ Быстрый бой','Море 8x8, 5 кораблей, 10 с на выстрел','Море 10x10, 7 кораблей, 30 с на выстрел','Выбери вид боя','Быстрый бой: море 8x8, 5 кораблей, 10 секунд на выстрел!','Быстрый бой онлайн сейчас недоступен. Попробуй обычный бой.'],de:['Normale Schlacht','⚡ Schnelle Schlacht','8x8-Meer, 5 Schiffe, 10 s pro Schuss','10x10-Meer, 7 Schiffe, 30 s pro Schuss','Wähle deine Schlacht','Schnelle Schlacht: 8x8-Meer, 5 Schiffe, 10 Sekunden pro Schuss!','Die schnelle Schlacht ist online gerade nicht verfügbar. Versuch die normale Schlacht.']};
  for(const l in Z)[I18N[l].hzN,I18N[l].hzF,I18N[l].hzD,I18N[l].hzNd,I18N[l].hzT,I18N[l].hzIn,I18N[l].hzNo]=Z[l];for(const [l,x] of [['tr','Oyna'],['en','Play'],['ru','Играть'],['de','Spielen']])I18N[l].hzGo=x}
+for(const [l,x] of [['tr','Rütben: {0} · {1} RP'],['en','Your rank: {0} · {1} RP'],['ru','Твоё звание: {0} · {1} RP'],['de','Dein Rang: {0} · {1} RP']])I18N[l].rkSon=x;
+for(const [l,w,wp,g,gp,gf,ag] of [
+ ['tr','Rövanş isteği gönderildi','{0} kabul edince yeni maç başlayacak.','Rakip ayrıldı','{0} koydan ayrıldı.','{0} koydan ayrıldı. Yeni maç için davet gönderebilirsin.','Tekrar davet et'],
+ ['en','Rematch request sent','The new match starts when {0} accepts.','Opponent left','{0} left the cove.','{0} left the cove. You can send an invite for a new match.','Invite again'],
+ ['ru','Запрос на реванш отправлен','Новый бой начнётся, когда {0} согласится.','Соперник вышел','{0} покидает бухту.','{0} покидает бухту. Можно отправить приглашение на новый бой.','Позвать'],
+ ['de','Revanche angefragt','Das neue Gefecht beginnt, sobald {0} annimmt.','Gegner ist weg','{0} hat die Bucht verlassen.','{0} hat die Bucht verlassen. Du kannst zu einem neuen Gefecht einladen.','Erneut einladen']])Object.assign(I18N[l],{rvBek:w,rvBekP:wp,rvGit:g,rvGitP:gp,rvGitF:gf,rvDavet:ag});
+for(const [l,x] of [['tr','Hedefe koyduğun {0} ün puanı geri verildi.'],['en','Your {0} fame points were returned.'],['ru','Твои очки славы ({0}) возвращены.'],['de','Deine {0} Ruhmpunkte sind zurück.']])I18N[l].rvPuan=x;
 {const Z={tr:['İsim ara','Bu isimde çevrim içi arkadaş yok.'],en:['Search by name','No online friend with that name.'],ru:['Найти по имени','Нет друга в сети с таким именем.'],de:['Nach Namen suchen','Kein Freund mit diesem Namen online.']};for(const l in Z)[I18N[l].frAraP,I18N[l].frAraN]=Z[l]}
 const t=(k,...a)=>String(window.krOn&&EF.Y.kr[k]&&krOn()?EF.Y.kr[k]:(I18N[lang]||I18N.tr)[k]??I18N.tr[k]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 function applyLang(){document.documentElement.lang=lang;document.title=t('title1')+' '+t('title2');
@@ -1496,7 +1506,7 @@ function render(){
   drawShips(mineB,me.ships,()=>'');paintCells(mineB,new Set(),new Set(),new Set(),false);
   mineB.classList.remove('dim');
   $('#ov').classList.add('hidden');
-  if(opp&&opp.round>me.round)askRematch();
+  if(opp&&mode!=='bot'&&!tourCtx){if(opp.gone)rvGitti(true);else if(opp.round>me.round)askRematch();else if(opp.round<me.round)rvBekle()}
   return}
  // Savaş
  ban.classList.remove('kayar');banK='';const oc=outcome(st);const over=!!oc;
@@ -1529,6 +1539,7 @@ function render(){
   const k='ab:res:'+mode+':'+code+':'+me.round;if(!lsGet(k)&&(oc.res==='win'||oc.res==='lose')){lsSet(k,1);const sv=lsGet('ab:stats')||{w:0,l:0};oc.res==='win'?sv.w++:sv.l++;lsSet('ab:stats',sv);try{taskEv('end',{map:window.kMapKey?kMapKey():'',storm:document.body.classList.contains('wx-rain'),night:document.body.classList.contains('tod-night'),won:oc.res==='win',mode,online:mode!=='bot',shots:HZ?999:me.shots.filter(x=>x.n<st.next).length,lost:st.sunkMe.size})}catch(e){}try{careerEnd(oc)}catch(e){}try{achEnd(oc,st)}catch(e){}try{chEnd(oc,st)}catch(e){console.warn(e)}
 }
   setTimeout(()=>endScreen(oc),900)}
+ if(over&&opp&&opp.gone&&!tourCtx&&!$('#ov').classList.contains('hidden'))rvGitti(false);
  if(oc&&oc.res==='win'&&!oc.why&&mode!=='bot'&&verdict[me.round]==='ok'){const k='ab:lb:'+code+':'+me.round+':'+me.joined;if(!lsGet(k)){lsSet(k,1);onlineWin()}}
  if(!over){$('#ov').classList.add('hidden')}
  if(mode==='bot'&&st.turn==='opp'&&!over&&!st.pending)botMove();try{window.kAfter&&window.kAfter()}catch(e){console.warn(e)}}
@@ -1540,9 +1551,19 @@ function atmo(){const k=(code||'')+':'+(me?me.round:0);if(k===atmoK)return;atmoK
 function endScreen(oc){if(!me||!opp)return;fxClear();if(ysdk&&!oc._ad&&!YT){oc._ad=1;let done=false;const go=()=>{if(done)return;done=true;muteAll(false);endScreen(oc)};muteAll(true);try{ysdk.adv.showFullscreenAdv({callbacks:{onClose:go,onError:go,onOffline:go}})}catch(e){go()}setTimeout(go,60000);return}const won=oc.res==='win';$('#ov').classList.remove('hidden');$('#bAgain').classList.toggle('hidden',!!tourCtx);$('#bTourBack').classList.toggle('hidden',!tourCtx);$('#ovbox').className='ovbox'+(won?' win':'');
  $('#ovT').textContent=won?(oc.why&&oc.why!=='left'?t('cheatT'):t('won')):oc.res==='lose'?t('lost'):t('noResultT');
  $('#ovP').textContent=won?(oc.why==='move'?t('cheatMove'):oc.why==='answer'?t('cheatAnswer'):oc.why==='reveal'?t('cheatReveal'):oc.why==='left'?t('leftWin'):t('winMsg')):oc.res==='lose'?(oc.why==='afk'?t('afkLose'):t('loseMsg',opp.name)+(mode==='peer'||mode==='db'?' '+t('verifiedNote'):'')):t('unverified');
- $('#bAgain').textContent=t('rematch');(won?SFX.win:SFX.lose)();adRPShow(oc);frEndBtn();chEndShow();
+ $('#bAgain').textContent=t('rematch');(won?SFX.win:SFX.lose)();adRPShow(oc);frEndBtn();chEndShow();$('#ovGit').classList.add('hidden');$('#ovP').classList.remove('hidden');delete $('#bAgain').dataset.f;if(opp.gone&&!tourCtx)rvGitti(false);
 try{window.kEnd&&kEnd(oc.res,$('#ovT').textContent)}catch(e){console.warn(e)}}
-function askRematch(){if(tourCtx)return;try{window.kEnd&&kEnd('ask')}catch(e){}$('#ov').classList.remove('hidden');$('#ovbox').className='ovbox';$('#ovT').textContent=t('rematchQ');$('#ovP').textContent=t('wantsRematch',opp.name);$('#bAgain').textContent=t('accept')}
+function askRematch(){if(tourCtx)return;try{window.kEnd&&kEnd('ask')}catch(e){}$('#ov').classList.remove('hidden');$('#ovbox').className='ovbox';$('#ovT').textContent=t('rematchQ');$('#ovP').textContent=t('wantsRematch',opp.name);$('#bAgain').textContent=t('accept');rvSade(['#ovCh','#ovGit']);$('#bAgain').classList.remove('hidden')}
+// Rövanş: istek gönderildi, rakip bekleniyor
+function rvSade(l){$('#ovP').classList.remove('hidden');for(const i of l)$(i).classList.add('hidden');delete $('#bAgain').dataset.f}
+function rvAc(a,b){try{window.kEnd&&kEnd('ask')}catch(e){}$('#ovbox').className='ovbox';$('#ovT').textContent=a;$('#ovP').textContent=b;rvSade(['#ovCh','#ovGit','#bTourBack','#bAdRP','#bAddFr','#ovMod','#ovRep']);$('#ov').classList.remove('hidden')}
+function rvBekle(){rvAc(t('rvBek'),t('rvBekP',opp.name));$('#bAgain').classList.add('hidden')}
+// Savaş başlamadan rakip çıktıysa meydan okumaya konan puan geri verilir
+function rvIade(){const d=chGet();if(!d.act||d.act.k!==chKey())return;const p=prog0(),n=d.act.paid||0;d.act=null;lsSet('ab:ch',d);if(n){p.rp+=n;lsSet('ab:rank',p);renderProfile();toast(t('rvPuan',n),4000)}chPillUpd()}
+// Rakip odadan çıktı: rövanş yerine, arkadaşsa yeni maç daveti
+function rvGitti(tek){const l=((frD&&frD.fr)||[]).filter(f=>f.st==='ok'&&f.n===opp.name),f=mode==='sb'&&l.length===1?l[0]:null,b=$('#bAgain'),m=t(f&&tek?'rvGitF':'rvGitP',opp.name);
+ if(tek){vsClose();rvIade();rvAc(t('rvGit'),m)}else{const g=$('#ovGit');g.textContent=m;g.classList.remove('hidden');$('#ovP').classList.add('hidden')}
+ const on=f&&!/✓/.test($('#bBlkT').textContent);b.classList.toggle('hidden',!on);if(on){b.textContent=t('rvDavet');b.dataset.f=f.c}else delete b.dataset.f;if(f)$('#bAddFr').classList.add('hidden')}
 
 function renderDock(){const placed=new Set(me.ships.map(s=>s.id));
  if(ghost)selShip=ghost.id;else if(placed.has(selShip)||!FLEET.some(f=>f.id===selShip)){const n=FLEET.find(f=>!placed.has(f.id));selShip=n?n.id:null}
@@ -1935,7 +1956,7 @@ async function sbNet(room,role,pre,hz){
   if(!s.opp)opp=null;
   else{opp={name:String(s.opp.name||'').slice(0,16)||t('captain'),role:me.role==='host'?'guest':'host',round:+s.opp.round||0,ready:!!s.opp.ready,commit:'srv',joined:0,ships:[],
     shots:list.filter(x=>x.by==='opp').map(mv),res:list.filter(x=>x.by==='me').map(ans),chat:s.opp.say&&Number.isInteger(s.opp.say.k)?{k:s.opp.say.k,t:+s.opp.say.t||0}:null,
-    reveal:same&&s.result&&Array.isArray(s.reveal)?{ships:cleanShips(s.reveal)||[]}:null};opp.card=sbCard;
+    reveal:same&&s.result&&Array.isArray(s.reveal)?{ships:cleanShips(s.reveal)||[]}:null};opp.card=sbCard;opp.gone=!s.open;
    if(!sbCard&&sbCardN<6&&Date.now()-sbCardT>2500){sbCardT=Date.now();sbCardN++;rpc('opp_card',{p_match:id}).then(c=>{const cc=cleanCard(c);if(cc&&!closed){sbCard=cc;if(opp)opp.card=cc;render()}}).catch(()=>{sbCardN=9})}
    if(same){me.res=list.filter(x=>x.by==='opp').map(ans);
     const mine=list.filter(x=>x.by==='me').map(mv);
@@ -1944,7 +1965,7 @@ async function sbNet(room,role,pre,hz){
     mine.sort((a,b)=>a.n-b.n);me.shots=mine}}
   if(!prev&&opp){(SFX.found||SFX.ping)();toast(t('arrived',opp.name));qStop()}
   
-  if(opp&&!s.open&&!gone&&!s.result){gone=true;toast(t('oppGone'),5000);setConn(t('oppLeft'))}
+  if(opp&&!s.open&&!gone&&!s.result){gone=true;if(tourCtx)toast(t('oppGone'),5000);setConn(t('oppLeft'))}
   // Rakip sırası ondayken kaybolduysa sunucudan galibiyeti iste
   const st=sim();
   if(st&&!s.result&&st.turn==='opp'&&opp&&s.opp.idle>45&&Date.now()-claimAt>20000){claimAt=Date.now();rpc('claim_timeout',{p_match:id}).then(r=>{if(r)refresh()}).catch(()=>{})}
@@ -2081,7 +2102,8 @@ $('#bCopy').onclick=async()=>{const codeOnly=isArtifact()||!!ysdk;const txt=code
  try{await navigator.clipboard.writeText(txt);toast(codeOnly?t('codeCopied',code):t('linkCopied'))}catch(e){toast(t('codeIs',code))}};
 function leave(){try{vsClose()}catch(e){}qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle','kbattle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;setHz(false);clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');setConn(t('offline'));gpSet(false);showStats();render();clearTimeout(onlT);onlT=setTimeout(onlTick,800)}
 $('#bLeave').onclick=leave;$('#bHome').onclick=leave;
-$('#bAgain').onclick=()=>{const r=Math.max(me.round,opp?opp.round:0)+(opp&&opp.round>me.round?0:1);
+$('#bAgain').onclick=()=>{if($('#bAgain').dataset.f){const c=$('#bAgain').dataset.f,n=opp?opp.name:'',z=HZ;delete $('#bAgain').dataset.f;leave();frPlay2({c,n},z);return}
+ const r=Math.max(me.round,opp?opp.round:0)+(opp&&opp.round>me.round?0:1);
  me={...me,round:r,ships:[],ready:false,shots:[],res:[],commit:null,reveal:null,salt:null};lastWinner=null;$('#ov').classList.add('hidden');
  if(mode==='bot'){opp={...opp,round:r,ships:randomFleet(),shots:[],res:[]}}
  publish();render()};
@@ -2194,7 +2216,8 @@ function chEnd(oc,st){const d=chGet(),k=chKey();chRes=null;if(!d.act||d.act.k!==
  if(ok){d.done[C[0]]=1;const g=a.paid+CH_BET[C[1]]*2;lsSet('ab:ch',d);addRP(g);chRes={ok:1,g,id:C[0]}}
  else{lsSet('ab:ch',d);chRes={ok:0,lost:a.paid,id:C[0],tuttu:CH_AN.has(C[0])&&C[2](e)}}}
 function chEndShow(){const el=$('#ovCh');if(!el)return;if(!chRes||!me){el.classList.add('hidden');return}
- el.className='ovch '+(chRes.ok?'ok':'bad');el.textContent=chRes.ok?t('chOk',chRes.g,ttlName(chRes.id)):chRes.tuttu?t('chMet')+(chRes.lost?' '+t('chBet',chRes.lost):''):t('chFail',chRes.lost)}
+ el.className='ovch '+(chRes.ok?'ok':'bad');el.textContent=chRes.ok?t('chOk',chRes.g,ttlName(chRes.id)):chRes.tuttu?t('chMet')+(chRes.lost?' '+t('chBet',chRes.lost):''):t('chFail',chRes.lost);
+ const p=prog0().rp,k=rankOf(p),n=RANK_AT[k+1],s=document.createElement('small');s.textContent=t('rkSon',rankName(k),n?p+' / '+n:p);el.append(s)}
 function chOffer(){const d=chGet();const out=[];for(const tier of ['E','M','H']){let L=CH.filter(x=>x[1]===tier&&!d.done[x[0]]&&!(HZ&&CH_NOHZ.has(x[0])));if(!L.length)continue;
   const fresh=L.filter(x=>!(d.last||[]).includes(x[0]));if(fresh.length)L=fresh;out.push(L[Math.floor(Math.random()*L.length)])}
  d.last=out.map(x=>x[0]);lsSet('ab:ch',d);return out}
@@ -2211,7 +2234,7 @@ function cleanCard(c){if(!c||typeof c!=='object')return null;const I=(v,a,b)=>Nu
   t:Array.isArray(c.t)?c.t.filter(x=>x==='leg'||chById(x)).slice(0,3):[]}}
 function myCard(){const s=lsGet('ab:st2')||{g:0,w:0,s:0,h:0};return{c:curCap(),p:curPet(),r:rankOf(prog0().rp),g:s.g||0,w:s.w||0,a:s.s?Math.round(s.h/s.s*100):0,t:ttlShown()}}
 function kartYaz(el,c,name){const $$=q=>el.querySelector(q);
- if(!el.firstChild)el.innerHTML='<img class="vc-zemin" src="img/vs-kart.webp" alt=""><div class="vc-art"><img class="vc-cap" alt=""><img class="vc-pet" alt=""><p class="vc-wait"></p></div><div class="vc-pl"><div class="vc-n"></div><div class="vc-r"></div><div class="vc-t"></div></div>';
+ if(!el.firstChild)el.innerHTML='<img class="vc-zemin" src="img/vs-kart-2.webp" alt=""><div class="vc-art"><img class="vc-cap" alt=""><img class="vc-pet" alt=""><p class="vc-wait"></p></div><div class="vc-pl"><div class="vc-n"></div><div class="vc-r"></div><div class="vc-t"></div></div>';
  el.classList.toggle('bek',!c);$$('.vc-n').textContent=name;$$('.vc-wait').textContent=c?'':t('vsWait');if(!c)return;
  const cap=$$('.vc-cap'),pet=$$('.vc-pet');cap.src=`img/kaptan-${c.c}-menu.webp`;pet.src=`img/hayvan-${c.p}-menu.webp`;
  $$('.vc-r').innerHTML=insignia(c.r)+`<span>${rankName(c.r)}</span>`;$$('.vc-t').textContent=c.t.length?ttlName(c.t[0]):'';
@@ -2349,6 +2372,7 @@ $('#pName').onclick=()=>{profSeen=true;renderProf();accRender();openM('mProf')};
 $('#iSet').onclick=()=>{renderSet();openM('mSet')};
 function renderProf(){const p=prog0(),k=rankOf(p.rp),lo=RANK_AT[k],hi=RANK_AT[k+1];$('#pfIns').innerHTML=insignia(k);$('#pfRank').textContent=rankName(k);
  $('#pfBar').style.width=(hi?(p.rp-lo)/(hi-lo)*100:100)+'%';$('#pfTxt').textContent=hi?p.rp+' / '+hi+' '+t('rpShort'):t('maxRank');
+ $('#pfRkl').replaceChildren(...RANK_AT.map((v,i)=>{const e=document.createElement('div');e.className=i===k?'cur':i<k?'gec':'';e.innerHTML=insignia(i);const b=document.createElement('b'),m=document.createElement('em');b.textContent=rankName(i);m.textContent=i<k?'✓':v+' '+t('rpShort');e.append(b,m);return e}));
  try{renderStats()}catch(e){}const g=$('#sgrid');$('#pfStats').innerHTML=g?[...g.children].slice(0,3).map(x=>x.outerHTML).join(''):''}
 function segSet(id,v){for(const b of $('#'+id).children)b.classList.toggle('on',b.dataset.v===String(v))}
 function renderSet(){try{fbVis()}catch(e){}segSet('sgSnd',soundOn?1:0);segSet('sgLang',lang);segSet('sgShake',lsGet('ab:shake')===0?0:1);segSet('sgGfx',lsGet('ab:gfx')==='lo'?'lo':'hi');
