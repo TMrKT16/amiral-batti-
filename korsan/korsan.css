@@ -810,9 +810,6 @@ html body .kfire{display:none!important}
 /* pencere satırları: iPhone (WebKit) içerik sığmayınca satırları eziyordu, yazı ve resimler kutudan taşıyordu */
 .mbox{grid-auto-rows:max-content}
 /* zorluk seçimi: resimler aynı boy kutuda, geniş pencerede açıklamalar tek satır */
-#mDiff .mbox{width:min(680px,92vw)}
-#mDiff .mbox .dimg{width:58px;height:50px;object-fit:contain}
-@media (max-height:430px){#mDiff .mbox{gap:7px}#mDiff .dchoice{padding:6px 14px!important}}
 /* arkadaşlar: iki sekme, liste bütün pencereyi kullanır */
 .frhd{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-right:14px}
 .frhd h3{margin:0!important}
@@ -894,11 +891,6 @@ body.hz{--hzu:12.5%}
 body.hz .cells{grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
 body.hz .cell.dis,body.hz .kco b:nth-child(n+9){display:none}
 body.hz .kco.kc{grid-template-columns:repeat(8,1fr)}body.hz .kco.kr{grid-template-rows:repeat(8,1fr)}
-#hzSec{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:rgba(0,0,0,.35)}
-.mnu #hzSec button,#hzSec button{min-height:44px;padding:6px 10px;border:2px solid transparent;border-radius:9px;background:none;color:var(--kcream);font-size:17px;line-height:1.2;cursor:pointer;opacity:.8}
-.mnu #hzSec button.sel,#hzSec button.sel{background:rgba(255,211,77,.2);border-color:var(--kgold);color:var(--kgold);opacity:1}
-#hzSec b,#hzSec small{display:block;line-height:1.2}#hzSec small{font-size:12.5px;font-weight:400;color:var(--kcream)}
-@media (max-height:430px){#hzSec{padding:3px}#mDiff .mbox .dimg{width:48px;height:40px}#mDiff .dchoice{padding:3px 14px!important}#mDiff .mbox{gap:5px}}
 
 /* 2026-12-30: hazır mesajlar kum saati, filo paneli ve hedef rozetinin üstünde açılır (maç sonu penceresinin altında) */
 .chatpop{z-index:19}body:not(.ingame) .chatpop{display:none}
