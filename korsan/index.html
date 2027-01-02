@@ -761,9 +761,9 @@ const yd=setInterval(()=>{if(!o.acik)clearInterval(yd);else if(performance.now()
 return o})();
 </script>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="korsan.css?v=987c5f21">
+<link rel="stylesheet" href="korsan.css?v=fbbcddc9">
 <link rel="stylesheet" href="hikaye.css?v=21e058c1"><link rel="stylesheet" href="hikaye-resim.css?v=19f7db2d">
-<link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=a19ea6f5">
+<link rel="stylesheet" href="gece.css?v=d4ab5c9a"><link rel="stylesheet" href="kraken.css?v=1dc69e8c"><link rel="stylesheet" href="efendi.css?v=46aaba40"><link rel="stylesheet" href="pencere.css?v=eb3c3990">
 <header>
  <span class="pill" id="conn" data-t="offline">Çevrim dışı</span>
  <button id="snd">Ses: açık</button>
@@ -837,12 +837,14 @@ return o})();
    <label for="accW"><b data-t="accPass"></b></label><input id="accW" type="password" maxlength="64" autocomplete="current-password">
    <button class="mb pri2" id="accGo"><span id="accGoT"></span></button>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
-  <div class="mov hidden" id="mDiff"><div class="mbox plate"><h3 data-t="diffT"></h3>
-   <div id="hzSec" role="group"><button data-hz="0"><b data-t="hzN"></b><small data-t="hzNd"></small></button><button data-hz="1"><b data-t="hzF"></b><small data-t="hzD"></small></button></div>
-   <button class="dchoice" data-d="a"><img class="dimg" loading="lazy" src="img/zorluk-1.webp" alt=""><b data-t="dA"></b><small data-t="dAd"></small></button>
-   <button class="dchoice" data-d="s"><img class="dimg" loading="lazy" src="img/zorluk-2.webp" alt=""><b data-t="dS"></b><small data-t="dSd"></small></button>
-   <button class="dchoice" data-d="m"><img class="dimg" loading="lazy" src="img/zorluk-3.webp" alt=""><b data-t="dM"></b><small data-t="dMd"></small></button>
-   <button class="dchoice car" id="bCareer"><img class="dimg" loading="lazy" src="img/zorluk-kariyer.webp" alt=""><b data-t="carT"></b><small data-t="carD"></small></button>
+  <div class="mov hidden" id="mDiff"><div class="mbox plate"><h3 data-t="hzT"></h3>
+   <div class="svs">
+    <button class="svk car" id="bCareer"><span class="svb"><img loading="lazy" src="img/zorluk-kariyer.webp" alt=""><b data-t="carT"></b><small data-t="carD"></small></span><span class="svy"><i id="svBar"></i><em id="svBol"></em></span><span class="svg" id="svGit"></span></button>
+    <div class="svk" data-hz="0" role="group"><div class="svb"><img loading="lazy" src="img/dugme-ikon-bilgisayar.webp" alt=""><b data-t="hzN"></b><small data-t="hzNd"></small></div>
+     <button class="dchoice" data-d="a"><img class="dimg" loading="lazy" src="img/zorluk-1.webp" alt=""><b data-t="dA"></b><small data-t="dAd"></small></button><button class="dchoice" data-d="s"><img class="dimg" loading="lazy" src="img/zorluk-2.webp" alt=""><b data-t="dS"></b><small data-t="dSd"></small></button><button class="dchoice" data-d="m"><img class="dimg" loading="lazy" src="img/zorluk-3.webp" alt=""><b data-t="dM"></b><small data-t="dMd"></small></button></div>
+    <div class="svk" data-hz="1" role="group"><div class="svb"><img loading="lazy" src="img/kum-saati.webp" alt=""><b data-t="hzF"></b><small data-t="hzD"></small></div>
+     <button class="dchoice" data-d="a"><img class="dimg" loading="lazy" src="img/zorluk-1.webp" alt=""><b data-t="dA"></b><small data-t="dAd"></small></button><button class="dchoice" data-d="s"><img class="dimg" loading="lazy" src="img/zorluk-2.webp" alt=""><b data-t="dS"></b><small data-t="dSd"></small></button><button class="dchoice" data-d="m"><img class="dimg" loading="lazy" src="img/zorluk-3.webp" alt=""><b data-t="dM"></b><small data-t="dMd"></small></button></div>
+   </div>
    <button class="mclose" data-close aria-label="x">✕</button></div></div>
   <div class="mov hidden" id="mMod"><div class="mbox plate"><h3 data-t="hzT"></h3>
    <button class="dchoice" data-hz="0"><img class="dimg" src="img/dugme-ikon-online.webp" alt=""><b data-t="hzN"></b><small data-t="hzNd"></small></button>
@@ -2064,11 +2066,11 @@ function careerEnd(oc){const c=botCar();if(mode!=='bot'||c===null||oc.res!=='win
  try{taskEv('career',{win:1,k:c})}catch(e){}
  if(c===lv){lsSet('ab:career',{lvl:lv+1});addRP(20+c*10);setTimeout(()=>toast(t(lv+1>=CAREER.length?'carDone':'carWin',carNm(c)),4500),1200)}
  if(lv+1>=5)achGet('career5');if(lv+1>=CAREER.length)achGet('career10')}
-function renderDiff(){const d=lsGet('ab:diff')||'s';for(const b of document.querySelectorAll('#mDiff [data-d]'))b.classList.toggle('sel',b.dataset.d===d);
- const z=lsGet('ab:hz')===1;for(const b of document.querySelectorAll('#hzSec button')){const on=(b.dataset.hz==='1')===z;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)}
- $('#bCareer').classList.toggle('hidden',z)}
-for(const b of document.querySelectorAll('#mDiff [data-d]'))b.onclick=()=>{au();lsSet('ab:diff',b.dataset.d);lsSet('ab:botcar',null);$('#mDiff').classList.add('hidden');lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot',{hz:lsGet('ab:hz')===1})};
-for(const b of document.querySelectorAll('#hzSec button'))b.onclick=()=>{au();SFX.click();lsSet('ab:hz',+b.dataset.hz);renderDiff()};
+// Bilgisayara karşı: üç savaş türü hep yan yana durur, son oynanan tür hatırlanmaz (Melih 2027-01-02). Zorluğa dokununca savaş başlar.
+const SVT={tr:['Bölüm {0}/10','Başla','Devam et','Tamamlandı','Haritayı aç'],en:['Chapter {0}/10','Start','Continue','Completed','Open the map'],ru:['Глава {0}/10','Начать','Продолжить','Пройдено','Открыть карту'],de:['Kapitel {0}/10','Starten','Weiter','Geschafft','Karte öffnen']};
+function renderDiff(){const n=Math.max(0,Math.min(10,(lsGet('ab:story')||{})[curCap()]|0)),L=SVT[lang]||SVT.tr;
+ $('#svBar').style.width=n*10+'%';$('#svBol').textContent=n>9?L[3]:L[0].replace('{0}',n+1);$('#svGit').textContent=n>9?L[4]:n?L[2]:L[1]}
+for(const b of document.querySelectorAll('#mDiff [data-d]'))b.onclick=()=>{au();lsSet('ab:diff',b.dataset.d);lsSet('ab:botcar',null);$('#mDiff').classList.add('hidden');lsSet('ab:bot',null);enter('BOT'+Math.floor(Math.random()*1e4),'host','bot',{hz:b.closest('[data-hz]').dataset.hz==='1'})};
 $('#bCopy').onclick=async()=>{const codeOnly=isArtifact()||!!ysdk;const txt=codeOnly?code:location.href.split('#')[0]+'#'+code;
  try{await navigator.clipboard.writeText(txt);toast(codeOnly?t('codeCopied',code):t('linkCopied'))}catch(e){toast(t('codeIs',code))}};
 function leave(){try{vsClose()}catch(e){}qStop();ghost=null;try{$('#gbar').classList.add('hidden')}catch(e){}tourCtx=null;document.body.dataset.m='';document.body.classList.remove('battle','kbattle');quick=false;if(net)net.close();net=null;me=null;opp=null;code=null;mode=null;setHz(false);clearTimeout(botTimer);botTimer=0;lsSet('ab:last',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#ov').classList.add('hidden');setConn(t('offline'));gpSet(false);showStats();render();clearTimeout(onlT);onlT=setTimeout(onlTick,800)}
