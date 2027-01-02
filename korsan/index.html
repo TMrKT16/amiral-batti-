@@ -1929,7 +1929,11 @@ let sbcP=null;function sbClient(){return sbc?Promise.resolve(sbc):sbcP||(sbcP=sb
 async function sbKur(){if(!xferOk())throw new Error('noxfer');await loadSB();
  const c=window.supabase.createClient(window.SB_URL,window.SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ab:sb',flowType:'pkce'}});
  const {data}=await c.auth.getSession();if(!data||!data.session){const r=await c.auth.signInAnonymously();if(r.error)throw new Error('net')}
- sbc=c;return c}
+ sbc=c;devP=devPing();return c}
+// Cihaz numarası: bu tarayıcıda rastgele üretilir, çıkış yapınca da kalır. Sadece yasaklı oyuncunun misafir olarak dönmesini önler (SQL v17, dev_ping)
+let devP=null;function devId(){let d=lsGet('ab:dev');if(typeof d!=='string'||!/^[a-f0-9]{32}$/.test(d)){d=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');lsSet('ab:dev',d)}return d}
+async function devPing(){await 0;try{await rpc0('dev_ping',{p_dev:devId()},2)}catch(e){}}
+const BAN_FN=new Set(['quick_match','enter_room','tour_create','tour_join']); // bunlardan önce cihaz bildirilmiş olmalı
 // Bağlantı kaydı oyunculara görünmez; Ayarlar başlığına 5 kez dokununca açılır (hata ararken)
 let dbgN=0,dbgT=0;document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#mSet h3'))return;if(Date.now()-dbgT>2000)dbgN=0;dbgT=Date.now();if(++dbgN>=5){dbgN=0;window.__dbgLog=!window.__dbgLog;const L=$('#sbLog'),a=lsGet('ab:sblog');if(L){const ok=Array.isArray(a)&&a.length;L.classList.toggle('hidden',!ok||!window.__dbgLog);if(ok)L.textContent=t('netLog')+'\n'+a.slice(-6).join('\n')}}},true);
 // Çift dokunma yakınlaştırması kapalı; iki parmakla yakınlaştırma açık (Melih isteği)
@@ -1942,7 +1946,7 @@ const SB_FATAL=new Set(['nofn','used','w','n','dup','turn','over','round','notre
 // korsan: eşleşme/sıralama Amiral Battı'dan ayrı (sunucuda p_game); eski SQL'de parametresiz çağrıya düşer
 const GAME_FN=new Set(['quick_match','enter_room','season','leaderboard']);let noGame=false;
 async function rpc(fn,args,tries){const hz=args&&args.p_hz;if(GAME_FN.has(fn)&&(!noGame||hz)){try{return await rpc0(fn,{...args,p_game:'korsan'},tries)}catch(e){if(String(e&&e.message)!=='nofn')throw e;if(hz)throw new Error('nohz');noGame=true}}return rpc0(fn,args,tries)}
-async function rpc0(fn,args,tries){const c=await sbClient();let last='err';
+async function rpc0(fn,args,tries){const c=await sbClient();if(BAN_FN.has(fn))await Promise.race([devP,new Promise(o=>setTimeout(o,6000))]);let last='err';
  for(let k=0;k<(tries||1);k++){let ctl=null;try{ctl=new AbortController()}catch(e){}const tm=setTimeout(()=>{try{ctl&&ctl.abort()}catch(e){}},10000);
   let r;try{let q=c.rpc(fn,args);if(ctl&&q.abortSignal)q=q.abortSignal(ctl.signal);r=await Promise.race([q,new Promise(ok=>setTimeout(()=>ok({error:{message:'timeout'}}),11000))])}
   catch(e){r={error:{message:String(e&&e.message||'net')}}}finally{clearTimeout(tm)}
